@@ -1,0 +1,83 @@
+Iterating a `ProductSet` or a `DisjointUnion` gives Python `tuple` objects, not SymPy `Tuple` objects. In the rest of both classes, an element is a `Tuple`.
+
+Iterating `Set` and subclasses
+
+- Returns `Basic`
+    - `Set` 
+    - `FiniteSet`
+    - `Range`
+    - `PowerSet`
+- Returns builtin.tuple
+    - `ProductSet`
+    - `DisjointUnion`
+- Not iterable
+    - `Interval`
+
+```python
+from sympy import DisjointUnion, FiniteSet, ProductSet, Tuple, symbols
+
+x = symbols('x')
+product = ProductSet(FiniteSet(x), FiniteSet(1, 2))
+union = DisjointUnion(FiniteSet(x), FiniteSet(1))
+
+print([type(element).__name__ for element in product])
+print([type(element).__name__ for element in union])
+print(Tuple(x, 1) in product, Tuple(x, 0) in union)
+print([element.subs(x, 3) for element in product])
+```
+
+Output with sympy 1.14.0 from PyPI:
+
+```pycon
+['tuple', 'tuple']
+['tuple', 'tuple']
+True True
+Traceback (most recent call last):
+  File "mre.py", line 10, in <module>
+    print([element.subs(x, 3) for element in product])
+           ^^^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute 'subs'
+```
+
+Expected output:
+
+```pycon
+['Tuple', 'Tuple']
+['Tuple', 'Tuple']
+True True
+[(3, 1), (3, 2)]
+```
+
+### Background
+
+Except for iteration, both classes treat an element as a `Tuple`:
+
+- `ProductSet._contains` returns `False` for an element that is not a `Tuple` ([sets.py#L974](https://github.com/sympy/sympy/blob/f7bbf40e6e5d161b56b0fe73f01ae69a7348fc1d/sympy/sets/sets.py#L974)). `DisjointUnion._contains` does the same ([sets.py#L2394](https://github.com/sympy/sympy/blob/f7bbf40e6e5d161b56b0fe73f01ae69a7348fc1d/sympy/sets/sets.py#L2394)).
+- `ProductSet._kind` gives the elements `TupleKind` ([sets.py#L1038](https://github.com/sympy/sympy/blob/f7bbf40e6e5d161b56b0fe73f01ae69a7348fc1d/sympy/sets/sets.py#L1038)).
+- `FiniteSet(*product)` holds `Tuple` elements.
+
+Because iteration gives `tuple` objects, `Basic` methods such as `subs`, `free_symbols`, and `atoms` fail on the elements.
+
+The difference also blocks accurate type hints. PR #30946 annotates `Set.__iter__` as returning `Iterator[Basic]`. That is true for `FiniteSet`, `Range`, and `PowerSet`, but not for `ProductSet` or `DisjointUnion`. A subclass annotation `Iterator[tuple[Basic, ...]]` would be an incompatible override, because `tuple` is not a subclass of `Basic`.
+
+### Ideas for code changes
+
+- `ProductSet.__iter__` ([sets.py#L1013-L1019](https://github.com/sympy/sympy/blob/f7bbf40e6e5d161b56b0fe73f01ae69a7348fc1d/sympy/sets/sets.py#L1013-L1019)) returns `iproduct(*self.sets)`. It could wrap each item from `iproduct` in `Tuple(*item)`.
+- `DisjointUnion.__iter__` ([sets.py#L2413-L2422](https://github.com/sympy/sympy/blob/f7bbf40e6e5d161b56b0fe73f01ae69a7348fc1d/sympy/sets/sets.py#L2413-L2422)) builds its elements with `iproduct(s, {Integer(i)})`. It could yield `Tuple(element, Integer(i))`.
+- Both methods could then be annotated `-> Iterator[Tuple]`, which is a compatible override of `Iterator[Basic]`.
+
+### Possible complications
+
+- Most existing code keeps working. With sympy 1.14.0, `Tuple(1, 3) == (1, 3)` is `True`, the two have the same hash, and a `Tuple` is found in a `set` of `tuple` objects (and the reverse). `str` output is the same.
+- Some behavior changes. `isinstance(element, tuple)` becomes `False`. Slicing an element, or adding a `tuple` to it, returns a `Tuple`.
+- Iteration creates one `Basic` object for each element, which costs time for a large product.
+- The annotation in #30946 puts `__iter__` on every `Set`, but iteration works only when `is_iterable` is `True`; `iter(Interval(0, 1))` raises `TypeError`. A type checker does not report that call.
+
+### Environment
+
+- sympy 1.14.0 (PyPI)
+- Python 3.14.10
+- Windows 11
+
+(AI generated: drafted with Claude Code, Claude Opus 5.5.)
+

@@ -1,0 +1,114 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+________ TestSpearmanRho.test_mixed_dtype_preserves_ranks[numpy-False] _________
+
+self = <scipy.stats.tests.test_correlation.TestSpearmanRho object at 0x7fcb15e59a60>
+xp = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/prior-art/.scipy-main/scipy/_external/array_api_compat/numpy/__init__.py'>
+batch = False
+
+    @pytest.mark.parametrize('batch', [False, True])
+    def test_mixed_dtype_preserves_ranks(self, xp, batch):
+        x = xp.asarray([2**60, 2**60 + 64, 2**60 + 128, 2**60 + 256],
+                       dtype=xp.int64)
+        y = xp.asarray([1., 2., 3., 4.], dtype=xp.float64)
+        expected = 1.
+        if batch:
+            y = xp.stack([y, -y])
+            expected = [1., -1.]
+        res = stats.spearmanrho(x, y, axis=-1)
+>       xp_assert_close(res.statistic, xp.asarray(expected, dtype=res.statistic.dtype))
+E       AssertionError: 
+E       Not equal to tolerance rtol=5.96046e-08, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 0.22540333
+E       Max relative difference among violations: 0.22540333
+E        ACTUAL: array(0.774597)
+E        DESIRED: array(1.)
+
+prior-art/.scipy-main/scipy/stats/tests/test_correlation.py:109: AssertionError
+_________ TestSpearmanRho.test_mixed_dtype_preserves_ranks[numpy-True] _________
+
+self = <scipy.stats.tests.test_correlation.TestSpearmanRho object at 0x7fcb15e59b80>
+xp = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/prior-art/.scipy-main/scipy/_external/array_api_compat/numpy/__init__.py'>
+batch = True
+
+    @pytest.mark.parametrize('batch', [False, True])
+    def test_mixed_dtype_preserves_ranks(self, xp, batch):
+        x = xp.asarray([2**60, 2**60 + 64, 2**60 + 128, 2**60 + 256],
+                       dtype=xp.int64)
+        y = xp.asarray([1., 2., 3., 4.], dtype=xp.float64)
+        expected = 1.
+        if batch:
+            y = xp.stack([y, -y])
+            expected = [1., -1.]
+        res = stats.spearmanrho(x, y, axis=-1)
+>       xp_assert_close(res.statistic, xp.asarray(expected, dtype=res.statistic.dtype))
+E       AssertionError: 
+E       Not equal to tolerance rtol=5.96046e-08, atol=0
+E       
+E       Mismatched elements: 2 / 2 (100%)
+E       Mismatch at indices:
+E        [0]: 0.7745966692414834 (ACTUAL), 1.0 (DESIRED)
+E        [1]: -0.7745966692414834 (ACTUAL), -1.0 (DESIRED)
+E       Max absolute difference among violations: 0.22540333
+E       Max relative difference among violations: 0.22540333
+E        ACTUAL: array([ 0.774597, -0.774597])
+E        DESIRED: array([ 1., -1.])
+
+prior-art/.scipy-main/scipy/stats/tests/test_correlation.py:109: AssertionError
+_______________ TestSpearmanRho.test_mixed_dtype_nan_policy_omit _______________
+
+self = <scipy.stats.tests.test_correlation.TestSpearmanRho object at 0x7fcb15d981a0>
+
+    def test_mixed_dtype_nan_policy_omit(self):
+        x = 2**60 + np.array([0, 64, 128, 256])
+        y = [[1., 2., 3., 4.], [4., np.nan, 2., 1.]]
+        res = stats.spearmanrho(x, y, axis=-1, nan_policy='omit', keepdims=True)
+>       assert_allclose(res.statistic, [[1.], [-1.]])
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-07, atol=0
+E       
+E       Mismatched elements: 2 / 2 (100%)
+E       Mismatch at indices:
+E        [0, 0]: 0.7745966692414834 (ACTUAL), 1.0 (DESIRED)
+E        [1, 0]: -0.8660254037844388 (ACTUAL), -1.0 (DESIRED)
+E       Max absolute difference among violations: 0.22540333
+E       Max relative difference among violations: 0.22540333
+E        ACTUAL: array([[ 0.774597],
+E              [-0.866025]])
+E        DESIRED: array([[ 1.],
+E              [-1.]])
+
+prior-art/.scipy-main/scipy/stats/tests/test_correlation.py:115: AssertionError
+___________________ TestSpearmanRho.test_mixed_dtype_masked ____________________
+
+self = <scipy.stats.tests.test_correlation.TestSpearmanRho object at 0x7fcb15e59670>
+
+    @pytest.mark.filterwarnings("ignore:Support for NumPy masked:DeprecationWarning")
+    def test_mixed_dtype_masked(self):
+        x = 2**60 + np.array([0, 64, 128, 256])
+        y = np.ma.array([[1., 2., 3., 4.], [4., 3., 2., 1.]],
+                        mask=[[False, False, False, False],
+                              [False, True, False, False]])
+        res = stats.spearmanrho(x, y, axis=-1)
+>       assert_allclose(res.statistic, [1., -1.])
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-07, atol=0
+E       
+E       Mismatched elements: 2 / 2 (100%)
+E       Mismatch at indices:
+E        [0]: 0.7745966692414834 (ACTUAL), 1.0 (DESIRED)
+E        [1]: -0.8660254037844388 (ACTUAL), -1.0 (DESIRED)
+E       Max absolute difference among violations: 0.22540333
+E       Max relative difference among violations: 0.22540333
+E        ACTUAL: array([ 0.774597, -0.866025])
+E        DESIRED: array([ 1., -1.])
+
+prior-art/.scipy-main/scipy/stats/tests/test_correlation.py:124: AssertionError
+=========================== short test summary info ============================
+FAILED prior-art/.scipy-main/scipy/stats/tests/test_correlation.py::TestSpearmanRho::test_mixed_dtype_preserves_ranks[numpy-False]
+FAILED prior-art/.scipy-main/scipy/stats/tests/test_correlation.py::TestSpearmanRho::test_mixed_dtype_preserves_ranks[numpy-True]
+FAILED prior-art/.scipy-main/scipy/stats/tests/test_correlation.py::TestSpearmanRho::test_mixed_dtype_nan_policy_omit
+FAILED prior-art/.scipy-main/scipy/stats/tests/test_correlation.py::TestSpearmanRho::test_mixed_dtype_masked
+4 failed, 67 deselected in 1.71s

@@ -1,0 +1,15 @@
+
+repo:matplotlib/matplotlib "BoundaryNorm" "off-by-one"
+{"count":2,"incomplete":false,"items":[[31178,"closed","[Bug]: fig.colorbar() requires plt.cm.ScalarMappable() object instead of matplotlib.colors.ListedColormap() as it lacks .get_cmap()","https://github.com/matplotlib/matplotlib/issues/31178"],[17453,"closed","Displaying colorbars with specified boundaries correctly","https://github.com/matplotlib/matplotlib/pull/17453"]]}
+
+repo:matplotlib/matplotlib "BoundaryNorm" "rounding"
+{"count":1,"incomplete":false,"items":[[31219,"open","doc: Add worked example for discrete `colormapping` using `BoundaryNorm`","https://github.com/matplotlib/matplotlib/pull/31219"]]}
+
+repo:matplotlib/matplotlib "BoundaryNorm" "last color"
+{"count":5,"incomplete":false,"items":[[31178,"closed","[Bug]: fig.colorbar() requires plt.cm.ScalarMappable() object instead of matplotlib.colors.ListedColormap() as it lacks .get_cmap()","https://github.com/matplotlib/matplotlib/issues/31178"],[4850,"closed","Add an \"extend\" keyword to colors.BoundaryNorm ","https://github.com/matplotlib/matplotlib/issues/4850"],[17830,"closed","Fix BoundaryNorm for multiple colors and one region ","https://github.com/matplotlib/matplotlib/pull/17830"],[5034,"closed","New \"extend\" keyword to colors.BoundaryNorm","https://github.com/matplotlib/matplotlib/pull/5034"],[16258,"closed","ENH: add shading='nearest' and 'auto' to `pcolormesh`","https://github.com/matplotlib/matplotlib/pull/16258"]]}
+
+repo:matplotlib/matplotlib "BoundaryNorm" "255" "254"
+{"count":3,"incomplete":false,"items":[[254,"closed","0.91.1 doesn't work/exposes problem with py2exe","https://github.com/matplotlib/matplotlib/issues/254"],[255,"closed","Classes in _transforms.h in global namespace","https://github.com/matplotlib/matplotlib/issues/255"],[17453,"closed","Displaying colorbars with specified boundaries correctly","https://github.com/matplotlib/matplotlib/pull/17453"]]}
+
+"BoundaryNorm" "last color" "rounding"
+{"count":0,"incomplete":false,"items":[]}

@@ -1,0 +1,19 @@
+........................................................................ [ 11%]
+...................................................sssssssssssssssssssss [ 23%]
+sssssssssssssssssssssssssssssssssssssssssssssssssss..................... [ 35%]
+........................................................................ [ 46%]
+........................................................................ [ 58%]
+........................................................................ [ 70%]
+........................................................................ [ 82%]
+........................................................................ [ 93%]
+.....................................                                    [100%]
+=============================== warnings summary ===============================
+.venv-xarray-dev/lib/python3.12/site-packages/xarray/tests/test_weighted.py::test_weighted_operations_keep_attr[True-True-std]
+.venv-xarray-dev/lib/python3.12/site-packages/xarray/tests/test_weighted.py::test_weighted_operations_keep_attr[True-False-std]
+.venv-xarray-dev/lib/python3.12/site-packages/xarray/tests/test_weighted.py::test_weighted_operations_keep_attr[None-True-std]
+.venv-xarray-dev/lib/python3.12/site-packages/xarray/tests/test_weighted.py::test_weighted_operations_keep_attr_da_in_ds[std]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-xarray-dev/lib/python3.12/site-packages/xarray/computation/apply_ufunc.py:985: RuntimeWarning: invalid value encountered in sqrt
+    result_data = func(*input_data)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+541 passed, 72 skipped, 4 warnings in 17.63s

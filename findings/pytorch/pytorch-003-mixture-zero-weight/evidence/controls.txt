@@ -1,0 +1,2 @@
+Batched two-coordinate Gaussian mixtures: means, variances, and weight gradients agree exactly.
+Positive-weight Student's t components retain undefined moments and infinite variance.

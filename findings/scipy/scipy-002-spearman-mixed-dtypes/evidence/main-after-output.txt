@@ -1,0 +1,8 @@
+SciPy 2.0.0.dev0+git20261203.80a1a3e
+Timestamp ranks: [1. 2. 3. 4.]
+Measurement ranks: [1. 2. 3. 4.]
+Expected statistic for identical ranks: 1
+spearmanrho on integer epoch timestamps: SignificanceResult(statistic=np.float64(1.0), pvalue=np.float64(0.0))
+spearmanrho on integer time since first sample: SignificanceResult(statistic=np.float64(1.0), pvalue=np.float64(0.0))
+Expected exact two-sided p-value: 0.08333333333333333
+Exact Spearman test: SignificanceResult(statistic=np.float64(1.0), pvalue=np.float64(0.08333333333333333))

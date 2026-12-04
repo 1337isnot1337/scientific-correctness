@@ -1,0 +1,9 @@
+xarray 10000.dev1+g3539ba4f1
+scale=1 dtype='uint8': actual=[5.0, 15.0], expected=[5.0, 15.0]
+scale=100 dtype='uint8': actual=[0.0, 20.0], expected=[5.0, 15.0]
+scale=1e+155 dtype='float64': actual=[nan, nan], expected=[5.0, 15.0]
+  RuntimeWarning: overflow encountered in scalar power
+  RuntimeWarning: overflow encountered in square
+  RuntimeWarning: invalid value encountered in scalar divide
+scale=1e-170 dtype='float64': actual=[nan, nan], expected=[5.0, 15.0]
+  RuntimeWarning: invalid value encountered in scalar divide

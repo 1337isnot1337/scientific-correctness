@@ -1,0 +1,22 @@
+2026-12-03T22:59:55-06:00
+f14ff1a5b61f361633abe7e708e28dd055837b70 2026-12-03 TYP: Improved binary ufunc shape-typing for array/scalar input (#33578)
+
+Issue and pull request searches
+
+"MaskedArray.std" "mean"
+{"items":[],"total_count":0}
+
+"ma.std" "mean" ignores
+{"items":[],"total_count":0}
+
+"masked" "precomputed mean"
+{"items":[],"total_count":0}
+
+"MaskedArray" "precalculated mean"
+{"items":[[24126,"closed","ENH: add mean keyword to std and var","https://github.com/numpy/numpy/pull/24126"],[23889,"closed","ENH: Introduce new functions mean_std  and mean_var.","https://github.com/numpy/numpy/pull/23889"]],"total_count":2}
+
+"masked array" "std" "mean" bug
+{"items":[[33399,"open","BUG: Do not return 0.0 for nan slices in MaskedArray.var and std","https://github.com/numpy/numpy/pull/33399"],[27588,"open","DISCUSS: About issue of masked array","https://github.com/numpy/numpy/issues/27588"],[12461,"open","BUG: std with axis on masked array containing nan returns incorrect result.","https://github.com/numpy/numpy/issues/12461"],[7330,"open","BUG: `np.median` and `np.average` don't work on masked arrays directly","https://github.com/numpy/numpy/issues/7330"],[21814,"open","BUG: ma.mean, ma.var and ma.std are not consistent with numpy for float32 dtype","https://github.com/numpy/numpy/pull/21814"],[30037,"open","BUG: MaskedArray.mean (and sum) do not propagate subclass metadata via _update_from, unlike var/std","https://github.com/numpy/numpy/issues/30037"],[16575,"open","nanquantile is hundreds of times slower than quantile for certain cases","https://github.com/numpy/numpy/issues/16575"],[14716,"open","np.quantile does not ignore masked values with masked_arrays","https://github.com/numpy/numpy/issues/14716"],[8352,"open","apply_along_axis cuts strings","https://github.com/numpy/numpy/issues/8352"],[29117,"closed","BUG: masked array: nanmean(), nanstd(), nanpercentile () raised ValueError in edge cases (all values masked)","https://github.com/numpy/numpy/issues/29117"],[32231,"closed","ENH: implement `np.minmax`","https://github.com/numpy/numpy/pull/32231"],[13114,"closed","DOC: missing references when using -n in sphinx-build","https://github.com/numpy/numpy/issues/13114"],[21561,"closed","BUG 1.22.4: sphinx warnings `reference target not found`","https://github.com/numpy/numpy/issues/21561"],[17046,"closed","BUG: Masked array creation with mask=None is slow","https://github.com/numpy/numpy/issues/17046"],[13488,"closed","Index array access of MaskedArray is slow","https://github.com/numpy/numpy/issues/13488"],[21023,"closed","BUG: mean() and std() of a masked_array ignore dtype and return result as float64","https://github.com/numpy/numpy/issues/21023"],[18536,"closed","ENH: Add smallest_normal and smallest_subnormal attributes to finfo","https://github.com/numpy/numpy/pull/18536"],[6162,"closed","np.nanstd doesn't work with masked arrays","https://github.com/numpy/numpy/issues/6162"],[11971,"closed","MAINT: Block algorithm with a single copy per call to `block`","https://github.com/numpy/numpy/pull/11971"],[7099,"closed","TST: Suppressed warnings","https://github.com/numpy/numpy/pull/7099"],[5706,"closed","ENH: make some masked array methods behave more like ndarray methods","https://github.com/numpy/numpy/pull/5706"],[7137,"closed","ENH: Added iqr function to compute IQR metric in numpy/function_base.py","https://github.com/numpy/numpy/pull/7137"],[2408,"closed","Segmentation Fault when running numpy test (Trac #1815)","https://github.com/numpy/numpy/issues/2408"]],"total_count":23}
+
+Release notes matches
+numpy/doc/source/release/2.0.0-notes.rst:1318:allows for passing in a precalculated mean as an keyword argument. See the

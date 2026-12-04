@@ -1,0 +1,5 @@
+/home/cinna/bugs/prior-art/.scipy-main/scipy/stats/_stats_py.py:11135: RuntimeWarning: invalid value encountered in multiply
+  wsum = xp.sum(x * weights, axis=axis)
+SciPy 2.0.0.dev0+git20261203.80a1a3e
+find_peaks: [] integer comparison: [1]
+gmean: nan after dropping zero weight: 4.0

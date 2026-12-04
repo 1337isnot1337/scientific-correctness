@@ -1,0 +1,4 @@
+Matplotlib 0.1.0.dev1+unknown.g8737c377d, NumPy 2.5.5
+26 bins, value 25.5: index 255, expected 255
+106 bins, value 21.5: index 51, expected 51
+106 bins, value 105.5: index 255, expected 255

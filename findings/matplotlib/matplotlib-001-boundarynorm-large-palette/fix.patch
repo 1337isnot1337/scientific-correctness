@@ -1,0 +1,47 @@
+diff --git a/lib/matplotlib/colors.py b/lib/matplotlib/colors.py
+index e8cfdf9..f2858ba 100644
+--- a/lib/matplotlib/colors.py
++++ b/lib/matplotlib/colors.py
+@@ -3285,8 +3285,10 @@ class BoundaryNorm(Normalize):
+ 
+     def __call__(self, value, clip=None):
+         """
+-        This method behaves similarly to `.Normalize.__call__`, except that it
+-        returns integers or arrays of int16.
++        Map values to discrete color indices.
++
++        Scalar inputs return an integer. Array inputs return an array of
++        int16 indices when all output indices fit, and intp indices otherwise.
+         """
+         if clip is None:
+             clip = self.clip
+@@ -3316,8 +3318,8 @@ class BoundaryNorm(Normalize):
+                 # otherwise linearly remap the values from the region index
+                 # to the color index spaces
+                 iret = (self.Ncmap - 1) / (self._n_regions - 1) * iret
+-        # cast to 16bit integers in all cases
+-        iret = iret.astype(np.int16)
++        index_dtype = np.int16 if max_col <= np.iinfo(np.int16).max else np.intp
++        iret = iret.astype(index_dtype)
+         iret[xx < self.vmin] = -1
+         iret[xx >= self.vmax] = max_col
+         ret = np.ma.array(iret, mask=mask)
+diff --git a/lib/matplotlib/tests/test_colors.py b/lib/matplotlib/tests/test_colors.py
+index 0bd4cb7..11bb903 100644
+--- a/lib/matplotlib/tests/test_colors.py
++++ b/lib/matplotlib/tests/test_colors.py
+@@ -426,6 +426,14 @@ def test_BoundaryNorm():
+     assert_array_equal(cmshould(mynorm(x)), cmref(refnorm(x)))
+ 
+ 
++@pytest.mark.parametrize("ncolors", [65536, np.int64(65536)])
++@pytest.mark.parametrize("clip", [False, True])
++def test_BoundaryNorm_large_colormap(ncolors, clip):
++    norm = mcolors.BoundaryNorm([0, 1, 2], ncolors, clip=clip)
++    expected = [0 if clip else -1, 0, 65535, 65535 if clip else 65536]
++    assert_array_equal(norm([-0.5, 0.5, 1.5, 2.5]), expected)
++
++
+ def test_CenteredNorm():
+     np.random.seed(0)
+ 

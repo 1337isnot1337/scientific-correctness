@@ -1,0 +1,4 @@
+xarray 10000.dev1+g3539ba4f1
+valid observations: [2 3 4]
+xr.cov: [-0.5  inf  5. ]
+masked NumPy covariance diagonal: [-- -- 5.0]

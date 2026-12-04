@@ -1,0 +1,877 @@
+{
+  "checked_at": "2026-12-04T05:14:30.372474+00:00",
+  "searches": [
+    {
+      "query": "repo:statsmodels/statsmodels \"conf_int_samples\" in:title,body,comments",
+      "total_count": 2,
+      "incomplete_results": false,
+      "items": [
+        {
+          "title": "REF/ENH: meta-analysis followup",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/6873",
+          "state": "open",
+          "updated_at": "2024-10-24T14:44:25Z"
+        },
+        {
+          "title": "ENH: add meta-analysis (basic methods)",
+          "html_url": "https://github.com/statsmodels/statsmodels/pull/6632",
+          "state": "closed",
+          "updated_at": "2021-02-21T13:58:05Z"
+        }
+      ]
+    },
+    {
+      "query": "repo:statsmodels/statsmodels \"cache_ci\" in:title,body,comments",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    },
+    {
+      "query": "repo:statsmodels/statsmodels \"ci_sample_distr\" in:title,body,comments",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    },
+    {
+      "query": "repo:statsmodels/statsmodels \"summary_frame\" \"meta-analysis\" in:title,body,comments",
+      "total_count": 4,
+      "incomplete_results": false,
+      "items": [
+        {
+          "title": "ENH: Meta analysis",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/1575",
+          "state": "open",
+          "updated_at": "2020-04-02T20:04:09Z"
+        },
+        {
+          "title": "SUMM/ENH effect size measures, collection and api",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/7674",
+          "state": "open",
+          "updated_at": "2022-12-01T20:31:30Z"
+        },
+        {
+          "title": "ENH: allow to plot OR or RR instead of logOR and logRR with `plot_forest`",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/7771",
+          "state": "closed",
+          "updated_at": "2021-10-30T18:17:01Z"
+        },
+        {
+          "title": "ENH: add meta-analysis (basic methods)",
+          "html_url": "https://github.com/statsmodels/statsmodels/pull/6632",
+          "state": "closed",
+          "updated_at": "2021-02-21T13:58:05Z"
+        }
+      ]
+    },
+    {
+      "query": "repo:statsmodels/statsmodels \"confidence intervals\" \"meta-analysis\" in:title,body,comments",
+      "total_count": 23,
+      "incomplete_results": false,
+      "items": [
+        {
+          "title": "REF/ENH: meta-analysis followup",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/6873",
+          "state": "open",
+          "updated_at": "2024-10-24T14:44:25Z"
+        },
+        {
+          "title": "ENH meta-analysis for binary outcomes",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/7148",
+          "state": "open",
+          "updated_at": "2020-11-08T15:38:11Z"
+        },
+        {
+          "title": "ENH: meta-analysis meta-regression with cov_type (cluster), including random effect",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/6640",
+          "state": "open",
+          "updated_at": "2020-04-17T18:01:09Z"
+        },
+        {
+          "title": "ENH: oneway anova, meta-analysis, control charts and outliers/influence",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/7760",
+          "state": "open",
+          "updated_at": "2021-09-28T16:37:05Z"
+        },
+        {
+          "title": "ENH: basic meta-analysis methodological issues",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/6585",
+          "state": "open",
+          "updated_at": "2021-10-16T04:44:53Z"
+        },
+        {
+          "title": "ENH: better confidence intervals for weighted average or sum of count (non-gaussian) variables",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/8174",
+          "state": "open",
+          "updated_at": "2024-05-19T14:22:55Z"
+        },
+        {
+          "title": "ENH: effect measures: NNT number needed to treat",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/2721",
+          "state": "open",
+          "updated_at": "2015-12-03T20:07:06Z"
+        },
+        {
+          "title": "FAQ/DOC overview: proportions hypothesis tests, confint and similar",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/6399",
+          "state": "open",
+          "updated_at": "2021-09-26T21:19:33Z"
+        },
+        {
+          "title": "ENH: effect size standardized mean difference exact distribution",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/6503",
+          "state": "open",
+          "updated_at": "2020-06-03T20:39:57Z"
+        },
+        {
+          "title": "SUMM/REF/ENH: refactor, reorganize current proportions",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/6721",
+          "state": "open",
+          "updated_at": "2025-03-12T15:33:51Z"
+        },
+        {
+          "title": "Implementation of Haldane correction for odds ratio",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/7011",
+          "state": "open",
+          "updated_at": "2022-02-14T17:01:07Z"
+        },
+        {
+          "title": "FAQ/DOC/ENH k-sample binomial proportion, joint and individual hypothesis tests",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/6380",
+          "state": "open",
+          "updated_at": "2020-11-26T19:20:44Z"
+        },
+        {
+          "title": "ENH: k-sample rank statistic",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/6994",
+          "state": "open",
+          "updated_at": "2025-01-29T16:01:57Z"
+        },
+        {
+          "title": "ENH: proportions, stratified pairs of independent proportions 2x2xk",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/7184",
+          "state": "open",
+          "updated_at": "2022-05-16T15:05:39Z"
+        },
+        {
+          "title": "ENH: effect size and power based on test statistic for other distribution",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/6983",
+          "state": "open",
+          "updated_at": "2020-10-05T16:01:42Z"
+        },
+        {
+          "title": "Measures of effect size",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/5896",
+          "state": "open",
+          "updated_at": "2025-11-15T21:38:21Z"
+        },
+        {
+          "title": "FAQ/ENH/SUMM: modification if zeros are observed - poisson, binomial",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/8252",
+          "state": "open",
+          "updated_at": "2022-04-27T16:10:41Z"
+        },
+        {
+          "title": "FAQ/SUMM: Overview of hypothesis tests and related inference (stats)",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/8331",
+          "state": "open",
+          "updated_at": "2024-11-01T15:39:20Z"
+        },
+        {
+          "title": "SUMM/ENH: oneway and extensions",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/6589",
+          "state": "open",
+          "updated_at": "2020-06-30T14:07:52Z"
+        },
+        {
+          "title": "SUMM/ENH/REF  multiple comparison - overview, open, roadmap",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/8396",
+          "state": "open",
+          "updated_at": "2025-03-07T21:58:18Z"
+        },
+        {
+          "title": "Clustered one-sample t-test ~ constant WLS with robust covariance",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/6666",
+          "state": "closed",
+          "updated_at": "2023-06-05T09:17:43Z"
+        },
+        {
+          "title": "ENH: add meta-analysis (basic methods)",
+          "html_url": "https://github.com/statsmodels/statsmodels/pull/6632",
+          "state": "closed",
+          "updated_at": "2021-02-21T13:58:05Z"
+        },
+        {
+          "title": "ENH: add two independent proportion inference rebased",
+          "html_url": "https://github.com/statsmodels/statsmodels/pull/6675",
+          "state": "closed",
+          "updated_at": "2020-05-04T18:56:08Z"
+        }
+      ]
+    },
+    {
+      "query": "repo:statsmodels/statsmodels \"sample sizes\" \"meta-analysis\" in:title,body,comments",
+      "total_count": 12,
+      "incomplete_results": false,
+      "items": [
+        {
+          "title": "ENH: proportions for rare events, binomial zeros, meta-analysis and effect size",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/6639",
+          "state": "open",
+          "updated_at": "2020-04-13T17:28:02Z"
+        },
+        {
+          "title": "ENH: k-sample rank statistic",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/6994",
+          "state": "open",
+          "updated_at": "2025-01-29T16:01:57Z"
+        },
+        {
+          "title": "ENH: proportions, stratified pairs of independent proportions 2x2xk",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/7184",
+          "state": "open",
+          "updated_at": "2022-05-16T15:05:39Z"
+        },
+        {
+          "title": "SUMM/ENH: oneway and extensions",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/6589",
+          "state": "open",
+          "updated_at": "2020-06-30T14:07:52Z"
+        },
+        {
+          "title": "ENH: use shrinkage variance (semi-pooled) in oneway anova, multiple tests",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/8397",
+          "state": "open",
+          "updated_at": "2025-10-22T15:09:24Z"
+        },
+        {
+          "title": "SUMM/REF/ENH: refactor, reorganize current proportions",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/6721",
+          "state": "open",
+          "updated_at": "2025-03-12T15:33:51Z"
+        },
+        {
+          "title": "FAQ/DOC/ENH k-sample binomial proportion, joint and individual hypothesis tests",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/6380",
+          "state": "open",
+          "updated_at": "2020-11-26T19:20:44Z"
+        },
+        {
+          "title": "SUMM/ENH/Design overview control charts",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/8533",
+          "state": "open",
+          "updated_at": "2023-08-31T18:20:36Z"
+        },
+        {
+          "title": "SUMM/ENH/REF  multiple comparison - overview, open, roadmap",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/8396",
+          "state": "open",
+          "updated_at": "2025-03-07T21:58:18Z"
+        },
+        {
+          "title": "Measures of effect size",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/5896",
+          "state": "open",
+          "updated_at": "2025-11-15T21:38:21Z"
+        },
+        {
+          "title": "BUG: reject counts outside [0, nobs] in effectsize_2proportions",
+          "html_url": "https://github.com/statsmodels/statsmodels/pull/10414",
+          "state": "closed",
+          "updated_at": "2026-10-04T17:04:15Z"
+        },
+        {
+          "title": "FAQ: Cochran-Armitage trend test",
+          "html_url": "https://github.com/statsmodels/statsmodels/issues/8404",
+          "state": "closed",
+          "updated_at": "2026-10-02T06:52:04Z"
+        }
+      ]
+    },
+    {
+      "query": "repo:scipy/scipy \"combine_pvalues\" in:title,body,comments",
+      "total_count": 26,
+      "incomplete_results": false,
+      "items": [
+        {
+          "title": "DOC: documenting scalar vs 0-D array return types",
+          "html_url": "https://github.com/scipy/scipy/issues/22954",
+          "state": "open",
+          "updated_at": "2025-05-08T22:00:32Z"
+        },
+        {
+          "title": "ENH: stats: add array API-support",
+          "html_url": "https://github.com/scipy/scipy/issues/20544",
+          "state": "open",
+          "updated_at": "2026-11-03T01:39:19Z"
+        },
+        {
+          "title": "ENH: stats.quantile: add support for frequency weights",
+          "html_url": "https://github.com/scipy/scipy/pull/23941",
+          "state": "closed",
+          "updated_at": "2025-12-07T03:13:50Z"
+        },
+        {
+          "title": "MAINT: avoid nested `asarray` calls",
+          "html_url": "https://github.com/scipy/scipy/pull/22947",
+          "state": "closed",
+          "updated_at": "2025-05-08T23:22:41Z"
+        },
+        {
+          "title": "MAINT: `stats.combine_pvalues`: fix native `axis` support for `method='stouffer'`",
+          "html_url": "https://github.com/scipy/scipy/pull/21109",
+          "state": "closed",
+          "updated_at": "2024-07-03T21:17:08Z"
+        },
+        {
+          "title": "ENH: `stats.combine_pvalues`: add native axis support",
+          "html_url": "https://github.com/scipy/scipy/pull/20974",
+          "state": "closed",
+          "updated_at": "2024-07-06T12:33:44Z"
+        },
+        {
+          "title": "ENH: stats: add array API support to combine_pvalues",
+          "html_url": "https://github.com/scipy/scipy/pull/20900",
+          "state": "closed",
+          "updated_at": "2024-06-07T19:35:10Z"
+        },
+        {
+          "title": "ENH: stats: end-to-end array-API support for NHSTs with beta null distribution",
+          "html_url": "https://github.com/scipy/scipy/pull/20793",
+          "state": "closed",
+          "updated_at": "2024-06-04T12:23:14Z"
+        },
+        {
+          "title": "BUG: `stats.combine_pvalues` gives result with wrong dimensionality (regression from v1.14.0)",
+          "html_url": "https://github.com/scipy/scipy/issues/21106",
+          "state": "closed",
+          "updated_at": "2024-07-06T20:08:00Z"
+        },
+        {
+          "title": "ENH: `stats._xp_mean`, an array API compatible `mean` with `weights` and `nan_policy`",
+          "html_url": "https://github.com/scipy/scipy/pull/20743",
+          "state": "closed",
+          "updated_at": "2024-06-11T14:39:51Z"
+        },
+        {
+          "title": "ENH: stats: add axis/nan_policy support to `f_oneway` and `alexandergovern`",
+          "html_url": "https://github.com/scipy/scipy/pull/19980",
+          "state": "closed",
+          "updated_at": "2024-02-05T20:55:00Z"
+        },
+        {
+          "title": "DEV: `gh_lists`: single -> double backticks",
+          "html_url": "https://github.com/scipy/scipy/pull/20986",
+          "state": "closed",
+          "updated_at": "2024-06-24T01:03:33Z"
+        },
+        {
+          "title": "ENH: stats.kstests: add axis / nan_policy / keepdims support",
+          "html_url": "https://github.com/scipy/scipy/pull/19650",
+          "state": "closed",
+          "updated_at": "2023-12-11T13:09:48Z"
+        },
+        {
+          "title": "DOC:Added Examples To `combine_pvalues` and `fhtoffset`",
+          "html_url": "https://github.com/scipy/scipy/pull/19129",
+          "state": "closed",
+          "updated_at": "2023-09-11T06:20:47Z"
+        },
+        {
+          "title": "DOC: stats: reorganize hypothesis tests in main page",
+          "html_url": "https://github.com/scipy/scipy/pull/17767",
+          "state": "closed",
+          "updated_at": "2023-01-23T18:51:16Z"
+        },
+        {
+          "title": "ENH: stats.fisher_exact: convert output tuple to Bunch",
+          "html_url": "https://github.com/scipy/scipy/pull/16407",
+          "state": "closed",
+          "updated_at": "2022-07-07T07:15:25Z"
+        },
+        {
+          "title": "ENH: stats: return bunches rather than plain tuples",
+          "html_url": "https://github.com/scipy/scipy/issues/16364",
+          "state": "closed",
+          "updated_at": "2022-09-14T05:06:57Z"
+        },
+        {
+          "title": "ENH: stats: one-sided p-values for statistical tests",
+          "html_url": "https://github.com/scipy/scipy/issues/12506",
+          "state": "closed",
+          "updated_at": "2022-06-18T03:02:49Z"
+        },
+        {
+          "title": "BUG: Tippett\u2019s and Pearson\u2019s method for combine_pvalues are not monotonous",
+          "html_url": "https://github.com/scipy/scipy/issues/15373",
+          "state": "closed",
+          "updated_at": "2022-02-15T15:54:53Z"
+        },
+        {
+          "title": "BUG/DOC/TST: combine_pvalues: fix Tippett and Pearson",
+          "html_url": "https://github.com/scipy/scipy/pull/15452",
+          "state": "closed",
+          "updated_at": "2022-02-20T22:38:56Z"
+        },
+        {
+          "title": "ENH: stats: add `friston` and `nichols` methods to `combine_pvalues`",
+          "html_url": "https://github.com/scipy/scipy/pull/15503",
+          "state": "closed",
+          "updated_at": "2022-02-21T10:18:37Z"
+        },
+        {
+          "title": "WIP: DOC: examples for docstrings in scipy.stats",
+          "html_url": "https://github.com/scipy/scipy/pull/11148",
+          "state": "closed",
+          "updated_at": "2022-02-20T16:45:01Z"
+        },
+        {
+          "title": "ENH: Add the Irwinhall distribution",
+          "html_url": "https://github.com/scipy/scipy/pull/9963",
+          "state": "closed",
+          "updated_at": "2021-01-19T15:58:46Z"
+        },
+        {
+          "title": "ENH: add functionality `barnard_exact` test to scipy.stats.",
+          "html_url": "https://github.com/scipy/scipy/pull/13441",
+          "state": "closed",
+          "updated_at": "2021-03-18T02:32:58Z"
+        },
+        {
+          "title": "ENH: add pearson, tippett, and mudholkar-george to combine_pvalues",
+          "html_url": "https://github.com/scipy/scipy/pull/9660",
+          "state": "closed",
+          "updated_at": "2019-03-02T15:47:06Z"
+        },
+        {
+          "title": "ENH Added Fisher's method and Stouffer's Z-score method",
+          "html_url": "https://github.com/scipy/scipy/pull/3109",
+          "state": "closed",
+          "updated_at": "2014-10-17T10:20:22Z"
+        }
+      ]
+    },
+    {
+      "query": "repo:scipy/scipy \"stouffer\" in:title,body,comments",
+      "total_count": 13,
+      "incomplete_results": false,
+      "items": [
+        {
+          "title": "ENH: stats.quantile: add support for frequency weights",
+          "html_url": "https://github.com/scipy/scipy/pull/23941",
+          "state": "closed",
+          "updated_at": "2025-12-07T03:13:50Z"
+        },
+        {
+          "title": "MAINT: `stats.combine_pvalues`: fix native `axis` support for `method='stouffer'`",
+          "html_url": "https://github.com/scipy/scipy/pull/21109",
+          "state": "closed",
+          "updated_at": "2024-07-03T21:17:08Z"
+        },
+        {
+          "title": "TST: `stats.combine_pvalues`: parameterise tests and update reference values from R",
+          "html_url": "https://github.com/scipy/scipy/pull/20934",
+          "state": "closed",
+          "updated_at": "2024-07-06T12:34:23Z"
+        },
+        {
+          "title": "BUG: `stats.combine_pvalues` gives result with wrong dimensionality (regression from v1.14.0)",
+          "html_url": "https://github.com/scipy/scipy/issues/21106",
+          "state": "closed",
+          "updated_at": "2024-07-06T20:08:00Z"
+        },
+        {
+          "title": "ENH: stats: add array API support to combine_pvalues",
+          "html_url": "https://github.com/scipy/scipy/pull/20900",
+          "state": "closed",
+          "updated_at": "2024-06-07T19:35:10Z"
+        },
+        {
+          "title": "ENH: stats.combine_pvalues: add axis/nan_policy/keepdims support",
+          "html_url": "https://github.com/scipy/scipy/pull/20148",
+          "state": "closed",
+          "updated_at": "2024-02-28T22:32:59Z"
+        },
+        {
+          "title": "DOC:Added Examples To `combine_pvalues` and `fhtoffset`",
+          "html_url": "https://github.com/scipy/scipy/pull/19129",
+          "state": "closed",
+          "updated_at": "2023-09-11T06:20:47Z"
+        },
+        {
+          "title": "BUG/DOC/TST: combine_pvalues: fix Tippett and Pearson",
+          "html_url": "https://github.com/scipy/scipy/pull/15452",
+          "state": "closed",
+          "updated_at": "2022-02-20T22:38:56Z"
+        },
+        {
+          "title": "scipy.stats.combine_pvalues produces wrong results with method='mudholkar_george'",
+          "html_url": "https://github.com/scipy/scipy/issues/12654",
+          "state": "closed",
+          "updated_at": "2020-10-02T02:42:26Z"
+        },
+        {
+          "title": "DOC: partial standardization and validation of scipy.stats reference guide",
+          "html_url": "https://github.com/scipy/scipy/pull/10863",
+          "state": "closed",
+          "updated_at": "2019-10-21T17:35:09Z"
+        },
+        {
+          "title": "scipy.stats.combine_pvalues with stouffer method cannot deal with p values that has `1.0`",
+          "html_url": "https://github.com/scipy/scipy/issues/8506",
+          "state": "closed",
+          "updated_at": "2018-03-02T22:00:20Z"
+        },
+        {
+          "title": "Fisher's method for combining independent test results",
+          "html_url": "https://github.com/scipy/scipy/issues/3092",
+          "state": "closed",
+          "updated_at": "2014-12-29T11:03:28Z"
+        },
+        {
+          "title": "ENH Added Fisher's method and Stouffer's Z-score method",
+          "html_url": "https://github.com/scipy/scipy/pull/3109",
+          "state": "closed",
+          "updated_at": "2014-10-17T10:20:22Z"
+        }
+      ]
+    },
+    {
+      "query": "repo:scipy/scipy \"combine_pvalues\" \"NaN\" in:title,body,comments",
+      "total_count": 11,
+      "incomplete_results": false,
+      "items": [
+        {
+          "title": "ENH: stats: add array API-support",
+          "html_url": "https://github.com/scipy/scipy/issues/20544",
+          "state": "open",
+          "updated_at": "2026-11-03T01:39:19Z"
+        },
+        {
+          "title": "ENH: stats.quantile: add support for frequency weights",
+          "html_url": "https://github.com/scipy/scipy/pull/23941",
+          "state": "closed",
+          "updated_at": "2025-12-07T03:13:50Z"
+        },
+        {
+          "title": "MAINT: `stats.combine_pvalues`: fix native `axis` support for `method='stouffer'`",
+          "html_url": "https://github.com/scipy/scipy/pull/21109",
+          "state": "closed",
+          "updated_at": "2024-07-03T21:17:08Z"
+        },
+        {
+          "title": "ENH: `stats.combine_pvalues`: add native axis support",
+          "html_url": "https://github.com/scipy/scipy/pull/20974",
+          "state": "closed",
+          "updated_at": "2024-07-06T12:33:44Z"
+        },
+        {
+          "title": "ENH: stats: add array API support to combine_pvalues",
+          "html_url": "https://github.com/scipy/scipy/pull/20900",
+          "state": "closed",
+          "updated_at": "2024-06-07T19:35:10Z"
+        },
+        {
+          "title": "ENH: `stats._xp_mean`, an array API compatible `mean` with `weights` and `nan_policy`",
+          "html_url": "https://github.com/scipy/scipy/pull/20743",
+          "state": "closed",
+          "updated_at": "2024-06-11T14:39:51Z"
+        },
+        {
+          "title": "ENH: stats: add axis/nan_policy support to `f_oneway` and `alexandergovern`",
+          "html_url": "https://github.com/scipy/scipy/pull/19980",
+          "state": "closed",
+          "updated_at": "2024-02-05T20:55:00Z"
+        },
+        {
+          "title": "ENH: stats.kstests: add axis / nan_policy / keepdims support",
+          "html_url": "https://github.com/scipy/scipy/pull/19650",
+          "state": "closed",
+          "updated_at": "2023-12-11T13:09:48Z"
+        },
+        {
+          "title": "ENH: stats: one-sided p-values for statistical tests",
+          "html_url": "https://github.com/scipy/scipy/issues/12506",
+          "state": "closed",
+          "updated_at": "2022-06-18T03:02:49Z"
+        },
+        {
+          "title": "ENH: add functionality `barnard_exact` test to scipy.stats.",
+          "html_url": "https://github.com/scipy/scipy/pull/13441",
+          "state": "closed",
+          "updated_at": "2021-03-18T02:32:58Z"
+        },
+        {
+          "title": "ENH Added Fisher's method and Stouffer's Z-score method",
+          "html_url": "https://github.com/scipy/scipy/pull/3109",
+          "state": "closed",
+          "updated_at": "2014-10-17T10:20:22Z"
+        }
+      ]
+    },
+    {
+      "query": "repo:scipy/scipy \"combine_pvalues\" \"zero\" in:title,body,comments",
+      "total_count": 5,
+      "incomplete_results": false,
+      "items": [
+        {
+          "title": "ENH: stats.quantile: add support for frequency weights",
+          "html_url": "https://github.com/scipy/scipy/pull/23941",
+          "state": "closed",
+          "updated_at": "2025-12-07T03:13:50Z"
+        },
+        {
+          "title": "ENH: stats: end-to-end array-API support for NHSTs with beta null distribution",
+          "html_url": "https://github.com/scipy/scipy/pull/20793",
+          "state": "closed",
+          "updated_at": "2024-06-04T12:23:14Z"
+        },
+        {
+          "title": "ENH: `stats._xp_mean`, an array API compatible `mean` with `weights` and `nan_policy`",
+          "html_url": "https://github.com/scipy/scipy/pull/20743",
+          "state": "closed",
+          "updated_at": "2024-06-11T14:39:51Z"
+        },
+        {
+          "title": "DEV: `gh_lists`: single -> double backticks",
+          "html_url": "https://github.com/scipy/scipy/pull/20986",
+          "state": "closed",
+          "updated_at": "2024-06-24T01:03:33Z"
+        },
+        {
+          "title": "ENH: add functionality `barnard_exact` test to scipy.stats.",
+          "html_url": "https://github.com/scipy/scipy/pull/13441",
+          "state": "closed",
+          "updated_at": "2021-03-18T02:32:58Z"
+        }
+      ]
+    },
+    {
+      "query": "repo:scipy/scipy \"stouffer\" \"zero weight\" in:title,body,comments",
+      "total_count": 1,
+      "incomplete_results": false,
+      "items": [
+        {
+          "title": "ENH: stats.quantile: add support for frequency weights",
+          "html_url": "https://github.com/scipy/scipy/pull/23941",
+          "state": "closed",
+          "updated_at": "2025-12-07T03:13:50Z"
+        }
+      ]
+    },
+    {
+      "query": "repo:scipy/scipy \"stouffer\" \"infinite\" in:title,body,comments",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    },
+    {
+      "query": "repo:numpy/numpy \"ma.average\" in:title,body,comments",
+      "total_count": 14,
+      "incomplete_results": false,
+      "items": [
+        {
+          "title": "ENH: Update return value of ma.average and allow weights to be masked.",
+          "html_url": "https://github.com/numpy/numpy/pull/14668",
+          "state": "open",
+          "updated_at": "2026-01-20T07:10:37Z"
+        },
+        {
+          "title": "TYP: fix stubtest errors in ``numpy.lib._function_base_impl``",
+          "html_url": "https://github.com/numpy/numpy/pull/28527",
+          "state": "closed",
+          "updated_at": "2025-03-15T21:04:57Z"
+        },
+        {
+          "title": "BUG: fix `ma.average` not working well with `nan` weights",
+          "html_url": "https://github.com/numpy/numpy/pull/20505",
+          "state": "closed",
+          "updated_at": "2022-06-11T20:03:11Z"
+        },
+        {
+          "title": "ENH: Add 'keepdims' to 'average()' and 'ma.average()'.",
+          "html_url": "https://github.com/numpy/numpy/pull/21485",
+          "state": "closed",
+          "updated_at": "2022-05-10T23:58:34Z"
+        },
+        {
+          "title": "TYP: Add typing for the keepdims param. of 'average' and 'ma.average'",
+          "html_url": "https://github.com/numpy/numpy/pull/21490",
+          "state": "closed",
+          "updated_at": "2022-05-11T13:54:51Z"
+        },
+        {
+          "title": "DOC: The np.ma.average documentation does not account for cases where weights contain np.nan.",
+          "html_url": "https://github.com/numpy/numpy/issues/20375",
+          "state": "closed",
+          "updated_at": "2021-12-24T07:38:13Z"
+        },
+        {
+          "title": "ma.average ignores masked weights",
+          "html_url": "https://github.com/numpy/numpy/issues/10438",
+          "state": "closed",
+          "updated_at": "2021-05-12T10:35:27Z"
+        },
+        {
+          "title": "BUG: fixed ma.average ignoring masked weights",
+          "html_url": "https://github.com/numpy/numpy/pull/18960",
+          "state": "closed",
+          "updated_at": "2021-05-12T10:39:02Z"
+        },
+        {
+          "title": "TST: ensure sum of weights is positive in np.average and ma.average",
+          "html_url": "https://github.com/numpy/numpy/pull/9831",
+          "state": "closed",
+          "updated_at": "2019-08-27T08:21:23Z"
+        },
+        {
+          "title": "DOC: tweak doc for weights parameter of ma.average",
+          "html_url": "https://github.com/numpy/numpy/pull/11544",
+          "state": "closed",
+          "updated_at": "2018-08-08T07:21:57Z"
+        },
+        {
+          "title": "BUG: ma: ma.average didn't handle complex arrays correctly (issue gh-2684)",
+          "html_url": "https://github.com/numpy/numpy/pull/3440",
+          "state": "closed",
+          "updated_at": "2014-06-12T18:08:55Z"
+        },
+        {
+          "title": "DOC: Fix description of ma.average parameter.",
+          "html_url": "https://github.com/numpy/numpy/pull/4239",
+          "state": "closed",
+          "updated_at": "2014-01-29T12:36:19Z"
+        },
+        {
+          "title": "Backport the changes to ma.average that fix handling complex arrays.",
+          "html_url": "https://github.com/numpy/numpy/pull/3441",
+          "state": "closed",
+          "updated_at": "2013-06-16T04:10:18Z"
+        },
+        {
+          "title": "ma.average destroys mask (Trac #376)",
+          "html_url": "https://github.com/numpy/numpy/issues/974",
+          "state": "closed",
+          "updated_at": "2012-10-19T18:48:49Z"
+        }
+      ]
+    },
+    {
+      "query": "repo:numpy/numpy \"ma.average\" \"keepdims\" in:title,body,comments",
+      "total_count": 3,
+      "incomplete_results": false,
+      "items": [
+        {
+          "title": "ENH: Update return value of ma.average and allow weights to be masked.",
+          "html_url": "https://github.com/numpy/numpy/pull/14668",
+          "state": "open",
+          "updated_at": "2026-01-20T07:10:37Z"
+        },
+        {
+          "title": "ENH: Add 'keepdims' to 'average()' and 'ma.average()'.",
+          "html_url": "https://github.com/numpy/numpy/pull/21485",
+          "state": "closed",
+          "updated_at": "2022-05-10T23:58:34Z"
+        },
+        {
+          "title": "TYP: Add typing for the keepdims param. of 'average' and 'ma.average'",
+          "html_url": "https://github.com/numpy/numpy/pull/21490",
+          "state": "closed",
+          "updated_at": "2022-05-11T13:54:51Z"
+        }
+      ]
+    },
+    {
+      "query": "repo:numpy/numpy \"ma.average\" \"returned\" in:title,body,comments",
+      "total_count": 3,
+      "incomplete_results": false,
+      "items": [
+        {
+          "title": "ENH: Add 'keepdims' to 'average()' and 'ma.average()'.",
+          "html_url": "https://github.com/numpy/numpy/pull/21485",
+          "state": "closed",
+          "updated_at": "2022-05-10T23:58:34Z"
+        },
+        {
+          "title": "DOC: The np.ma.average documentation does not account for cases where weights contain np.nan.",
+          "html_url": "https://github.com/numpy/numpy/issues/20375",
+          "state": "closed",
+          "updated_at": "2021-12-24T07:38:13Z"
+        },
+        {
+          "title": "ma.average ignores masked weights",
+          "html_url": "https://github.com/numpy/numpy/issues/10438",
+          "state": "closed",
+          "updated_at": "2021-05-12T10:35:27Z"
+        }
+      ]
+    },
+    {
+      "query": "repo:numpy/numpy \"ma.average\" \"float16\" in:title,body,comments",
+      "total_count": 1,
+      "incomplete_results": false,
+      "items": [
+        {
+          "title": "ENH: Update return value of ma.average and allow weights to be masked.",
+          "html_url": "https://github.com/numpy/numpy/pull/14668",
+          "state": "open",
+          "updated_at": "2026-01-20T07:10:37Z"
+        }
+      ]
+    },
+    {
+      "query": "repo:numpy/numpy \"ma.average\" \"overflow\" in:title,body,comments",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    },
+    {
+      "query": "repo:numpy/numpy \"sum_of_weights\" \"keepdims\" in:title,body,comments",
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    },
+    {
+      "query": "repo:numpy/numpy \"average\" \"normalization\" \"keepdims\" in:title,body,comments",
+      "total_count": 6,
+      "incomplete_results": false,
+      "items": [
+        {
+          "title": "ENH: Weighted quantile",
+          "html_url": "https://github.com/numpy/numpy/pull/9211",
+          "state": "closed",
+          "updated_at": "2023-11-08T16:45:31Z"
+        },
+        {
+          "title": "BUG: <Error in the Numpy 'cov()' function: ' prefix>",
+          "html_url": "https://github.com/numpy/numpy/issues/23527",
+          "state": "closed",
+          "updated_at": "2023-04-23T12:35:46Z"
+        },
+        {
+          "title": "BUG: Use `keepdims` during normalization in `np.average` and `np.ma.average`.",
+          "html_url": "https://github.com/numpy/numpy/pull/21868",
+          "state": "closed",
+          "updated_at": "2022-06-28T20:19:43Z"
+        },
+        {
+          "title": "BUG: Use `keepdims` during normalization in `np.average` and `np.ma.average`",
+          "html_url": "https://github.com/numpy/numpy/pull/21851",
+          "state": "closed",
+          "updated_at": "2022-06-28T17:46:02Z"
+        },
+        {
+          "title": "BUG: np.average with keepdims=True broadcasts weights incorrectly",
+          "html_url": "https://github.com/numpy/numpy/issues/21850",
+          "state": "closed",
+          "updated_at": "2022-07-06T21:23:54Z"
+        },
+        {
+          "title": "ENH: add a weighted covariance calculation.",
+          "html_url": "https://github.com/numpy/numpy/pull/4960",
+          "state": "closed",
+          "updated_at": "2015-06-01T08:01:37Z"
+        }
+      ]
+    }
+  ]
+}

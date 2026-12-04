@@ -1,0 +1,236 @@
+FFFFFF
+=================================== FAILURES ===================================
+_______ TestDataFrameCorrWith.test_corrwith_frame_min_periods[0-pearson] _______
+
+self = <pandas.tests.frame.methods.test_cov_corr.TestDataFrameCorrWith object at 0x7fddc19a6850>
+method = 'pearson', axis = 0
+
+    @pytest.mark.parametrize("method", ["pearson", "spearman", "kendall"])
+    @pytest.mark.parametrize("axis", [0, 1])
+    def test_corrwith_frame_min_periods(self, method, axis):
+        if method != "pearson":
+            pytest.importorskip("scipy")
+    
+        left = pd.DataFrame({"a": [1, 2, 3, np.nan], "b": [1, 2, 3, 4]})
+        right = pd.DataFrame({"a": [10, 20, np.nan, 40], "b": [10, 20, 30, np.nan]})
+        # Only two observations are present in both frames for column "a".
+        expected = pd.Series({"a": np.nan, "b": 1.0})
+        if axis == 1:
+            left, right = left.T, right.T
+    
+        result = left.corrwith(right, axis=axis, method=method, min_periods=3)
+>       tm.assert_series_equal(result, expected)
+
+pandas/tests/frame/methods/test_cov_corr.py:530: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    cpdef assert_almost_equal(a, b,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   raise_assert_detail(
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [a, b]
+E   [left]:  [0.9999999999999998, 1.0]
+E   [right]: [nan, 1.0]
+E   At positional index 0, first diff: 0.9999999999999998 != nan
+
+pandas/_libs/testing.pyx:227: AssertionError
+______ TestDataFrameCorrWith.test_corrwith_frame_min_periods[0-spearman] _______
+
+self = <pandas.tests.frame.methods.test_cov_corr.TestDataFrameCorrWith object at 0x7fddc19a6670>
+method = 'spearman', axis = 0
+
+    @pytest.mark.parametrize("method", ["pearson", "spearman", "kendall"])
+    @pytest.mark.parametrize("axis", [0, 1])
+    def test_corrwith_frame_min_periods(self, method, axis):
+        if method != "pearson":
+            pytest.importorskip("scipy")
+    
+        left = pd.DataFrame({"a": [1, 2, 3, np.nan], "b": [1, 2, 3, 4]})
+        right = pd.DataFrame({"a": [10, 20, np.nan, 40], "b": [10, 20, 30, np.nan]})
+        # Only two observations are present in both frames for column "a".
+        expected = pd.Series({"a": np.nan, "b": 1.0})
+        if axis == 1:
+            left, right = left.T, right.T
+    
+        result = left.corrwith(right, axis=axis, method=method, min_periods=3)
+>       tm.assert_series_equal(result, expected)
+
+pandas/tests/frame/methods/test_cov_corr.py:530: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    cpdef assert_almost_equal(a, b,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   raise_assert_detail(
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [a, b]
+E   [left]:  [0.9999999999999999, 1.0]
+E   [right]: [nan, 1.0]
+E   At positional index 0, first diff: 0.9999999999999999 != nan
+
+pandas/_libs/testing.pyx:227: AssertionError
+_______ TestDataFrameCorrWith.test_corrwith_frame_min_periods[0-kendall] _______
+
+self = <pandas.tests.frame.methods.test_cov_corr.TestDataFrameCorrWith object at 0x7fddc1b005f0>
+method = 'kendall', axis = 0
+
+    @pytest.mark.parametrize("method", ["pearson", "spearman", "kendall"])
+    @pytest.mark.parametrize("axis", [0, 1])
+    def test_corrwith_frame_min_periods(self, method, axis):
+        if method != "pearson":
+            pytest.importorskip("scipy")
+    
+        left = pd.DataFrame({"a": [1, 2, 3, np.nan], "b": [1, 2, 3, 4]})
+        right = pd.DataFrame({"a": [10, 20, np.nan, 40], "b": [10, 20, 30, np.nan]})
+        # Only two observations are present in both frames for column "a".
+        expected = pd.Series({"a": np.nan, "b": 1.0})
+        if axis == 1:
+            left, right = left.T, right.T
+    
+        result = left.corrwith(right, axis=axis, method=method, min_periods=3)
+>       tm.assert_series_equal(result, expected)
+
+pandas/tests/frame/methods/test_cov_corr.py:530: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    cpdef assert_almost_equal(a, b,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   raise_assert_detail(
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [a, b]
+E   [left]:  [1.0, 1.0]
+E   [right]: [nan, 1.0]
+E   At positional index 0, first diff: 1.0 != nan
+
+pandas/_libs/testing.pyx:227: AssertionError
+_______ TestDataFrameCorrWith.test_corrwith_frame_min_periods[1-pearson] _______
+
+self = <pandas.tests.frame.methods.test_cov_corr.TestDataFrameCorrWith object at 0x7fddc1966150>
+method = 'pearson', axis = 1
+
+    @pytest.mark.parametrize("method", ["pearson", "spearman", "kendall"])
+    @pytest.mark.parametrize("axis", [0, 1])
+    def test_corrwith_frame_min_periods(self, method, axis):
+        if method != "pearson":
+            pytest.importorskip("scipy")
+    
+        left = pd.DataFrame({"a": [1, 2, 3, np.nan], "b": [1, 2, 3, 4]})
+        right = pd.DataFrame({"a": [10, 20, np.nan, 40], "b": [10, 20, 30, np.nan]})
+        # Only two observations are present in both frames for column "a".
+        expected = pd.Series({"a": np.nan, "b": 1.0})
+        if axis == 1:
+            left, right = left.T, right.T
+    
+        result = left.corrwith(right, axis=axis, method=method, min_periods=3)
+>       tm.assert_series_equal(result, expected)
+
+pandas/tests/frame/methods/test_cov_corr.py:530: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    cpdef assert_almost_equal(a, b,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   raise_assert_detail(
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [a, b]
+E   [left]:  [0.9999999999999998, 1.0]
+E   [right]: [nan, 1.0]
+E   At positional index 0, first diff: 0.9999999999999998 != nan
+
+pandas/_libs/testing.pyx:227: AssertionError
+______ TestDataFrameCorrWith.test_corrwith_frame_min_periods[1-spearman] _______
+
+self = <pandas.tests.frame.methods.test_cov_corr.TestDataFrameCorrWith object at 0x7fddc19661d0>
+method = 'spearman', axis = 1
+
+    @pytest.mark.parametrize("method", ["pearson", "spearman", "kendall"])
+    @pytest.mark.parametrize("axis", [0, 1])
+    def test_corrwith_frame_min_periods(self, method, axis):
+        if method != "pearson":
+            pytest.importorskip("scipy")
+    
+        left = pd.DataFrame({"a": [1, 2, 3, np.nan], "b": [1, 2, 3, 4]})
+        right = pd.DataFrame({"a": [10, 20, np.nan, 40], "b": [10, 20, 30, np.nan]})
+        # Only two observations are present in both frames for column "a".
+        expected = pd.Series({"a": np.nan, "b": 1.0})
+        if axis == 1:
+            left, right = left.T, right.T
+    
+        result = left.corrwith(right, axis=axis, method=method, min_periods=3)
+>       tm.assert_series_equal(result, expected)
+
+pandas/tests/frame/methods/test_cov_corr.py:530: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    cpdef assert_almost_equal(a, b,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   raise_assert_detail(
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [a, b]
+E   [left]:  [0.9999999999999999, 1.0]
+E   [right]: [nan, 1.0]
+E   At positional index 0, first diff: 0.9999999999999999 != nan
+
+pandas/_libs/testing.pyx:227: AssertionError
+_______ TestDataFrameCorrWith.test_corrwith_frame_min_periods[1-kendall] _______
+
+self = <pandas.tests.frame.methods.test_cov_corr.TestDataFrameCorrWith object at 0x7fddc1997380>
+method = 'kendall', axis = 1
+
+    @pytest.mark.parametrize("method", ["pearson", "spearman", "kendall"])
+    @pytest.mark.parametrize("axis", [0, 1])
+    def test_corrwith_frame_min_periods(self, method, axis):
+        if method != "pearson":
+            pytest.importorskip("scipy")
+    
+        left = pd.DataFrame({"a": [1, 2, 3, np.nan], "b": [1, 2, 3, 4]})
+        right = pd.DataFrame({"a": [10, 20, np.nan, 40], "b": [10, 20, 30, np.nan]})
+        # Only two observations are present in both frames for column "a".
+        expected = pd.Series({"a": np.nan, "b": 1.0})
+        if axis == 1:
+            left, right = left.T, right.T
+    
+        result = left.corrwith(right, axis=axis, method=method, min_periods=3)
+>       tm.assert_series_equal(result, expected)
+
+pandas/tests/frame/methods/test_cov_corr.py:530: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    cpdef assert_almost_equal(a, b,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   raise_assert_detail(
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [a, b]
+E   [left]:  [1.0, 1.0]
+E   [right]: [nan, 1.0]
+E   At positional index 0, first diff: 1.0 != nan
+
+pandas/_libs/testing.pyx:227: AssertionError
+============================= slowest 30 durations =============================
+0.39s call     pandas/tests/frame/methods/test_cov_corr.py::TestDataFrameCorrWith::test_corrwith_frame_min_periods[0-spearman]
+
+(17 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED pandas/tests/frame/methods/test_cov_corr.py::TestDataFrameCorrWith::test_corrwith_frame_min_periods[0-pearson]
+FAILED pandas/tests/frame/methods/test_cov_corr.py::TestDataFrameCorrWith::test_corrwith_frame_min_periods[0-spearman]
+FAILED pandas/tests/frame/methods/test_cov_corr.py::TestDataFrameCorrWith::test_corrwith_frame_min_periods[0-kendall]
+FAILED pandas/tests/frame/methods/test_cov_corr.py::TestDataFrameCorrWith::test_corrwith_frame_min_periods[1-pearson]
+FAILED pandas/tests/frame/methods/test_cov_corr.py::TestDataFrameCorrWith::test_corrwith_frame_min_periods[1-spearman]
+FAILED pandas/tests/frame/methods/test_cov_corr.py::TestDataFrameCorrWith::test_corrwith_frame_min_periods[1-kendall]
+6 failed, 94 deselected in 0.92s

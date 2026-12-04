@@ -1,0 +1,4 @@
+offset=+1e+12, mode=amplitude: matches direct weighted fit
+offset=+1e+12, mode=power: matches direct weighted fit
+offset=-1e+12, mode=amplitude: matches direct weighted fit
+offset=-1e+12, mode=power: matches direct weighted fit

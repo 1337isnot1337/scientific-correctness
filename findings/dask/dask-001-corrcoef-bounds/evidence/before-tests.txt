@@ -1,0 +1,74 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/cinna/scientific-correctness-audit/dask
+configfile: pyproject.toml
+plugins: timeout-2.4.0, cov-7.1.0, hypothesis-6.170.28, platformdirs-4.14.5, datadir-1.5.0, regressions-2.5.0, anyio-4.16.0
+timeout: 300.0s
+timeout method: thread
+timeout func_only: False
+collected 733 items / 731 deselected / 2 selected
+
+dask/array/tests/test_routines.py FF                                     [100%]
+
+=================================== FAILURES ===================================
+____________________ test_corrcoef_clips_roundoff[values0] _____________________
+
+values = [[0.0, 3.0], [0.0, -3.0]]
+
+    @pytest.mark.parametrize("values", [[[0.0, 3.0], [0.0, -3.0]], [[0j, 3 + 0j], [0j, 3j]]])
+    def test_corrcoef_clips_roundoff(values):
+        x = np.asarray(values)
+        d = da.from_array(x, chunks=(1, 1))
+>       np.testing.assert_array_equal(da.corrcoef(d).compute(), np.corrcoef(x))
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 4 / 4 (100%)
+E       Mismatch at indices:
+E        [0, 0]: 1.0000000000000002 (ACTUAL), 1.0 (DESIRED)
+E        [0, 1]: -1.0000000000000002 (ACTUAL), -1.0 (DESIRED)
+E        [1, 0]: -1.0000000000000002 (ACTUAL), -1.0 (DESIRED)
+E        [1, 1]: 1.0000000000000002 (ACTUAL), 1.0 (DESIRED)
+E       Max absolute difference among violations: 2.22044605e-16
+E       Max relative difference among violations: 2.22044605e-16
+E        ACTUAL: array([[ 1., -1.],
+E              [-1.,  1.]])
+E        DESIRED: array([[ 1., -1.],
+E              [-1.,  1.]])
+
+dask/array/tests/test_routines.py:1352: AssertionError
+____________________ test_corrcoef_clips_roundoff[values1] _____________________
+
+values = [[0j, (3+0j)], [0j, 3j]]
+
+    @pytest.mark.parametrize("values", [[[0.0, 3.0], [0.0, -3.0]], [[0j, 3 + 0j], [0j, 3j]]])
+    def test_corrcoef_clips_roundoff(values):
+        x = np.asarray(values)
+        d = da.from_array(x, chunks=(1, 1))
+>       np.testing.assert_array_equal(da.corrcoef(d).compute(), np.corrcoef(x))
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 4 / 4 (100%)
+E       Mismatch at indices:
+E        [0, 0]: (1.0000000000000002+0j) (ACTUAL), (1+0j) (DESIRED)
+E        [0, 1]: -1.0000000000000002j (ACTUAL), -1j (DESIRED)
+E        [1, 0]: 1.0000000000000002j (ACTUAL), 1j (DESIRED)
+E        [1, 1]: (1.0000000000000002+0j) (ACTUAL), (1+0j) (DESIRED)
+E       Max absolute difference among violations: 2.22044605e-16
+E       Max relative difference among violations: 2.22044605e-16
+E        ACTUAL: array([[1.+0.j, 0.-1.j],
+E              [0.+1.j, 1.+0.j]])
+E        DESIRED: array([[1.+0.j, 0.-1.j],
+E              [0.+1.j, 1.+0.j]])
+
+dask/array/tests/test_routines.py:1352: AssertionError
+============================= slowest 10 durations =============================
+0.02s call     dask/array/tests/test_routines.py::test_corrcoef_clips_roundoff[values1]
+0.02s call     dask/array/tests/test_routines.py::test_corrcoef_clips_roundoff[values0]
+
+(4 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED dask/array/tests/test_routines.py::test_corrcoef_clips_roundoff[values0] - AssertionError: 
+FAILED dask/array/tests/test_routines.py::test_corrcoef_clips_roundoff[values1] - AssertionError: 
+====================== 2 failed, 731 deselected in 0.86s =======================

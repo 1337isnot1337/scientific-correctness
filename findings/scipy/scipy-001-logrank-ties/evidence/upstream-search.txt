@@ -1,0 +1,26 @@
+2026-12-03T22:59:13-06:00
+80a1a3efe377e0f0e68d247353b0cb80f49e3c0f 2026-12-03 BUG: optimize.least_squares: avoid cancellation in soft_l1 loss (#26970)
+
+GitHub search for issues and pull requests
+
+issue logrank in:title,body,comments
+{"items":[[20544,"open","ENH: stats: add array API-support","https://github.com/scipy/scipy/issues/20544"],[26936,"open","ENH: add baseline level of xp support to remaining public API","https://github.com/scipy/scipy/issues/26936"],[23021,"closed","DEV: can we 'scrape' package-wide `make_xp_test_case` info?","https://github.com/scipy/scipy/issues/23021"],[21195,"closed","CI: documentation build failing?","https://github.com/scipy/scipy/issues/21195"]],"total_count":4}
+
+pr logrank in:title,body,comments
+{"items":[[19950,"closed","DOC: stats.logrank: fix typo that affect survival curves in manual","https://github.com/scipy/scipy/pull/19950"],[18196,"closed","ENH: add Log rank for survival analysis","https://github.com/scipy/scipy/pull/18196"],[18563,"closed","DOC: SciPy 1.11.0 release notes","https://github.com/scipy/scipy/pull/18563"],[18212,"closed","ENH: stats.ecdf: add `evaluate` and `plot` methods; restructure result","https://github.com/scipy/scipy/pull/18212"]],"total_count":4}
+
+issue "log-rank" in:title,body
+{"items":[[19930,"closed","BUG: multivariate t broken for `df=inf`","https://github.com/scipy/scipy/issues/19930"],[23408,"closed","ENH: stats.kendall_tau: MergeSort to achieve O(n log n) complexity","https://github.com/scipy/scipy/issues/23408"],[23996,"closed","BUG: stats: Multivariate distributions `pdf` and `cdf` functions don't check input size","https://github.com/scipy/scipy/issues/23996"]],"total_count":3}
+
+pr "log-rank" in:title,body
+{"items":[[25196,"open","ENH: ndimage: add 1-D `hampel_filter` for outlier detection","https://github.com/scipy/scipy/pull/25196"],[25195,"closed","ENH: ndimage: add 1-D `hampel_filter` for outlier detection","https://github.com/scipy/scipy/pull/25195"],[20543,"closed","ENH: ndimage: log(n) implementation for 1D rank filter","https://github.com/scipy/scipy/pull/20543"],[18196,"closed","ENH: add Log rank for survival analysis","https://github.com/scipy/scipy/pull/18196"],[18187,"closed","MAINT: stats.ecdf: store number at risk just before events","https://github.com/scipy/scipy/pull/18187"],[9973,"closed","ENH: speed up multivariate_normal.logpdf for nonsingular matrices","https://github.com/scipy/scipy/pull/9973"]],"total_count":6}
+
+issue "_survival.py" overflow in:title,body
+{"items":[],"total_count":0}
+
+pr "_survival.py" overflow in:title,body
+{"items":[],"total_count":0}
+
+Release notes matches
+scipy/doc/source/release/1.11.0-notes.rst:159:- `scipy.stats.logrank` to compare survival functions underlying samples.
+scipy/doc/source/release/1.13.0-notes.rst:565:* `#19950 <https://github.com/scipy/scipy/pull/19950>`__: DOC: stats.logrank: fix typo that affect survival curves in manual

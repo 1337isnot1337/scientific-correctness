@@ -1,0 +1,97 @@
+diff --git a/statsmodels/stats/meta_analysis.py b/statsmodels/stats/meta_analysis.py
+index 1ef3063..ab9c741 100644
+--- a/statsmodels/stats/meta_analysis.py
++++ b/statsmodels/stats/meta_analysis.py
+@@ -101,10 +101,9 @@ class CombineResults:
+         nobs : None or float, optional
+             Number of observations used for degrees of freedom computation.
+             Only used if use_t is true.
+-        ci_func : None or callable, optional
+-            User provided function to compute confidence intervals.
+-            This is not used yet and will allow using non-standard confidence
+-            intervals.
++        ci_func : callable, optional
++            User-provided function to compute confidence intervals. It is
++            called with the ``alpha`` and ``use_t`` keyword arguments.
+ 
+         Returns
+         -------
+@@ -116,16 +115,20 @@ class CombineResults:
+         -----
+         CombineResults currently only has information from the combine_effects
+         function, which does not provide details about individual samples.
+-        """
+-        # this is a bit messy, we don't have enough information about
+-        # computing conf_int already in results for other than normal
+-        # TODO: maybe there is a better
+-        if (alpha, use_t) in self.cache_ci:
+-            return self.cache_ci[(alpha, use_t)]
+ 
++        .. versionchanged:: 0.16.0
++
++           Supplying ``nobs`` or ``ci_func`` recomputes the intervals even
++           when intervals for the same ``alpha`` and ``use_t`` were cached.
++        """
+         if use_t is None:
+             use_t = self.use_t
+ 
++        # Reuse the latest intervals only when no new study information is given.
++        key = (alpha, use_t)
++        if nobs is None and ci_func is None and key in self.cache_ci:
++            return self.cache_ci[key]
++
+         if ci_func is not None:
+             kwds = {"use_t": use_t} if use_t is not None else {}
+             ci_eff = ci_func(alpha=alpha, **kwds)
+@@ -156,8 +159,7 @@ class CombineResults:
+             ci_upp = self.eff + crit * self.sd_eff
+             ci_eff = (ci_low, ci_upp)
+ 
+-        # if (alpha, use_t) not in self.cache_ci:  # not needed
+-        self.cache_ci[(alpha, use_t)] = ci_eff
++        self.cache_ci[key] = ci_eff
+         return ci_eff
+ 
+     def conf_int(self, alpha=0.05, use_t=None):
+diff --git a/statsmodels/stats/tests/test_meta.py b/statsmodels/stats/tests/test_meta.py
+index f3bcd3f..c945f2c 100644
+--- a/statsmodels/stats/tests/test_meta.py
++++ b/statsmodels/stats/tests/test_meta.py
+@@ -643,6 +643,37 @@ def test_conf_int_samples():
+     assert res.ci_sample_distr == "ci_func"
+ 
+ 
++def test_conf_int_samples_with_cached_fallback():
++    from scipy.stats import t
++
++    from statsmodels.tools.sm_exceptions import InvalidTestWarning
++
++    effect = np.array([0.2, 0.5, 0.8])
++    variance = np.full(3, 0.04)
++    res = combine_effects(effect, variance, use_t=True)
++    with pytest.warns(InvalidTestWarning, match="requires `nobs`"):
++        res.summary_frame(use_t=True)
++
++    for nobs in (np.array([8, 12, 20]), np.array([16, 24, 40])):
++        half_width = t.ppf(0.975, nobs - 1) * np.sqrt(variance)
++        expected = (effect - half_width, effect + half_width)
++        assert_allclose(res.conf_int_samples(use_t=True, nobs=nobs), expected)
++        assert res.ci_sample_distr == "t"
++
++    summary = res.summary_frame()
++    assert_allclose(summary.iloc[:3][["ci_low", "ci_upp"]].T, expected)
++
++
++def test_conf_int_samples_with_cached_interval_and_ci_func():
++    effect = np.array([0.2, 0.5, 0.8])
++    res = combine_effects(effect, np.full(3, 0.04))
++    res.conf_int_samples(use_t=False)
++    custom = (effect - 0.5, effect + 0.6)
++
++    assert res.conf_int_samples(use_t=False, ci_func=lambda **kw: custom) is custom
++    assert res.ci_sample_distr == "ci_func"
++
++
+ def test_combine_effects_invalid_inputs_raises():
+     # negative variances previously produced negative inverse-variance
+     # weights and a "mean effect" far outside the range of the effects

@@ -1,0 +1,36 @@
+
+repo:pandas-dev/pandas "ewm" "times" "precision"
+{"count":2,"incomplete":false,"items":[[37557,"closed","ENH: Improve numerical stability for window functions skew and kurt","https://github.com/pandas-dev/pandas/pull/37557"],[30228,"closed","DEPR: log of deprecations in 1.x (to be removed in 2.0)","https://github.com/pandas-dev/pandas/issues/30228"]]}
+
+repo:pandas-dev/pandas "_calculate_deltas"
+{"count":2,"incomplete":false,"items":[[66523,"open","BUG/API: ewm with equally spaced times disagrees with no-times for adjust=False, ignore_na=False on NaN data","https://github.com/pandas-dev/pandas/issues/66523"],[40952,"closed","BUG: various groupby ewm times issues","https://github.com/pandas-dev/pandas/pull/40952"]]}
+
+repo:pandas-dev/pandas "ewm" "halflife" "nanosecond"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:pandas-dev/pandas "ewm" "halflife" "rounding"
+{"count":1,"incomplete":false,"items":[[7900,"closed","BUG: Inconsistencies in calculating second moments of a single value","https://github.com/pandas-dev/pandas/issues/7900"]]}
+
+repo:pandas-dev/pandas "ewm" "times" "float64"
+{"count":15,"incomplete":false,"items":[[54328,"open","EWMA weighted by time with `adjust=True` is flawed, and `adjust=False` is not supported","https://github.com/pandas-dev/pandas/issues/54328"],[10030,"open","weighted mean","https://github.com/pandas-dev/pandas/issues/10030"],[66302,"closed","REF: Use moments accumulator from libalgos to compute variance","https://github.com/pandas-dev/pandas/pull/66302"],[63551,"closed","ENH: Decay-weighted rolling aggregations with defined behavior for duplicate timestamps","https://github.com/pandas-dev/pandas/issues/63551"],[38591,"closed","PERF: performance regressions in 1.2.0rc","https://github.com/pandas-dev/pandas/issues/38591"],[39146,"closed","Refactor - ArrayManager overview issue","https://github.com/pandas-dev/pandas/issues/39146"],[47003,"closed","ewm check for mutually exclusive arguments doesn't work when times argument is present","https://github.com/pandas-dev/pandas/issues/47003"],[34280,"closed","BUG: can't set up dev environment -- Import Error: C extensions: ...","https://github.com/pandas-dev/pandas/issues/34280"],[42343,"closed","RLS: 1.3.1","https://github.com/pandas-dev/pandas/issues/42343"],[40966,"closed","BUG: ewm not working properly with times","https://github.com/pandas-dev/pandas/issues/40966"],[37807,"closed","PERF: avoid object array cast in pd.isna","https://github.com/pandas-dev/pandas/pull/37807"],[39970,"closed","[BUG] - Can't build pandas with msvc compiler (on Windows)","https://github.com/pandas-dev/pandas/issues/39970"],[18863,"closed","adjust=True is not applied for ewm, e.g., some_series.emw(span=nn, adjust=True)","https://github.com/pandas-dev/pandas/issues/18863"],[20796,"closed","ENH: Implemented lazy iteration","https://github.com/pandas-dev/pandas/pull/20796"],[11603,"closed","API: provide Rolling/Expanding/EWM objects for deferred rolling type calculations #10702","https://github.com/pandas-dev/pandas/pull/11603"]]}
+
+"_calculate_deltas" "precision" "ewm"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:pandas-dev/pandas "ewm" "1ns"
+{"count":4,"incomplete":false,"items":[[58517,"closed","TST: mutation testing results (possible tests to add)","https://github.com/pandas-dev/pandas/issues/58517"],[39146,"closed","Refactor - ArrayManager overview issue","https://github.com/pandas-dev/pandas/issues/39146"],[38591,"closed","PERF: performance regressions in 1.2.0rc","https://github.com/pandas-dev/pandas/issues/38591"],[20796,"closed","ENH: Implemented lazy iteration","https://github.com/pandas-dev/pandas/pull/20796"]]}
+
+repo:pandas-dev/pandas "ewm" "halflife" "500ns"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:pandas-dev/pandas "ewm" "submicrosecond"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:pandas-dev/pandas "ewm" "loss of precision"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:pandas-dev/pandas "ewm" "as_unit" "halflife"
+{"count":0,"incomplete":false,"items":[]}
+
+"ewm" "halflife" "nanosecond" "precision"
+{"count":1,"incomplete":false,"items":[[1,"open","Build tsb: pandas → TypeScript migration","https://github.com/githubnext/tsb/issues/1"]]}

@@ -1,0 +1,93 @@
+........................................................................ [ 25%]
+........................................................................ [ 50%]
+........................................................................ [ 76%]
+........................sssssssssssssss.............sssssssssssssss.     [100%]
+=============================== warnings summary ===============================
+.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: 05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_d2_log_loss_score_array_api_precision, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: 05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_confusion_matrix_array_api, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_classification_report_labels_subset_superset[labels2-False]
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_classification_report_labels_subset_superset[labels2-False]
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_classification_report_labels_subset_superset[labels2-False]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/05-sklearn-fbeta/.upstream/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_classification_report_labels_subset_superset[labels2-False]
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_classification_report_labels_subset_superset[labels2-False]
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_classification_report_labels_subset_superset[labels2-False]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/05-sklearn-fbeta/.upstream/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: Recall is ill-defined and being set to 0.0 in labels with no true samples. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_classification_report_labels_subset_superset[labels2-False]
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_classification_report_labels_subset_superset[labels2-False]
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_classification_report_labels_subset_superset[labels2-False]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/05-sklearn-fbeta/.upstream/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: F-score is ill-defined and being set to 0.0 in labels with no true nor predicted samples. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_warnings[params3-No samples of the positive class are present in `y_true`.]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/05-sklearn-fbeta/.upstream/sklearn/metrics/_classification.py:2469: RuntimeWarning: invalid value encountered in scalar divide
+    positive_likelihood_ratio = pos_num / pos_denom
+
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_warnings[params3-No samples of the positive class are present in `y_true`.]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/05-sklearn-fbeta/.upstream/sklearn/metrics/_classification.py:2488: RuntimeWarning: invalid value encountered in scalar divide
+    negative_likelihood_ratio = neg_num / neg_denom
+
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_worst
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_fp[replace_undefined_by0-1.0]
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_fp[replace_undefined_by1-inf]
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_fp[replace_undefined_by2-2.0]
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_fp[replace_undefined_by3-nan]
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_fp[nan-nan]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/05-sklearn-fbeta/.upstream/sklearn/utils/_param_validation.py:218: UndefinedMetricWarning: `positive_likelihood_ratio` is ill-defined and set to `np.nan`. Use the `replace_undefined_by` param to control this behavior. To suppress this warning or turn it into an error, see Python's `warnings` module and `warnings.catch_warnings()`.
+    return func(*args, **kwargs)
+
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_worst
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_tn[replace_undefined_by0-1.0]
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_tn[replace_undefined_by1-0.0]
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_tn[replace_undefined_by2-0.5]
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_tn[replace_undefined_by3-nan]
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_tn[nan-nan]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/05-sklearn-fbeta/.upstream/sklearn/utils/_param_validation.py:218: UndefinedMetricWarning: `negative_likelihood_ratio` is ill-defined and set to `np.nan`. Use the `replace_undefined_by` param to control this behavior. To suppress this warning or turn it into an error, see Python's `warnings` module and `warnings.catch_warnings()`.
+    return func(*args, **kwargs)
+
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_undefined[0.0-test_case1]
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_undefined[nan-test_case1]
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef[42]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/05-sklearn-fbeta/.upstream/sklearn/metrics/_classification.py:614: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+    warnings.warn(
+
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_brier_score_loss_invalid_inputs
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/05-sklearn-fbeta/.upstream/sklearn/metrics/_classification.py:209: UserWarning: Labels passed were ['eggs', 'spam', 'ham', 'yams']. But this function assumes labels are ordered lexicographically. Pass the ordered labels=['eggs', 'ham', 'spam', 'yams'] and ensure that the columns of y_prob correspond to this ordering.
+    warnings.warn(
+
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_balanced_accuracy_score[y_true2-y_pred2]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/05-sklearn-fbeta/.upstream/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+    warnings.warn("y_pred contains classes not in y_true")
+
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_classification_metric_pos_label_types[classes3-precision_recall_fscore_support]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/05-sklearn-fbeta/.upstream/sklearn/metrics/_classification.py:1931: UserWarning: Note that pos_label (set to 'one') is ignored when average != 'binary' (got None). You may use labels=[pos_label] to specify a single positive class.
+    warnings.warn(
+
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_d2_log_loss_score_label_order
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/05-sklearn-fbeta/.upstream/sklearn/metrics/_classification.py:209: UserWarning: Labels passed were [0, 2, 1]. But this function assumes labels are ordered lexicographically. Pass the ordered labels=[0, 1, 2] and ensure that the columns of y_prob correspond to this ordering.
+    warnings.warn(
+
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_d2_brier_score_with_labels
+05-sklearn-fbeta/.upstream/sklearn/metrics/tests/test_classification.py::test_d2_brier_score_with_labels
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/05-sklearn-fbeta/.upstream/sklearn/metrics/_classification.py:209: UserWarning: Labels passed were [2, 0, 1]. But this function assumes labels are ordered lexicographically. Pass the ordered labels=[0, 1, 2] and ensure that the columns of y_prob correspond to this ordering.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+254 passed, 30 skipped, 35 warnings in 4.14s

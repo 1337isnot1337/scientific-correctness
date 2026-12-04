@@ -1,0 +1,9 @@
+
+repo:sympy/sympy "variance_prop" "include_covar"
+{"count":1,"incomplete":false,"items":[[31294,"open","sympy/stats: code review and bug hunt, 81 verified defects (probabilities, moments, supports, conditioning, Markov chains, samplers)","https://github.com/sympy/sympy/issues/31294"]]}
+
+repo:sympy/sympy "variance_prop" "covariance"
+{"count":3,"incomplete":false,"items":[[31294,"open","sympy/stats: code review and bug hunt, 81 verified defects (probabilities, moments, supports, conditioning, Markov chains, samplers)","https://github.com/sympy/sympy/issues/31294"],[10247,"closed","Symbolic variance and covariance functions","https://github.com/sympy/sympy/pull/10247"],[10960,"closed","Error Propagation","https://github.com/sympy/sympy/pull/10960"]]}
+
+"variance_prop" "include_covar" "product"
+{"count":1,"incomplete":false,"items":[[31294,"open","sympy/stats: code review and bug hunt, 81 verified defects (probabilities, moments, supports, conditioning, Markov chains, samplers)","https://github.com/sympy/sympy/issues/31294"]]}

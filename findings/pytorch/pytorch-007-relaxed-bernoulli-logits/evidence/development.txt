@@ -1,0 +1,5 @@
+PyTorch runtime 2.17.0.dev20261203+cpu (05929eeea0cdee9514cacf43f59c3356fcbc0ef5)
+torch.float32: log_prob=-inf, expected=-998.6137056388801
+torch.float32: sample logit shift=0.7971196174621582, expected=5.0
+torch.float64: log_prob=-inf, expected=-998.6137056388801
+torch.float64: sample logit shift=1.8021826694558576, expected=5.0

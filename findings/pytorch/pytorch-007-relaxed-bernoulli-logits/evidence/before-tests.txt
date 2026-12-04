@@ -1,0 +1,179 @@
+Running 8 items in this shard
+FFFFFF..                                                                 [100%]
+=================================== FAILURES ===================================
+_ TestDistributionsDeviceCPU.test_relaxed_bernoulli_log_prob_large_logits_cpu_float32 _
+Traceback (most recent call last):
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 58, in testPartExecutor
+    yield
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 634, in run
+    self._callTestMethod(testMethod)
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 589, in _callTestMethod
+    if method() is not None:
+       ^^^^^^^^
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_utils.py", line 4389, in wrapper
+    method(*args, **kwargs)
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_device_type.py", line 753, in instantiated_test
+    result = test(self, **param_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cinna/scientific-correctness-audit/pytorch/test/distributions/test_distributions.py", line 2280, in test_relaxed_bernoulli_log_prob_large_logits
+    self.assertEqual(result, expected)
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_utils.py", line 5446, in assertEqual
+    raise error_metas.pop()[0].to_error(  # type: ignore[index]
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 1 / 2 (50.0%)
+Greatest absolute difference: inf at index (1,) (up to 1e-05 allowed)
+Greatest relative difference: inf at index (1,) (up to 1.3e-06 allowed)
+
+To execute this test, run the following from the base repo dir:
+    python test/distributions/test_distributions.py TestDistributionsDeviceCPU.test_relaxed_bernoulli_log_prob_large_logits_cpu_float32
+
+This message can be suppressed by setting PYTORCH_PRINT_REPRO_ON_FAILURE=0
+_ TestDistributionsDeviceCPU.test_relaxed_bernoulli_log_prob_large_logits_cpu_float64 _
+Traceback (most recent call last):
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 58, in testPartExecutor
+    yield
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 634, in run
+    self._callTestMethod(testMethod)
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 589, in _callTestMethod
+    if method() is not None:
+       ^^^^^^^^
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_utils.py", line 4389, in wrapper
+    method(*args, **kwargs)
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_device_type.py", line 753, in instantiated_test
+    result = test(self, **param_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cinna/scientific-correctness-audit/pytorch/test/distributions/test_distributions.py", line 2280, in test_relaxed_bernoulli_log_prob_large_logits
+    self.assertEqual(result, expected)
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_utils.py", line 5446, in assertEqual
+    raise error_metas.pop()[0].to_error(  # type: ignore[index]
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 1 / 2 (50.0%)
+Greatest absolute difference: inf at index (1,) (up to 1e-07 allowed)
+Greatest relative difference: inf at index (1,) (up to 1e-07 allowed)
+
+To execute this test, run the following from the base repo dir:
+    python test/distributions/test_distributions.py TestDistributionsDeviceCPU.test_relaxed_bernoulli_log_prob_large_logits_cpu_float64
+
+This message can be suppressed by setting PYTORCH_PRINT_REPRO_ON_FAILURE=0
+_ TestDistributionsDeviceCPU.test_relaxed_bernoulli_rsample_preserves_large_logits_expanded_False_cpu_float32 _
+Traceback (most recent call last):
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 58, in testPartExecutor
+    yield
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 634, in run
+    self._callTestMethod(testMethod)
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 589, in _callTestMethod
+    if method() is not None:
+       ^^^^^^^^
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_utils.py", line 4389, in wrapper
+    method(*args, **kwargs)
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_device_type.py", line 753, in instantiated_test
+    result = test(self, **param_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cinna/scientific-correctness-audit/pytorch/test/distributions/test_distributions.py", line 2303, in test_relaxed_bernoulli_rsample_preserves_large_logits
+    self.assertEqual(shift, (logits / temperature).expand_as(shift), atol=3e-5, rtol=0)
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_utils.py", line 5446, in assertEqual
+    raise error_metas.pop()[0].to_error(  # type: ignore[index]
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 8 / 8 (100.0%)
+Greatest absolute difference: 4.202880859375 at index (0, 0) (up to 3e-05 allowed)
+Greatest relative difference: 0.840576171875 at index (0, 0) (up to 0 allowed)
+
+To execute this test, run the following from the base repo dir:
+    python test/distributions/test_distributions.py TestDistributionsDeviceCPU.test_relaxed_bernoulli_rsample_preserves_large_logits_expanded_False_cpu_float32
+
+This message can be suppressed by setting PYTORCH_PRINT_REPRO_ON_FAILURE=0
+_ TestDistributionsDeviceCPU.test_relaxed_bernoulli_rsample_preserves_large_logits_expanded_False_cpu_float64 _
+Traceback (most recent call last):
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 58, in testPartExecutor
+    yield
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 634, in run
+    self._callTestMethod(testMethod)
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 589, in _callTestMethod
+    if method() is not None:
+       ^^^^^^^^
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_utils.py", line 4389, in wrapper
+    method(*args, **kwargs)
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_device_type.py", line 753, in instantiated_test
+    result = test(self, **param_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cinna/scientific-correctness-audit/pytorch/test/distributions/test_distributions.py", line 2303, in test_relaxed_bernoulli_rsample_preserves_large_logits
+    self.assertEqual(shift, (logits / temperature).expand_as(shift), atol=3e-5, rtol=0)
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_utils.py", line 5446, in assertEqual
+    raise error_metas.pop()[0].to_error(  # type: ignore[index]
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 8 / 8 (100.0%)
+Greatest absolute difference: 3.197817330544143 at index (1, 0) (up to 3e-05 allowed)
+Greatest relative difference: 0.6395634661088285 at index (1, 0) (up to 0 allowed)
+
+To execute this test, run the following from the base repo dir:
+    python test/distributions/test_distributions.py TestDistributionsDeviceCPU.test_relaxed_bernoulli_rsample_preserves_large_logits_expanded_False_cpu_float64
+
+This message can be suppressed by setting PYTORCH_PRINT_REPRO_ON_FAILURE=0
+_ TestDistributionsDeviceCPU.test_relaxed_bernoulli_rsample_preserves_large_logits_expanded_True_cpu_float32 _
+Traceback (most recent call last):
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 58, in testPartExecutor
+    yield
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 634, in run
+    self._callTestMethod(testMethod)
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 589, in _callTestMethod
+    if method() is not None:
+       ^^^^^^^^
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_utils.py", line 4389, in wrapper
+    method(*args, **kwargs)
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_device_type.py", line 753, in instantiated_test
+    result = test(self, **param_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cinna/scientific-correctness-audit/pytorch/test/distributions/test_distributions.py", line 2303, in test_relaxed_bernoulli_rsample_preserves_large_logits
+    self.assertEqual(shift, (logits / temperature).expand_as(shift), atol=3e-5, rtol=0)
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_utils.py", line 5446, in assertEqual
+    raise error_metas.pop()[0].to_error(  # type: ignore[index]
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 24 / 24 (100.0%)
+Greatest absolute difference: 4.202880859375 at index (0, 0, 0) (up to 3e-05 allowed)
+Greatest relative difference: 0.840576171875 at index (0, 0, 0) (up to 0 allowed)
+
+To execute this test, run the following from the base repo dir:
+    python test/distributions/test_distributions.py TestDistributionsDeviceCPU.test_relaxed_bernoulli_rsample_preserves_large_logits_expanded_True_cpu_float32
+
+This message can be suppressed by setting PYTORCH_PRINT_REPRO_ON_FAILURE=0
+_ TestDistributionsDeviceCPU.test_relaxed_bernoulli_rsample_preserves_large_logits_expanded_True_cpu_float64 _
+Traceback (most recent call last):
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 58, in testPartExecutor
+    yield
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 634, in run
+    self._callTestMethod(testMethod)
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 589, in _callTestMethod
+    if method() is not None:
+       ^^^^^^^^
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_utils.py", line 4389, in wrapper
+    method(*args, **kwargs)
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_device_type.py", line 753, in instantiated_test
+    result = test(self, **param_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cinna/scientific-correctness-audit/pytorch/test/distributions/test_distributions.py", line 2303, in test_relaxed_bernoulli_rsample_preserves_large_logits
+    self.assertEqual(shift, (logits / temperature).expand_as(shift), atol=3e-5, rtol=0)
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_utils.py", line 5446, in assertEqual
+    raise error_metas.pop()[0].to_error(  # type: ignore[index]
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 24 / 24 (100.0%)
+Greatest absolute difference: 3.197817330544143 at index (0, 1, 0) (up to 3e-05 allowed)
+Greatest relative difference: 0.6395634661088285 at index (0, 1, 0) (up to 0 allowed)
+
+To execute this test, run the following from the base repo dir:
+    python test/distributions/test_distributions.py TestDistributionsDeviceCPU.test_relaxed_bernoulli_rsample_preserves_large_logits_expanded_True_cpu_float64
+
+This message can be suppressed by setting PYTORCH_PRINT_REPRO_ON_FAILURE=0
+=========================== short test summary info ============================
+FAILED [0.0036s] test/distributions/test_distributions.py::TestDistributionsDeviceCPU::test_relaxed_bernoulli_log_prob_large_logits_cpu_float32
+FAILED [0.0014s] test/distributions/test_distributions.py::TestDistributionsDeviceCPU::test_relaxed_bernoulli_log_prob_large_logits_cpu_float64
+FAILED [0.0022s] test/distributions/test_distributions.py::TestDistributionsDeviceCPU::test_relaxed_bernoulli_rsample_preserves_large_logits_expanded_False_cpu_float32
+FAILED [0.0026s] test/distributions/test_distributions.py::TestDistributionsDeviceCPU::test_relaxed_bernoulli_rsample_preserves_large_logits_expanded_False_cpu_float64
+FAILED [0.0025s] test/distributions/test_distributions.py::TestDistributionsDeviceCPU::test_relaxed_bernoulli_rsample_preserves_large_logits_expanded_True_cpu_float32
+FAILED [0.0022s] test/distributions/test_distributions.py::TestDistributionsDeviceCPU::test_relaxed_bernoulli_rsample_preserves_large_logits_expanded_True_cpu_float64
+6 failed, 2 passed, 248 deselected in 1.07s

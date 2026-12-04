@@ -1,0 +1,5 @@
+statsmodels 0.15.0
+initial summary: `use_t=True` requires `nobs` for each sample or `ci_func`. Using normal distribution for confidence interval of individual samples.
+n= 8: actual [-0.19199280, 0.59199280], expected [-0.27292485, 0.67292485]
+n=12: actual [0.10800720, 0.89199280], expected [0.05980297, 0.94019703]
+n=20: actual [0.40800720, 1.19199280], expected [0.38139519, 1.21860481]

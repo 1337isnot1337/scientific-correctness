@@ -1,0 +1,44 @@
+diff --git a/jax/_src/numpy/reductions.py b/jax/_src/numpy/reductions.py
+index 1fe9d98..63e39a2 100644
+--- a/jax/_src/numpy/reductions.py
++++ b/jax/_src/numpy/reductions.py
+@@ -2896,7 +2896,12 @@ def _quantile(a: Array, q: Array, axis: int | tuple[int, ...] | None,
+     pred = lax.le(high_weight, lax._const(high_weight, 0.5))
+     result = lax.select(pred, low_value, high_value)
+   elif method == "midpoint":
+-    result = lax.mul(lax.add(low_value, high_value), lax._const(low_value, 0.5))
++    half = lax._const(low_value, 0.5)
++    midpoint = lax.mul(lax.add(low_value, high_value), half)
++    # Keep XLA from factoring the scale out of the overflow-safe sum.
++    scaled_low = lax.optimization_barrier(lax.mul(low_value, half))
++    scaled_midpoint = lax.add(scaled_low, lax.mul(high_value, half))
++    result = lax.select(lax.is_finite(midpoint), midpoint, scaled_midpoint)
+   elif method == "inverted_cdf":
+     if weights is None:
+       weights = lax.full_like(a, 1.0)
+diff --git a/tests/lax_numpy_reducers_test.py b/tests/lax_numpy_reducers_test.py
+index de83ec0..4c0c322 100644
+--- a/tests/lax_numpy_reducers_test.py
++++ b/tests/lax_numpy_reducers_test.py
+@@ -953,6 +953,21 @@ class JaxNumpyReducerTests(jtu.JaxTestCase):
+                             tol=tol)
+     self._CompileAndCheck(jnp_fun, args_maker, rtol=tol)
+ 
++  @parameterized.product(op=["quantile", "nanquantile", "median", "nanmedian"],
++                         dtype=[np.float16, np.float32])
++  def testQuantileMidpointOverflow(self, op, dtype):
++    limit = np.finfo(dtype).max
++    values = np.asarray([[0.75 * limit, limit], [-limit, -0.75 * limit],
++                         [-limit, limit]], dtype=dtype)
++    expected = values.astype(np.float64).mean(axis=-1).astype(dtype)
++    if op.startswith("nan"):
++      values = np.pad(values, ((0, 0), (0, 1)), constant_values=np.nan)
++    if op.endswith("median"):
++      result = getattr(jnp, op)(values, axis=-1)
++    else:
++      result = getattr(jnp, op)(values, 0.5, method="midpoint", axis=-1)
++    self.assertArraysEqual(result, expected)
++
+   @unittest.skipIf(not config.enable_x64.value, "test requires X64")
+   @jtu.run_on_devices("cpu")  # test is for CPU float64 precision
+   def testPercentilePrecision(self):

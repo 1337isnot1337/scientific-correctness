@@ -1,0 +1,27 @@
+
+repo:numpy/numpy "cov" "aweights" "overflow"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:numpy/numpy "cov" "aweights" "underflow"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:numpy/numpy "cov" "aweights" "scaling"
+{"count":4,"incomplete":false,"items":[[8935,"closed","Weighted quantile option in nanpercentile()","https://github.com/numpy/numpy/issues/8935"],[9211,"closed","ENH: Weighted quantile","https://github.com/numpy/numpy/pull/9211"],[23527,"closed","BUG: \u003cError in the Numpy 'cov()' function: ' prefix\u003e","https://github.com/numpy/numpy/issues/23527"],[3864,"closed","cov and corrcoef: add support for weights","https://github.com/numpy/numpy/pull/3864"]]}
+
+repo:numpy/numpy "cov" "weights" "degrees of freedom" "overflow"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:numpy/numpy "cov" "aweights" "1e200"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:numpy/numpy "cov" "aweights" "rescale"
+{"count":1,"incomplete":false,"items":[[9211,"closed","ENH: Weighted quantile","https://github.com/numpy/numpy/pull/9211"]]}
+
+repo:numpy/numpy "cov" "fweights" "modify"
+{"count":3,"incomplete":false,"items":[[8935,"closed","Weighted quantile option in nanpercentile()","https://github.com/numpy/numpy/issues/8935"],[9211,"closed","ENH: Weighted quantile","https://github.com/numpy/numpy/pull/9211"],[23527,"closed","BUG: \u003cError in the Numpy 'cov()' function: ' prefix\u003e","https://github.com/numpy/numpy/issues/23527"]]}
+
+"np.cov" "aweights" "overflow"
+{"count":4,"incomplete":false,"items":[[2409,"closed","feat(diagnostics): support weighted samples in summary","https://github.com/pyro-ppl/numpyro/pull/2409"],[5,"open","Practical library-based numerical accuracy and performance","https://github.com/Chain-Frost/ffa-toolkit/issues/5"],[5,"closed","Fix 20+ critical bugs: numerical stability, race conditions, resource leaks, and API inconsistencies","https://github.com/musicmonk42/FEMS/pull/5"],[394,"closed","Error when using LocalTransition","https://github.com/ICB-DCM/pyABC/issues/394"]]}
+
+"np.cov" "aweights" "underflow"
+{"count":3,"incomplete":false,"items":[[2409,"closed","feat(diagnostics): support weighted samples in summary","https://github.com/pyro-ppl/numpyro/pull/2409"],[5,"open","Practical library-based numerical accuracy and performance","https://github.com/Chain-Frost/ffa-toolkit/issues/5"],[5,"closed","Fix 20+ critical bugs: numerical stability, race conditions, resource leaks, and API inconsistencies","https://github.com/musicmonk42/FEMS/pull/5"]]}

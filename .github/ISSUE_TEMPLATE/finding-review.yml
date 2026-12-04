@@ -1,0 +1,39 @@
+name: Scientific finding review
+description: Request independent review of a numerical or statistical discrepancy.
+title: "[PACKAGE-000] "
+labels: ["review:needed"]
+body:
+  - type: input
+    id: report
+    attributes:
+      label: Report or evidence directory
+      description: Link the case in this registry or give its proposed path.
+    validations:
+      required: true
+  - type: input
+    id: upstream
+    attributes:
+      label: Project and full upstream revision
+      placeholder: "owner/project at commit SHA"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Example, actual output and expected result
+      description: Give the public API call, dtype and environment, and an independent reference for the expected output.
+    validations:
+      required: true
+  - type: textarea
+    id: history
+    attributes:
+      label: Earlier reports, fixes and search coverage
+      description: Include search dates and links to prior reports, reviews or project history.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed patch and verification
+      description: Link the draft and fail-before or pass-after output if available. Record open questions for reviewers.
+

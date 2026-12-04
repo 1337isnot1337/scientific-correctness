@@ -1,0 +1,90 @@
+diff --git a/sklearn/metrics/_regression.py b/sklearn/metrics/_regression.py
+index 19cece0..b13ef75 100644
+--- a/sklearn/metrics/_regression.py
++++ b/sklearn/metrics/_regression.py
+@@ -1331,6 +1331,27 @@ def r2_score(
+     )
+ 
+ 
++def _max_integer_error(y_true, y_pred, xp):
++    # Subtract quotients and remainders separately so each difference fits
++    # in a signed integer, even for mixed signed and unsigned inputs.
++    radix = 4
++    bits = max(xp.iinfo(y_true.dtype).bits, xp.iinfo(y_pred.dtype).bits)
++    dtype = xp.int64 if bits > 32 else xp.int32
++    quotient = xp.astype(y_true // radix, dtype) - xp.astype(y_pred // radix, dtype)
++    remainder = xp.astype(y_true % radix, dtype) - xp.astype(y_pred % radix, dtype)
++    negative = (quotient < 0) | ((quotient == 0) & (remainder < 0))
++    remainder = xp.where(negative, -remainder, remainder)
++
++    # Borrow one unit so that the absolute residual has a nonnegative
++    # remainder and its two parts can be compared lexicographically.
++    borrow = remainder < 0
++    quotient = xp.abs(quotient) - xp.astype(borrow, dtype)
++    remainder = xp.where(borrow, remainder + radix, remainder)
++    max_quotient = xp.max(quotient)
++    max_remainder = xp.max(xp.where(quotient == max_quotient, remainder, 0))
++    return float(int(max_quotient) * radix + int(max_remainder))
++
++
+ @validate_params(
+     {
+         "y_true": ["array-like"],
+@@ -1372,6 +1393,8 @@ def max_error(y_true, y_pred):
+     )
+     if y_type == "continuous-multioutput":
+         raise ValueError("Multioutput not supported in max_error")
++    if xp.isdtype(y_true.dtype, "integral") and xp.isdtype(y_pred.dtype, "integral"):
++        return _max_integer_error(y_true, y_pred, xp)
+     return float(xp.max(xp.abs(y_true - y_pred)))
+ 
+ 
+diff --git a/sklearn/metrics/tests/test_regression.py b/sklearn/metrics/tests/test_regression.py
+index 8a67ff3..493da94 100644
+--- a/sklearn/metrics/tests/test_regression.py
++++ b/sklearn/metrics/tests/test_regression.py
+@@ -6,6 +6,7 @@ from numpy.testing import assert_allclose
+ from scipy import optimize
+ from scipy.special import factorial, xlogy
+ 
++from sklearn import config_context
+ from sklearn.dummy import DummyRegressor
+ from sklearn.exceptions import UndefinedMetricWarning
+ from sklearn.metrics import (
+@@ -29,6 +30,7 @@ from sklearn.metrics import (
+ from sklearn.metrics._regression import _check_reg_targets
+ from sklearn.model_selection import GridSearchCV
+ from sklearn.utils._testing import (
++    _array_api_for_tests,
+     assert_almost_equal,
+     assert_array_almost_equal,
+     assert_array_equal,
+@@ -220,6 +222,28 @@ def test_multioutput_regression():
+     assert_almost_equal(error, -np.inf)
+ 
+ 
++@pytest.mark.parametrize("array_namespace", ["numpy", "array_api_strict"])
++@pytest.mark.parametrize(
++    "true, pred, dtype_true, dtype_pred, expected",
++    [
++        ([1, 4], [2, 3], "uint8", "uint8", 1.0),
++        ([-128], [127], "int8", "int8", 255.0),
++        ([-(2**63)], [2**63 - 1], "int64", "int64", float(2**64 - 1)),
++        ([2**60], [2**60 - 1], "int64", "int64", 1.0),
++        ([2**63], [2**63 + 1], "uint64", "uint64", 1.0),
++        ([2**63], [2**63 - 1], "uint64", "int64", 1.0),
++    ],
++)
++def test_max_error_integer_targets(
++    array_namespace, true, pred, dtype_true, dtype_pred, expected
++):
++    xp = np if array_namespace == "numpy" else _array_api_for_tests(array_namespace)[0]
++    y_true = xp.asarray(true, dtype=getattr(xp, dtype_true))
++    y_pred = xp.asarray(pred, dtype=getattr(xp, dtype_pred))
++    with config_context(array_api_dispatch=array_namespace != "numpy"):
++        assert max_error(y_true, y_pred) == expected
++
++
+ def test_regression_metrics_at_limits():
+     # Single-sample case
+     # Note: for r2 and d2_tweedie see also test_regression_single_sample

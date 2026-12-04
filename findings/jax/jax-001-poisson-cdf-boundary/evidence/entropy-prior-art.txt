@@ -1,0 +1,9 @@
+
+repo:jax-ml/jax "poisson" "entropy" "overflow"
+{"count":1,"incomplete":false,"items":[[41463,"closed","[jax] Fix NaN gradients in jax.scipy.stats.poisson.entropy","https://github.com/jax-ml/jax/pull/41463"]]}
+
+repo:jax-ml/jax "poisson.entropy" "1e38"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:jax-ml/jax "_entropy_large_mu"
+{"count":0,"incomplete":false,"items":[]}

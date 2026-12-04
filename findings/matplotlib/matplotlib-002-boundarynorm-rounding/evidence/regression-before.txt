@@ -1,0 +1,33 @@
+Matplotlib is not built with the correct FreeType version to run tests.  Rebuild without setting system-freetype=true in Meson setup options.  Expect many image comparison failures below.  Expected freetype version 2.14.3.  Found freetype version 2.15.0.  Freetype build type is not local.
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_______________ test_BoundaryNorm_exact_bin_indices[26-25.5-255] _______________
+
+nbins = 26, value = 25.5, expected = 255
+
+    @pytest.mark.parametrize(
+        ("nbins", "value", "expected"), [(26, 25.5, 255), (106, 21.5, 51)])
+    def test_BoundaryNorm_exact_bin_indices(nbins, value, expected):
+        norm = mcolors.BoundaryNorm(np.arange(nbins + 1), 256)
+>       assert norm(value) == expected
+E       assert 254 == 255
+E        +  where 254 = <matplotlib.colors.BoundaryNorm object at 0x7f604b770c20>(25.5)
+
+../09-matplotlib/.upstream/matplotlib/tests/test_colors.py:433: AssertionError
+_______________ test_BoundaryNorm_exact_bin_indices[106-21.5-51] _______________
+
+nbins = 106, value = 21.5, expected = 51
+
+    @pytest.mark.parametrize(
+        ("nbins", "value", "expected"), [(26, 25.5, 255), (106, 21.5, 51)])
+    def test_BoundaryNorm_exact_bin_indices(nbins, value, expected):
+        norm = mcolors.BoundaryNorm(np.arange(nbins + 1), 256)
+>       assert norm(value) == expected
+E       assert 50 == 51
+E        +  where 50 = <matplotlib.colors.BoundaryNorm object at 0x7f604b915820>(21.5)
+
+../09-matplotlib/.upstream/matplotlib/tests/test_colors.py:433: AssertionError
+=========================== short test summary info ============================
+FAILED ../09-matplotlib/.upstream/matplotlib/tests/test_colors.py::test_BoundaryNorm_exact_bin_indices[26-25.5-255]
+FAILED ../09-matplotlib/.upstream/matplotlib/tests/test_colors.py::test_BoundaryNorm_exact_bin_indices[106-21.5-51]
+2 failed, 329 deselected in 1.06s

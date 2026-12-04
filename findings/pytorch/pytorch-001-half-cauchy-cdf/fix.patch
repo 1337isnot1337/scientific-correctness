@@ -1,0 +1,33 @@
+diff --git a/test/distributions/test_distributions.py b/test/distributions/test_distributions.py
+index 0426d91..279f612 100644
+--- a/test/distributions/test_distributions.py
++++ b/test/distributions/test_distributions.py
+@@ -2515,6 +2515,15 @@ class TestDistributionsDevice(DistributionsTestCase):
+         self.assertEqual(scale.grad, eps)
+         scale.grad.zero_()
+ 
++    @dtypes(torch.float32, torch.float64)
++    def test_halfcauchy_cdf_near_zero(self, device, dtype):
++        scale = torch.tensor(4.0, device=device, dtype=dtype)
++        value = torch.tensor([0.0, 1e-20, 4.0, math.inf], device=device, dtype=dtype)
++        actual = HalfCauchy(scale).cdf(value)
++        # At this scale, atan(x) and x agree to floating-point precision.
++        expected = value.new_tensor([0.0, 1e-20 / (2 * math.pi), 0.5, 1.0])
++        self.assertEqual(actual, expected, rtol=1e-6, atol=0)
++
+     @expectedFailureMPS
+     @set_default_dtype_if_supported(torch.double)
+     def test_halfnormal(self):
+diff --git a/torch/distributions/half_cauchy.py b/torch/distributions/half_cauchy.py
+index 6f79c76..0223efe 100644
+--- a/torch/distributions/half_cauchy.py
++++ b/torch/distributions/half_cauchy.py
+@@ -83,7 +83,7 @@ class HalfCauchy(TransformedDistribution):
+     def cdf(self, value):
+         if self._validate_args:
+             self._validate_sample(value)
+-        return 2 * self.base_dist.cdf(value) - 1
++        return (2 / math.pi) * torch.atan(value / self.scale)
+ 
+     def icdf(self, prob):
+         return self.base_dist.icdf((prob + 1) / 2)

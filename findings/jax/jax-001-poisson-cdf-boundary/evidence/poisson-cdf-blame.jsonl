@@ -1,0 +1,2 @@
+{"commit":{"messageHeadline":"remove `_const` from public `jax.lax` module","oid":"f7731bf95990865380f84e14400d4cbdb5d51f2f","url":"https://github.com/jax-ml/jax/commit/f7731bf95990865380f84e14400d4cbdb5d51f2f"},"endingLine":117,"startingLine":117}
+{"commit":{"messageHeadline":"add support for scipy.stats.poisson.cdf","oid":"1524b8218907d826c07f33570f3d1cc044e4f0ef","url":"https://github.com/jax-ml/jax/commit/1524b8218907d826c07f33570f3d1cc044e4f0ef"},"endingLine":120,"startingLine":118}

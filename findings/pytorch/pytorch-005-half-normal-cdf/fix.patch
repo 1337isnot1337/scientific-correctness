@@ -1,0 +1,30 @@
+diff --git a/torch/distributions/half_normal.py b/torch/distributions/half_normal.py
+index 9d7324a..4debe34 100644
+--- a/torch/distributions/half_normal.py
++++ b/torch/distributions/half_normal.py
+@@ -75,7 +75,7 @@ class HalfNormal(TransformedDistribution):
+     def cdf(self, value):
+         if self._validate_args:
+             self._validate_sample(value)
+-        return 2 * self.base_dist.cdf(value) - 1
++        return torch.erf((value / self.scale) / math.sqrt(2))
+ 
+     def icdf(self, prob):
+         return self.base_dist.icdf((prob + 1) / 2)
+diff --git a/test/distributions/test_distributions.py b/test/distributions/test_distributions.py
+--- a/test/distributions/test_distributions.py
++++ b/test/distributions/test_distributions.py
+@@ -2545,6 +2592,13 @@ class TestDistributionsDevice(DistributionsTestCase):
+         log_prob = dist.log_prob(torch.ones(3, 1))
+         self.assertEqual(log_prob.shape, (2, 3, 4))
+ 
++    @dtypes(torch.float, torch.double)
++    def test_halfnormal_cdf_tiny_positive_input(self, device, dtype):
++        value = torch.tensor(1e-20, device=device, dtype=dtype)
++        scale = torch.tensor(2.0, device=device, dtype=dtype)
++        expected = value.new_tensor(math.erf(value.item() / (2 * math.sqrt(2))))
++        self.assertEqual(HalfNormal(scale).cdf(value), expected, rtol=2e-6, atol=0)
++
+     @unittest.skipIf(not TEST_NUMPY, "NumPy not found")
+     def test_halfnormal_logprob(self):
+         std = torch.randn(5, 1).abs().requires_grad_()

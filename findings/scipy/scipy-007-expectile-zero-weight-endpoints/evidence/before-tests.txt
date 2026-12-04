@@ -1,0 +1,74 @@
+FFss                                                                     [100%]
+=================================== FAILURES ===================================
+__________ TestExpectile.test_endpoint_with_zero_weights[numpy-0-2.0] __________
+
+self = <scipy.stats.tests.test_stats.TestExpectile object at 0x7fc482cf5130>
+alpha = 0, expected = 2.0
+xp = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/scientific-correctness-audit/scipy/subprojects/array_api_compat/src/array_api_compat/numpy/__init__.py'>
+
+    @pytest.mark.parametrize('alpha, expected', [(0, 2.), (1, 5.)])
+    def test_endpoint_with_zero_weights(self, alpha, expected, xp):
+        x = xp.asarray([[0., 2., 5., 9.], [0., 2., 5., 9.]])
+        weights = xp.asarray([[0., 1., 2., 0.], [0., 0., 0., 0.]])
+        res = stats.expectile(x, alpha, weights=weights, axis=-1)
+>       xp_assert_equal(res, xp.asarray([expected, xp.nan]))
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 1 / 2 (50%)
+E       Mismatch at index:
+E        [0]: 0.0 (ACTUAL), 2.0 (DESIRED)
+E       Max absolute difference among violations: 2.
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([ 0., nan])
+E        DESIRED: array([ 2., nan])
+
+alpha      = 0
+expected   = 2.0
+res        = array([ 0., nan])
+self       = <scipy.stats.tests.test_stats.TestExpectile object at 0x7fc482cf5130>
+weights    = array([[0., 1., 2., 0.],
+       [0., 0., 0., 0.]])
+x          = array([[0., 2., 5., 9.],
+       [0., 2., 5., 9.]])
+xp         = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/scientific-correctness-audit/scipy/subprojects/array_api_compat/src/array_api_compat/numpy/__init__.py'>
+
+scipy/stats/tests/test_stats.py:9394: AssertionError
+__________ TestExpectile.test_endpoint_with_zero_weights[numpy-1-5.0] __________
+
+self = <scipy.stats.tests.test_stats.TestExpectile object at 0x7fc482990d70>
+alpha = 1, expected = 5.0
+xp = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/scientific-correctness-audit/scipy/subprojects/array_api_compat/src/array_api_compat/numpy/__init__.py'>
+
+    @pytest.mark.parametrize('alpha, expected', [(0, 2.), (1, 5.)])
+    def test_endpoint_with_zero_weights(self, alpha, expected, xp):
+        x = xp.asarray([[0., 2., 5., 9.], [0., 2., 5., 9.]])
+        weights = xp.asarray([[0., 1., 2., 0.], [0., 0., 0., 0.]])
+        res = stats.expectile(x, alpha, weights=weights, axis=-1)
+>       xp_assert_equal(res, xp.asarray([expected, xp.nan]))
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 1 / 2 (50%)
+E       Mismatch at index:
+E        [0]: 9.0 (ACTUAL), 5.0 (DESIRED)
+E       Max absolute difference among violations: 4.
+E       Max relative difference among violations: 0.8
+E        ACTUAL: array([ 9., nan])
+E        DESIRED: array([ 5., nan])
+
+alpha      = 1
+expected   = 5.0
+res        = array([ 9., nan])
+self       = <scipy.stats.tests.test_stats.TestExpectile object at 0x7fc482990d70>
+weights    = array([[0., 1., 2., 0.],
+       [0., 0., 0., 0.]])
+x          = array([[0., 2., 5., 9.],
+       [0., 2., 5., 9.]])
+xp         = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/scientific-correctness-audit/scipy/subprojects/array_api_compat/src/array_api_compat/numpy/__init__.py'>
+
+scipy/stats/tests/test_stats.py:9394: AssertionError
+=========================== short test summary info ============================
+FAILED scipy/stats/tests/test_stats.py::TestExpectile::test_endpoint_with_zero_weights[numpy-0-2.0]
+FAILED scipy/stats/tests/test_stats.py::TestExpectile::test_endpoint_with_zero_weights[numpy-1-5.0]
+2 failed, 2 skipped, 2406 deselected in 1.66s

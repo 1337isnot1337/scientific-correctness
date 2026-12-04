@@ -1,0 +1,10 @@
+NumPy 2.7.0.dev0+git20261204.f14ff1a
+aweights=[1.0, 1.0] fweights=None: actual=2.0 expected=2.0
+aweights=[1.0, 1.0] fweights=[2, 1]: actual=1.3333333333333335 expected=1.3333333333333333
+aweights=[1e-200, 1e-200] fweights=None: actual=2.0 expected=2.0
+aweights=[1e-200, 1e-200] fweights=[2, 1]: actual=1.333333333333333 expected=1.3333333333333333
+aweights=[1e+200, 1e+200] fweights=None: actual=2.0 expected=2.0
+aweights=[1e+200, 1e+200] fweights=[2, 1]: actual=1.3333333333333333 expected=1.3333333333333333
+aweights=[1e+308, 1e+308] fweights=None: actual=2.0 expected=2.0
+aweights=[1e+308, 1e+308] fweights=[2, 1]: actual=1.3333333333333335 expected=1.3333333333333333
+aweights=[1e+308, 1e-200, 1e-200] fweights=[0, 2, 1]: actual=1.333333333333333 expected=1.3333333333333333

@@ -1,0 +1,54 @@
+diff --git a/pandas/core/window/ewm.py b/pandas/core/window/ewm.py
+index bd983b5..32f42a2 100644
+--- a/pandas/core/window/ewm.py
++++ b/pandas/core/window/ewm.py
+@@ -118,9 +118,17 @@ def _calculate_deltas(
+     unit = cast("TimeUnit", unit)
+     if isinstance(times, ABCSeries):
+         times = times._values
+-    _times = np.asarray(times.view(np.int64), dtype=np.float64)
+-    _halflife = float(Timedelta(halflife).as_unit(unit)._value)
+-    return np.diff(_times) / _halflife
++    ticks = np.asarray(times.view(np.int64))
++    tick_deltas = np.diff(ticks)
++    deltas = tick_deltas.astype(np.float64)
++    # Subtract before converting to float to keep short intervals exact.
++    # A wrapped difference has the opposite sign to the timestamp order.
++    overflow = (tick_deltas < 0) != (ticks[1:] < ticks[:-1])
++    if overflow.any():
++        deltas[overflow] = ticks[1:][overflow].astype(np.float64) - ticks[:-1][overflow]
++    ticks_per_second = np.timedelta64(1, "s") / np.timedelta64(1, unit)
++    halflife_ticks = Timedelta(halflife).total_seconds() * ticks_per_second
++    return deltas / halflife_ticks
+ 
+ 
+ @set_module("pandas.api.typing")
+diff --git a/pandas/tests/window/test_ewm.py b/pandas/tests/window/test_ewm.py
+index 455d03f..a3207cd 100644
+--- a/pandas/tests/window/test_ewm.py
++++ b/pandas/tests/window/test_ewm.py
+@@ -118,6 +118,24 @@ def test_ewma_with_times_variable_spacing(tz_aware_fixture, unit, adjust):
+     tm.assert_frame_equal(result, expected)
+ 
+ 
++@pytest.mark.parametrize(
++    "unit, interval, halflife, expected",
++    [("ns", "1ns", "1ns", 2 / 3), ("us", "1us", "500ns", 4 / 5)],
++)
++def test_ewma_with_sub_microsecond_halflife(unit, interval, halflife, expected):
++    times = pd.date_range("2026-01-01", periods=2, freq=interval, unit=unit)
++    result = pd.Series([0.0, 1.0]).ewm(halflife=halflife, times=times).mean()
++    tm.assert_series_equal(result, pd.Series([0.0, expected]))
++
++
++def test_ewma_with_timestamp_difference_exceeding_int64():
++    last_tick = np.iinfo(np.int64).max
++    times = np.array([-last_tick, last_tick], dtype="datetime64[ns]")
++    halflife = pd.Timedelta(last_tick, unit="ns")
++    result = pd.Series([0.0, 1.0]).ewm(halflife=halflife, times=times).mean()
++    tm.assert_series_equal(result, pd.Series([0.0, 4 / 5]))
++
++
+ def test_ewm_with_nat_raises(halflife_with_times):
+     # GH#38535
+     ser = pd.Series(range(1))

@@ -1,0 +1,147 @@
+e0b66159175167eda6d22b355b9953d751887c58	2026-12-01T10:21:45Z	DOC: document copy argument and clarify its behavior in MaskedArray.reshape (#33538)	https://github.com/numpy/numpy/commit/e0b66159175167eda6d22b355b9953d751887c58
+0b31b9b33b276e5d4886729532c51e3785f06bdd	2026-11-28T10:44:47Z	BUG: respect return_scalar in MaskedArray/MaskedConstant.__array_wrap__ (#33453)	https://github.com/numpy/numpy/commit/0b31b9b33b276e5d4886729532c51e3785f06bdd
+a471070b5c57ac3b958b80e2fd9561c00efa4e80	2026-11-26T13:48:09Z	BUG: Fix MaskedArray.put indexing and value repetition with hardmask (gh-33415) (#33457)	https://github.com/numpy/numpy/commit/a471070b5c57ac3b958b80e2fd9561c00efa4e80
+d918ac70bd5bb9fe8badde9a2b7a13bf6241af66	2026-11-22T20:32:22Z	DOC: clarify masked array fill_value usage (#33115)	https://github.com/numpy/numpy/commit/d918ac70bd5bb9fe8badde9a2b7a13bf6241af66
+3713b88f89b45d77265c4a6d5db21979994763e2	2026-11-05T18:17:32Z	MAINT, PERF: replace consecutive min and max calls with `np.minmax` (#32577)	https://github.com/numpy/numpy/commit/3713b88f89b45d77265c4a6d5db21979994763e2
+fd16286d383dc283a4a3a7634f87d21bc7de933d	2026-10-28T15:26:02Z	ENH: Add `np.ma.assert_array_equal` (#30617)	https://github.com/numpy/numpy/commit/fd16286d383dc283a4a3a7634f87d21bc7de933d
+54a307aba69369a8c0f062680a5349cd52d01e2e	2026-09-16T21:17:47Z	BUG: Reset an inherited fill_value in MaskedArray.__new__ as well (#32562)	https://github.com/numpy/numpy/commit/54a307aba69369a8c0f062680a5349cd52d01e2e
+dd1b7971d1917806d274e77de6be5ad3c2deafb4	2026-09-14T10:00:48Z	DOC: add versionadded directives for np.minmax and np.ma.minmax [skip actions]	https://github.com/numpy/numpy/commit/dd1b7971d1917806d274e77de6be5ad3c2deafb4
+7f16df0fa21f855f84417742855c51d9ad929e63	2026-09-10T10:33:39Z	ENH: implement `np.minmax` (#32231)	https://github.com/numpy/numpy/commit/7f16df0fa21f855f84417742855c51d9ad929e63
+3274e705295efa061d83c48353ba7c4a19931737	2026-09-08T20:10:56Z	BUG: Reset an unrepresentable fill_value on a dtype change (#32508)	https://github.com/numpy/numpy/commit/3274e705295efa061d83c48353ba7c4a19931737
+c4a4f5fb1a686b2e65819ad4f67f94ac56da1792	2026-09-06T11:46:06Z	DOC: Fix tolerance wording in ma.allequal	https://github.com/numpy/numpy/commit/c4a4f5fb1a686b2e65819ad4f67f94ac56da1792
+b265412e500cda2a2aa4b90c409807eda70523e5	2026-09-02T15:36:53Z	BUG: fix stale fill_value after ufuncs change MaskedArray dtype (#32423)	https://github.com/numpy/numpy/commit/b265412e500cda2a2aa4b90c409807eda70523e5
+9e886bbf9421160db4c509cf05b65ee36b98e6b0	2026-08-20T17:15:46Z	BUG: fix `masked_object` mask shrinking and expand tests (#32358)	https://github.com/numpy/numpy/commit/9e886bbf9421160db4c509cf05b65ee36b98e6b0
+e50e54dda4445a2ec79594935de9c4adf238f1ed	2026-07-15T05:21:57Z	DOC: add Examples section to MaskedArray.view [skip actions]	https://github.com/numpy/numpy/commit/e50e54dda4445a2ec79594935de9c4adf238f1ed
+0a0bc285e0d20f6b2fa6b6f6a59c1e7b88c4dbdc	2026-07-06T13:34:00Z	DOC: cross-reference np.ma.correlate from np.ma.convolve for propagate_mask (#31852)	https://github.com/numpy/numpy/commit/0a0bc285e0d20f6b2fa6b6f6a59c1e7b88c4dbdc
+e54990c7b497a8f0c32a7c168f99822ce9a3389f	2026-05-18T16:46:28Z	DOC: Update reshape docstring to clarify it returns a new array (#31440)	https://github.com/numpy/numpy/commit/e54990c7b497a8f0c32a7c168f99822ce9a3389f
+06ef89fac90e76b18f479655ca2cd5c7bb8b670f	2026-05-13T13:49:12Z	ENH: Descending sorts with built-in dtype implementations (#31345)	https://github.com/numpy/numpy/commit/06ef89fac90e76b18f479655ca2cd5c7bb8b670f
+137c0797a132c3a48820de695cbc479bd62eda0b	2026-04-19T09:38:11Z	MAINT: simplify view implementations in MaskedArray and MaskedRecords.	https://github.com/numpy/numpy/commit/137c0797a132c3a48820de695cbc479bd62eda0b
+d3a73173a9ef321d014e10255b62ace2104af6f2	2026-04-20T07:38:29Z	BUG,DEP: Change logic for ``arr.view()`` to use ``_set_dtype`` (#31234)	https://github.com/numpy/numpy/commit/d3a73173a9ef321d014e10255b62ace2104af6f2
+df35519cecc866be8e00a23312ea4ea7df0accbd	2026-04-09T08:25:48Z	Merge pull request #31137 from Noxaster/fix-numpy/finalize-UP031	https://github.com/numpy/numpy/commit/df35519cecc866be8e00a23312ea4ea7df0accbd
+3b024185c3dc2a89cd266174d78a29431131be0e	2026-04-07T08:16:45Z	DEP: Deprecate setting the dtype of an numpy.ndarray (#29575)	https://github.com/numpy/numpy/commit/3b024185c3dc2a89cd266174d78a29431131be0e
+106ecff89a80130a587c3ac07ea5d4fcbc68428e	2026-04-04T03:10:01Z	MAINT: Replace %-formatting with f-strings in remaining modules (UP031)	https://github.com/numpy/numpy/commit/106ecff89a80130a587c3ac07ea5d4fcbc68428e
+126fb1a894ce7d618676f1c76f6efbd7713878a6	2026-03-21T04:47:58Z	DOC: Correct some a/an usages [skip azp][skip cirrus][skip actions]	https://github.com/numpy/numpy/commit/126fb1a894ce7d618676f1c76f6efbd7713878a6
+41f3673b434158cffe85f727ff435988d35ab6f6	2026-02-25T14:59:42Z	BUG: fix infinite recursion in np.ma.flatten_structured_array (#30855)	https://github.com/numpy/numpy/commit/41f3673b434158cffe85f727ff435988d35ab6f6
+53e1ca93eddf88d46ecd3d46bfcf285739f4a899	2026-02-22T20:32:04Z	STY: remove unused ``# noqa``	https://github.com/numpy/numpy/commit/53e1ca93eddf88d46ecd3d46bfcf285739f4a899
+be82af142f0a180ca6dcde20bbda85c5bfc3f98a	2026-02-14T02:26:23Z	DEP: deprecate numpy.ma.round_	https://github.com/numpy/numpy/commit/be82af142f0a180ca6dcde20bbda85c5bfc3f98a
+156724c4f23478139df7e195eb88708e4bf9adbb	2026-01-11T03:25:48Z	DOC: Change back to "a np.void" [skip azp][skip cirrus][skip actions]	https://github.com/numpy/numpy/commit/156724c4f23478139df7e195eb88708e4bf9adbb
+5d1d723c63046dcdcb90f28801c618a5c62e9ba5	2026-01-11T03:20:18Z	Merge branch 'numpy:main' into an-np-an-nd	https://github.com/numpy/numpy/commit/5d1d723c63046dcdcb90f28801c618a5c62e9ba5
+50772f6423164179736a052af56fefba03be68e6	2026-01-09T04:20:48Z	Merge branch 'main' into fix-29818	https://github.com/numpy/numpy/commit/50772f6423164179736a052af56fefba03be68e6
+eb9fbb162a43c48188e61ac40c81d519410efd42	2026-01-09T04:20:06Z	fix:recarray, masked_array and datetime break fill value calculation	https://github.com/numpy/numpy/commit/eb9fbb162a43c48188e61ac40c81d519410efd42
+e111fb7c550fa396f24354cdf9d06144948c49af	2026-01-08T17:20:22Z	fix:recarray, masked_array and datetime break fill value calculation	https://github.com/numpy/numpy/commit/e111fb7c550fa396f24354cdf9d06144948c49af
+cd20e7c08150de8e8bb2da85bb2c69b52a6dea48	2026-01-08T09:21:48Z	DEP: Deprecate setting the shape attribute of a numpy array (#29536)	https://github.com/numpy/numpy/commit/cd20e7c08150de8e8bb2da85bb2c69b52a6dea48
+493898c09ab6bc8e4e1bd8d164f28acb9ab6a7bc	2026-01-01T16:34:02Z	MAINT: consistent ``__new__`` parameter naming	https://github.com/numpy/numpy/commit/493898c09ab6bc8e4e1bd8d164f28acb9ab6a7bc
+cee14ff2a69c02fabc73e0809ce95cb03dc92567	2025-12-08T20:42:42Z	DOC: prefer passing scalar types to ``dtype=`` in examples (#30394)	https://github.com/numpy/numpy/commit/cee14ff2a69c02fabc73e0809ce95cb03dc92567
+2fd0b59716e55038977a522cb6c50126afa80737	2025-12-07T23:40:30Z	DOC: Correct wording usage such as a/an	https://github.com/numpy/numpy/commit/2fd0b59716e55038977a522cb6c50126afa80737
+0eb63fdf267528068e17cc48dd574bd3ba020fed	2025-11-25T10:56:00Z	fix:recarray, masked_array and datetime break fill value calculation	https://github.com/numpy/numpy/commit/0eb63fdf267528068e17cc48dd574bd3ba020fed
+d09e04af7ea8febefd43f7d13f20646fed1a07dd	2025-11-25T10:30:53Z	fix:recarray, masked_array and datetime break fill value calculation	https://github.com/numpy/numpy/commit/d09e04af7ea8febefd43f7d13f20646fed1a07dd
+86e125a4f55025b31f98679e02d7e785af3f40fd	2025-11-25T10:01:34Z	recarray, masked_array and datetime break fill value calculation	https://github.com/numpy/numpy/commit/86e125a4f55025b31f98679e02d7e785af3f40fd
+6521abc70eca5a6543f864575a6ffed2c8a8dda0	2025-11-17T20:25:27Z	ENH, TYP: transparent ``ma.extras._fromnxfunction`` runtime signatures (#30229)	https://github.com/numpy/numpy/commit/6521abc70eca5a6543f864575a6ffed2c8a8dda0
+73af2357f38fdef50b1e2919fa2bfa3c012edce2	2025-11-15T03:58:51Z	STY: fix ``ma.MaskedAArray.tolist`` docstring indentation	https://github.com/numpy/numpy/commit/73af2357f38fdef50b1e2919fa2bfa3c012edce2
+457663e47a0eea29441d8146aea3da2058a2a745	2025-11-10T17:30:27Z	MAINT: ``ma.asanyarray``: use ``order=None`` as default	https://github.com/numpy/numpy/commit/457663e47a0eea29441d8146aea3da2058a2a745
+666719b3742d5c7a887356de1320b0e959ee5ab5	2025-11-06T17:38:18Z	ENH: Add ``order`` parameter to ``np.ma.asanyarray`` (#30163)	https://github.com/numpy/numpy/commit/666719b3742d5c7a887356de1320b0e959ee5ab5
+641001177b485bac38cf048615d1802caaf07ba3	2025-11-05T23:21:20Z	DOC: Remove nonexistent ``order`` parameter docs of ``ma.asanyarray`` (#30057)	https://github.com/numpy/numpy/commit/641001177b485bac38cf048615d1802caaf07ba3
+5d92c7ac7953e060bea20803e45cc8810796cb48	2025-10-31T16:14:18Z	BUG, TYP: Fix ``ma.core._convert2ma`` function signatures (#30099)	https://github.com/numpy/numpy/commit/5d92c7ac7953e060bea20803e45cc8810796cb48
+b205e91730e5be25a1da917a7d765b077a9f800f	2025-10-28T21:27:24Z	BUG: Fix ``ma.core._frommethod`` function signatures	https://github.com/numpy/numpy/commit/b205e91730e5be25a1da917a7d765b077a9f800f
+7683d859f6e81735d66289bd1a8a3d3b84186d67	2025-08-13T14:25:51Z	BUG: allow `MaskedArray.fill_value` be a string when `dtype=StringDType` (#29423)	https://github.com/numpy/numpy/commit/7683d859f6e81735d66289bd1a8a3d3b84186d67
+4126291bc7062cbe636edf810b006653b693f78d	2025-07-31T08:59:40Z	MAINT: remove unnecessary `kwargs` update in `MaskedArray.reshape` (#29403)	https://github.com/numpy/numpy/commit/4126291bc7062cbe636edf810b006653b693f78d
+436662ee6cd73e959d5eff375f3e8eec5e0be8a2	2025-07-23T12:57:43Z	TYP: Type ``MaskedArray.__deepcopy__`` and ``MaskedArray.argsort`` (#29418)	https://github.com/numpy/numpy/commit/436662ee6cd73e959d5eff375f3e8eec5e0be8a2
+75e86ba27ae9f99ee67660204d7ca1e16cb323da	2025-07-02T17:38:59Z	DOCS: Fix rendering of ``MaskedArray.anom`` ``dtype`` (#29311)	https://github.com/numpy/numpy/commit/75e86ba27ae9f99ee67660204d7ca1e16cb323da
+c0c972ddf58b891d6b9851348413a29fd8e45624	2025-07-01T10:40:06Z	DOCS: Remove incorrect "Returns" section from `MaskedArray.sort`	https://github.com/numpy/numpy/commit/c0c972ddf58b891d6b9851348413a29fd8e45624
+b89320a514ed121f8b21959307fc778165e53323	2025-06-25T18:03:33Z	STY: ruff/isort config tweaks - episode 2 (#29185)	https://github.com/numpy/numpy/commit/b89320a514ed121f8b21959307fc778165e53323
+71faac19e3f4e6de0e80a1e0ae7ccf9ea9b784f1	2025-05-15T23:43:16Z	Merge pull request #28765 from DimitriPapadopoulos/B	https://github.com/numpy/numpy/commit/71faac19e3f4e6de0e80a1e0ae7ccf9ea9b784f1
+7ae13aa8611ffb8413c1eed274a1dc8b33f1defd	2025-05-15T14:40:29Z	Merge pull request #28972 from DimitriPapadopoulos/pylint	https://github.com/numpy/numpy/commit/7ae13aa8611ffb8413c1eed274a1dc8b33f1defd
+da2dd37bad96053e3a3a221ad314473c74226748	2025-05-15T14:35:15Z	Merge pull request #28969 from DimitriPapadopoulos/I	https://github.com/numpy/numpy/commit/da2dd37bad96053e3a3a221ad314473c74226748
+1f714cf017540e93dcc33b3b1bd0ee9546e5a0ab	2025-05-15T14:33:51Z	Merge pull request #28971 from eendebakpt/ruffe501_ma	https://github.com/numpy/numpy/commit/1f714cf017540e93dcc33b3b1bd0ee9546e5a0ab
+5f0e2f9ed53564d9b2d86be4657e563b25ea335c	2025-05-15T10:55:23Z	MAINT: Enable linting with ruff E501	https://github.com/numpy/numpy/commit/5f0e2f9ed53564d9b2d86be4657e563b25ea335c
+83812bb570aff6b5ff2d3bfbc55ff8097bed8379	2025-05-15T10:38:30Z	MNT: Get rif of `# pylint: ` pragma controls	https://github.com/numpy/numpy/commit/83812bb570aff6b5ff2d3bfbc55ff8097bed8379
+af8bb6347c4c31a88d550c9ae5290b961d60ac28	2025-05-15T09:34:53Z	STY: Apply ruff/isort rule I001	https://github.com/numpy/numpy/commit/af8bb6347c4c31a88d550c9ae5290b961d60ac28
+3f39d0a94bcf0fbc9a84bd802ba74979be72d0b1	2025-05-14T10:50:48Z	DOC: Remove references to Python 2/3	https://github.com/numpy/numpy/commit/3f39d0a94bcf0fbc9a84bd802ba74979be72d0b1
+0553a5a05e3a651e38e6054cbb6188e4e5d97732	2025-04-18T09:57:25Z	MNT: Apply ruff/flake8-bugbear rule B018	https://github.com/numpy/numpy/commit/0553a5a05e3a651e38e6054cbb6188e4e5d97732
+36d8ca04760b1055e4c0e3835882ccb071224491	2025-05-11T11:48:23Z	MNT: Apply ruff/Pylint rule PLR5501	https://github.com/numpy/numpy/commit/36d8ca04760b1055e4c0e3835882ccb071224491
+35872d90f35ff69c48e3ec72894868041cedb165	2025-05-11T11:31:03Z	MNT: Apply ruff/Pylint rule PLR1711	https://github.com/numpy/numpy/commit/35872d90f35ff69c48e3ec72894868041cedb165
+90e744e888e99dcbb83e1445ffcb8e95559c2dab	2025-04-21T10:23:31Z	MNT Address reviewer's comments	https://github.com/numpy/numpy/commit/90e744e888e99dcbb83e1445ffcb8e95559c2dab
+a51a4f5c10aa9b7962ff1e7e9b5f9b7d91c51489	2025-04-18T12:07:05Z	MNT: Apply ruff/Pyflakes rule F401	https://github.com/numpy/numpy/commit/a51a4f5c10aa9b7962ff1e7e9b5f9b7d91c51489
+7d0d61f50d2a38d6da8bcb2b22cadde7b58bf6b9	2025-05-08T14:17:16Z	MAINT: Remove outdated ``MaskedArray.__div__`` and ``MaskedArray.__idiv__``	https://github.com/numpy/numpy/commit/7d0d61f50d2a38d6da8bcb2b22cadde7b58bf6b9
+111154abf7ce734fbb57bbe970938a5f4b44f487	2025-05-03T11:45:08Z	TYP: Type ``MaskedArray.{__setmask__,mask,harden_mask,soften_mask,hardmask,unshare_mask,sharedmask,shrink_mask}`` (#28867)	https://github.com/numpy/numpy/commit/111154abf7ce734fbb57bbe970938a5f4b44f487
+9d2bb785bf30145a42f201028eb452055c25528a	2025-04-19T10:06:18Z	STY: Partially apply ruff/pycodestyle rule E265	https://github.com/numpy/numpy/commit/9d2bb785bf30145a42f201028eb452055c25528a
+fb3d4c21970963bd093ebb7a89ed4a61ff93c982	2025-04-18T13:55:48Z	using flynt	https://github.com/numpy/numpy/commit/fb3d4c21970963bd093ebb7a89ed4a61ff93c982
+5a8a6a79d9c2fff8f07dcab5d41e14f8508d673f	2025-04-17T12:15:02Z	Merge pull request #28728 from DimitriPapadopoulos/UP	https://github.com/numpy/numpy/commit/5a8a6a79d9c2fff8f07dcab5d41e14f8508d673f
+a3776cd55cc55026cedec5dd12159d8b9d720796	2025-04-17T10:21:02Z	STY: Apply assorted ruff rules (RUF) (#28724)	https://github.com/numpy/numpy/commit/a3776cd55cc55026cedec5dd12159d8b9d720796
+3253257c023eea6cff5a31e12cc84cee3fb4b335	2025-04-16T07:45:04Z	STY: Apply ruff/pyupgrade rule UP035	https://github.com/numpy/numpy/commit/3253257c023eea6cff5a31e12cc84cee3fb4b335
+17af48a4a37a580d19f924ca19d9f16185b3a554	2025-04-17T06:36:14Z	STY: Enforce ruff/pycodestyle warnings (W) (#28725)	https://github.com/numpy/numpy/commit/17af48a4a37a580d19f924ca19d9f16185b3a554
+b769da9126bfb4e1c6fee1b27f2336c94d592cf7	2025-04-17T06:32:16Z	MAINT: switching from `%i` to `fstrings` (#28719)	https://github.com/numpy/numpy/commit/b769da9126bfb4e1c6fee1b27f2336c94d592cf7
+e4bc024e839e61ad95f0e18c48cc000d8e382858	2025-04-02T16:25:29Z	MAINT: revert automatic change that led to decrease in clarity	https://github.com/numpy/numpy/commit/e4bc024e839e61ad95f0e18c48cc000d8e382858
+c059a8b4d5f72fb10a99f12c4243ff8764ec8058	2025-04-02T15:07:14Z	MAINT: replace string.format() with f-strings	https://github.com/numpy/numpy/commit/c059a8b4d5f72fb10a99f12c4243ff8764ec8058
+79698b8f7776dc8168a284238d20d505dd20ece1	2025-02-01T20:03:45Z	remove more 'tostring' from docs and MaskedArray	https://github.com/numpy/numpy/commit/79698b8f7776dc8168a284238d20d505dd20ece1
+c2331aec318af03b50a0da7a572dbb8b52ebab03	2024-12-16T22:45:25Z	MAINT: Apply ruff/flake8-comprehensions rules (C4) (#27975)	https://github.com/numpy/numpy/commit/c2331aec318af03b50a0da7a572dbb8b52ebab03
+c31e59993874f0f3b2dfce24df3bd910b44a632d	2024-12-16T15:34:22Z	CI: pycodestyle → ruff (#27300)	https://github.com/numpy/numpy/commit/c31e59993874f0f3b2dfce24df3bd910b44a632d
+868b013fbb2761f45816ca734fd686d61920da7a	2024-12-13T09:19:39Z	MAINT: Apply ruff/flake8-implicit-str-concat rules (ISC) (#27974)	https://github.com/numpy/numpy/commit/868b013fbb2761f45816ca734fd686d61920da7a
+65798688a83f427678f3ede280a659865a93d568	2024-12-06T13:29:41Z	MAINT: Make qualname tests more specific and fix code where needed (#27910)	https://github.com/numpy/numpy/commit/65798688a83f427678f3ede280a659865a93d568
+0f3839b766d463a02f3a11e46938c311ce13714c	2024-12-05T11:25:47Z	ENH: Refactor ``__qualname__`` across API (#27877)	https://github.com/numpy/numpy/commit/0f3839b766d463a02f3a11e46938c311ce13714c
+fc7cc1ec4988ce8b73766434930c9df2661ada59	2024-11-20T20:21:07Z	Merge pull request #27800 from seberg/issue-25635	https://github.com/numpy/numpy/commit/fc7cc1ec4988ce8b73766434930c9df2661ada59
+236cda163640d06bdac10531a209301d1e1da5b8	2024-11-20T18:22:15Z	DOC: Adapt to changes in docs (and fix typo/style nit)	https://github.com/numpy/numpy/commit/236cda163640d06bdac10531a209301d1e1da5b8
+792b7f89180a2607b9f31a4594ff03dd3453bade	2024-11-20T15:25:28Z	BUG: Ensure that same-kind casting works for uints (mostly)	https://github.com/numpy/numpy/commit/792b7f89180a2607b9f31a4594ff03dd3453bade
+294d7455fff94d9ddd64ecff31ffc61f8e02b837	2024-11-20T13:47:59Z	BUG: Ensure context path is taken in masked array array-wrap	https://github.com/numpy/numpy/commit/294d7455fff94d9ddd64ecff31ffc61f8e02b837
+0ba5e8dfda85e0968535faead40e7bccaca9475e	2024-11-06T11:06:48Z	DOC: Remove version notes	https://github.com/numpy/numpy/commit/0ba5e8dfda85e0968535faead40e7bccaca9475e
+e61a84b4bb0c2228598df7c31e5e047f7dcc20c6	2024-11-04T21:01:15Z	BUG : avoid maximum fill value of datetime and timedelta return `NaT` in masked array (#27643)	https://github.com/numpy/numpy/commit/e61a84b4bb0c2228598df7c31e5e047f7dcc20c6
+9c5162192639937c53fbbbba74391d9e80df485b	2024-09-25T15:49:58Z	Merge pull request #27453 from shivkatira/ma_take	https://github.com/numpy/numpy/commit/9c5162192639937c53fbbbba74391d9e80df485b
+bdc3232839844b3b267c82112dba2bba88c10a67	2024-09-23T10:12:48Z	Added docstring for numpy.ma.take() function.	https://github.com/numpy/numpy/commit/bdc3232839844b3b267c82112dba2bba88c10a67
+43a8cd217eea755bdb2074a93337f1c4ac786d47	2024-09-23T10:03:07Z	Added docstring for numpy.ma.take() function.	https://github.com/numpy/numpy/commit/43a8cd217eea755bdb2074a93337f1c4ac786d47
+c3a78be43951665dd5667abd603c48f74276c20b	2024-09-23T09:59:46Z	Removed all outdated versionadded/changed directives ISSUES#27239	https://github.com/numpy/numpy/commit/c3a78be43951665dd5667abd603c48f74276c20b
+6e0bbebf56fd2f9af048cc5e04a576566ae3a7a1	2024-09-08T20:39:29Z	BUG: fix edge case in np.ma.allequal	https://github.com/numpy/numpy/commit/6e0bbebf56fd2f9af048cc5e04a576566ae3a7a1
+862d800fc330c0b9a3efd17d1353be968e850dd6	2024-08-27T18:18:55Z	MAINT: Apply ruff/flake8-comprehensions rule C416	https://github.com/numpy/numpy/commit/862d800fc330c0b9a3efd17d1353be968e850dd6
+90c34cbbe8c87d49f17a7e657b4c4805797111a7	2024-08-23T11:26:13Z	TST: fix examples for struct-check dtypes	https://github.com/numpy/numpy/commit/90c34cbbe8c87d49f17a7e657b4c4805797111a7
+a277f9f3c569655a6f3ee8aca22dec04f9cfa9d4	2024-07-24T14:25:18Z	Merge branch 'main' into add-import-numpy-as-np-statement	https://github.com/numpy/numpy/commit/a277f9f3c569655a6f3ee8aca22dec04f9cfa9d4
+28505a944297e2f54f29037da5d76e26ae211132	2024-07-22T16:29:23Z	Merge pull request #26830 from otieno-juma/ai-examples-ma-reshape	https://github.com/numpy/numpy/commit/28505a944297e2f54f29037da5d76e26ae211132
+ff9017b721be599be25605c5513e37667a85f486	2024-07-22T16:23:23Z	Merge pull request #26828 from otieno-juma/ai-examples-ma-left_shift	https://github.com/numpy/numpy/commit/ff9017b721be599be25605c5513e37667a85f486
+04c951da2d173c106c2a76c5aaeb1fe4b8202be6	2024-06-17T15:45:08Z	DOC: AI generated examples for ma.left_shift.	https://github.com/numpy/numpy/commit/04c951da2d173c106c2a76c5aaeb1fe4b8202be6
+510619eaca1fa898cea46a36a004234fff39037b	2024-06-17T17:20:00Z	DOC: AI-Gen examples for ma.put	https://github.com/numpy/numpy/commit/510619eaca1fa898cea46a36a004234fff39037b
+267e44c80ed8cb54a337668be1da53ac3677b27b	2024-06-17T20:20:07Z	DOC: AI generated examples for ma.reshape	https://github.com/numpy/numpy/commit/267e44c80ed8cb54a337668be1da53ac3677b27b
+bfaef9c8603cc8dbde882fef355353500cb676ce	2024-07-18T20:11:34Z	Merge pull request #26831 from otieno-juma/ai-examples-ma-correlate	https://github.com/numpy/numpy/commit/bfaef9c8603cc8dbde882fef355353500cb676ce
+4c3592db336fb922d9d79157ea67628284d524a7	2024-07-04T13:35:04Z	MAINT: apply ruff/flake8-simplify rule SIM910	https://github.com/numpy/numpy/commit/4c3592db336fb922d9d79157ea67628284d524a7
+4389fa70333d8f67f01acac26e5c9c40268badd2	2024-06-12T19:28:14Z	DOC: AI generated examples for ma.correlate.	https://github.com/numpy/numpy/commit/4389fa70333d8f67f01acac26e5c9c40268badd2
+c894861370ffb289d975c79a92c62d19327829aa	2024-06-18T14:55:39Z	DOC, API: Add `>>> import numpy as np` stub to `numpy/ma/`	https://github.com/numpy/numpy/commit/c894861370ffb289d975c79a92c62d19327829aa
+5479fc5f63c5bfd1ab797a6d09c9f16f660f32f0	2024-05-24T17:37:13Z	DOC: Touchup wording and mv detail to extended summary	https://github.com/numpy/numpy/commit/5479fc5f63c5bfd1ab797a6d09c9f16f660f32f0
+70f05c8e0ced1f8862cf3547eba74166316762b5	2024-05-19T13:26:17Z	Imporve documentation of numpy.ma.filled	https://github.com/numpy/numpy/commit/70f05c8e0ced1f8862cf3547eba74166316762b5
+970476737080a053d9be3d6f4479bb1b5cd17f19	2024-04-03T11:11:42Z	BUG: masked array division should ignore all FPEs in mask calculation (#26135)	https://github.com/numpy/numpy/commit/970476737080a053d9be3d6f4479bb1b5cd17f19
+7b9dede257171bdfafdd4a6fa43ac4df806b1103	2024-03-09T03:55:22Z	DOC: Fix module setting of ``MaskedArray``	https://github.com/numpy/numpy/commit/7b9dede257171bdfafdd4a6fa43ac4df806b1103
+ab9c6b8ba022ae666a62e89f03a16e8de9525094	2023-12-15T12:20:03Z	API: Move back to original semantics for np.astype	https://github.com/numpy/numpy/commit/ab9c6b8ba022ae666a62e89f03a16e8de9525094
+94dd1b5b15090334bf8f3ebc7399e7cb596241b0	2023-12-08T13:24:50Z	API: Update copy keyword across the codebase	https://github.com/numpy/numpy/commit/94dd1b5b15090334bf8f3ebc7399e7cb596241b0
+6bd3abfadd21757bbfc7563da5ac9fe996d58e55	2024-01-20T19:40:52Z	API,MAINT: Reorganize array-wrap calling and introduce ``return_scalar`` (#25409)	https://github.com/numpy/numpy/commit/6bd3abfadd21757bbfc7563da5ac9fe996d58e55
+595a12eb1b950233d2f4dc52dca225cec6601c72	2024-01-17T14:45:14Z	Remove descending keyword	https://github.com/numpy/numpy/commit/595a12eb1b950233d2f4dc52dca225cec6601c72
+f93624cbb5736479025cdb0861f189b3f69d64c4	2023-12-21T11:39:36Z	API: Add rtol to matrix_rank and stable & descending to sort & argsort	https://github.com/numpy/numpy/commit/f93624cbb5736479025cdb0861f189b3f69d64c4
+8c21b0e37ad2823c200bfe4e9ab7c25a72e9cb37	2023-12-31T09:20:17Z	DOC: numpy.ma: add examples to compressed/putmask/compress_nd	https://github.com/numpy/numpy/commit/8c21b0e37ad2823c200bfe4e9ab7c25a72e9cb37
+b417c6deed1cf60f7d50dfd293bfa22a66d67df9	2023-12-17T23:32:35Z	DOC: Add missing examples to ``np.ma``	https://github.com/numpy/numpy/commit/b417c6deed1cf60f7d50dfd293bfa22a66d67df9
+e1525696720027914c1084c7faf32233e559ef58	2023-11-08T17:47:54Z	Completed typing rewrite	https://github.com/numpy/numpy/commit/e1525696720027914c1084c7faf32233e559ef58
+45f805783fa905a5350acfd33da76c75795a10f0	2023-11-08T16:15:47Z	Move from np.bool_ to np.bool	https://github.com/numpy/numpy/commit/45f805783fa905a5350acfd33da76c75795a10f0
+8f3dfa5abf021b0af7ef7e837d6da155f1660932	2023-11-17T01:20:20Z	BUG: Fix ma.convolve if propagate_mask=False (#24869)	https://github.com/numpy/numpy/commit/8f3dfa5abf021b0af7ef7e837d6da155f1660932
+9af7ed2599d4e3080fc80e4384549a92abdefc69	2023-11-10T15:59:16Z	DEP: Deprecate `__array_prepare__`	https://github.com/numpy/numpy/commit/9af7ed2599d4e3080fc80e4384549a92abdefc69
+47b70cbffd672849a5d3b9b6fa6e515700460fd0	2023-09-04T11:47:47Z	MAINT: Update numpy.core paths to numpy._core	https://github.com/numpy/numpy/commit/47b70cbffd672849a5d3b9b6fa6e515700460fd0
+7d169dbf8c7b323e7145137b238c4033b2318080	2023-09-11T10:49:44Z	MAINT: Refactor f2py/tests/test_array_from_pyobj.py	https://github.com/numpy/numpy/commit/7d169dbf8c7b323e7145137b238c4033b2318080
+acfb63cb6661fd9776db2d208ccd49500f6bcf2e	2023-09-10T21:08:52Z	MAINT: Refactor allTypes, sctypeDict and sctypes build process	https://github.com/numpy/numpy/commit/acfb63cb6661fd9776db2d208ccd49500f6bcf2e
+a19ec108692517c028134d0d0e2a96647e5edca8	2023-08-10T06:35:16Z	DOC: Fix markups for emphasis	https://github.com/numpy/numpy/commit/a19ec108692517c028134d0d0e2a96647e5edca8
+b43384e8f9f7242c59985c4a3d687c95a2a9dbf4	2023-08-30T07:34:12Z	MAINT: Remove deprecated functions [NEP 52] (#24477)	https://github.com/numpy/numpy/commit/b43384e8f9f7242c59985c4a3d687c95a2a9dbf4
+6c130f8a3c6172c8b4476b4d7d56b89b4f7dd5ed	2023-08-27T11:30:02Z	Merge pull request #24559 from mhvk/ma-comparison-fix-of-fix	https://github.com/numpy/numpy/commit/6c130f8a3c6172c8b4476b4d7d56b89b4f7dd5ed
+17440d692dd648159c304676772ac1d5c6e40288	2023-08-27T10:46:44Z	BUG: ensure nomask in comparison result is not broadcast	https://github.com/numpy/numpy/commit/17440d692dd648159c304676772ac1d5c6e40288
+e865b3379b25270ec0fe8e9cff2ab9acf6b5ba8a	2023-08-27T09:30:04Z	API: Update `lib.function_base` namespace (#24538)	https://github.com/numpy/numpy/commit/e865b3379b25270ec0fe8e9cff2ab9acf6b5ba8a
+d00eaf358675064a827392442f6ed9ac365e62f9	2023-08-26T15:02:18Z	BUG: ensure mask on comparison results always has properly broadcast shape	https://github.com/numpy/numpy/commit/d00eaf358675064a827392442f6ed9ac365e62f9
+9a07a5efe8ab20cacee9235d9a8fc4de02433581	2023-08-26T14:59:45Z	BUG: fix comparisons between masked and unmasked structured arrays	https://github.com/numpy/numpy/commit/9a07a5efe8ab20cacee9235d9a8fc4de02433581
+2059dd9e6dce61d4c52571b3865faebd8fd5ccec	2023-08-25T13:41:19Z	DOC: fix up examples for repr changes	https://github.com/numpy/numpy/commit/2059dd9e6dce61d4c52571b3865faebd8fd5ccec
+250e1479ce342d9d7ab8a592508f6ce892d4c98b	2023-08-12T20:01:16Z	API: Cleaning `numpy/__init__.py` and main namespace - Part 2 [NEP 52] (#24357)	https://github.com/numpy/numpy/commit/250e1479ce342d9d7ab8a592508f6ce892d4c98b
+c8e2343d22bc886dd08775589bc2405016349f37	2023-08-07T20:02:46Z	API: Cleaning `numpy/__init__.py` and main namespace - Part 1 [NEP 52] (#24316)	https://github.com/numpy/numpy/commit/c8e2343d22bc886dd08775589bc2405016349f37
+0329f181d498f5eb0af4c69265ab2cf850efe6a0	2023-07-18T12:57:22Z	Also force repr for object	https://github.com/numpy/numpy/commit/0329f181d498f5eb0af4c69265ab2cf850efe6a0
+19ed59ef89eb2e72f66e5fe164157b5dc2d21a9a	2023-07-18T11:27:11Z	MAINT: Tweak string check (forgot the kind, but maybe tuple is nice)	https://github.com/numpy/numpy/commit/19ed59ef89eb2e72f66e5fe164157b5dc2d21a9a
+60973898705966d4b6c009d6a6f856db87ac06eb	2023-07-18T10:27:43Z	Hack strings to be correct for fill-value	https://github.com/numpy/numpy/commit/60973898705966d4b6c009d6a6f856db87ac06eb
+01a1d29e156a111694659137a1ac05d54bf44774	2023-07-14T21:00:14Z	Simplify, removing new fmt option	https://github.com/numpy/numpy/commit/01a1d29e156a111694659137a1ac05d54bf44774
+b6f83b6ab904839820cfada1d6d83a08e18ebb36	2023-07-04T12:26:36Z	MAINT: Special case string fill-value in MA repr	https://github.com/numpy/numpy/commit/b6f83b6ab904839820cfada1d6d83a08e18ebb36
+815c8a1132a9af7f13393ca786bc6028ab784e80	2023-06-30T16:28:42Z	DOC: More doc fixes to pass tests	https://github.com/numpy/numpy/commit/815c8a1132a9af7f13393ca786bc6028ab784e80
+4c6ff640f918c4c0d221ebbfc3fb2226eb8f1b54	2022-10-24T12:33:09Z	DOC: Update reference to pass refguide	https://github.com/numpy/numpy/commit/4c6ff640f918c4c0d221ebbfc3fb2226eb8f1b54
+413f1a7d8f2b69f4fe1d536a16f153d4c01c85e2	2022-10-24T12:08:19Z	MAINT: Switch to also have str explicitly, fixup MA and forward str/repr to scalar	https://github.com/numpy/numpy/commit/413f1a7d8f2b69f4fe1d536a16f153d4c01c85e2
+6316dd42646a800b2038634f5ab34736ceeb23de	2022-10-21T13:03:08Z	Adapt format to not block s and r format codes	https://github.com/numpy/numpy/commit/6316dd42646a800b2038634f5ab34736ceeb23de
+e7ce9eb387765f48f03849244d7c92c007f06213	2022-10-14T15:22:27Z	ENH: Only print type information when helpful for MA fill value	https://github.com/numpy/numpy/commit/e7ce9eb387765f48f03849244d7c92c007f06213
+b5734964924f8ec1fa79d5e10c0ef3d4ab7ed770	2020-10-21T13:36:32Z	ENH: Fixed doc-string	https://github.com/numpy/numpy/commit/b5734964924f8ec1fa79d5e10c0ef3d4ab7ed770
+ab2178b47c0ee834180c318db196976623710691	2023-07-07T05:57:37Z	ENH: add mean keyword to std and var (#24126)	https://github.com/numpy/numpy/commit/ab2178b47c0ee834180c318db196976623710691
+3b4194cdb1243d63e9aa28999af01f7286657b20	2023-06-29T00:16:25Z	DOC: Add missing indentation in ``ma.mT`` docstring	https://github.com/numpy/numpy/commit/3b4194cdb1243d63e9aa28999af01f7286657b20
+c6e1fd039da2e6127ba0798f327e9e1b122d7534	2023-06-21T07:54:59Z	API: Add .mT attribute for arrays (#23762)	https://github.com/numpy/numpy/commit/c6e1fd039da2e6127ba0798f327e9e1b122d7534
+12efa8eec31bd476e0110bb90de43d603d0e76d3	2023-06-14T17:30:01Z	DEP: deprecate compat and selected lib utils (#23830)	https://github.com/numpy/numpy/commit/12efa8eec31bd476e0110bb90de43d603d0e76d3

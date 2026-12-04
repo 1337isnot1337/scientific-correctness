@@ -1,0 +1,38 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ TestLogRank.test_log_rank_large_tie ______________________
+
+self = <scipy.stats.tests.test_survival.TestLogRank object at 0x7f8f090a0b90>
+
+    def test_log_rank_large_tie(self):
+        k, excess = 40_000, 70
+        x = stats.CensoredData(uncensored=np.ones(k + excess),
+                               right=np.full(k - excess, 2.0))
+        y = stats.CensoredData(uncensored=np.ones(k - excess),
+                               right=np.full(k + excess, 2.0))
+    
+        # At the only event time, 2k events occur among 4k subjects, of
+        # whom 2k are in X. The hypergeometric variance is k**2 / (4k - 1).
+        variance = k**2 / (4*k - 1)
+        z = excess / math.sqrt(variance)
+        res = stats.logrank(x, y)
+>       assert_allclose(res.statistic, z, rtol=1e-12)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-12, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 1.52160101
+E       Max relative difference among violations: 2.17372251
+E        ACTUAL: array(2.221599)
+E        DESIRED: array(0.699998)
+
+01-scipy-logrank/.dev-overlay/scipy/stats/tests/test_survival.py:478: AssertionError
+=============================== warnings summary ===============================
+01-scipy-logrank/.dev-overlay/scipy/stats/tests/test_survival.py:377
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/01-scipy-logrank/.dev-overlay/scipy/stats/tests/test_survival.py:377: PytestUnknownMarkWarning: Unknown pytest.mark.thread_unsafe - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.thread_unsafe(reason="matplotlib's pyplot state is not thread-safe")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED 01-scipy-logrank/.dev-overlay/scipy/stats/tests/test_survival.py::TestLogRank::test_log_rank_large_tie
+1 failed, 24 deselected, 1 warning in 1.91s

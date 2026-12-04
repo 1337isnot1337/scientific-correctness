@@ -1,0 +1,11 @@
+Dask 0.0.post1+g62beea4a7
+Dask correlation matrix: [[ 1. -1.]
+ [-1.  1.]]
+NumPy reference: [[ 1. -1.]
+ [-1.  1.]]
+angle from self-correlation: 0.0, expected 0
+Dask correlation matrix: [[1.+0.j 0.-1.j]
+ [0.+1.j 1.+0.j]]
+NumPy reference: [[1.+0.j 0.-1.j]
+ [0.+1.j 1.+0.j]]
+angle from self-correlation: 0.0, expected 0

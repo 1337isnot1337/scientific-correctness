@@ -1,0 +1,92 @@
+diff --git a/sklearn/metrics/_classification.py b/sklearn/metrics/_classification.py
+index e7c2fd5..827bcb3 100644
+--- a/sklearn/metrics/_classification.py
++++ b/sklearn/metrics/_classification.py
+@@ -2175,9 +2175,6 @@ def precision_recall_fscore_support(
+         pred_sum = xp.reshape(xp.sum(pred_sum), (1,))
+         true_sum = xp.reshape(xp.sum(true_sum), (1,))
+ 
+-    # Finally, we have all our sufficient statistics. Divide! #
+-    beta2 = beta**2
+-
+     # Divide, and on zero-division, set scores and/or warn according to
+     # zero_division:
+     precision = _prf_divide(
+@@ -2187,7 +2184,7 @@ def precision_recall_fscore_support(
+         tp_sum, true_sum, "recall", "true", average, warn_for, zero_division
+     )
+ 
+-    if np.isposinf(beta):
++    if beta == np.inf:
+         f_score = recall
+     elif beta == 0:
+         f_score = precision
+@@ -2197,15 +2194,27 @@ def precision_recall_fscore_support(
+         # Therefore, we can express the score in terms of confusion matrix entries as:
+         # score = (1 + beta**2) * tp / ((1 + beta**2) * tp + beta**2 * fn + fp)
+ 
+-        # Array api strict requires all arrays to be of the same type so we
+-        # need to convert true_sum, pred_sum and tp_sum to the max supported
+-        # float dtype because beta2 is a float
++        # Promote NumPy scalars before squaring. For beta > 1, divide both
++        # terms by beta**2 so neither coefficient grows with beta.
++        if isinstance(beta, np.generic):
++            beta = beta.item()
++        if beta <= 1:
++            true_weight, pred_weight = float(beta) ** 2, 1.0
++        else:
++            true_weight, pred_weight = 1.0, float(1 / beta) ** 2
++
+         max_float_type = _max_precision_float_dtype(xp=xp, device=device)
+-        denom = beta2 * xp.astype(true_sum, max_float_type) + xp.astype(
+-            pred_sum, max_float_type
++        denom = true_weight * xp.astype(true_sum, max_float_type) + (
++            pred_weight * xp.astype(pred_sum, max_float_type)
++        )
++        # A finite beta gives zero if just one support is positive, even
++        # when its scaled contribution underflows.
++        one_support = ((true_sum == 0) & (pred_sum > 0)) | (
++            (pred_sum == 0) & (true_sum > 0)
+         )
++        denom = xp.where((denom == 0) & (tp_sum == 0) & one_support, 1.0, denom)
+         f_score = _prf_divide(
+-            (1 + beta2) * xp.astype(tp_sum, max_float_type),
++            (true_weight + pred_weight) * xp.astype(tp_sum, max_float_type),
+             denom,
+             "f-score",
+             "true nor predicted",
+diff --git a/sklearn/metrics/tests/test_classification.py b/sklearn/metrics/tests/test_classification.py
+index 76726c0..e5c6cf1 100644
+--- a/sklearn/metrics/tests/test_classification.py
++++ b/sklearn/metrics/tests/test_classification.py
+@@ -273,6 +273,30 @@ def test_precision_recall_f1_score_binary():
+             )
+ 
+ 
++@pytest.mark.parametrize(
++    "beta, expected",
++    [
++        (np.int8(16), 257 / 385),
++        (np.float16(300), 90001 / 135001),
++        (1e154, 2 / 3),
++        (1e200, 2 / 3),
++    ],
++)
++def test_fbeta_score_beta_overflow(beta, expected):
++    # Two true positives and one false negative.
++    result = fbeta_score([1, 1, 1, 0], [1, 1, 0, 0], beta=beta)
++    assert result == pytest.approx(expected, rel=1e-14)
++
++
++@pytest.mark.parametrize(
++    "beta, y_true, y_pred",
++    [(1e-200, [1, 0], [0, 0]), (1e200, [0, 0], [1, 0])],
++)
++def test_fbeta_score_beta_underflow_missing_support(beta, y_true, y_pred):
++    assert fbeta_score(y_true, y_pred, beta=beta, zero_division=1.0) == 0
++    assert fbeta_score([0, 0], [0, 0], beta=beta, zero_division=1.0) == 1
++
++
+ @pytest.mark.filterwarnings(r"ignore::sklearn.exceptions.UndefinedMetricWarning")
+ def test_precision_recall_f_binary_single_class():
+     # Test precision, recall and F-scores behave with a single positive or

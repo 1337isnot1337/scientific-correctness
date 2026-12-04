@@ -1,0 +1,3 @@
+JAX 0.12.2.dev20261204+81ec538, jaxlib 0.12.1, backend cpu
+float16: quantile=49984.0, median=49984.0, expected=49984.0
+float32: quantile=2.500000072189495e+38, median=2.500000072189495e+38, expected=2.500000072189495e+38

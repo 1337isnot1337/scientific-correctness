@@ -1,0 +1,63 @@
+Running 2 items in this shard
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_ TestDistributionsDeviceCPU.test_halfnormal_cdf_tiny_positive_input_cpu_float32 _
+Traceback (most recent call last):
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 58, in testPartExecutor
+    yield
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 634, in run
+    self._callTestMethod(testMethod)
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 589, in _callTestMethod
+    if method() is not None:
+       ^^^^^^^^
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_utils.py", line 4389, in wrapper
+    method(*args, **kwargs)
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_device_type.py", line 753, in instantiated_test
+    result = test(self, **param_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cinna/scientific-correctness-audit/pytorch/test/distributions/test_distributions.py", line 2583, in test_halfnormal_cdf_tiny_positive_input
+    self.assertEqual(HalfNormal(scale).cdf(value), expected, rtol=2e-6, atol=0)
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_utils.py", line 5446, in assertEqual
+    raise error_metas.pop()[0].to_error(  # type: ignore[index]
+AssertionError: Scalars are not close!
+
+Expected 3.989422624096495e-21 but got 0.0.
+Absolute difference: 3.989422624096495e-21 (up to 0 allowed)
+Relative difference: 1.0 (up to 2e-06 allowed)
+
+To execute this test, run the following from the base repo dir:
+    python test/distributions/test_distributions.py TestDistributionsDeviceCPU.test_halfnormal_cdf_tiny_positive_input_cpu_float32
+
+This message can be suppressed by setting PYTORCH_PRINT_REPRO_ON_FAILURE=0
+_ TestDistributionsDeviceCPU.test_halfnormal_cdf_tiny_positive_input_cpu_float64 _
+Traceback (most recent call last):
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 58, in testPartExecutor
+    yield
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 634, in run
+    self._callTestMethod(testMethod)
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 589, in _callTestMethod
+    if method() is not None:
+       ^^^^^^^^
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_utils.py", line 4389, in wrapper
+    method(*args, **kwargs)
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_device_type.py", line 753, in instantiated_test
+    result = test(self, **param_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cinna/scientific-correctness-audit/pytorch/test/distributions/test_distributions.py", line 2583, in test_halfnormal_cdf_tiny_positive_input
+    self.assertEqual(HalfNormal(scale).cdf(value), expected, rtol=2e-6, atol=0)
+  File "/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_utils.py", line 5446, in assertEqual
+    raise error_metas.pop()[0].to_error(  # type: ignore[index]
+AssertionError: Scalars are not close!
+
+Expected 3.989422804014327e-21 but got 0.0.
+Absolute difference: 3.989422804014327e-21 (up to 0 allowed)
+Relative difference: 1.0 (up to 2e-06 allowed)
+
+To execute this test, run the following from the base repo dir:
+    python test/distributions/test_distributions.py TestDistributionsDeviceCPU.test_halfnormal_cdf_tiny_positive_input_cpu_float64
+
+This message can be suppressed by setting PYTORCH_PRINT_REPRO_ON_FAILURE=0
+=========================== short test summary info ============================
+FAILED [0.0032s] test/distributions/test_distributions.py::TestDistributionsDeviceCPU::test_halfnormal_cdf_tiny_positive_input_cpu_float32
+FAILED [0.0011s] test/distributions/test_distributions.py::TestDistributionsDeviceCPU::test_halfnormal_cdf_tiny_positive_input_cpu_float64
+2 failed, 250 deselected in 1.10s

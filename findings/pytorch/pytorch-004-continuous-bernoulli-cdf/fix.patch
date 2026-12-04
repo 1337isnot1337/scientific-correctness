@@ -1,0 +1,44 @@
+diff --git a/test/distributions/test_distributions.py b/test/distributions/test_distributions.py
+index 0426d91..a4400eb 100644
+--- a/test/distributions/test_distributions.py
++++ b/test/distributions/test_distributions.py
+@@ -4292,6 +4292,19 @@ class TestDistributionsDevice(DistributionsTestCase):
+             ContinuousBernoulli(s).entropy(), torch.tensor(-0.02938), atol=1e-4, rtol=0
+         )
+ 
++    @dtypes(torch.float32, torch.float64)
++    def test_continuous_bernoulli_cdf_near_zero(self, device, dtype):
++        probs = torch.tensor([0.25, 0.5, 0.75], device=device, dtype=dtype)
++        x = 1e-20
++        values = probs.new_tensor([[0.0], [x], [1.0]])
++        # At x this small, the CDF agrees with the density at zero times x.
++        expected_at_x = [1.5 * math.log(3) * x, x, 0.5 * math.log(3) * x]
++        expected = probs.new_tensor(
++            [[0.0, 0.0, 0.0], expected_at_x, [1.0, 1.0, 1.0]]
++        )
++        actual = ContinuousBernoulli(probs).cdf(values)
++        self.assertEqual(actual, expected, rtol=1e-6, atol=0)
++
+     def test_continuous_bernoulli_3d(self):
+         p = torch.full((2, 3, 5), 0.5).requires_grad_()
+         self.assertEqual(ContinuousBernoulli(p).sample().size(), (2, 3, 5))
+diff --git a/torch/distributions/continuous_bernoulli.py b/torch/distributions/continuous_bernoulli.py
+index 7bc82e4..f126318 100644
+--- a/torch/distributions/continuous_bernoulli.py
++++ b/torch/distributions/continuous_bernoulli.py
+@@ -193,11 +193,10 @@ class ContinuousBernoulli(ExponentialFamily):
+         if self._validate_args:
+             self._validate_sample(value)
+         cut_probs = self._cut_probs()
+-        cdfs = (
+-            torch.pow(cut_probs, value) * torch.pow(1.0 - cut_probs, 1.0 - value)
+-            + cut_probs
+-            - 1.0
+-        ) / (2.0 * cut_probs - 1.0)
++        cut_logits = torch.log(cut_probs) - torch.log1p(-cut_probs)
++        # Integrate the exponential density without subtracting nearly equal terms.
++        numerator = torch.special.expm1(value * cut_logits)
++        cdfs = numerator / torch.special.expm1(cut_logits)
+         unbounded_cdfs = torch.where(self._outside_unstable_region(), cdfs, value)
+         return torch.where(
+             torch.le(value, 0.0),

@@ -1,0 +1,331 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+________ test_weighted_quantile_preserves_weight_scale[numpy-100-uint8] ________
+
+scale = 100, dtype = 'uint8', use_dask = False
+
+    @pytest.mark.parametrize(
+        ("scale", "dtype"), [(100, "uint8"), (1e155, "float64"), (1e-170, "float64")]
+    )
+    def test_weighted_quantile_preserves_weight_scale(
+        scale: int | float, dtype: str, use_dask: bool
+    ) -> None:
+        da = DataArray([0.0, 10.0, 20.0], dims="x")
+        weights = DataArray(np.full(3, scale, dtype=dtype), dims="x")
+        q = [0.25, 0.75]
+        expected = da.quantile(q)
+        if use_dask:
+            da = da.chunk({"x": -1})
+            weights = weights.chunk({"x": -1})
+    
+        result = da.weighted(weights).quantile(q)
+>       assert_allclose(result, expected)
+E       AssertionError: Left and right DataArray objects are not close
+E       Differing values:
+E       L
+E           array([ 0., 20.])
+E       R
+E           array([ 5., 15.])
+
+/home/cinna/scientific-correctness-audit/xarray/xarray/tests/test_weighted.py:298: AssertionError
+_____ test_weighted_quantile_preserves_weight_scale[numpy-1e+155-float64] ______
+
+scale = 1e+155, dtype = 'float64', use_dask = False
+
+    @pytest.mark.parametrize(
+        ("scale", "dtype"), [(100, "uint8"), (1e155, "float64"), (1e-170, "float64")]
+    )
+    def test_weighted_quantile_preserves_weight_scale(
+        scale: int | float, dtype: str, use_dask: bool
+    ) -> None:
+        da = DataArray([0.0, 10.0, 20.0], dims="x")
+        weights = DataArray(np.full(3, scale, dtype=dtype), dims="x")
+        q = [0.25, 0.75]
+        expected = da.quantile(q)
+        if use_dask:
+            da = da.chunk({"x": -1})
+            weights = weights.chunk({"x": -1})
+    
+>       result = da.weighted(weights).quantile(q)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/cinna/scientific-correctness-audit/xarray/xarray/tests/test_weighted.py:297: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/cinna/scientific-correctness-audit/xarray/xarray/computation/weighted.py:532: in quantile
+    return self._implementation(
+/home/cinna/scientific-correctness-audit/xarray/xarray/computation/weighted.py:549: in _implementation
+    dataset = dataset.map(func, dim=dim, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/cinna/scientific-correctness-audit/xarray/xarray/core/dataset.py:7374: in map
+    k: maybe_wrap_array(v, func(v, *args, **kwargs))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+/home/cinna/scientific-correctness-audit/xarray/xarray/computation/weighted.py:439: in _weighted_quantile
+    result = apply_ufunc(
+/home/cinna/scientific-correctness-audit/xarray/xarray/computation/apply_ufunc.py:1516: in apply_ufunc
+    return apply_dataarray_vfunc(
+/home/cinna/scientific-correctness-audit/xarray/xarray/computation/apply_ufunc.py:307: in apply_dataarray_vfunc
+    result_var = func(*data_vars)
+                 ^^^^^^^^^^^^^^^^
+/home/cinna/scientific-correctness-audit/xarray/xarray/computation/apply_ufunc.py:985: in apply_variable_ufunc
+    result_data = func(*input_data)
+                  ^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py:2530: in __call__
+    return self._call_as_normal(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py:2523: in _call_as_normal
+    return self._vectorize_call(func=func, args=vargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py:2604: in _vectorize_call
+    res = self._vectorize_call_with_signature(func, args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py:2643: in _vectorize_call_with_signature
+    results = func(*(arg[index] for arg in args))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = array([ 0., 10., 20.]), weights = array([1.e+155, 1.e+155, 1.e+155])
+q = array([0.25, 0.75]), skipna = True, method = 'linear'
+
+    def _weighted_quantile_1d(
+        data: np.ndarray,
+        weights: np.ndarray,
+        q: np.ndarray,
+        skipna: bool,
+        method: QUANTILE_METHODS = "linear",
+    ) -> np.ndarray:
+        # This algorithm has been adapted from:
+        #   https://aakinshin.net/posts/weighted-quantiles/#reference-implementation
+        is_nan = np.isnan(data)
+        if skipna:
+            # Remove nans from data and weights
+            not_nan = ~is_nan
+            data = data[not_nan]
+            weights = weights[not_nan]
+        elif is_nan.any():
+            # Return nan if data contains any nan
+            return np.full(q.size, np.nan)
+    
+        # Filter out data (and weights) associated with zero weights, which also flattens them
+        nonzero_weights = weights != 0
+        data = data[nonzero_weights]
+        weights = weights[nonzero_weights]
+        n = data.size
+    
+        if n == 0:
+            # Possibly empty after nan or zero weight filtering above
+            return np.full(q.size, np.nan)
+    
+        # Kish's effective sample size
+>       nw = weights.sum() ** 2 / (weights**2).sum()
+             ^^^^^^^^^^^^^^^^^^
+E       RuntimeWarning: overflow encountered in scalar power
+
+/home/cinna/scientific-correctness-audit/xarray/xarray/computation/weighted.py:381: RuntimeWarning
+_____ test_weighted_quantile_preserves_weight_scale[numpy-1e-170-float64] ______
+
+scale = 1e-170, dtype = 'float64', use_dask = False
+
+    @pytest.mark.parametrize(
+        ("scale", "dtype"), [(100, "uint8"), (1e155, "float64"), (1e-170, "float64")]
+    )
+    def test_weighted_quantile_preserves_weight_scale(
+        scale: int | float, dtype: str, use_dask: bool
+    ) -> None:
+        da = DataArray([0.0, 10.0, 20.0], dims="x")
+        weights = DataArray(np.full(3, scale, dtype=dtype), dims="x")
+        q = [0.25, 0.75]
+        expected = da.quantile(q)
+        if use_dask:
+            da = da.chunk({"x": -1})
+            weights = weights.chunk({"x": -1})
+    
+>       result = da.weighted(weights).quantile(q)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/cinna/scientific-correctness-audit/xarray/xarray/tests/test_weighted.py:297: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/cinna/scientific-correctness-audit/xarray/xarray/computation/weighted.py:532: in quantile
+    return self._implementation(
+/home/cinna/scientific-correctness-audit/xarray/xarray/computation/weighted.py:549: in _implementation
+    dataset = dataset.map(func, dim=dim, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/cinna/scientific-correctness-audit/xarray/xarray/core/dataset.py:7374: in map
+    k: maybe_wrap_array(v, func(v, *args, **kwargs))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+/home/cinna/scientific-correctness-audit/xarray/xarray/computation/weighted.py:439: in _weighted_quantile
+    result = apply_ufunc(
+/home/cinna/scientific-correctness-audit/xarray/xarray/computation/apply_ufunc.py:1516: in apply_ufunc
+    return apply_dataarray_vfunc(
+/home/cinna/scientific-correctness-audit/xarray/xarray/computation/apply_ufunc.py:307: in apply_dataarray_vfunc
+    result_var = func(*data_vars)
+                 ^^^^^^^^^^^^^^^^
+/home/cinna/scientific-correctness-audit/xarray/xarray/computation/apply_ufunc.py:985: in apply_variable_ufunc
+    result_data = func(*input_data)
+                  ^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py:2530: in __call__
+    return self._call_as_normal(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py:2523: in _call_as_normal
+    return self._vectorize_call(func=func, args=vargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py:2604: in _vectorize_call
+    res = self._vectorize_call_with_signature(func, args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py:2643: in _vectorize_call_with_signature
+    results = func(*(arg[index] for arg in args))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = array([ 0., 10., 20.]), weights = array([1.e-170, 1.e-170, 1.e-170])
+q = array([0.25, 0.75]), skipna = True, method = 'linear'
+
+    def _weighted_quantile_1d(
+        data: np.ndarray,
+        weights: np.ndarray,
+        q: np.ndarray,
+        skipna: bool,
+        method: QUANTILE_METHODS = "linear",
+    ) -> np.ndarray:
+        # This algorithm has been adapted from:
+        #   https://aakinshin.net/posts/weighted-quantiles/#reference-implementation
+        is_nan = np.isnan(data)
+        if skipna:
+            # Remove nans from data and weights
+            not_nan = ~is_nan
+            data = data[not_nan]
+            weights = weights[not_nan]
+        elif is_nan.any():
+            # Return nan if data contains any nan
+            return np.full(q.size, np.nan)
+    
+        # Filter out data (and weights) associated with zero weights, which also flattens them
+        nonzero_weights = weights != 0
+        data = data[nonzero_weights]
+        weights = weights[nonzero_weights]
+        n = data.size
+    
+        if n == 0:
+            # Possibly empty after nan or zero weight filtering above
+            return np.full(q.size, np.nan)
+    
+        # Kish's effective sample size
+>       nw = weights.sum() ** 2 / (weights**2).sum()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       RuntimeWarning: invalid value encountered in scalar divide
+
+/home/cinna/scientific-correctness-audit/xarray/xarray/computation/weighted.py:381: RuntimeWarning
+________ test_weighted_quantile_preserves_weight_scale[dask-100-uint8] _________
+
+scale = 100, dtype = 'uint8', use_dask = True
+
+    @pytest.mark.parametrize(
+        ("scale", "dtype"), [(100, "uint8"), (1e155, "float64"), (1e-170, "float64")]
+    )
+    def test_weighted_quantile_preserves_weight_scale(
+        scale: int | float, dtype: str, use_dask: bool
+    ) -> None:
+        da = DataArray([0.0, 10.0, 20.0], dims="x")
+        weights = DataArray(np.full(3, scale, dtype=dtype), dims="x")
+        q = [0.25, 0.75]
+        expected = da.quantile(q)
+        if use_dask:
+            da = da.chunk({"x": -1})
+            weights = weights.chunk({"x": -1})
+    
+        result = da.weighted(weights).quantile(q)
+>       assert_allclose(result, expected)
+E       AssertionError: Left and right DataArray objects are not close
+E       Differing values:
+E       L
+E           array([ 0., 20.])
+E       R
+E           array([ 5., 15.])
+
+/home/cinna/scientific-correctness-audit/xarray/xarray/tests/test_weighted.py:298: AssertionError
+______ test_weighted_quantile_preserves_weight_scale[dask-1e+155-float64] ______
+
+scale = 1e+155, dtype = 'float64', use_dask = True
+
+    @pytest.mark.parametrize(
+        ("scale", "dtype"), [(100, "uint8"), (1e155, "float64"), (1e-170, "float64")]
+    )
+    def test_weighted_quantile_preserves_weight_scale(
+        scale: int | float, dtype: str, use_dask: bool
+    ) -> None:
+        da = DataArray([0.0, 10.0, 20.0], dims="x")
+        weights = DataArray(np.full(3, scale, dtype=dtype), dims="x")
+        q = [0.25, 0.75]
+        expected = da.quantile(q)
+        if use_dask:
+            da = da.chunk({"x": -1})
+            weights = weights.chunk({"x": -1})
+    
+        result = da.weighted(weights).quantile(q)
+>       assert_allclose(result, expected)
+E       AssertionError: Left and right DataArray objects are not close
+E       Differing values:
+E       L
+E           array([nan, nan])
+E       R
+E           array([ 5., 15.])
+
+/home/cinna/scientific-correctness-audit/xarray/xarray/tests/test_weighted.py:298: AssertionError
+______ test_weighted_quantile_preserves_weight_scale[dask-1e-170-float64] ______
+
+scale = 1e-170, dtype = 'float64', use_dask = True
+
+    @pytest.mark.parametrize(
+        ("scale", "dtype"), [(100, "uint8"), (1e155, "float64"), (1e-170, "float64")]
+    )
+    def test_weighted_quantile_preserves_weight_scale(
+        scale: int | float, dtype: str, use_dask: bool
+    ) -> None:
+        da = DataArray([0.0, 10.0, 20.0], dims="x")
+        weights = DataArray(np.full(3, scale, dtype=dtype), dims="x")
+        q = [0.25, 0.75]
+        expected = da.quantile(q)
+        if use_dask:
+            da = da.chunk({"x": -1})
+            weights = weights.chunk({"x": -1})
+    
+        result = da.weighted(weights).quantile(q)
+>       assert_allclose(result, expected)
+E       AssertionError: Left and right DataArray objects are not close
+E       Differing values:
+E       L
+E           array([nan, nan])
+E       R
+E           array([ 5., 15.])
+
+/home/cinna/scientific-correctness-audit/xarray/xarray/tests/test_weighted.py:298: AssertionError
+=============================== warnings summary ===============================
+xarray/tests/test_weighted.py::test_weighted_quantile_preserves_weight_scale[dask-1e+155-float64]
+xarray/tests/test_weighted.py::test_weighted_quantile_preserves_weight_scale[dask-1e+155-float64]
+xarray/tests/test_weighted.py::test_weighted_quantile_preserves_weight_scale[dask-1e+155-float64]
+  /home/cinna/scientific-correctness-audit/xarray/xarray/computation/weighted.py:381: RuntimeWarning: overflow encountered in scalar power
+    nw = weights.sum() ** 2 / (weights**2).sum()
+
+xarray/tests/test_weighted.py::test_weighted_quantile_preserves_weight_scale[dask-1e+155-float64]
+xarray/tests/test_weighted.py::test_weighted_quantile_preserves_weight_scale[dask-1e+155-float64]
+xarray/tests/test_weighted.py::test_weighted_quantile_preserves_weight_scale[dask-1e+155-float64]
+  /home/cinna/scientific-correctness-audit/xarray/xarray/computation/weighted.py:381: RuntimeWarning: overflow encountered in square
+    nw = weights.sum() ** 2 / (weights**2).sum()
+
+xarray/tests/test_weighted.py::test_weighted_quantile_preserves_weight_scale[dask-1e+155-float64]
+xarray/tests/test_weighted.py::test_weighted_quantile_preserves_weight_scale[dask-1e+155-float64]
+xarray/tests/test_weighted.py::test_weighted_quantile_preserves_weight_scale[dask-1e+155-float64]
+xarray/tests/test_weighted.py::test_weighted_quantile_preserves_weight_scale[dask-1e-170-float64]
+xarray/tests/test_weighted.py::test_weighted_quantile_preserves_weight_scale[dask-1e-170-float64]
+xarray/tests/test_weighted.py::test_weighted_quantile_preserves_weight_scale[dask-1e-170-float64]
+  /home/cinna/scientific-correctness-audit/xarray/xarray/computation/weighted.py:381: RuntimeWarning: invalid value encountered in scalar divide
+    nw = weights.sum() ** 2 / (weights**2).sum()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED xarray/tests/test_weighted.py::test_weighted_quantile_preserves_weight_scale[numpy-100-uint8]
+FAILED xarray/tests/test_weighted.py::test_weighted_quantile_preserves_weight_scale[numpy-1e+155-float64]
+FAILED xarray/tests/test_weighted.py::test_weighted_quantile_preserves_weight_scale[numpy-1e-170-float64]
+FAILED xarray/tests/test_weighted.py::test_weighted_quantile_preserves_weight_scale[dask-100-uint8]
+FAILED xarray/tests/test_weighted.py::test_weighted_quantile_preserves_weight_scale[dask-1e+155-float64]
+FAILED xarray/tests/test_weighted.py::test_weighted_quantile_preserves_weight_scale[dask-1e-170-float64]
+6 failed, 603 deselected, 12 warnings in 0.58s

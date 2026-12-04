@@ -1,0 +1,128 @@
+FFFFFFFFF                                                                [100%]
+=================================== FAILURES ===================================
+____ TestLombscargle.test_large_floating_mean_offset[None--1000000000000.0] ____
+.runtime/scipy/signal/tests/test_spectral.py:1315: in test_large_floating_mean_offset
+    assert_allclose(result, expected, rtol=1e-10)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-10, atol=0
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Mismatch at indices:
+E    [0]: 8.773539422610412e-10 (ACTUAL), 0.2602111374674061 (DESIRED)
+E    [1]: 8.729780979833629e-10 (ACTUAL), 0.25612162750269307 (DESIRED)
+E    [2]: 8.088304020139721e-10 (ACTUAL), 0.2377300371156018 (DESIRED)
+E   Max absolute difference among violations: 0.26021114
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([8.773539e-10, 8.729781e-10, 8.088304e-10])
+E    DESIRED: array([0.260211, 0.256122, 0.23773 ])
+______ TestLombscargle.test_large_floating_mean_offset[None-1000000000.0] ______
+.runtime/scipy/signal/tests/test_spectral.py:1315: in test_large_floating_mean_offset
+    assert_allclose(result, expected, rtol=1e-10)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-10, atol=0
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Mismatch at indices:
+E    [0]: -0.00046429881372998057 (ACTUAL), 0.2602111374674061 (DESIRED)
+E    [1]: -0.00045700440494223697 (ACTUAL), 0.25612162750269307 (DESIRED)
+E    [2]: -0.0004241899991048117 (ACTUAL), 0.2377300371156018 (DESIRED)
+E   Max absolute difference among violations: 0.26067544
+E   Max relative difference among violations: 1.00178433
+E    ACTUAL: array([-0.000464, -0.000457, -0.000424])
+E    DESIRED: array([0.260211, 0.256122, 0.23773 ])
+____ TestLombscargle.test_large_floating_mean_offset[None-1000000000000.0] _____
+.runtime/scipy/signal/tests/test_spectral.py:1315: in test_large_floating_mean_offset
+    assert_allclose(result, expected, rtol=1e-10)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-10, atol=0
+E   
+E   inf location mismatch:
+E    ACTUAL: array([inf, inf, inf])
+E    DESIRED: array([0.260211, 0.256122, 0.23773 ])
+____ TestLombscargle.test_large_floating_mean_offset[0.0--1000000000000.0] _____
+.runtime/scipy/signal/tests/test_spectral.py:1315: in test_large_floating_mean_offset
+    assert_allclose(result, expected, rtol=1e-10)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-10, atol=0
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Mismatch at indices:
+E    [0]: -6.19582713834152e-10 (ACTUAL), 0.12220836044033812 (DESIRED)
+E    [1]: -5.74035815213099e-10 (ACTUAL), 0.11213910483657652 (DESIRED)
+E    [2]: -3.7873693237739334e-10 (ACTUAL), 0.07395134542228798 (DESIRED)
+E   Max absolute difference among violations: 0.12220836
+E   Max relative difference among violations: 1.00000001
+E    ACTUAL: array([-6.195827e-10, -5.740358e-10, -3.787369e-10])
+E    DESIRED: array([0.122208, 0.112139, 0.073951])
+______ TestLombscargle.test_large_floating_mean_offset[0.0-1000000000.0] _______
+.runtime/scipy/signal/tests/test_spectral.py:1315: in test_large_floating_mean_offset
+    assert_allclose(result, expected, rtol=1e-10)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-10, atol=0
+E   
+E   inf location mismatch:
+E    ACTUAL: array([inf, inf, inf])
+E    DESIRED: array([0.122208, 0.112139, 0.073951])
+_____ TestLombscargle.test_large_floating_mean_offset[0.0-1000000000000.0] _____
+.runtime/scipy/signal/tests/test_spectral.py:1315: in test_large_floating_mean_offset
+    assert_allclose(result, expected, rtol=1e-10)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-10, atol=0
+E   
+E   inf location mismatch:
+E    ACTUAL: array([inf, inf, inf])
+E    DESIRED: array([0.122208, 0.112139, 0.073951])
+___ TestLombscargle.test_large_floating_mean_offset[1e-30--1000000000000.0] ____
+.runtime/scipy/signal/tests/test_spectral.py:1315: in test_large_floating_mean_offset
+    assert_allclose(result, expected, rtol=1e-10)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-10, atol=0
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Mismatch at indices:
+E    [0]: -6.19582713834152e-10 (ACTUAL), 0.12220833822064026 (DESIRED)
+E    [1]: -5.74035815213099e-10 (ACTUAL), 0.11213908444765208 (DESIRED)
+E    [2]: -3.7873693237739334e-10 (ACTUAL), 0.0739513319765911 (DESIRED)
+E   Max absolute difference among violations: 0.12220834
+E   Max relative difference among violations: 1.00000001
+E    ACTUAL: array([-6.195827e-10, -5.740358e-10, -3.787369e-10])
+E    DESIRED: array([0.122208, 0.112139, 0.073951])
+_____ TestLombscargle.test_large_floating_mean_offset[1e-30-1000000000.0] ______
+.runtime/scipy/signal/tests/test_spectral.py:1315: in test_large_floating_mean_offset
+    assert_allclose(result, expected, rtol=1e-10)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-10, atol=0
+E   
+E   inf location mismatch:
+E    ACTUAL: array([inf, inf, inf])
+E    DESIRED: array([0.122208, 0.112139, 0.073951])
+____ TestLombscargle.test_large_floating_mean_offset[1e-30-1000000000000.0] ____
+.runtime/scipy/signal/tests/test_spectral.py:1315: in test_large_floating_mean_offset
+    assert_allclose(result, expected, rtol=1e-10)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-10, atol=0
+E   
+E   inf location mismatch:
+E    ACTUAL: array([inf, inf, inf])
+E    DESIRED: array([0.122208, 0.112139, 0.073951])
+=============================== warnings summary ===============================
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_large_floating_mean_offset[None-1000000000000.0]
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_large_floating_mean_offset[0.0-1000000000.0]
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_large_floating_mean_offset[0.0-1000000000000.0]
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_large_floating_mean_offset[1e-30-1000000000.0]
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_large_floating_mean_offset[1e-30-1000000000000.0]
+  /home/cinna/bugs/20-scipy-lombscargle/.runtime/scipy/signal/_spectral_py.py:328: RuntimeWarning: divide by zero encountered in divide
+    pgram *= 0.5 / np.squeeze(YY)  # Eq. 20
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED .runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_large_floating_mean_offset[None--1000000000000.0]
+FAILED .runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_large_floating_mean_offset[None-1000000000.0]
+FAILED .runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_large_floating_mean_offset[None-1000000000000.0]
+FAILED .runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_large_floating_mean_offset[0.0--1000000000000.0]
+FAILED .runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_large_floating_mean_offset[0.0-1000000000.0]
+FAILED .runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_large_floating_mean_offset[0.0-1000000000000.0]
+FAILED .runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_large_floating_mean_offset[1e-30--1000000000000.0]
+FAILED .runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_large_floating_mean_offset[1e-30-1000000000.0]
+FAILED .runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_large_floating_mean_offset[1e-30-1000000000000.0]
+9 failed, 129 deselected, 5 warnings in 2.49s

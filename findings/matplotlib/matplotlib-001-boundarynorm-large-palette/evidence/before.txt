@@ -1,0 +1,11 @@
+Matplotlib 0.1.0.dev1+unknown.g8737c377d, NumPy 2.5.5
+int, clip=False, expected [-1, 0, 65535, 65536]
+  OverflowError: Python integer 65536 out of bounds for int16
+int, clip=True, expected [0, 0, 65535, 65535]
+  OverflowError: Python integer 65535 out of bounds for int16
+int64, clip=False, expected [-1, 0, 65535, 65536]
+  actual [-1, 0, -1, 0] (int16)
+  colors [[1.0, 0.0, 0.0, 1.0], [0.0, 0.0, 0.0, 1.0], [1.0, 0.0, 0.0, 1.0], [0.0, 0.0, 0.0, 1.0]]
+int64, clip=True, expected [0, 0, 65535, 65535]
+  actual [0, 0, -1, -1] (int16)
+  colors [[0.0, 0.0, 0.0, 1.0], [0.0, 0.0, 0.0, 1.0], [1.0, 0.0, 0.0, 1.0], [1.0, 0.0, 0.0, 1.0]]

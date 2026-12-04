@@ -1,0 +1,2 @@
+torch.float32: 81 analytic CDF comparisons, max relative error 5.21e-07, monotone in x
+torch.float64: 81 analytic CDF comparisons, max relative error 2.27e-15, monotone in x

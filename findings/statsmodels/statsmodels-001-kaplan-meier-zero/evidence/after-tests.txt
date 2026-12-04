@@ -1,0 +1,36 @@
+Collected 0 items to run in parallel
+........................................................................ [ 46%]
+........................................................................ [ 92%]
+............                                                             [100%]
+============================= slowest 30 durations =============================
+0.27s call     statsmodels/duration/tests/test_phreg.py::test_r[survival_data_1000_10.csv-efron-True-False]
+0.20s call     statsmodels/duration/tests/test_phreg.py::test_r[survival_data_1000_10.csv-efron-True-True]
+0.17s call     statsmodels/duration/tests/test_phreg.py::test_r[survival_data_1000_10.csv-efron-False-True]
+0.17s call     statsmodels/duration/tests/test_phreg.py::test_r[survival_data_1000_10.csv-efron-False-False]
+0.15s call     statsmodels/duration/tests/test_phreg.py::TestPHReg::test_fit_regularized
+0.11s call     statsmodels/duration/tests/test_phreg.py::test_r[survival_data_1000_10.csv-breslow-False-True]
+0.11s call     statsmodels/duration/tests/test_phreg.py::test_r[survival_data_1000_10.csv-breslow-False-False]
+0.11s call     statsmodels/duration/tests/test_phreg.py::TestPHReg::test_summary
+0.10s call     statsmodels/duration/tests/test_phreg.py::test_r[survival_data_1000_10.csv-breslow-True-False]
+0.09s call     statsmodels/duration/tests/test_phreg.py::test_r[survival_data_1000_10.csv-breslow-True-True]
+0.08s call     statsmodels/duration/tests/test_phreg.py::TestPHReg::test_offset
+0.08s call     statsmodels/duration/tests/test_phreg.py::test_r[survival_data_100_5.csv-efron-False-True]
+0.07s call     statsmodels/duration/tests/test_phreg.py::test_r[survival_data_100_5.csv-efron-False-False]
+0.06s call     statsmodels/duration/tests/test_phreg.py::test_known_init_kwargs_no_warning
+0.06s call     statsmodels/duration/tests/test_phreg.py::test_r[survival_data_100_5.csv-efron-True-True]
+0.06s call     statsmodels/duration/tests/test_phreg.py::test_r[survival_data_100_5.csv-efron-True-False]
+0.06s call     statsmodels/duration/tests/test_phreg.py::TestPHReg::test_formula
+0.05s call     statsmodels/duration/tests/test_phreg.py::TestPHReg::test_post_estimation
+0.04s call     statsmodels/duration/tests/test_survfunc.py::test_plot_km
+0.04s call     statsmodels/duration/tests/test_phreg.py::test_r[survival_data_100_5.csv-breslow-True-True]
+0.04s call     statsmodels/duration/tests/test_phreg.py::test_weights_integer_replication
+0.04s call     statsmodels/duration/tests/test_phreg.py::test_r[survival_data_100_5.csv-breslow-False-False]
+0.04s call     statsmodels/duration/tests/test_phreg.py::TestPHReg::test_formula_args
+0.04s call     statsmodels/duration/tests/test_survfunc.py::test_kernel_cumincidence1
+0.04s call     statsmodels/duration/tests/test_phreg.py::test_r[survival_data_100_5.csv-breslow-False-True]
+0.04s call     statsmodels/duration/tests/test_phreg.py::TestPHReg::test_get_distribution
+0.03s call     statsmodels/duration/tests/test_phreg.py::test_r[survival_data_100_5.csv-breslow-True-False]
+0.03s call     statsmodels/duration/tests/test_phreg.py::TestPHReg::test_formula_environment
+0.03s call     statsmodels/duration/tests/test_phreg.py::test_r[survival_data_50_2.csv-efron-True-False]
+0.03s call     statsmodels/duration/tests/test_phreg.py::test_r[survival_data_50_2.csv-efron-False-True]
+156 passed in 4.21s

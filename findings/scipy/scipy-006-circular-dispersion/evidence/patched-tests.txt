@@ -1,0 +1,5 @@
+..........xx............xx..ssssssssssssss......sss..........sssss.xxx.. [ 25%]
+xxx.sssss..s......sss..................sssssssss......sss..s........ssss [ 50%]
+......sss......sss......sss......sss......sss......sss..s..s..s........s [ 75%]
+sss....ss..s..s..s..........................s....ss..s..s.ss..s....ss    [100%]
+187 passed, 88 skipped, 10 xfailed in 3.04s

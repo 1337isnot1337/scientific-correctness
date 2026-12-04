@@ -1,0 +1,41 @@
+diff --git a/jax/_src/scipy/stats/poisson.py b/jax/_src/scipy/stats/poisson.py
+index 57f6d97..ddf79a6 100644
+--- a/jax/_src/scipy/stats/poisson.py
++++ b/jax/_src/scipy/stats/poisson.py
+@@ -251,4 +251,5 @@ def _entropy_large_mu(mu: Array) -> Array:
+ 
+   Formula: H(λ) ≈ 0.5*log(2πeλ) - 1/(12λ) + O(λ^-2)
+   """
+-  return 0.5 * jnp.log(2 * np.pi * np.e * mu) - 1.0 / (12 * mu)
++  log_normalizer = float(np.log(2 * np.pi * np.e))
++  return 0.5 * (log_normalizer + jnp.log(mu)) - (1.0 / 12) / mu
+diff --git a/tests/scipy_stats_test.py b/tests/scipy_stats_test.py
+index 16d4b10..9952d09 100644
+--- a/tests/scipy_stats_test.py
++++ b/tests/scipy_stats_test.py
+@@ -2988,6 +2988,25 @@ class LaxBackedScipyStatsTests(jtu.JaxTestCase):
+            else {np.float32: 2e-4, np.float64: 5e-6})
+     self._CheckAgainstNumpy(scipy_fun, lax_fun, args_maker,check_dtypes=False, tol=tol)
+ 
++  @jtu.sample_product(
++    dtype=jtu.dtypes.floating,
++  )
++  def testPoissonEntropyLargeMean(self, dtype):
++    mu = dtype(np.finfo(dtype).max / 4)
++    # The leading term is accurate to machine precision at this scale.
++    expected = 0.5 * (np.log(2 * np.pi) + 1 + np.log(float(mu)))
++    self.assertAllClose(lsp_stats.poisson.entropy(mu), dtype(expected), rtol=2e-6)
++
++  @jtu.sample_product(
++    dtype=jtu.dtypes.floating,
++  )
++  def testPoissonEntropyLargeMeanGrad(self, dtype):
++    mu = dtype(np.finfo(dtype).max / 32)
++    # The leading derivative is normal even on devices that flush subnormals.
++    expected = dtype(0.5 / float(mu))
++    actual = jax.grad(lsp_stats.poisson.entropy)(mu)
++    self.assertAllClose(actual, expected, rtol=2e-6, atol=0)
++
+   @jtu.sample_product(
+     dtype=jtu.dtypes.floating,
+   )

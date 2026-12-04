@@ -1,0 +1,50 @@
+
+repo:pytorch/pytorch "HalfCauchy" "cdf" "cancellation"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:pytorch/pytorch "HalfCauchy" "cdf" "precision"
+{"count":1,"incomplete":false,"items":[[141287,"open","MPS operator coverage tracking issue (2.6+ version)","https://github.com/pytorch/pytorch/issues/141287"]]}
+
+repo:pytorch/pytorch "Cauchy" "cdf" "cancellation"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:pytorch/pytorch "Cauchy" "cdf" "tail"
+{"count":3,"incomplete":false,"items":[[203700,"open","[distributions] Keep precision of small cdf/icdf tail values","https://github.com/pytorch/pytorch/pull/203700"],[201397,"open","torch.distributions: Exponential/Cauchy cdf and icdf lose small tail probabilities","https://github.com/pytorch/pytorch/issues/201397"],[166134,"closed","[MPS] Add support for distribution and special functions","https://github.com/pytorch/pytorch/pull/166134"]]}
+
+repo:pytorch/pytorch "HalfCauchy" "cdf"
+{"count":6,"incomplete":false,"items":[[187244,"closed","Validate quantile arguments in Distribution.icdf","https://github.com/pytorch/pytorch/pull/187244"],[141287,"open","MPS operator coverage tracking issue (2.6+ version)","https://github.com/pytorch/pytorch/issues/141287"],[166134,"closed","[MPS] Add support for distribution and special functions","https://github.com/pytorch/pytorch/pull/166134"],[50492,"closed","Validate args in HalfCauchy and HalfNormal","https://github.com/pytorch/pytorch/pull/50492"],[23017,"closed","Fix log_prob() in torch.distributions.Uniform, HalfCauchy and Gamma","https://github.com/pytorch/pytorch/pull/23017"],[3185,"closed","More probability distributions?","https://github.com/pytorch/pytorch/issues/3185"]]}
+
+"HalfCauchy" "cdf" "returns zero"
+{"count":3,"incomplete":false,"items":[[4,"open","[ENH] Add initial Histogram Conditional Density Estimator (CDE)","https://github.com/amaydixit11/skpro/pull/4"],[180,"closed","Update all non-major dependencies except pyright","https://github.com/softboiler/boilerdata/pull/180"],[80,"closed","Update all non-major dependencies except pyright","https://github.com/softboiler/boilercv/pull/80"]]}
+
+"HalfCauchy" "cdf" "small values"
+{"count":299,"incomplete":false,"items":[[170,"open","Expand distributions and probabilistic APIs","https://github.com/dfx-org/dfx/issues/170"],[279,"open","Updates to the stats module","https://github.com/scipy/scipy-articles/issues/279"],[2341,"closed","fix(distributions): keep Cauchy and StudentT log_prob finite for very large values","https://github.com/pyro-ppl/numpyro/pull/2341"],[46,"open","chore(deps): update dependency scipy to v1.12.0","https://github.com/jeichler/opendj/pull/46"],[610,"open","Pin scipy to latest version 1.13.1","https://github.com/abrahamnunes/newton-raphson/pull/610"],[599,"open","Pin scipy to latest version 1.13.0","https://github.com/abrahamnunes/newton-raphson/pull/599"],[584,"open","Pin scipy to latest version 1.12.0","https://github.com/abrahamnunes/newton-raphson/pull/584"],[97,"open","Update scipy to 1.13.1","https://github.com/robertopreste/prestools/pull/97"],[4,"open","[ENH] Add initial Histogram Conditional Density Estimator (CDE)","https://github.com/amaydixit11/skpro/pull/4"],[304,"open","Pin scipy to latest version 1.13.1","https://github.com/mgarg123/Store_Sales_Prediction/pull/304"],[282,"open","Pin scipy to latest version 1.13.0","https://github.com/mgarg123/Store_Sales_Prediction/pull/282"],[265,"open","Pin scipy to latest version 1.12.0","https://github.com/mgarg123/Store_Sales_Prediction/pull/265"],[238,"open","Pin scipy to latest version 1.12.0","https://github.com/victorhunguyen/covidsimulation/pull/238"],[269,"open","Pin scipy to latest version 1.13.1","https://github.com/victorhunguyen/covidsimulation/pull/269"],[259,"open","Pin scipy to latest version 1.13.0","https://github.com/victorhunguyen/covidsimulation/pull/259"],[105,"open","Update scipy to 1.13.1","https://github.com/uGokalp/FaceVerification/pull/105"],[455,"open","Pin scipy to latest version 1.13.1","https://github.com/abrahamnunes/fitr/pull/455"],[447,"open","Pin scipy to latest version 1.13.0","https://github.com/abrahamnunes/fitr/pull/447"],[439,"open","Pin scipy to latest version 1.12.0","https://github.com/abrahamnunes/fitr/pull/439"],[646,"open","Pin scipy to latest version 1.13.1","https://github.com/neuralsignal/puffbird/pull/646"],[630,"open","Pin scipy to latest version 1.13.0","https://github.com/neuralsignal/puffbird/pull/630"],[595,"open","Pin scipy to latest version 1.12.0","https://github.com/neuralsignal/puffbird/pull/595"],[571,"open","Pin scipy to latest version 1.11.4","https://github.com/abrahamnunes/newton-raphson/pull/571"],[533,"open","Pin scipy to latest version 1.11.0","https://github.com/abrahamnunes/newton-raphson/pull/533"],[63,"open","chore(deps): update dependency scipy to v1.12.0","https://github.com/DanySK/experimental-project/pull/63"]]}
+
+repo:pytorch/pytorch "half_cauchy.py" "cdf"
+{"count":1,"incomplete":false,"items":[[144219,"closed","Full static typing for `torch.distributions`","https://github.com/pytorch/pytorch/pull/144219"]]}
+
+repo:pytorch/pytorch "Half-Cauchy" "cdf"
+{"count":4,"incomplete":false,"items":[[193827,"closed","Let Distribution.cdf be evaluated outside the support","https://github.com/pytorch/pytorch/pull/193827"],[193692,"closed","Let Distribution.cdf be evaluated outside the support","https://github.com/pytorch/pytorch/pull/193692"],[144219,"closed","Full static typing for `torch.distributions`","https://github.com/pytorch/pytorch/pull/144219"],[23017,"closed","Fix log_prob() in torch.distributions.Uniform, HalfCauchy and Gamma","https://github.com/pytorch/pytorch/pull/23017"]]}
+
+repo:pytorch/pytorch "HalfCauchy" "atan"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:pyro-ppl/pyro "HalfCauchy" "cdf"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:pyro-ppl/numpyro "HalfCauchy" "cdf"
+{"count":5,"incomplete":false,"items":[[2388,"open","fix(distributions): return 0 and 1 from cdf outside the support","https://github.com/pyro-ppl/numpyro/pull/2388"],[2400,"closed","Return 0 and 1 from cdf outside the support of continuous distributions","https://github.com/pyro-ppl/numpyro/pull/2400"],[2328,"closed","fix(distributions): keep Cauchy and SoftLaplace cdf/icdf accurate in the tails","https://github.com/pyro-ppl/numpyro/pull/2328"],[2341,"closed","fix(distributions): keep Cauchy and StudentT log_prob finite for very large values","https://github.com/pyro-ppl/numpyro/pull/2341"],[2262,"closed","doc: math notes for HalfCauchy, HalfNormal, and Uniform","https://github.com/pyro-ppl/numpyro/pull/2262"]]}
+
+"HalfCauchy" "cdf" "precision" "PyTorch"
+{"count":323,"incomplete":false,"items":[[5963,"open","Switch to upstream version `test_distributions.py`","https://github.com/intel/torch-xpu-ops/pull/5963"],[141287,"open","MPS operator coverage tracking issue (2.6+ version)","https://github.com/pytorch/pytorch/issues/141287"],[9,"open","Update dependency scipy to v1.14.0","https://github.com/big-data-estacio/big-data/pull/9"],[46,"open","chore(deps): update dependency scipy to v1.12.0","https://github.com/jeichler/opendj/pull/46"],[97,"open","Update scipy to 1.13.1","https://github.com/robertopreste/prestools/pull/97"],[610,"open","Pin scipy to latest version 1.13.1","https://github.com/abrahamnunes/newton-raphson/pull/610"],[599,"open","Pin scipy to latest version 1.13.0","https://github.com/abrahamnunes/newton-raphson/pull/599"],[584,"open","Pin scipy to latest version 1.12.0","https://github.com/abrahamnunes/newton-raphson/pull/584"],[238,"open","Pin scipy to latest version 1.12.0","https://github.com/victorhunguyen/covidsimulation/pull/238"],[269,"open","Pin scipy to latest version 1.13.1","https://github.com/victorhunguyen/covidsimulation/pull/269"],[259,"open","Pin scipy to latest version 1.13.0","https://github.com/victorhunguyen/covidsimulation/pull/259"],[304,"open","Pin scipy to latest version 1.13.1","https://github.com/mgarg123/Store_Sales_Prediction/pull/304"],[282,"open","Pin scipy to latest version 1.13.0","https://github.com/mgarg123/Store_Sales_Prediction/pull/282"],[265,"open","Pin scipy to latest version 1.12.0","https://github.com/mgarg123/Store_Sales_Prediction/pull/265"],[105,"open","Update scipy to 1.13.1","https://github.com/uGokalp/FaceVerification/pull/105"],[455,"open","Pin scipy to latest version 1.13.1","https://github.com/abrahamnunes/fitr/pull/455"],[447,"open","Pin scipy to latest version 1.13.0","https://github.com/abrahamnunes/fitr/pull/447"],[439,"open","Pin scipy to latest version 1.12.0","https://github.com/abrahamnunes/fitr/pull/439"],[646,"open","Pin scipy to latest version 1.13.1","https://github.com/neuralsignal/puffbird/pull/646"],[630,"open","Pin scipy to latest version 1.13.0","https://github.com/neuralsignal/puffbird/pull/630"]]}
+
+repo:pytorch/pytorch "HalfCauchy" "tiny"
+{"count":0,"incomplete":false,"items":[]}
+
+Checked release bodies for “HalfCauchy” and “half-cauchy”
+["v2.15.0",[]]
+["v2.14.1",[]]
+["v2.14.0",[]]
+["v2.13.0",[]]
+["v2.12.1",[]]
+["v2.12.0",[]]

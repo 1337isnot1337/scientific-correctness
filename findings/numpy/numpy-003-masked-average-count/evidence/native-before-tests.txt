@@ -1,0 +1,260 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___________ TestAverage.test_unweighted_returned_keepdims_with_mask ____________
+
+self = <numpy.ma.tests.test_extras.TestAverage object at 0x7fe473c8a7b0>
+
+    def test_unweighted_returned_keepdims_with_mask(self):
+        a = masked_array([[1, 2, 3], [4, 5, 6]],
+                         mask=[[False, False, False], [False, True, False]])
+>       avg, count = average(a, axis=1, returned=True, keepdims=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+a          = masked_array(
+  data=[[1, 2, 3],
+        [4, --, 6]],
+  mask=[[False, False, False],
+        [False,  True, False]],
+  fill_value=999999)
+self       = <numpy.ma.tests.test_extras.TestAverage object at 0x7fe473c8a7b0>
+
+numpy/ma/tests/test_extras.py:420: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+numpy/ma/extras.py:700: in average
+    scl = np.broadcast_to(scl, avg.shape).copy()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        a          = masked_array(
+  data=[[1, 2, 3],
+        [4, --, 6]],
+  mask=[[False, False, False],
+        [False,  True, False]],
+  fill_value=999999)
+        avg        = masked_array(
+  data=[[2.0],
+        [5.0]],
+  mask=[[False],
+        [False]],
+  fill_value=1e+20)
+        axis       = (1,)
+        keepdims   = True
+        keepdims_kw = {'keepdims': True}
+        m          = array([[False, False, False],
+       [False,  True, False]])
+        returned   = True
+        scl        = array([3., 2.])
+        weights    = None
+numpy/lib/_stride_tricks_impl.py:517: in broadcast_to
+    return _broadcast_to(array, shape, subok=subok, readonly=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        array      = array([3., 2.])
+        shape      = (2, 1)
+        subok      = False
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+array = array([3., 2.]), shape = (2, 1), subok = False, readonly = True
+
+    def _broadcast_to(array, shape, subok, readonly):
+        shape = tuple(shape) if np.iterable(shape) else (shape,)
+        array = np.array(array, copy=None, subok=subok)
+        if not shape and array.shape:
+            raise ValueError('cannot broadcast a non-scalar to a scalar array')
+        if any(size < 0 for size in shape):
+            raise ValueError('all elements of broadcast shape must be non-'
+                             'negative')
+        extras = []
+>       it = np.nditer(
+            (array,), flags=['multi_index', 'refs_ok', 'zerosize_ok'] + extras,
+            op_flags=['readonly'], itershape=shape, order='C')
+E       ValueError: operands could not be broadcast together with remapped shapes [original->remapped]: (2,)  and requested shape (2,1)
+
+array      = array([3., 2.])
+extras     = []
+readonly   = True
+shape      = (2, 1)
+subok      = False
+
+numpy/lib/_stride_tricks_impl.py:456: ValueError
+___________ TestAverage.test_unweighted_returned_float16_large_count ___________
+
+self = <numpy.ma.tests.test_extras.TestAverage object at 0x7fe473c8ab70>
+
+    def test_unweighted_returned_float16_large_count(self):
+        a = masked_array(np.full((256, 256), 0.5, dtype=np.float16))
+>       avg, count = average(a, returned=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+a          = masked_array(
+  data=[[0.5, 0.5, 0.5, ..., 0.5, 0.5, 0.5],
+        [0.5, 0.5, 0.5, ..., 0.5, 0.5, 0.5],
+        [0.5, ...0.5, 0.5],
+        [0.5, 0.5, 0.5, ..., 0.5, 0.5, 0.5]],
+  mask=False,
+  fill_value=np.float64(1e+20),
+  dtype=float16)
+self       = <numpy.ma.tests.test_extras.TestAverage object at 0x7fe473c8ab70>
+
+numpy/ma/tests/test_extras.py:426: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = masked_array(
+  data=[[0.5, 0.5, 0.5, ..., 0.5, 0.5, 0.5],
+        [0.5, 0.5, 0.5, ..., 0.5, 0.5, 0.5],
+        [0.5, ...0.5, 0.5],
+        [0.5, 0.5, 0.5, ..., 0.5, 0.5, 0.5]],
+  mask=False,
+  fill_value=np.float64(1e+20),
+  dtype=float16)
+axis = None, weights = None, returned = True, keepdims = <no value>
+
+    def average(a, axis=None, weights=None, returned=False, *,
+                keepdims=np._NoValue):
+        """
+        Return the weighted average of array over the given axis.
+    
+        Parameters
+        ----------
+        a : array_like
+            Data to be averaged.
+            Masked entries are not taken into account in the computation.
+        axis : None or int or tuple of ints, optional
+            Axis or axes along which to average `a`.  The default,
+            `axis=None`, will average over all of the elements of the input array.
+            If axis is a tuple of ints, averaging is performed on all of the axes
+            specified in the tuple instead of a single axis or all the axes as
+            before.
+        weights : array_like, optional
+            An array of weights associated with the values in `a`. Each value in
+            `a` contributes to the average according to its associated weight.
+            The array of weights must be the same shape as `a` if no axis is
+            specified, otherwise the weights must have dimensions and shape
+            consistent with `a` along the specified axis.
+            If `weights=None`, then all data in `a` are assumed to have a
+            weight equal to one.
+            The calculation is::
+    
+                avg = sum(a * weights) / sum(weights)
+    
+            where the sum is over all included elements.
+            The only constraint on the values of `weights` is that `sum(weights)`
+            must not be 0.
+        returned : bool, optional
+            Flag indicating whether a tuple ``(result, sum of weights)``
+            should be returned as output (True), or just the result (False).
+            Default is False.
+        keepdims : bool, optional
+            If this is set to True, the axes which are reduced are left
+            in the result as dimensions with size one. With this option,
+            the result will broadcast correctly against the original `a`.
+            *Note:* `keepdims` will not work with instances of `numpy.matrix`
+            or other classes whose methods do not support `keepdims`.
+    
+            .. versionadded:: 1.23.0
+    
+        Returns
+        -------
+        average, [sum_of_weights] : (tuple of) scalar or MaskedArray
+            The average along the specified axis. When returned is `True`,
+            return a tuple with the average as the first element and the sum
+            of the weights as the second element. The return type is `np.float64`
+            if `a` is of integer type and floats smaller than `float64`, or the
+            input data-type, otherwise. If returned, `sum_of_weights` is always
+            `float64`.
+    
+        Raises
+        ------
+        ZeroDivisionError
+            When all weights along axis are zero. See `numpy.ma.average` for a
+            version robust to this type of error.
+        TypeError
+            When `weights` does not have the same shape as `a`, and `axis=None`.
+        ValueError
+            When `weights` does not have dimensions and shape consistent with `a`
+            along specified `axis`.
+    
+        Examples
+        --------
+        >>> import numpy as np
+        >>> a = np.ma.array([1., 2., 3., 4.], mask=[False, False, True, True])
+        >>> np.ma.average(a, weights=[3, 1, 0, 0])
+        1.25
+    
+        >>> x = np.ma.arange(6.).reshape(3, 2)
+        >>> x
+        masked_array(
+          data=[[0., 1.],
+                [2., 3.],
+                [4., 5.]],
+          mask=False,
+          fill_value=1e+20)
+        >>> data = np.arange(8).reshape((2, 2, 2))
+        >>> data
+        array([[[0, 1],
+                [2, 3]],
+               [[4, 5],
+                [6, 7]]])
+        >>> np.ma.average(data, axis=(0, 1), weights=[[1./4, 3./4], [1., 1./2]])
+        masked_array(data=[3.4, 4.4],
+                 mask=[False, False],
+           fill_value=1e+20)
+        >>> np.ma.average(data, axis=0, weights=[[1./4, 3./4], [1., 1./2]])
+        Traceback (most recent call last):
+            ...
+        ValueError: Shape of weights must be consistent
+        with shape of a along specified axis.
+    
+        >>> avg, sumweights = np.ma.average(x, axis=0, weights=[1, 2, 3],
+        ...                                 returned=True)
+        >>> avg
+        masked_array(data=[2.6666666666666665, 3.6666666666666665],
+                     mask=[False, False],
+               fill_value=1e+20)
+    
+        With ``keepdims=True``, the following result has shape (3, 1).
+    
+        >>> np.ma.average(x, axis=1, keepdims=True)
+        masked_array(
+          data=[[0.5],
+                [2.5],
+                [4.5]],
+          mask=False,
+          fill_value=1e+20)
+        """
+        a = asarray(a)
+        m = getmask(a)
+    
+        if axis is not None:
+            axis = normalize_axis_tuple(axis, a.ndim, argname="axis")
+    
+        if keepdims is np._NoValue:
+            # Don't pass on the keepdims argument if one wasn't given.
+            keepdims_kw = {}
+        else:
+            keepdims_kw = {'keepdims': keepdims}
+    
+        if weights is None:
+            avg = a.mean(axis, **keepdims_kw)
+>           scl = avg.dtype.type(a.count(axis))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           RuntimeWarning: overflow encountered in cast
+
+a          = masked_array(
+  data=[[0.5, 0.5, 0.5, ..., 0.5, 0.5, 0.5],
+        [0.5, 0.5, 0.5, ..., 0.5, 0.5, 0.5],
+        [0.5, ...0.5, 0.5],
+        [0.5, 0.5, 0.5, ..., 0.5, 0.5, 0.5]],
+  mask=False,
+  fill_value=np.float64(1e+20),
+  dtype=float16)
+avg        = np.float16(0.5)
+axis       = None
+keepdims   = <no value>
+keepdims_kw = {}
+m          = np.False_
+returned   = True
+weights    = None
+
+numpy/ma/extras.py:665: RuntimeWarning
+=========================== short test summary info ============================
+FAILED numpy/ma/tests/test_extras.py::TestAverage::test_unweighted_returned_keepdims_with_mask
+FAILED numpy/ma/tests/test_extras.py::TestAverage::test_unweighted_returned_float16_large_count
+2 failed, 146 deselected in 0.25s

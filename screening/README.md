@@ -1,0 +1,16 @@
+# Screening decisions
+
+These records preserve earlier reports, known behavior, and leads with outstanding questions. They can prevent a second investigation of the same mechanism.
+
+| Project | Observation | Evidence |
+| --- | --- | --- |
+| SciPy | A zero input with zero weight yields NaN in the geometric mean. Maintainers considered this an acceptable result and closed the report. | [Prior discussion](https://github.com/scipy/scipy/issues/19647) · [Recorded output](scipy/output.txt) |
+| SciPy | For integer samples `[2**53, 2**53 + 1, 2**53]`, `find_peaks` returns an empty index array. Direct neighboring integer comparisons give index 1. The contract, prior art and implications for peak properties still need review. | [Reproducer](scipy/reproduce.py) · [Output](scipy/output.txt) |
+| SymPy | The covariance term in product uncertainty propagation and the lower-bound behavior in linear programming each match earlier reports. | [Screening and primary sources](sympy/SCREENING.md) |
+| NumPy | Trapezoidal integration with narrow integer samples or coordinates already has an upstream patch. | [Screening and primary sources](numpy-trapezoid/SCREENING.md) |
+| pandas | Weighted rolling variance rotates the weights as the window advances. An upstream issue and proposed fixes document this. | [Screening and primary sources](../findings/pandas/pandas-001-ewm-time-precision/evidence/SCREENING.md) |
+| JAX | Rare-event binomial probability loses precision. The original implementation review identified the cancellation. | [Screening and primary sources](../findings/jax/jax-001-poisson-cdf-boundary/evidence/SCREENING.md) |
+| scikit-learn | Search records for narrow F-beta scalars and zero-weight classification examples. | [F-beta search](scikit-learn/fbeta-prior-art.txt) · [F1 search](scikit-learn/f1-prior-art.txt) |
+| Multiple | Additional known cases include exact Kendall tails, quantile interpolation, survival analysis, unit conversion in SymPy and Pint, hierarchical decisions in limma, and PyTorch distribution methods. | [Second audit index with individual links](../archive/second-index.md) · [First audit index](../archive/first-index.md) |
+
+Four records in the main catalog have particularly direct prior work. [SciPy log-rank](../findings/scipy/scipy-001-logrank-ties/README.md) · [xarray weighted quantiles](../findings/xarray/xarray-001-weighted-quantile-overflow/README.md) · [pandas correlation thresholds](../findings/pandas/pandas-002-corrwith-min-periods/README.md) · [PyTorch interpolation](../findings/pytorch/pytorch-002-quantile-interpolation/README.md)

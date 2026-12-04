@@ -1,0 +1,19 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/cinna/scientific-correctness-audit/.statsmodels-dev, got /home/cinna/scientific-correctness-audit/statsmodels/../.statsmodels-dev
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/cinna/scientific-correctness-audit/.statsmodels-dev, got /home/cinna/scientific-correctness-audit/statsmodels/../.statsmodels-dev
+Collected 0 items to run in parallel
+.............................................................            [100%]
+============================= slowest 30 durations =============================
+0.71s call     statsmodels/stats/tests/test_meta.py::TestMetaBinOR::test_plot
+0.36s setup    statsmodels/stats/tests/test_meta.py::test_effectsize_2proportions_list_input[tuple-tac]
+0.03s call     statsmodels/stats/tests/test_meta.py::TestMetaK1::test_pm
+0.02s call     statsmodels/stats/tests/test_meta.py::TestMetaBinOR::test_basic
+0.02s call     statsmodels/stats/tests/test_meta.py::test_effectsize_2proportions_pandas_input[0.5]
+0.02s call     statsmodels/stats/tests/test_meta.py::test_conf_int_samples_with_cached_fallback
+0.01s call     statsmodels/stats/tests/test_meta.py::test_effectsize_2proportions_pandas_input[clip]
+0.01s setup    statsmodels/stats/tests/test_meta.py::TestEffectsizeBinom::test_effectsize_arcsin
+0.01s call     statsmodels/stats/tests/test_meta.py::test_effectsize_2proportions_pandas_input[tac]
+0.01s call     statsmodels/stats/tests/test_meta.py::TestMetaK1::test_dl
+0.01s call     statsmodels/stats/tests/test_meta.py::test_combine_effects_series_input
+
+(19 durations < 0.005s hidden.  Use -vv to show these durations.)
+61 passed in 3.02s

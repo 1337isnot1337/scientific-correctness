@@ -1,0 +1,1 @@
+["https://github.com/matplotlib/matplotlib/pull/17830#discussion_r449705591","Maybe change \"This will...full range\" to \"The first region is mapped to the first color in the colormap, and the last region to the last color.\"  Or leave the sentence out entirely."]

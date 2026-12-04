@@ -1,0 +1,5 @@
+PyTorch runtime 2.17.0.dev20261203+cpu (05929eeea0cdee9514cacf43f59c3356fcbc0ef5)
+torch.float32, loc=-124, scale=12: actual=2.353852703404196e+17, expected=2.35385266837e+17
+torch.float32, loc=60, scale=1e-24: actual=13041.7890625, expected=13041.8092936
+torch.float64, loc=-1000, scale=32: actual=7.016735912097631e+20, expected=7.01673591210e+20
+torch.float64, loc=400, scale=1e-180: actual=2.7263745721126443e-13, expected=2.72637457211e-13

@@ -1,0 +1,6 @@
+NumPy 2.6.0.dev0+git20261129.61ae52f
+source revision 61ae52f1aef6b3a4e2d62af9ea830cc24a7784bb
+tile mean=0.5, returned count=65536.0, count dtype=float64
+expected tile mean=0.5, count=65536
+row means=[[2.0], [5.0]], counts=[[3.0], [2.0]]
+expected row means=[[2.0], [5.0]], counts=[[3.0], [2.0]]

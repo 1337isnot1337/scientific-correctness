@@ -1,0 +1,33 @@
+diff --git a/lib/matplotlib/colors.py b/lib/matplotlib/colors.py
+index e8cfdf9..757a249 100644
+--- a/lib/matplotlib/colors.py
++++ b/lib/matplotlib/colors.py
+@@ -3315,7 +3315,9 @@ class BoundaryNorm(Normalize):
+             else:
+                 # otherwise linearly remap the values from the region index
+                 # to the color index spaces
+-                iret = (self.Ncmap - 1) / (self._n_regions - 1) * iret
++                # Divide last to avoid rounding exact integer indices down.
++                iret = np.multiply(int(self.Ncmap) - 1, iret, dtype=np.int64)
++                iret //= self._n_regions - 1
+         # cast to 16bit integers in all cases
+         iret = iret.astype(np.int16)
+         iret[xx < self.vmin] = -1
+diff --git a/lib/matplotlib/tests/test_colors.py b/lib/matplotlib/tests/test_colors.py
+index 0bd4cb7..a895e54 100644
+--- a/lib/matplotlib/tests/test_colors.py
++++ b/lib/matplotlib/tests/test_colors.py
+@@ -426,6 +426,13 @@ def test_BoundaryNorm():
+     assert_array_equal(cmshould(mynorm(x)), cmref(refnorm(x)))
+ 
+ 
++@pytest.mark.parametrize(
++    ("nbins", "value", "expected"), [(26, 25.5, 255), (106, 21.5, 51)])
++def test_BoundaryNorm_exact_bin_indices(nbins, value, expected):
++    norm = mcolors.BoundaryNorm(np.arange(nbins + 1), 256)
++    assert norm(value) == expected
++
++
+ def test_CenteredNorm():
+     np.random.seed(0)
+ 

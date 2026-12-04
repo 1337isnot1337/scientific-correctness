@@ -1,0 +1,3 @@
+torch.float16 36 total cases, 13 finite normal results, max relative error 0.001486988847583643
+torch.float32 64 total cases, 20 finite normal results, max relative error 2.6140613847299804e-06
+torch.float64 90 total cases, 40 finite normal results, max relative error 4.8024228107977687e-14

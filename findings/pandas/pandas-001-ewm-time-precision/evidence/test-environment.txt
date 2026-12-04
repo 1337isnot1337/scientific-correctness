@@ -1,0 +1,3 @@
+Found existing installation: pyarrow 26.0.1
+Uninstalling pyarrow-26.0.1:
+  Successfully uninstalled pyarrow-26.0.1

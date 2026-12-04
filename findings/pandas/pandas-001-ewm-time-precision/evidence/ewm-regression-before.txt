@@ -1,0 +1,96 @@
+FF.
+=================================== FAILURES ===================================
+____ test_ewma_with_sub_microsecond_halflife[ns-1ns-1ns-0.6666666666666666] ____
+
+unit = 'ns', interval = '1ns', halflife = '1ns', expected = 0.6666666666666666
+
+    @pytest.mark.parametrize(
+        "unit, interval, halflife, expected",
+        [("ns", "1ns", "1ns", 2 / 3), ("us", "1us", "500ns", 4 / 5)],
+    )
+    def test_ewma_with_sub_microsecond_halflife(unit, interval, halflife, expected):
+        times = pd.date_range("2026-01-01", periods=2, freq=interval, unit=unit)
+        result = pd.Series([0.0, 1.0]).ewm(halflife=halflife, times=times).mean()
+>       tm.assert_series_equal(result, pd.Series([0.0, expected]))
+
+.venv-pandas-dev/lib/python3.12/site-packages/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.5]
+E   [right]: [0.0, 0.6666666666666666]
+E   At positional index 1, first diff: 0.5 != 0.6666666666666666
+
+pandas/_libs/testing.pyx:227: AssertionError
+__________ test_ewma_with_sub_microsecond_halflife[us-1us-500ns-0.8] ___________
+
+unit = 'us', interval = '1us', halflife = '500ns', expected = 0.8
+
+    @pytest.mark.parametrize(
+        "unit, interval, halflife, expected",
+        [("ns", "1ns", "1ns", 2 / 3), ("us", "1us", "500ns", 4 / 5)],
+    )
+    def test_ewma_with_sub_microsecond_halflife(unit, interval, halflife, expected):
+        times = pd.date_range("2026-01-01", periods=2, freq=interval, unit=unit)
+>       result = pd.Series([0.0, 1.0]).ewm(halflife=halflife, times=times).mean()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.venv-pandas-dev/lib/python3.12/site-packages/pandas/tests/window/test_ewm.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv-pandas-dev/lib/python3.12/site-packages/pandas/core/generic.py:12849: in ewm
+    return ExponentialMovingWindow(
+.venv-pandas-dev/lib/python3.12/site-packages/pandas/core/window/ewm.py:368: in __init__
+    self._deltas = _calculate_deltas(self.times, self.halflife)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+times = DatetimeIndex(['2026-01-01 00:00:00', '2026-01-01 00:00:00.000001'],
+              dtype='datetime64[us]', freq='us')
+halflife = '500ns'
+
+    def _calculate_deltas(
+        times: np.ndarray | NDFrame,
+        halflife: float | TimedeltaConvertibleTypes | None,
+    ) -> npt.NDArray[np.float64]:
+        """
+        Return the diff of the times divided by the half-life. These values are used in
+        the calculation of the ewm mean.
+    
+        Parameters
+        ----------
+        times : np.ndarray, Series
+            Times corresponding to the observations. Must be monotonically increasing
+            and ``datetime64[ns]`` dtype.
+        halflife : float, str, timedelta, optional
+            Half-life specifying the decay
+    
+        Returns
+        -------
+        np.ndarray
+            Diff of the times divided by the half-life
+        """
+        unit = dtype_to_unit(times.dtype)
+        unit = cast("TimeUnit", unit)
+        if isinstance(times, ABCSeries):
+            times = times._values
+        _times = np.asarray(times.view(np.int64), dtype=np.float64)
+        _halflife = float(Timedelta(halflife).as_unit(unit)._value)
+>       return np.diff(_times) / _halflife
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       RuntimeWarning: divide by zero encountered in divide
+
+.venv-pandas-dev/lib/python3.12/site-packages/pandas/core/window/ewm.py:123: RuntimeWarning
+============================= slowest 30 durations =============================
+
+(9 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED .venv-pandas-dev/lib/python3.12/site-packages/pandas/tests/window/test_ewm.py::test_ewma_with_sub_microsecond_halflife[ns-1ns-1ns-0.6666666666666666]
+FAILED .venv-pandas-dev/lib/python3.12/site-packages/pandas/tests/window/test_ewm.py::test_ewma_with_sub_microsecond_halflife[us-1us-500ns-0.8]
+2 failed, 1 passed, 328 deselected in 0.65s

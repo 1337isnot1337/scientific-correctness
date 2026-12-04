@@ -1,0 +1,30 @@
+
+repo:scipy/scipy "lombscargle" "cancellation"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:scipy/scipy "lombscargle" "large offset"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:scipy/scipy "lombscargle" "negative power"
+{"count":2,"incomplete":false,"items":[[26725,"open","ENH: signal.lombscargle: support complex data and spectral models","https://github.com/scipy/scipy/pull/26725"],[21729,"closed","MAINT: signal.lombscargle: vectorization changes and handling rare division-by-zero edge cases","https://github.com/scipy/scipy/pull/21729"]]}
+
+repo:scipy/scipy "lombscargle" "floating_mean" "precision"
+{"count":1,"incomplete":false,"items":[[21729,"closed","MAINT: signal.lombscargle: vectorization changes and handling rare division-by-zero edge cases","https://github.com/scipy/scipy/pull/21729"]]}
+
+repo:scipy/scipy "lombscargle" "floating_mean" "offset"
+{"count":6,"incomplete":false,"items":[[23476,"closed","DEP: signal.lombscargle: deprecate argument `precenter`","https://github.com/scipy/scipy/pull/23476"],[23474,"closed","BUG: signal.lombscargle(precenter=True) modifies input array on 1.15+","https://github.com/scipy/scipy/issues/23474"],[21277,"closed","ENH: signal.lombscargle: update to the generalized Lomb-Scargle periodogram","https://github.com/scipy/scipy/pull/21277"],[21729,"closed","MAINT: signal.lombscargle: vectorization changes and handling rare division-by-zero edge cases","https://github.com/scipy/scipy/pull/21729"],[2162,"closed","MAINT: signal: `lombscargle` is unclear about normalisation of Periodogram (Trac #1637)","https://github.com/scipy/scipy/issues/2162"],[21982,"closed","DOC: SciPy 1.15.0 relnotes","https://github.com/scipy/scipy/pull/21982"]]}
+
+"lombscargle" "large offset" "scipy"
+{"count":2,"incomplete":false,"items":[[10290,"open","Do an agent-assisted audit of huge array support","https://github.com/cupy/cupy/issues/10290"],[17149,"closed","TST: test_lombscargle.py has 80 failed tests in devdeps","https://github.com/astropy/astropy/issues/17149"]]}
+
+"scipy.signal.lombscargle" "cancellation"
+{"count":0,"incomplete":false,"items":[]}
+
+PR bodies and comments about cancellation, large offsets and normalized power
+https://github.com/scipy/scipy/pull/21277#issuecomment-2282870014	        YY: float = YY_hat - Y_sum * Y_sum\r         YY: float = YY_hat
+https://github.com/scipy/scipy/pull/21729#issuecomment-2438428491	So, since `pgram >= 0` (and mathematically `YC*YC>=0` and `YS*YS>=0`), we can, by extension, assume that `CC` and `SS` have to be `>0` (not `>=0`, cause divide-by-zero). This still works to account for all phase angles with the best fit, because `a` and `b` can be positive or negative, it just means that `YC` and `YS` themselves are where the negative values come from (which are eliminated by multiplying each by themselves in the power formula).\r This fixes the negative power (obviously impossible). And, now they sometimes have a power that differs from the `floating_mean=False` condition at certain "psuedo-Nyquist" frequencies. I think this is okay. All of the other power values, except at the "psuedo-Nyquist" values, are identical.\r
+
+Astropy cross-project lead
+https://github.com/astropy/astropy/issues/17149
+TST: test_lombscargle.py has 80 failed tests in devdeps
+

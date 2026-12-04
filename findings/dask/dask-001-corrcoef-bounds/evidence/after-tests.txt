@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/cinna/scientific-correctness-audit/dask
+configfile: pyproject.toml
+plugins: timeout-2.4.0, cov-7.1.0, hypothesis-6.170.28, platformdirs-4.14.5, datadir-1.5.0, regressions-2.5.0, anyio-4.16.0
+timeout: 300.0s
+timeout method: thread
+timeout func_only: False
+collected 733 items / 726 deselected / 7 selected
+
+dask/array/tests/test_routines.py .......                                [100%]
+
+============================= slowest 10 durations =============================
+0.11s call     dask/array/tests/test_routines.py::test_corrcoef
+0.07s call     dask/array/tests/test_routines.py::test_cov
+0.06s call     dask/array/tests/test_routines.py::test_cov_fweights
+0.06s call     dask/array/tests/test_routines.py::test_cov_aweights
+0.04s call     dask/array/tests/test_routines.py::test_cov_fweights_aweights_combined
+0.02s call     dask/array/tests/test_routines.py::test_corrcoef_clips_roundoff[values1]
+0.01s call     dask/array/tests/test_routines.py::test_corrcoef_clips_roundoff[values0]
+
+(3 durations < 0.005s hidden.  Use -vv to show these durations.)
+====================== 7 passed, 726 deselected in 0.55s =======================

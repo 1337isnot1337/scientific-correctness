@@ -1,0 +1,5 @@
+NetworkX 3.7.1rc0.dev0
+MultiGraph, weight=None: actual=1.6666666666666667, expected=5/3
+MultiGraph, weight='weight': actual=1.7142857142857142, expected=12/7
+MultiDiGraph, weight=None: actual=1.6666666666666667, expected=5/3
+MultiDiGraph, weight='weight': actual=1.7142857142857142, expected=12/7

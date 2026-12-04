@@ -1,0 +1,4 @@
+pandas 0+untagged.1.g4e25e60, NumPy 2.5.5
+at epoch 0.6666666666666666 0.6666666666666666 []
+modern nanoseconds 0.5 0.6666666666666666 []
+half-life finer than timestamp resolution 1.0 0.8 ['divide by zero encountered in divide']

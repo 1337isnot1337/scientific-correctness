@@ -1,0 +1,9 @@
+
+repo:sympy/sympy "linprog" "bounds"
+{"count":8,"items":[[31286,"open","sympy/solvers: code review and bug hunt, 89 verified defects (wrong and missing solutions in solve, solveset, dsolve, rsolve, diophantine, inequalities)","https://github.com/sympy/sympy/issues/31286"],[29382,"closed","show_linprog raises SympifyError when called without A_eq","https://github.com/sympy/sympy/issues/29382"],[29383,"closed","Fix show linprog sympify error","https://github.com/sympy/sympy/pull/29383"],[29368,"closed","linprog(c) raises misleading `ValueError: must give A and B` instead of UnboundedLPError when called without A and b","https://github.com/sympy/sympy/issues/29368"],[29561,"closed","Fix multiple code quality issues: show_linprog bug, refine handlers, test TODOs, and exceptions","https://github.com/sympy/sympy/pull/29561"],[25277,"closed","Add linear programing function using simplex method","https://github.com/sympy/sympy/pull/25277"],[25440,"closed","Simplex","https://github.com/sympy/sympy/pull/25440"],[21687,"closed","linear programing function added","https://github.com/sympy/sympy/pull/21687"]]}
+
+repo:sympy/sympy "linprog" "infeasible" "negative"
+{"count":4,"items":[[31286,"open","sympy/solvers: code review and bug hunt, 89 verified defects (wrong and missing solutions in solve, solveset, dsolve, rsolve, diophantine, inequalities)","https://github.com/sympy/sympy/issues/31286"],[25277,"closed","Add linear programing function using simplex method","https://github.com/sympy/sympy/pull/25277"],[25440,"closed","Simplex","https://github.com/sympy/sympy/pull/25440"],[21687,"closed","linear programing function added","https://github.com/sympy/sympy/pull/21687"]]}
+
+repo:sympy/sympy "linprog" "free variables"
+{"count":1,"items":[[25277,"closed","Add linear programing function using simplex method","https://github.com/sympy/sympy/pull/25277"]]}

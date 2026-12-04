@@ -1,0 +1,38 @@
+00614f744dd057706070947187fc3947aef64490	2026-09-26T14:38:18Z	MAINT: break a few more circular imports in special and stats	https://github.com/scipy/scipy/commit/00614f744dd057706070947187fc3947aef64490
+0b124214e5536e5c1e1eab4e7fe2085a46c0bfb5	2025-07-22T20:21:55Z	MAINT: stats: Add xp_capabilities to stats functions in public API	https://github.com/scipy/scipy/commit/0b124214e5536e5c1e1eab4e7fe2085a46c0bfb5
+381c0ce4bf2e045c29812f098340f02eb63cfc51	2024-12-02T11:38:18Z	MAINT: purge `from __future__ import annotations` (#21981)	https://github.com/scipy/scipy/commit/381c0ce4bf2e045c29812f098340f02eb63cfc51
+91a320baa021c2386a37b815aaff675cbac30c6b	2024-08-15T15:56:45Z	DOC: stats.ecdf: fix example plot (#21395)	https://github.com/scipy/scipy/commit/91a320baa021c2386a37b815aaff675cbac30c6b
+0faba2c387e1fd3a4926db3d11216e80cd1eb877	2024-05-24T14:34:32Z	TST: stats: remove overhead of array_namespace in calls to _get_pvalue (#20781)	https://github.com/scipy/scipy/commit/0faba2c387e1fd3a4926db3d11216e80cd1eb877
+335f0ade38c8e77a5a9dff820839abfcfa49daaf	2024-04-05T13:00:14Z	DOC: stats: adjust docstring to NumPy 2.0 scalar repr	https://github.com/scipy/scipy/commit/335f0ade38c8e77a5a9dff820839abfcfa49daaf
+0339b0deb1bcf3efbd5d20987d58127f53d34e5b	2024-02-06T18:07:41Z	MAINT: scipy.stats: replace `_normtest_finish`/`_ttest_finish`/etc... with `_get_pvalue` (#19780)	https://github.com/scipy/scipy/commit/0339b0deb1bcf3efbd5d20987d58127f53d34e5b
+c129e10798160e886cc747fe386a55007ec90efe	2024-01-23T11:59:47Z	DOC: stats.logrank: fix typo that affect survival curves in manual	https://github.com/scipy/scipy/commit/c129e10798160e886cc747fe386a55007ec90efe
+664a42c9a7945a0a47f876baa6d27fb4c31c6847	2023-11-15T23:31:40Z	MAINT: blanket `noqa` clean-up	https://github.com/scipy/scipy/commit/664a42c9a7945a0a47f876baa6d27fb4c31c6847
+2d1d5b042a09e131ffe191726aa6829b33590970	2023-09-28T10:10:45Z	DOC: fix typos found by codespell (#19295)	https://github.com/scipy/scipy/commit/2d1d5b042a09e131ffe191726aa6829b33590970
+d6d208b2038a26b305c18bd2f1747d3dd4e7c277	2023-04-01T18:10:33Z	MAINT: stats.ecdf: kwargs -> matplotlib_kwargs	https://github.com/scipy/scipy/commit/d6d208b2038a26b305c18bd2f1747d3dd4e7c277
+8feae86bd8fac9cf1cdee054871b7335f8a4d45b	2023-04-01T18:07:12Z	MAINT: stats.ecdf: implement suggestions; fix `logrank` plotting	https://github.com/scipy/scipy/commit/8feae86bd8fac9cf1cdee054871b7335f8a4d45b
+2994a201b479d8011669d5ff4640d8a8cabb79ef	2023-04-01T18:01:54Z	Merge remote-tracking branch 'upstream/main' into gh18136	https://github.com/scipy/scipy/commit/2994a201b479d8011669d5ff4640d8a8cabb79ef
+14c13cfe0a4670919a74c6f96203f1fd3f4f1f9b	2023-03-30T20:40:08Z	ENH: stats.logrank: add two-sample logrank test (#18196)	https://github.com/scipy/scipy/commit/14c13cfe0a4670919a74c6f96203f1fd3f4f1f9b
+8f40951ed218716e00c6c719728b40d540214f47	2023-03-30T06:32:18Z	DOC: stats.ecdf: correct documentation of `probabilities`, `quantiles`	https://github.com/scipy/scipy/commit/8f40951ed218716e00c6c719728b40d540214f47
+8af9d073abae23b6cacc68b32907a81bb0a8522c	2023-03-30T06:17:08Z	ENH: stats.ecdf: add plot method	https://github.com/scipy/scipy/commit/8af9d073abae23b6cacc68b32907a81bb0a8522c
+9e9a255a72767148b780dc0bee928fae85dc19ca	2023-03-30T05:41:58Z	MAINT: stats.ecdf: rename probabilities, quantiles = p, q	https://github.com/scipy/scipy/commit/9e9a255a72767148b780dc0bee928fae85dc19ca
+a4b4d868a5be1a3538e22cacedc8e48eb9abf88f	2023-03-29T06:34:20Z	ENH: stats.ecdf: make confidence interval bounds `EmpiricalDistributionResult`s	https://github.com/scipy/scipy/commit/a4b4d868a5be1a3538e22cacedc8e48eb9abf88f
+72a555b33e0a3af4ad77e9e0ae31cf1bf4ed8edd	2023-03-29T05:43:33Z	ENH: stats.ecdf: add `evaluate` method	https://github.com/scipy/scipy/commit/72a555b33e0a3af4ad77e9e0ae31cf1bf4ed8edd
+6dace644df3ca1ae18ea7e802b835b6516e1b90e	2023-03-29T05:21:32Z	MAINT: stats.ecdf: replace attribute `x` with `q`	https://github.com/scipy/scipy/commit/6dace644df3ca1ae18ea7e802b835b6516e1b90e
+5240090839676f71f28b3d28e3e882f257fc2b71	2023-03-29T05:03:27Z	MAINT: stats.ecdf: replace attribute `points` with `p`	https://github.com/scipy/scipy/commit/5240090839676f71f28b3d28e3e882f257fc2b71
+9bde2d76119c2709a78776cbdb153a7f977f9934	2023-03-22T10:09:26Z	MAINT: stats.ecdf: store number at risk just before events (#18187)	https://github.com/scipy/scipy/commit/9bde2d76119c2709a78776cbdb153a7f977f9934
+2aabcea5e305571a27a1977240996df1a75b4c42	2023-03-21T12:30:10Z	MAINT: method as keyword only argument in CI. [skip ci]	https://github.com/scipy/scipy/commit/2aabcea5e305571a27a1977240996df1a75b4c42
+a11ff6e3505f4dc087aec79d371b885273e72e1c	2023-03-18T17:07:00Z	TST: stats.ecdf: add tests	https://github.com/scipy/scipy/commit/a11ff6e3505f4dc087aec79d371b885273e72e1c
+9189c79bdd010a339fa9949734421f25a59bd18a	2023-03-18T02:53:13Z	MAINT: stats.ecdf: remove __call__ methods	https://github.com/scipy/scipy/commit/9189c79bdd010a339fa9949734421f25a59bd18a
+6c7a6aed91961fcf6dac9144fedbb4c37ba58ed1	2023-03-12T07:39:42Z	ENH: stats.ecdf: add exponential greenwood CI	https://github.com/scipy/scipy/commit/6c7a6aed91961fcf6dac9144fedbb4c37ba58ed1
+00369b55275ff22a5e9f90b9f67726c9ff4da3a7	2023-03-12T06:38:45Z	MAINT: stats.ecdf: add __call__ methods, improve documentation	https://github.com/scipy/scipy/commit/00369b55275ff22a5e9f90b9f67726c9ff4da3a7
+553843c8c4502a4b063c5e297a43bf1317cb3090	2023-03-12T01:00:30Z	DOC: stats.ecdf: improve documentation of new objects	https://github.com/scipy/scipy/commit/553843c8c4502a4b063c5e297a43bf1317cb3090
+485915d6ecd4a6a1c542fb93aed8c938c836cc31	2023-03-12T00:05:19Z	MAINT: stats.ecdf: adjust import order	https://github.com/scipy/scipy/commit/485915d6ecd4a6a1c542fb93aed8c938c836cc31
+b1a83dc269a1e0686b9a7820ec4fd8989d183ec6	2023-03-11T23:59:40Z	DOC: stats.ecdf: add reference for Greenwood's formula	https://github.com/scipy/scipy/commit/b1a83dc269a1e0686b9a7820ec4fd8989d183ec6
+6c8ee71a5f0fb8261192ab6599ad64edb12f4e0d	2023-03-11T23:49:59Z	ENH: stats.ecdf: add confidence intervals	https://github.com/scipy/scipy/commit/6c8ee71a5f0fb8261192ab6599ad64edb12f4e0d
+6923bd39d03b7cb90d0310fa5938a663e369ff66	2023-03-06T22:35:52Z	MAINT: stats: make cdf and sf attributes objects	https://github.com/scipy/scipy/commit/6923bd39d03b7cb90d0310fa5938a663e369ff66
+5ab7e936379b8fc22ec355112aa87948eb60b7de	2023-03-06T18:54:39Z	MAINT: stats.ecdf: adjustments per review comments	https://github.com/scipy/scipy/commit/5ab7e936379b8fc22ec355112aa87948eb60b7de
+a38e580cbb2b32c4990cb3dad9b9725d4e988804	2023-03-03T22:51:07Z	DOC: stats.ecdf: improve right-censored example	https://github.com/scipy/scipy/commit/a38e580cbb2b32c4990cb3dad9b9725d4e988804
+236e8795678adf049bec0c7de12fe0d1a1c60145	2023-03-03T20:01:31Z	ENH: stats.ecdf: support right-censored data	https://github.com/scipy/scipy/commit/236e8795678adf049bec0c7de12fe0d1a1c60145
+025b2b4857a1da9c2651d7dfb289c50268e859ee	2023-03-03T09:04:33Z	DOC: fix reference and example. [skip ci]	https://github.com/scipy/scipy/commit/025b2b4857a1da9c2651d7dfb289c50268e859ee
+fa6801aa18305a17312d258809d7af52c0b3b829	2023-03-03T04:58:50Z	MAINT: stats: fixup ecdf function	https://github.com/scipy/scipy/commit/fa6801aa18305a17312d258809d7af52c0b3b829
+29065c59b32b1114ee5bf9f657105aaed907d7a4	2023-02-23T07:46:22Z	ENH: stats: add ecdf function	https://github.com/scipy/scipy/commit/29065c59b32b1114ee5bf9f657105aaed907d7a4

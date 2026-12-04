@@ -1,0 +1,17 @@
+Collected 0 items to run in parallel
+.............................................................            [100%]
+============================= slowest 30 durations =============================
+0.79s call     statsmodels/stats/tests/test_meta.py::TestMetaBinOR::test_plot
+0.50s setup    statsmodels/stats/tests/test_meta.py::TestEffSmdMeta::test_smd
+0.04s call     statsmodels/stats/tests/test_meta.py::TestMetaK1::test_pm
+0.01s call     statsmodels/stats/tests/test_meta.py::TestMetaBinOR::test_basic
+0.01s call     statsmodels/stats/tests/test_meta.py::test_effectsize_2proportions_pandas_input[clip]
+0.01s call     statsmodels/stats/tests/test_meta.py::TestMetaK1::test_dl
+0.01s setup    statsmodels/stats/tests/test_meta.py::TestEffectsizeBinom::test_effectsize_odds_ratio
+0.01s call     statsmodels/stats/tests/test_meta.py::test_effectsize_2proportions_pandas_input[tac]
+0.01s call     statsmodels/stats/tests/test_meta.py::test_conf_int_samples_with_cached_fallback
+0.01s call     statsmodels/stats/tests/test_meta.py::test_combine_effects_series_input
+0.01s call     statsmodels/stats/tests/test_meta.py::test_effectsize_2proportions_pandas_input[0.5]
+
+(19 durations < 0.005s hidden.  Use -vv to show these durations.)
+61 passed in 3.52s

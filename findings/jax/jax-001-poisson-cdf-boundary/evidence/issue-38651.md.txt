@@ -1,0 +1,15 @@
+Recently we've gotten an increasing number of reports of edge-case issues with various functions in `jax.scipy.special`, `jax.scipy.stats`, and elsewhere. Often these have to do with behavior of the functions when passed `inf`, `nan`, or other special values, or relate to rounding of very large or very small floating point values.
+
+These issues, and the PRs they prompt, are not always cut-and-dry, and require a close reading from a JAX team member to proceed. Given the rate of similar reports recently, we suspect these reports are rooted in AI-based fuzzing explorations, rather than reflecting bugs hit by users in the real world. As such, the JAX team will typically prioritize other work over fixing (and reviewing fixes for) these.
+
+This meta-issue exists to track other issues and pull request that fall under this category, and which may not receive prompt attention from the team due to limited reviewing time and competing priorities.
+
+---
+
+To give more context on why these fixes are not always straightforward... there are several questions we must weigh:
+
+- If the issue is disagreement between JAX and some NumPy/SciPy baseline: is the baseline result deliberate, or a side-effect of a particular implementation? Is returning `nan` or `inf` in a certain place a matter of correctness, or convention?
+- If the fix is warranted, should this fix be in JAX or in XLA?
+- If the fix is warranted, how much complexity does it add to the implementation? Does this complexity affect performance in the more typical domain? Is the correctness in corner cases important enough to warrant increased complexity and decreased performance in the typical domain?
+
+The result is that fixes to these issues, though they may seem straightforward from some points of view, actually require a fair bit of thought and evaluation.

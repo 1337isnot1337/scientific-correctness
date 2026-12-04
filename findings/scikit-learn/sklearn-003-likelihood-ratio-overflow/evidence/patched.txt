@@ -1,0 +1,4 @@
+scikit-learn 1.10.dev0
+scale=1, ratios=(3.0, 0.3333333333333333)
+scale=1000000000, ratios=(3.0, 0.3333333333333333)
+exact LR+ and LR-: 3, 1/3

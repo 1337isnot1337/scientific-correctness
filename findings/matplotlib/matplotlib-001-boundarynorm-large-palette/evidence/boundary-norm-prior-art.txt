@@ -1,0 +1,18 @@
+
+repo:matplotlib/matplotlib "BoundaryNorm" "int16"
+{"count":3,"incomplete":false,"items":[[17830,"closed","Fix BoundaryNorm for multiple colors and one region ","https://github.com/matplotlib/matplotlib/pull/17830"],[17579,"closed","`BoundaryNorm` yield a `ZeroDivisionError: division by zero` ","https://github.com/matplotlib/matplotlib/issues/17579"],[1258,"closed","Regression: dtype problem with BoundaryNorm","https://github.com/matplotlib/matplotlib/issues/1258"]]}
+
+repo:matplotlib/matplotlib "BoundaryNorm" "32767"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:matplotlib/matplotlib "BoundaryNorm" "65536"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:matplotlib/matplotlib "BoundaryNorm" "32-bit"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:matplotlib/matplotlib "BoundaryNorm" "overflow"
+{"count":2,"incomplete":false,"items":[[31967,"closed","Fix NoNorm cursor formatting for uint8 images","https://github.com/matplotlib/matplotlib/pull/31967"],[20989,"closed","[Bug]: regression with setting ticklabels for colorbars in matplotlib 3.5.0b1","https://github.com/matplotlib/matplotlib/issues/20989"]]}
+
+"BoundaryNorm" "int16" "overflow"
+{"count":11,"incomplete":false,"items":[[46,"closed","Notebook update","https://github.com/VERITAS-Observatory/gammapy-tools/pull/46"],[1209,"closed","Bug #12345 Scheduled daily dependency update on Monday","https://github.com/umutaktepe/AeroTools/pull/1209"],[1208,"closed","Bug #12345 Scheduled daily dependency update on Sunday","https://github.com/umutaktepe/AeroTools/pull/1208"],[1207,"closed","Bug #12345 Scheduled daily dependency update on Saturday","https://github.com/umutaktepe/AeroTools/pull/1207"],[1206,"closed","Bug #12345 Scheduled daily dependency update on Friday","https://github.com/umutaktepe/AeroTools/pull/1206"],[1205,"closed","Bug #12345 Scheduled daily dependency update on Wednesday","https://github.com/umutaktepe/AeroTools/pull/1205"],[1204,"closed","Bug #12345 Scheduled daily dependency update on Tuesday","https://github.com/umutaktepe/AeroTools/pull/1204"],[1203,"closed","Bug #12345 Scheduled daily dependency update on Sunday","https://github.com/umutaktepe/AeroTools/pull/1203"],[1202,"closed","Bug #12345 Scheduled daily dependency update on Saturday","https://github.com/umutaktepe/AeroTools/pull/1202"],[111,"closed","Scheduled monthly dependency update for November","https://github.com/jason-neal/spectrum_overload/pull/111"],[163,"closed","Scheduled monthly dependency update for November","https://github.com/jason-neal/eniric/pull/163"]]}

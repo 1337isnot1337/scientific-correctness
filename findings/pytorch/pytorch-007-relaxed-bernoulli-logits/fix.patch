@@ -1,0 +1,107 @@
+diff --git a/torch/distributions/relaxed_bernoulli.py b/torch/distributions/relaxed_bernoulli.py
+index 0ca1941..a06f488 100644
+--- a/torch/distributions/relaxed_bernoulli.py
++++ b/torch/distributions/relaxed_bernoulli.py
+@@ -76,10 +76,10 @@ class LogitRelaxedBernoulli(Distribution):
+         new = self._get_checked_instance(LogitRelaxedBernoulli, _instance)
+         batch_shape = torch.Size(batch_shape)
+         new.temperature = self.temperature
+-        if "probs" in self.__dict__:
++        if self._param is self.__dict__.get("probs"):
+             new.probs = self.probs.expand(batch_shape)
+             new._param = new.probs
+-        if "logits" in self.__dict__:
++        else:
+             new.logits = self.logits.expand(batch_shape)
+             new._param = new.logits
+         super(LogitRelaxedBernoulli, new).__init__(batch_shape, validate_args=False)
+@@ -103,20 +103,26 @@ class LogitRelaxedBernoulli(Distribution):
+ 
+     def rsample(self, sample_shape: _size = torch.Size()) -> Tensor:
+         shape = self._extended_shape(sample_shape)
+-        probs = clamp_probs(self.probs.expand(shape))
++        # Recompute odds for probability inputs to give each sample its own graph.
++        logits = self._param
++        if logits is self.__dict__.get("probs"):
++            logits = probs_to_logits(logits, is_binary=True)
++        logits = logits.expand(shape)
+         uniforms = clamp_probs(
+-            torch.rand(shape, dtype=probs.dtype, device=probs.device)
++            torch.rand(shape, dtype=logits.dtype, device=logits.device)
+         )
+-        return (
+-            uniforms.log() - (-uniforms).log1p() + probs.log() - (-probs).log1p()
+-        ) / self.temperature
++        return (uniforms.log() - (-uniforms).log1p() + logits) / self.temperature
+ 
+     def log_prob(self, value):
+         if self._validate_args:
+             self._validate_sample(value)
+         logits, value = broadcast_all(self.logits, value)
+         diff = logits - value.mul(self.temperature)
+-        return self.temperature.log() + diff - 2 * diff.exp().log1p()
++        return (
++            self.temperature.log()
++            + torch.nn.functional.logsigmoid(diff)
++            + torch.nn.functional.logsigmoid(-diff)
++        )
+ 
+ 
+ class RelaxedBernoulli(TransformedDistribution):
+diff --git a/test/distributions/test_distributions.py b/test/distributions/test_distributions.py
+--- a/test/distributions/test_distributions.py
++++ b/test/distributions/test_distributions.py
+@@ -2269,6 +2269,53 @@ class TestDistributionsDevice(DistributionsTestCase):
+         s = RelaxedBernoulli(temp, p).rsample()
+         s.backward(torch.ones_like(s))
+ 
++    @dtypes(torch.float, torch.double)
++    def test_relaxed_bernoulli_log_prob_large_logits(self, device, dtype):
++        temperature = torch.tensor(1.0, device=device, dtype=dtype)
++        logits = torch.tensor([-1000.0, 1000.0], device=device, dtype=dtype)
++        logits.requires_grad_()
++        dist = RelaxedBernoulli(temperature, logits=logits)
++        result = dist.log_prob(torch.full_like(logits, 0.5))
++        expected = torch.full_like(logits, math.log(4) - 1000)
++        self.assertEqual(result, expected)
++        (gradient,) = torch.autograd.grad(result.sum(), logits)
++        self.assertEqual(gradient, -logits.sign())
++
++    @dtypes(torch.float, torch.double)
++    @parametrize("expanded", [False, True])
++    def test_relaxed_bernoulli_rsample_preserves_large_logits(
++        self, device, dtype, expanded
++    ):
++        temperature = torch.tensor(20.0, device=device, dtype=dtype)
++        logits = torch.tensor([-100.0, 100.0], device=device, dtype=dtype)
++        logits.requires_grad_()
++        dist = RelaxedBernoulli(temperature, logits=logits)
++        zero_dist = RelaxedBernoulli(temperature, logits=torch.zeros_like(logits))
++        if expanded:
++            _ = dist.probs
++            dist = dist.expand((3, 2))
++            zero_dist = zero_dist.expand((3, 2))
++
++        set_rng_seed(0)
++        sample_logits = dist.rsample((4,)).logit()
++        set_rng_seed(0)
++        shift = sample_logits - zero_dist.rsample((4,)).logit()
++        self.assertEqual(shift, (logits / temperature).expand_as(shift), atol=3e-5, rtol=0)
++        (gradient,) = torch.autograd.grad(sample_logits.sum(), logits)
++        samples_per_logit = sample_logits.numel() // logits.numel()
++        self.assertEqual(gradient, torch.full_like(logits, samples_per_logit / 20))
++
++    @dtypes(torch.float, torch.double)
++    def test_relaxed_bernoulli_rsample_reuses_probability_parameter(self, device, dtype):
++        temperature = torch.tensor(1.0, device=device, dtype=dtype)
++        probs = torch.tensor(0.25, device=device, dtype=dtype, requires_grad=True)
++        dist = RelaxedBernoulli(temperature, probs=probs)
++        for _ in range(2):
++            sample = dist.rsample()
++            (gradient,) = torch.autograd.grad(sample, probs)
++            expected = sample * (1 - sample) / (probs * (1 - probs))
++            self.assertEqual(gradient, expected)
++
+     @unittest.skipIf(not TEST_NUMPY, "Numpy not found")
+     def test_rounded_relaxed_bernoulli(self):
+         set_rng_seed(0)  # see Note [Randomized statistical tests]

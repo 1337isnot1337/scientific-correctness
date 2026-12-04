@@ -1,0 +1,112 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_______ TestChatterjeeXi.test_large_integer_ordering[numpy-False-int64] ________
+
+self = <scipy.stats.tests.test_correlation.TestChatterjeeXi object at 0x7f3c5c0a4140>
+xp = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/04-scipy-chatterjeexi/.dev/scipy/_external/array_api_compat/numpy/__init__.py'>
+dtype = 'int64', large_values_first = False
+
+    @pytest.mark.parametrize('dtype', ['int64', 'float64'])
+    @pytest.mark.parametrize('large_values_first', [False, True])
+    def test_large_integer_ordering(self, xp, dtype, large_values_first):
+        large = xp.asarray([2**60 + 256, 2**60 + 128, 2**60 + 64, 2**60],
+                           dtype=xp.int64)
+        small = xp.asarray([4, 3, 2, 1], dtype=getattr(xp, dtype))
+        x, y = (large, small) if large_values_first else (small, large)
+        res = stats.chatterjeexi(x, y)
+        # The measurement ranks in sorted x order are [1, 2, 3, 4].
+>       xp_assert_close(res.statistic, xp.asarray(0.4, dtype=res.statistic.dtype))
+E       AssertionError: 
+E       Not equal to tolerance rtol=5.96046e-08, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 0.06666667
+E       Max relative difference among violations: 0.16666667
+E        ACTUAL: array(0.333333)
+E        DESIRED: array(0.4)
+
+04-scipy-chatterjeexi/.dev/scipy/stats/tests/test_correlation.py:27: AssertionError
+______ TestChatterjeeXi.test_large_integer_ordering[numpy-False-float64] _______
+
+self = <scipy.stats.tests.test_correlation.TestChatterjeeXi object at 0x7f3c5bf2b530>
+xp = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/04-scipy-chatterjeexi/.dev/scipy/_external/array_api_compat/numpy/__init__.py'>
+dtype = 'float64', large_values_first = False
+
+    @pytest.mark.parametrize('dtype', ['int64', 'float64'])
+    @pytest.mark.parametrize('large_values_first', [False, True])
+    def test_large_integer_ordering(self, xp, dtype, large_values_first):
+        large = xp.asarray([2**60 + 256, 2**60 + 128, 2**60 + 64, 2**60],
+                           dtype=xp.int64)
+        small = xp.asarray([4, 3, 2, 1], dtype=getattr(xp, dtype))
+        x, y = (large, small) if large_values_first else (small, large)
+        res = stats.chatterjeexi(x, y)
+        # The measurement ranks in sorted x order are [1, 2, 3, 4].
+>       xp_assert_close(res.statistic, xp.asarray(0.4, dtype=res.statistic.dtype))
+E       AssertionError: 
+E       Not equal to tolerance rtol=5.96046e-08, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 0.06666667
+E       Max relative difference among violations: 0.16666667
+E        ACTUAL: array(0.333333)
+E        DESIRED: array(0.4)
+
+04-scipy-chatterjeexi/.dev/scipy/stats/tests/test_correlation.py:27: AssertionError
+________ TestChatterjeeXi.test_large_integer_ordering[numpy-True-int64] ________
+
+self = <scipy.stats.tests.test_correlation.TestChatterjeeXi object at 0x7f3c5bd5f200>
+xp = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/04-scipy-chatterjeexi/.dev/scipy/_external/array_api_compat/numpy/__init__.py'>
+dtype = 'int64', large_values_first = True
+
+    @pytest.mark.parametrize('dtype', ['int64', 'float64'])
+    @pytest.mark.parametrize('large_values_first', [False, True])
+    def test_large_integer_ordering(self, xp, dtype, large_values_first):
+        large = xp.asarray([2**60 + 256, 2**60 + 128, 2**60 + 64, 2**60],
+                           dtype=xp.int64)
+        small = xp.asarray([4, 3, 2, 1], dtype=getattr(xp, dtype))
+        x, y = (large, small) if large_values_first else (small, large)
+        res = stats.chatterjeexi(x, y)
+        # The measurement ranks in sorted x order are [1, 2, 3, 4].
+>       xp_assert_close(res.statistic, xp.asarray(0.4, dtype=res.statistic.dtype))
+E       AssertionError: 
+E       Not equal to tolerance rtol=5.96046e-08, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 0.4
+E       Max relative difference among violations: 1.
+E        ACTUAL: array(0.)
+E        DESIRED: array(0.4)
+
+04-scipy-chatterjeexi/.dev/scipy/stats/tests/test_correlation.py:27: AssertionError
+_______ TestChatterjeeXi.test_large_integer_ordering[numpy-True-float64] _______
+
+self = <scipy.stats.tests.test_correlation.TestChatterjeeXi object at 0x7f3c60423440>
+xp = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/04-scipy-chatterjeexi/.dev/scipy/_external/array_api_compat/numpy/__init__.py'>
+dtype = 'float64', large_values_first = True
+
+    @pytest.mark.parametrize('dtype', ['int64', 'float64'])
+    @pytest.mark.parametrize('large_values_first', [False, True])
+    def test_large_integer_ordering(self, xp, dtype, large_values_first):
+        large = xp.asarray([2**60 + 256, 2**60 + 128, 2**60 + 64, 2**60],
+                           dtype=xp.int64)
+        small = xp.asarray([4, 3, 2, 1], dtype=getattr(xp, dtype))
+        x, y = (large, small) if large_values_first else (small, large)
+        res = stats.chatterjeexi(x, y)
+        # The measurement ranks in sorted x order are [1, 2, 3, 4].
+>       xp_assert_close(res.statistic, xp.asarray(0.4, dtype=res.statistic.dtype))
+E       AssertionError: 
+E       Not equal to tolerance rtol=5.96046e-08, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 0.4
+E       Max relative difference among violations: 1.
+E        ACTUAL: array(0.)
+E        DESIRED: array(0.4)
+
+04-scipy-chatterjeexi/.dev/scipy/stats/tests/test_correlation.py:27: AssertionError
+=========================== short test summary info ============================
+FAILED 04-scipy-chatterjeexi/.dev/scipy/stats/tests/test_correlation.py::TestChatterjeeXi::test_large_integer_ordering[numpy-False-int64]
+FAILED 04-scipy-chatterjeexi/.dev/scipy/stats/tests/test_correlation.py::TestChatterjeeXi::test_large_integer_ordering[numpy-False-float64]
+FAILED 04-scipy-chatterjeexi/.dev/scipy/stats/tests/test_correlation.py::TestChatterjeeXi::test_large_integer_ordering[numpy-True-int64]
+FAILED 04-scipy-chatterjeexi/.dev/scipy/stats/tests/test_correlation.py::TestChatterjeeXi::test_large_integer_ordering[numpy-True-float64]
+4 failed, 67 deselected in 0.76s

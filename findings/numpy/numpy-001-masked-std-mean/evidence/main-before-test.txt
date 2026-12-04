@@ -1,0 +1,104 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____ TestMaskedArrayMathMethods.test_std_precomputed_mean[values0-mask0] ______
+
+self = <numpy.ma.tests.test_core.TestMaskedArrayMathMethods object at 0x7f5bcf5be810>
+values = [100000000, 100000008], mask = np.False_
+
+    @pytest.mark.parametrize("values, mask", [
+        ([100_000_000, 100_000_008], nomask),
+        ([100_000_000, 100_000_008, 0], [False, False, True]),
+    ])
+    def test_std_precomputed_mean(self, values, mask):
+        x = array(values, dtype=np.float32, mask=mask)
+        mean = x.mean(dtype=np.float64, keepdims=True)
+        # The exact mean falls halfway between consecutive float32 values.
+        # Both unmasked observations are four units from that mean.
+>       assert_equal(np.std(x, mean=mean), 4.0)
+
+.venv-numpy-dev/lib/python3.14/site-packages/numpy/ma/tests/test_core.py:4502: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = np.float32(5.656854), desired = 4.0, err_msg = ''
+
+    def assert_equal(actual, desired, err_msg=''):
+        """
+        Asserts that two items are equal.
+    
+        """
+        # Case #1: dictionary .....
+        if isinstance(desired, dict):
+            if not isinstance(actual, dict):
+                raise AssertionError(repr(type(actual)))
+            assert_equal(len(actual), len(desired), err_msg)
+            for k in desired:
+                if k not in actual:
+                    raise AssertionError(f"{k} not in {actual}")
+                assert_equal(actual[k], desired[k], f'key={k!r}\n{err_msg}')
+            return
+        # Case #2: lists .....
+        if isinstance(desired, (list, tuple)) and isinstance(actual, (list, tuple)):
+            return _assert_equal_on_sequences(actual, desired, err_msg='')
+        if not (isinstance(actual, ndarray) or isinstance(desired, ndarray)):
+            msg = build_err_msg([actual, desired], err_msg,)
+            if not desired == actual:
+>               raise AssertionError(msg)
+E               AssertionError: 
+E               Items are not equal:
+E                ACTUAL: np.float32(5.656854)
+E                DESIRED: 4.0
+
+.venv-numpy-dev/lib/python3.14/site-packages/numpy/ma/testutils.py:135: AssertionError
+_____ TestMaskedArrayMathMethods.test_std_precomputed_mean[values1-mask1] ______
+
+self = <numpy.ma.tests.test_core.TestMaskedArrayMathMethods object at 0x7f5bcf5bec90>
+values = [100000000, 100000008, 0], mask = [False, False, True]
+
+    @pytest.mark.parametrize("values, mask", [
+        ([100_000_000, 100_000_008], nomask),
+        ([100_000_000, 100_000_008, 0], [False, False, True]),
+    ])
+    def test_std_precomputed_mean(self, values, mask):
+        x = array(values, dtype=np.float32, mask=mask)
+        mean = x.mean(dtype=np.float64, keepdims=True)
+        # The exact mean falls halfway between consecutive float32 values.
+        # Both unmasked observations are four units from that mean.
+>       assert_equal(np.std(x, mean=mean), 4.0)
+
+.venv-numpy-dev/lib/python3.14/site-packages/numpy/ma/tests/test_core.py:4502: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = np.float64(5.656854249492381), desired = 4.0, err_msg = ''
+
+    def assert_equal(actual, desired, err_msg=''):
+        """
+        Asserts that two items are equal.
+    
+        """
+        # Case #1: dictionary .....
+        if isinstance(desired, dict):
+            if not isinstance(actual, dict):
+                raise AssertionError(repr(type(actual)))
+            assert_equal(len(actual), len(desired), err_msg)
+            for k in desired:
+                if k not in actual:
+                    raise AssertionError(f"{k} not in {actual}")
+                assert_equal(actual[k], desired[k], f'key={k!r}\n{err_msg}')
+            return
+        # Case #2: lists .....
+        if isinstance(desired, (list, tuple)) and isinstance(actual, (list, tuple)):
+            return _assert_equal_on_sequences(actual, desired, err_msg='')
+        if not (isinstance(actual, ndarray) or isinstance(desired, ndarray)):
+            msg = build_err_msg([actual, desired], err_msg,)
+            if not desired == actual:
+>               raise AssertionError(msg)
+E               AssertionError: 
+E               Items are not equal:
+E                ACTUAL: np.float64(5.656854249492381)
+E                DESIRED: 4.0
+
+.venv-numpy-dev/lib/python3.14/site-packages/numpy/ma/testutils.py:135: AssertionError
+=========================== short test summary info ============================
+FAILED .venv-numpy-dev/lib/python3.14/site-packages/numpy/ma/tests/test_core.py::TestMaskedArrayMathMethods::test_std_precomputed_mean[values0-mask0]
+FAILED .venv-numpy-dev/lib/python3.14/site-packages/numpy/ma/tests/test_core.py::TestMaskedArrayMathMethods::test_std_precomputed_mean[values1-mask1]
+2 failed, 4192 deselected in 1.28s

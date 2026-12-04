@@ -1,0 +1,288 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+____________ LaxBackedScipyStatsTests.testPoissonEntropyLargeMean0 _____________
+
+self = <tests.scipy_stats_test.LaxBackedScipyStatsTests testMethod=testPoissonEntropyLargeMean0>
+dtype = <class 'numpy.float64'>
+
+    @jtu.sample_product(
+      dtype=jtu.dtypes.floating,
+    )
+    def testPoissonEntropyLargeMean(self, dtype):
+      mu = dtype(np.finfo(dtype).max / 4)
+      # The leading term is accurate to machine precision at this scale.
+      expected = 0.5 * (np.log(2 * np.pi) + 1 + np.log(float(mu)))
+>     self.assertAllClose(lsp_stats.poisson.entropy(mu), dtype(expected), rtol=2e-6)
+
+../.jax-poisson-entropy-worktree/tests/scipy_stats_test.py:2998: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../14-jax/.upstream/jax/_src/test_util.py:1382: in assertAllClose
+    self.assertArraysAllClose(actual, desired, check_dtypes=False, atol=atol, rtol=rtol,
+../14-jax/.upstream/jax/_src/test_util.py:1345: in assertArraysAllClose
+    _assert_numpy_allclose(actual, desired, atol=atol, rtol=rtol, err_msg=err_msg)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = array(inf), b = array(355.6171478), atol = 1e-15, rtol = 2e-06, err_msg = ''
+
+    def _assert_numpy_allclose(a, b, atol=None, rtol=None, err_msg=''):
+      if a.dtype == b.dtype == _dtypes.float0:
+        np.testing.assert_array_equal(a, b, err_msg=err_msg)
+        return
+    
+      custom_float_dtypes = [
+        _dtypes.float4_e2m1fn,
+        _dtypes.float8_e8m0fnu,
+        _dtypes.float8_e3m4,
+        _dtypes.float8_e4m3,
+        _dtypes.float8_e4m3b11fnuz,
+        _dtypes.float8_e4m3fn,
+        _dtypes.float8_e4m3fnuz,
+        _dtypes.float8_e5m2,
+        _dtypes.float8_e5m2fnuz,
+        _dtypes.float8_e5m3fnu,
+        _dtypes.bfloat16,
+      ]
+    
+      def maybe_upcast(x):
+        if x.dtype in custom_float_dtypes:
+          return x.astype(np.float32)
+        if x.dtype in _dtypes._custom_complex_dtypes:
+          return x.astype(np.complex64)
+        return x
+    
+      a = maybe_upcast(a)
+      b = maybe_upcast(b)
+    
+      kw = {}
+      if atol: kw["atol"] = atol
+      if rtol: kw["rtol"] = rtol
+      with np.errstate(invalid='ignore'):
+        # TODO(phawkins): surprisingly, assert_allclose sometimes reports invalid
+        # value errors. It should not do that.
+>       np.testing.assert_allclose(a, b, **kw, err_msg=err_msg)
+E       AssertionError: 
+E       Not equal to tolerance rtol=2e-06, atol=1e-15
+E       
+E       inf location mismatch:
+E        ACTUAL: array(inf)
+E        DESIRED: array(355.617148)
+
+../14-jax/.upstream/jax/_src/public_test_util.py:148: AssertionError
+____________ LaxBackedScipyStatsTests.testPoissonEntropyLargeMean1 _____________
+
+self = <tests.scipy_stats_test.LaxBackedScipyStatsTests testMethod=testPoissonEntropyLargeMean1>
+dtype = <class 'numpy.float32'>
+
+    @jtu.sample_product(
+      dtype=jtu.dtypes.floating,
+    )
+    def testPoissonEntropyLargeMean(self, dtype):
+      mu = dtype(np.finfo(dtype).max / 4)
+      # The leading term is accurate to machine precision at this scale.
+      expected = 0.5 * (np.log(2 * np.pi) + 1 + np.log(float(mu)))
+>     self.assertAllClose(lsp_stats.poisson.entropy(mu), dtype(expected), rtol=2e-6)
+
+../.jax-poisson-entropy-worktree/tests/scipy_stats_test.py:2998: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../14-jax/.upstream/jax/_src/test_util.py:1382: in assertAllClose
+    self.assertArraysAllClose(actual, desired, check_dtypes=False, atol=atol, rtol=rtol,
+../14-jax/.upstream/jax/_src/test_util.py:1345: in assertArraysAllClose
+    _assert_numpy_allclose(actual, desired, atol=atol, rtol=rtol, err_msg=err_msg)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = array(inf, dtype=float32), b = array(45.08721, dtype=float32), atol = 1e-06
+rtol = 2e-06, err_msg = ''
+
+    def _assert_numpy_allclose(a, b, atol=None, rtol=None, err_msg=''):
+      if a.dtype == b.dtype == _dtypes.float0:
+        np.testing.assert_array_equal(a, b, err_msg=err_msg)
+        return
+    
+      custom_float_dtypes = [
+        _dtypes.float4_e2m1fn,
+        _dtypes.float8_e8m0fnu,
+        _dtypes.float8_e3m4,
+        _dtypes.float8_e4m3,
+        _dtypes.float8_e4m3b11fnuz,
+        _dtypes.float8_e4m3fn,
+        _dtypes.float8_e4m3fnuz,
+        _dtypes.float8_e5m2,
+        _dtypes.float8_e5m2fnuz,
+        _dtypes.float8_e5m3fnu,
+        _dtypes.bfloat16,
+      ]
+    
+      def maybe_upcast(x):
+        if x.dtype in custom_float_dtypes:
+          return x.astype(np.float32)
+        if x.dtype in _dtypes._custom_complex_dtypes:
+          return x.astype(np.complex64)
+        return x
+    
+      a = maybe_upcast(a)
+      b = maybe_upcast(b)
+    
+      kw = {}
+      if atol: kw["atol"] = atol
+      if rtol: kw["rtol"] = rtol
+      with np.errstate(invalid='ignore'):
+        # TODO(phawkins): surprisingly, assert_allclose sometimes reports invalid
+        # value errors. It should not do that.
+>       np.testing.assert_allclose(a, b, **kw, err_msg=err_msg)
+E       AssertionError: 
+E       Not equal to tolerance rtol=2e-06, atol=1e-06
+E       
+E       inf location mismatch:
+E        ACTUAL: array(inf, dtype=float32)
+E        DESIRED: array(45.08721, dtype=float32)
+
+../14-jax/.upstream/jax/_src/public_test_util.py:148: AssertionError
+__________ LaxBackedScipyStatsTests.testPoissonEntropyLargeMeanGrad0 ___________
+
+self = <tests.scipy_stats_test.LaxBackedScipyStatsTests testMethod=testPoissonEntropyLargeMeanGrad0>
+dtype = <class 'numpy.float64'>
+
+    @jtu.sample_product(
+      dtype=jtu.dtypes.floating,
+    )
+    def testPoissonEntropyLargeMeanGrad(self, dtype):
+      mu = dtype(np.finfo(dtype).max / 32)
+      # The leading derivative is normal even on devices that flush subnormals.
+      expected = dtype(0.5 / float(mu))
+      actual = jax.grad(lsp_stats.poisson.entropy)(mu)
+>     self.assertAllClose(actual, expected, rtol=2e-6, atol=0)
+
+../.jax-poisson-entropy-worktree/tests/scipy_stats_test.py:3008: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../14-jax/.upstream/jax/_src/test_util.py:1382: in assertAllClose
+    self.assertArraysAllClose(actual, desired, check_dtypes=False, atol=atol, rtol=rtol,
+../14-jax/.upstream/jax/_src/test_util.py:1345: in assertArraysAllClose
+    _assert_numpy_allclose(actual, desired, atol=atol, rtol=rtol, err_msg=err_msg)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = array(0.), b = array(8.90029543e-308), atol = 0, rtol = 2e-06, err_msg = ''
+
+    def _assert_numpy_allclose(a, b, atol=None, rtol=None, err_msg=''):
+      if a.dtype == b.dtype == _dtypes.float0:
+        np.testing.assert_array_equal(a, b, err_msg=err_msg)
+        return
+    
+      custom_float_dtypes = [
+        _dtypes.float4_e2m1fn,
+        _dtypes.float8_e8m0fnu,
+        _dtypes.float8_e3m4,
+        _dtypes.float8_e4m3,
+        _dtypes.float8_e4m3b11fnuz,
+        _dtypes.float8_e4m3fn,
+        _dtypes.float8_e4m3fnuz,
+        _dtypes.float8_e5m2,
+        _dtypes.float8_e5m2fnuz,
+        _dtypes.float8_e5m3fnu,
+        _dtypes.bfloat16,
+      ]
+    
+      def maybe_upcast(x):
+        if x.dtype in custom_float_dtypes:
+          return x.astype(np.float32)
+        if x.dtype in _dtypes._custom_complex_dtypes:
+          return x.astype(np.complex64)
+        return x
+    
+      a = maybe_upcast(a)
+      b = maybe_upcast(b)
+    
+      kw = {}
+      if atol: kw["atol"] = atol
+      if rtol: kw["rtol"] = rtol
+      with np.errstate(invalid='ignore'):
+        # TODO(phawkins): surprisingly, assert_allclose sometimes reports invalid
+        # value errors. It should not do that.
+>       np.testing.assert_allclose(a, b, **kw, err_msg=err_msg)
+E       AssertionError: 
+E       Not equal to tolerance rtol=2e-06, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 8.90029543e-308
+E       Max relative difference among violations: 1.
+E        ACTUAL: array(0.)
+E        DESIRED: array(8.900295e-308)
+
+../14-jax/.upstream/jax/_src/public_test_util.py:148: AssertionError
+__________ LaxBackedScipyStatsTests.testPoissonEntropyLargeMeanGrad1 ___________
+
+self = <tests.scipy_stats_test.LaxBackedScipyStatsTests testMethod=testPoissonEntropyLargeMeanGrad1>
+dtype = <class 'numpy.float32'>
+
+    @jtu.sample_product(
+      dtype=jtu.dtypes.floating,
+    )
+    def testPoissonEntropyLargeMeanGrad(self, dtype):
+      mu = dtype(np.finfo(dtype).max / 32)
+      # The leading derivative is normal even on devices that flush subnormals.
+      expected = dtype(0.5 / float(mu))
+      actual = jax.grad(lsp_stats.poisson.entropy)(mu)
+>     self.assertAllClose(actual, expected, rtol=2e-6, atol=0)
+
+../.jax-poisson-entropy-worktree/tests/scipy_stats_test.py:3008: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../14-jax/.upstream/jax/_src/test_util.py:1382: in assertAllClose
+    self.assertArraysAllClose(actual, desired, check_dtypes=False, atol=atol, rtol=rtol,
+../14-jax/.upstream/jax/_src/test_util.py:1345: in assertArraysAllClose
+    _assert_numpy_allclose(actual, desired, atol=atol, rtol=rtol, err_msg=err_msg)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = array(0., dtype=float32), b = array(4.701978e-38, dtype=float32), atol = 0
+rtol = 2e-06, err_msg = ''
+
+    def _assert_numpy_allclose(a, b, atol=None, rtol=None, err_msg=''):
+      if a.dtype == b.dtype == _dtypes.float0:
+        np.testing.assert_array_equal(a, b, err_msg=err_msg)
+        return
+    
+      custom_float_dtypes = [
+        _dtypes.float4_e2m1fn,
+        _dtypes.float8_e8m0fnu,
+        _dtypes.float8_e3m4,
+        _dtypes.float8_e4m3,
+        _dtypes.float8_e4m3b11fnuz,
+        _dtypes.float8_e4m3fn,
+        _dtypes.float8_e4m3fnuz,
+        _dtypes.float8_e5m2,
+        _dtypes.float8_e5m2fnuz,
+        _dtypes.float8_e5m3fnu,
+        _dtypes.bfloat16,
+      ]
+    
+      def maybe_upcast(x):
+        if x.dtype in custom_float_dtypes:
+          return x.astype(np.float32)
+        if x.dtype in _dtypes._custom_complex_dtypes:
+          return x.astype(np.complex64)
+        return x
+    
+      a = maybe_upcast(a)
+      b = maybe_upcast(b)
+    
+      kw = {}
+      if atol: kw["atol"] = atol
+      if rtol: kw["rtol"] = rtol
+      with np.errstate(invalid='ignore'):
+        # TODO(phawkins): surprisingly, assert_allclose sometimes reports invalid
+        # value errors. It should not do that.
+>       np.testing.assert_allclose(a, b, **kw, err_msg=err_msg)
+E       AssertionError: 
+E       Not equal to tolerance rtol=2e-06, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 4.701978e-38
+E       Max relative difference among violations: 1.
+E        ACTUAL: array(0., dtype=float32)
+E        DESIRED: array(4.701978e-38, dtype=float32)
+
+../14-jax/.upstream/jax/_src/public_test_util.py:148: AssertionError
+=========================== short test summary info ============================
+FAILED ../.jax-poisson-entropy-worktree/tests/scipy_stats_test.py::LaxBackedScipyStatsTests::testPoissonEntropyLargeMean0
+FAILED ../.jax-poisson-entropy-worktree/tests/scipy_stats_test.py::LaxBackedScipyStatsTests::testPoissonEntropyLargeMean1
+FAILED ../.jax-poisson-entropy-worktree/tests/scipy_stats_test.py::LaxBackedScipyStatsTests::testPoissonEntropyLargeMeanGrad0
+FAILED ../.jax-poisson-entropy-worktree/tests/scipy_stats_test.py::LaxBackedScipyStatsTests::testPoissonEntropyLargeMeanGrad1
+4 failed, 1175 deselected in 2.02s

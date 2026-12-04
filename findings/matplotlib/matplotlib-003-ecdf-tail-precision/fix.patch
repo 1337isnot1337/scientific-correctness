@@ -1,0 +1,70 @@
+diff --git a/lib/matplotlib/axes/_axes.py b/lib/matplotlib/axes/_axes.py
+index 18acb93..84c4f81 100644
+--- a/lib/matplotlib/axes/_axes.py
++++ b/lib/matplotlib/axes/_axes.py
+@@ -8120,14 +8120,20 @@ such objects
+         argsort = np.argsort(x)
+         x = x[argsort]
+         if weights is None:
+-            # Ensure that we end at exactly 1, avoiding floating point errors.
+-            cum_weights = (1 + np.arange(len(x))) / len(x)
++            ranks = np.arange(len(x))
++            cum_weights = (ranks[::-1] if complementary else ranks + 1) / len(x)
+         else:
+             weights = np.take(weights, argsort)   # Reorder weights like we reordered x.
+-            cum_weights = np.cumsum(weights / np.sum(weights))
++            if complementary:
++                # Sum from the right to preserve small tail probabilities.
++                tail_weights = np.cumulative_sum(
++                    weights[:0:-1], dtype=np.result_type(weights, 1.),
++                    include_initial=True)
++                cum_weights = tail_weights[::-1] / np.sum(weights)
++            else:
++                cum_weights = np.cumsum(weights / np.sum(weights))
+         if compress:
+-            # Keep the last occurrence of each unique x value, as its entry in
+-            # cum_weights includes the weights of all its duplicates.
++            # Keep the last occurrence so the step accounts for all duplicates.
+             compress_idxs = [*(x[:-1] != x[1:]).nonzero()[0], len(x) - 1]
+             x = x[compress_idxs]
+             cum_weights = cum_weights[compress_idxs]
+@@ -8136,7 +8142,7 @@ such objects
+                 line, = self.plot([x[0], *x], [0, *cum_weights],
+                                   drawstyle="steps-post", **kwargs)
+             else:
+-                line, = self.plot([*x, x[-1]], [1, *1 - cum_weights],
++                line, = self.plot([*x, x[-1]], [1, *cum_weights],
+                                   drawstyle="steps-pre", **kwargs)
+             line.sticky_edges.y[:] = [0, 1]
+         else:  # orientation == "horizontal":
+@@ -8144,7 +8150,7 @@ such objects
+                 line, = self.plot([0, *cum_weights], [x[0], *x],
+                                   drawstyle="steps-pre", **kwargs)
+             else:
+-                line, = self.plot([1, *1 - cum_weights], [*x, x[-1]],
++                line, = self.plot([1, *cum_weights], [*x, x[-1]],
+                                   drawstyle="steps-post", **kwargs)
+             line.sticky_edges.x[:] = [0, 1]
+         return line
+diff --git a/lib/matplotlib/tests/test_axes.py b/lib/matplotlib/tests/test_axes.py
+index 67d68be..afcb81c 100644
+--- a/lib/matplotlib/tests/test_axes.py
++++ b/lib/matplotlib/tests/test_axes.py
+@@ -10133,6 +10133,17 @@ def test_ecdf_invalid():
+         plt.ecdf(np.ma.array([1, 2], mask=[True, False]))
+ 
+ 
++@pytest.mark.parametrize("orientation", ["vertical", "horizontal"])
++@pytest.mark.parametrize("compress", [False, True])
++def test_ecdf_weighted_complementary_tail(orientation, compress):
++    _, ax = plt.subplots()
++    line = ax.ecdf([2, 1, 1], weights=[1, 1e20, 1], complementary=True,
++                   orientation=orientation, compress=compress)
++    probabilities = (line.get_ydata() if orientation == "vertical"
++                     else line.get_xdata())
++    np.testing.assert_allclose(probabilities[-2:], [1e-20, 0], atol=0)
++
++
+ def test_fill_between_axes_limits():
+     fig, ax = plt.subplots()
+     x = np.arange(0, 4 * np.pi, 0.01)

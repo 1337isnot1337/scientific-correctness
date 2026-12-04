@@ -1,0 +1,7 @@
+/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/prior-art/.scipy-main/scipy/stats/_survival.py:681: RuntimeWarning: invalid value encountered in sqrt
+  statistic = (n_died_x - sum_exp_deaths_x)/np.sqrt(sum_var)
+n=2100000, events=3, exact variance=6299991/8399996
+Exact numerator=6945740077500000000
+Exact denominator=9260995590000000000, int64 max=9223372036854775807
+Expected z=0.5773505441186526, p=0.5637026759651804
+Actual   z=nan, p=nan

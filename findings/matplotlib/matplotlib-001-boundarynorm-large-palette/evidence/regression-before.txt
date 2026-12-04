@@ -1,0 +1,173 @@
+Matplotlib is not built with the correct FreeType version to run tests.  Rebuild without setting system-freetype=true in Meson setup options.  Expect many image comparison failures below.  Expected freetype version 2.14.3.  Found freetype version 2.15.0.  Freetype build type is not local.
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+________________ test_BoundaryNorm_large_colormap[False-65536] _________________
+
+ncolors = 65536, clip = False
+
+    @pytest.mark.parametrize("ncolors", [65536, np.int64(65536)])
+    @pytest.mark.parametrize("clip", [False, True])
+    def test_BoundaryNorm_large_colormap(ncolors, clip):
+        norm = mcolors.BoundaryNorm([0, 1, 2], ncolors, clip=clip)
+        expected = [0 if clip else -1, 0, 65535, 65535 if clip else 65536]
+>       assert_array_equal(norm([-0.5, 0.5, 1.5, 2.5]), expected)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../.venv-mpl-dev/lib/python3.12/site-packages/matplotlib/tests/test_colors.py:434: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.colors.BoundaryNorm object at 0x7f1b422cfc80>
+value = [-0.5, 0.5, 1.5, 2.5], clip = False
+
+    def __call__(self, value, clip=None):
+        """
+        This method behaves similarly to `.Normalize.__call__`, except that it
+        returns integers or arrays of int16.
+        """
+        if clip is None:
+            clip = self.clip
+    
+        xx, is_scalar = self.process_value(value)
+        mask = np.ma.getmaskarray(xx)
+        # Fill masked values a value above the upper boundary
+        xx = np.atleast_1d(xx.filled(self.vmax + 1))
+        if clip:
+            np.clip(xx, self.vmin, self.vmax, out=xx)
+            max_col = self.Ncmap - 1
+        else:
+            max_col = self.Ncmap
+        # this gives us the bins in the lookup table in the range
+        # [0, _n_regions - 1]  (the offset is set in the init)
+        iret = np.digitize(xx, self.boundaries) - 1 + self._offset
+        # if we have more colors than regions, stretch the region
+        # index computed above to full range of the color bins.  This
+        # will make use of the full range (but skip some of the colors
+        # in the middle) such that the first region is mapped to the
+        # first color and the last region is mapped to the last color.
+        if self.Ncmap > self._n_regions:
+            if self._n_regions == 1:
+                # special case the 1 region case, pick the middle color
+                iret[iret == 0] = (self.Ncmap - 1) // 2
+            else:
+                # otherwise linearly remap the values from the region index
+                # to the color index spaces
+                iret = (self.Ncmap - 1) / (self._n_regions - 1) * iret
+        # cast to 16bit integers in all cases
+        iret = iret.astype(np.int16)
+        iret[xx < self.vmin] = -1
+>       iret[xx >= self.vmax] = max_col
+        ^^^^^^^^^^^^^^^^^^^^^
+E       OverflowError: Python integer 65536 out of bounds for int16
+
+../.venv-mpl-dev/lib/python3.12/site-packages/matplotlib/colors.py:3322: OverflowError
+_______________ test_BoundaryNorm_large_colormap[False-ncolors1] _______________
+
+ncolors = np.int64(65536), clip = False
+
+    @pytest.mark.parametrize("ncolors", [65536, np.int64(65536)])
+    @pytest.mark.parametrize("clip", [False, True])
+    def test_BoundaryNorm_large_colormap(ncolors, clip):
+        norm = mcolors.BoundaryNorm([0, 1, 2], ncolors, clip=clip)
+        expected = [0 if clip else -1, 0, 65535, 65535 if clip else 65536]
+>       assert_array_equal(norm([-0.5, 0.5, 1.5, 2.5]), expected)
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 2 / 4 (50%)
+E       Mismatch at indices:
+E        [2]: -1 (ACTUAL), 65535 (DESIRED)
+E        [3]: 0 (ACTUAL), 65536 (DESIRED)
+E       Max absolute difference among violations: 65536
+E       Max relative difference among violations: 1.00001526
+E        ACTUAL: MaskedArray([-1,  0, -1,  0], dtype=int16)
+E        DESIRED: array([   -1,     0, 65535, 65536])
+
+../.venv-mpl-dev/lib/python3.12/site-packages/matplotlib/tests/test_colors.py:434: AssertionError
+_________________ test_BoundaryNorm_large_colormap[True-65536] _________________
+
+ncolors = 65536, clip = True
+
+    @pytest.mark.parametrize("ncolors", [65536, np.int64(65536)])
+    @pytest.mark.parametrize("clip", [False, True])
+    def test_BoundaryNorm_large_colormap(ncolors, clip):
+        norm = mcolors.BoundaryNorm([0, 1, 2], ncolors, clip=clip)
+        expected = [0 if clip else -1, 0, 65535, 65535 if clip else 65536]
+>       assert_array_equal(norm([-0.5, 0.5, 1.5, 2.5]), expected)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../.venv-mpl-dev/lib/python3.12/site-packages/matplotlib/tests/test_colors.py:434: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.colors.BoundaryNorm object at 0x7f1b420cfef0>
+value = [-0.5, 0.5, 1.5, 2.5], clip = True
+
+    def __call__(self, value, clip=None):
+        """
+        This method behaves similarly to `.Normalize.__call__`, except that it
+        returns integers or arrays of int16.
+        """
+        if clip is None:
+            clip = self.clip
+    
+        xx, is_scalar = self.process_value(value)
+        mask = np.ma.getmaskarray(xx)
+        # Fill masked values a value above the upper boundary
+        xx = np.atleast_1d(xx.filled(self.vmax + 1))
+        if clip:
+            np.clip(xx, self.vmin, self.vmax, out=xx)
+            max_col = self.Ncmap - 1
+        else:
+            max_col = self.Ncmap
+        # this gives us the bins in the lookup table in the range
+        # [0, _n_regions - 1]  (the offset is set in the init)
+        iret = np.digitize(xx, self.boundaries) - 1 + self._offset
+        # if we have more colors than regions, stretch the region
+        # index computed above to full range of the color bins.  This
+        # will make use of the full range (but skip some of the colors
+        # in the middle) such that the first region is mapped to the
+        # first color and the last region is mapped to the last color.
+        if self.Ncmap > self._n_regions:
+            if self._n_regions == 1:
+                # special case the 1 region case, pick the middle color
+                iret[iret == 0] = (self.Ncmap - 1) // 2
+            else:
+                # otherwise linearly remap the values from the region index
+                # to the color index spaces
+                iret = (self.Ncmap - 1) / (self._n_regions - 1) * iret
+        # cast to 16bit integers in all cases
+        iret = iret.astype(np.int16)
+        iret[xx < self.vmin] = -1
+>       iret[xx >= self.vmax] = max_col
+        ^^^^^^^^^^^^^^^^^^^^^
+E       OverflowError: Python integer 65535 out of bounds for int16
+
+../.venv-mpl-dev/lib/python3.12/site-packages/matplotlib/colors.py:3322: OverflowError
+_______________ test_BoundaryNorm_large_colormap[True-ncolors1] ________________
+
+ncolors = np.int64(65536), clip = True
+
+    @pytest.mark.parametrize("ncolors", [65536, np.int64(65536)])
+    @pytest.mark.parametrize("clip", [False, True])
+    def test_BoundaryNorm_large_colormap(ncolors, clip):
+        norm = mcolors.BoundaryNorm([0, 1, 2], ncolors, clip=clip)
+        expected = [0 if clip else -1, 0, 65535, 65535 if clip else 65536]
+>       assert_array_equal(norm([-0.5, 0.5, 1.5, 2.5]), expected)
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 2 / 4 (50%)
+E       Mismatch at indices:
+E        [2]: -1 (ACTUAL), 65535 (DESIRED)
+E        [3]: -1 (ACTUAL), 65535 (DESIRED)
+E       Max absolute difference among violations: 65536
+E       Max relative difference among violations: 1.00001526
+E        ACTUAL: MaskedArray([ 0,  0, -1, -1], dtype=int16)
+E        DESIRED: array([    0,     0, 65535, 65535])
+
+../.venv-mpl-dev/lib/python3.12/site-packages/matplotlib/tests/test_colors.py:434: AssertionError
+=========================== short test summary info ============================
+FAILED ../.venv-mpl-dev/lib/python3.12/site-packages/matplotlib/tests/test_colors.py::test_BoundaryNorm_large_colormap[False-65536]
+FAILED ../.venv-mpl-dev/lib/python3.12/site-packages/matplotlib/tests/test_colors.py::test_BoundaryNorm_large_colormap[False-ncolors1]
+FAILED ../.venv-mpl-dev/lib/python3.12/site-packages/matplotlib/tests/test_colors.py::test_BoundaryNorm_large_colormap[True-65536]
+FAILED ../.venv-mpl-dev/lib/python3.12/site-packages/matplotlib/tests/test_colors.py::test_BoundaryNorm_large_colormap[True-ncolors1]
+4 failed, 329 deselected in 2.10s

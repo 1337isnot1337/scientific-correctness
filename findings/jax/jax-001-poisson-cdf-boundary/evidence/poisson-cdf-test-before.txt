@@ -1,0 +1,76 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ LaxBackedScipyStatsTests.testPoissonCdfBelowInteger ______________
+
+self = <tests.scipy_stats_test.LaxBackedScipyStatsTests testMethod=testPoissonCdfBelowInteger>
+
+    def testPoissonCdfBelowInteger(self):
+      one = np.float32(1)
+      k = np.array([np.nextafter(one, np.float32(0)), one])
+      expected = np.exp(-one) * np.array([1, 2], dtype=np.float32)
+      cdf = lsp_stats.poisson.cdf
+>     self.assertAllClose(cdf(k, one), expected)
+
+../.jax-poisson-cdf-worktree/tests/scipy_stats_test.py:207: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../.venv-jax-dev/lib/python3.12/site-packages/jax/_src/test_util.py:1382: in assertAllClose
+    self.assertArraysAllClose(actual, desired, check_dtypes=False, atol=atol, rtol=rtol,
+../.venv-jax-dev/lib/python3.12/site-packages/jax/_src/test_util.py:1345: in assertArraysAllClose
+    _assert_numpy_allclose(actual, desired, atol=atol, rtol=rtol, err_msg=err_msg)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = array([0.7357589, 0.7357589], dtype=float32)
+b = array([0.36787942, 0.73575884], dtype=float32), atol = 1e-06, rtol = 1e-06
+err_msg = ''
+
+    def _assert_numpy_allclose(a, b, atol=None, rtol=None, err_msg=''):
+      if a.dtype == b.dtype == _dtypes.float0:
+        np.testing.assert_array_equal(a, b, err_msg=err_msg)
+        return
+    
+      custom_float_dtypes = [
+        _dtypes.float4_e2m1fn,
+        _dtypes.float8_e8m0fnu,
+        _dtypes.float8_e3m4,
+        _dtypes.float8_e4m3,
+        _dtypes.float8_e4m3b11fnuz,
+        _dtypes.float8_e4m3fn,
+        _dtypes.float8_e4m3fnuz,
+        _dtypes.float8_e5m2,
+        _dtypes.float8_e5m2fnuz,
+        _dtypes.float8_e5m3fnu,
+        _dtypes.bfloat16,
+      ]
+    
+      def maybe_upcast(x):
+        if x.dtype in custom_float_dtypes:
+          return x.astype(np.float32)
+        if x.dtype in _dtypes._custom_complex_dtypes:
+          return x.astype(np.complex64)
+        return x
+    
+      a = maybe_upcast(a)
+      b = maybe_upcast(b)
+    
+      kw = {}
+      if atol: kw["atol"] = atol
+      if rtol: kw["rtol"] = rtol
+      with np.errstate(invalid='ignore'):
+        # TODO(phawkins): surprisingly, assert_allclose sometimes reports invalid
+        # value errors. It should not do that.
+>       np.testing.assert_allclose(a, b, **kw, err_msg=err_msg)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-06, atol=1e-06
+E       
+E       Mismatched elements: 1 / 2 (50%)
+E       Mismatch at index:
+E        [0]: 0.735758900642395 (ACTUAL), 0.3678794205188751 (DESIRED)
+E       Max absolute difference among violations: 0.36787948
+E       Max relative difference among violations: 1.0000001
+E        ACTUAL: array([0.735759, 0.735759], dtype=float32)
+E        DESIRED: array([0.367879, 0.735759], dtype=float32)
+
+../.venv-jax-dev/lib/python3.12/site-packages/jax/_src/public_test_util.py:148: AssertionError
+=========================== short test summary info ============================
+FAILED ../.jax-poisson-cdf-worktree/tests/scipy_stats_test.py::LaxBackedScipyStatsTests::testPoissonCdfBelowInteger
+1 failed, 1092 deselected in 1.42s

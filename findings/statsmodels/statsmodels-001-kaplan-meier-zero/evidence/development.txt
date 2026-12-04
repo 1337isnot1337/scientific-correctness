@@ -1,0 +1,5 @@
+statsmodels 0.1.dev1+g64d1362e2.d20261204
+event times: [1, 3]
+at risk: [1, 2]
+actual survival: [0.0, 4.9999999999999734e-17]
+exact product-limit survival: ['0', '0']

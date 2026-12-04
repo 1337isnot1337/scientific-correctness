@@ -1,0 +1,63 @@
+Running 2 items in this shard
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_ TestDistributionsDeviceCPU.test_lognormal_variance_extreme_scales_cpu_float32 _
+Traceback (most recent call last):
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 58, in testPartExecutor
+    yield
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 634, in run
+    self._callTestMethod(testMethod)
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 589, in _callTestMethod
+    if method() is not None:
+       ^^^^^^^^
+  File "/home/cinna/bugs/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_utils.py", line 4389, in wrapper
+    method(*args, **kwargs)
+  File "/home/cinna/bugs/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_device_type.py", line 753, in instantiated_test
+    result = test(self, **param_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cinna/bugs/scientific-correctness-audit/pytorch/test/distributions/test_distributions.py", line 2706, in test_lognormal_variance_extreme_scales
+    self.assertEqual(variance, expected, rtol=2e-5, atol=0)
+  File "/home/cinna/bugs/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_utils.py", line 5446, in assertEqual
+    raise error_metas.pop()[0].to_error(  # type: ignore[index]
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 2 / 2 (100.0%)
+Greatest absolute difference: nan at index (0,) (up to 0 allowed)
+Greatest relative difference: nan at index (0,) (up to 2e-05 allowed)
+
+To execute this test, run the following from the base repo dir:
+    python test/distributions/test_distributions.py TestDistributionsDeviceCPU.test_lognormal_variance_extreme_scales_cpu_float32
+
+This message can be suppressed by setting PYTORCH_PRINT_REPRO_ON_FAILURE=0
+_ TestDistributionsDeviceCPU.test_lognormal_variance_extreme_scales_cpu_float64 _
+Traceback (most recent call last):
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 58, in testPartExecutor
+    yield
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 634, in run
+    self._callTestMethod(testMethod)
+  File "/home/cinna/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/unittest/case.py", line 589, in _callTestMethod
+    if method() is not None:
+       ^^^^^^^^
+  File "/home/cinna/bugs/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_utils.py", line 4389, in wrapper
+    method(*args, **kwargs)
+  File "/home/cinna/bugs/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_device_type.py", line 753, in instantiated_test
+    result = test(self, **param_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cinna/bugs/scientific-correctness-audit/pytorch/test/distributions/test_distributions.py", line 2706, in test_lognormal_variance_extreme_scales
+    self.assertEqual(variance, expected, rtol=2e-5, atol=0)
+  File "/home/cinna/bugs/.venv-torch-dev/lib/python3.12/site-packages/torch/testing/_internal/common_utils.py", line 5446, in assertEqual
+    raise error_metas.pop()[0].to_error(  # type: ignore[index]
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 2 / 2 (100.0%)
+Greatest absolute difference: nan at index (0,) (up to 0 allowed)
+Greatest relative difference: nan at index (0,) (up to 2e-05 allowed)
+
+To execute this test, run the following from the base repo dir:
+    python test/distributions/test_distributions.py TestDistributionsDeviceCPU.test_lognormal_variance_extreme_scales_cpu_float64
+
+This message can be suppressed by setting PYTORCH_PRINT_REPRO_ON_FAILURE=0
+=========================== short test summary info ============================
+FAILED [0.0096s] test/distributions/test_distributions.py::TestDistributionsDeviceCPU::test_lognormal_variance_extreme_scales_cpu_float32
+FAILED [0.0039s] test/distributions/test_distributions.py::TestDistributionsDeviceCPU::test_lognormal_variance_extreme_scales_cpu_float64
+2 failed, 256 deselected in 3.32s

@@ -1,0 +1,22 @@
+Search on SciPy and across public repositories
+
+repo:scipy/scipy "spearmanrho" "dtype"
+{"count":1,"incomplete":false,"items":[[24100,"closed","DOC: SciPy 1.17.0 release notes","https://github.com/scipy/scipy/pull/24100"]]}
+
+repo:scipy/scipy "spearmanrho" "promotion"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:scipy/scipy "spearmanrho" "int64"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:scipy/scipy "spearmanr" "column_stack"
+{"count":0,"incomplete":false,"items":[]}
+
+"spearmanrho" "mixed dtype"
+{"count":0,"incomplete":false,"items":[]}
+
+"spearmanrho" "integer" "false ties"
+{"count":0,"incomplete":false,"items":[]}
+
+"spearmanr" "int64" "float64" "ties"
+{"count":60,"incomplete":false,"items":[[31,"open","Update dependency scipy to v1.18.1","https://github.com/nicoskiy/test-renovate-bot/pull/31"],[5105,"open","chore(deps): update scipy to 1.18.1","https://github.com/thaynes43/haynes-ops/pull/5105"],[146,"open","Update dependency scipy to v1.18.1","https://github.com/blck-snwmn/TriArt/pull/146"],[211,"open","chore(deps): update dependency scipy to v1.18.1","https://github.com/34j/jordan-form/pull/211"],[464,"open","chore(deps): update dependency scipy to v1.18.1","https://github.com/ultrasphere-dev/ultrasphere/pull/464"],[155,"open","chore(deps): update dependency scipy to v1.18.1","https://github.com/34j/ss-hankel/pull/155"],[150,"open","chore(deps): update dependency scipy to v1.18.1","https://github.com/34j/colormap-complex/pull/150"],[78,"open","Update dependency scipy to v1.18.1","https://github.com/DavidOsipov/Keywords4CV/pull/78"],[38,"open","Update dependency scipy to v1.18.1","https://github.com/Lewiscowles1986/generative_agents/pull/38"],[31,"open","chore(deps): update dependency scipy to v1.18.1","https://github.com/DiamondLightSource/python-interface-to-workflows/pull/31"],[159,"open","chore(deps): update dependency scipy to v1.18.1","https://github.com/big-unibo/predict/pull/159"],[162,"open","chore(deps): update dependency scipy to v1.18.1","https://github.com/big-unibo/ctm/pull/162"],[160,"open","prefix Update dependency scipy to v1.18.1","https://github.com/ladzaretti-testing/alpine-node/pull/160"],[191,"open","Update dependency scipy to v1.18.1","https://github.com/manifest-cyber/mongo/pull/191"],[9,"open","Update dependency scipy to v1.18.1","https://github.com/ycharts/PyPortfolioOpt/pull/9"],[9,"open","Update dependency scipy to v1.18.1","https://github.com/eunchurn/data-spectrum-image/pull/9"],[559,"open","chore(deps): update dependency scipy to v1.18.1","https://github.com/w4bo/iam-demo/pull/559"],[7,"open","Update dependency scipy to v1.18.1","https://github.com/Bhargavvvv2912/renovate-check-concept-transformer/pull/7"],[16,"open","Update dependency scipy to v1.18.1","https://github.com/Bhargavvvv2912/renovate-check-g-fscil/pull/16"],[9,"open","Update dependency scipy to v1.18.1","https://github.com/Bhargavvvv2912/renovate-check-tensorgrad/pull/9"]]}

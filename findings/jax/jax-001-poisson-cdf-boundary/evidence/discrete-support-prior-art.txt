@@ -1,0 +1,12 @@
+
+repo:jax-ml/jax "nbinom" "non-integer"
+{"count":2,"incomplete":false,"items":[[41960,"closed","Return -inf from binom, nbinom, geom and bernoulli logpmf for non-integer k","https://github.com/jax-ml/jax/pull/41960"],[42145,"closed","jax.scipy.stats.nbinom.logpmf loses up to 6 nats in float32: naive gammaln difference, and xlogy(k, 1-p) where scipy uses xlog1py(k, -p)","https://github.com/jax-ml/jax/issues/42145"]]}
+
+repo:jax-ml/jax "geom" "non-integer"
+{"count":1,"incomplete":false,"items":[[41960,"closed","Return -inf from binom, nbinom, geom and bernoulli logpmf for non-integer k","https://github.com/jax-ml/jax/pull/41960"]]}
+
+repo:jax-ml/jax "poisson" "non-integer" "logpmf"
+{"count":5,"incomplete":false,"items":[[41252,"closed","fix(scipy.stats): test integrality of shifted support in poisson.logpmf","https://github.com/jax-ml/jax/pull/41252"],[41208,"closed","jax.scipy.stats.poisson.logpmf` applies the integrality test to `k` instead of `k - loc`","https://github.com/jax-ml/jax/issues/41208"],[20891,"closed","Fix `jax.scipy.stats.poisson.logpmf` to emulate `scipy.stats.poisson.logpmf` for non-integer values of `k`","https://github.com/jax-ml/jax/pull/20891"],[5650,"closed","jax.scipy.stats has different behavior than scipy.stats when arguments are out of the support and when parameters lead to undefined densities","https://github.com/jax-ml/jax/issues/5650"],[5619,"closed","Add betabinomial logpmf/pmf and tests","https://github.com/jax-ml/jax/pull/5619"]]}
+
+repo:jax-ml/jax "binom" "non-integer" "logpmf"
+{"count":1,"incomplete":false,"items":[[41960,"closed","Return -inf from binom, nbinom, geom and bernoulli logpmf for non-integer k","https://github.com/jax-ml/jax/pull/41960"]]}

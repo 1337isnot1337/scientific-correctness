@@ -1,0 +1,3 @@
+NumPy: 904 cases exactly match Python integer arithmetic rounded to float
+Array API Strict: 904 cases exactly match Python integer arithmetic rounded to float
+Array API Strict without float64: 904 cases exactly match Python integer arithmetic rounded to float

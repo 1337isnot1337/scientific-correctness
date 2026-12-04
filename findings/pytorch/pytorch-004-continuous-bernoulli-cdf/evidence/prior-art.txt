@@ -1,0 +1,44 @@
+
+repo:pytorch/pytorch "ContinuousBernoulli" "cdf" "precision"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:pytorch/pytorch "ContinuousBernoulli" "cdf" "cancellation"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:pytorch/pytorch "ContinuousBernoulli" "cdf" "small"
+{"count":3,"incomplete":false,"items":[[193690,"open","Distribution.cdf rejects values outside the support, though the CDF is defined on all of R (and the implementations already clamp for it)","https://github.com/pytorch/pytorch/issues/193690"],[203989,"closed","Avoid full-sized zero and one temporaries in losses, distributions, and quantization","https://github.com/pytorch/pytorch/pull/203989"],[144219,"closed","Full static typing for `torch.distributions`","https://github.com/pytorch/pytorch/pull/144219"]]}
+
+repo:pytorch/pytorch "ContinuousBernoulli" "expm1"
+{"count":0,"incomplete":false,"items":[]}
+
+"continuousbernoulli" "cdf" "cancellation"
+{"count":1,"incomplete":false,"items":[[2,"open","Add ContinuousBernoulli distribution","https://github.com/smellslikeml/numpyro/pull/2"]]}
+
+repo:pytorch/pytorch "ContinuousBernoulli" "logits" "overflow"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:pytorch/pytorch "ContinuousBernoulli" "cdf" "logits"
+{"count":1,"incomplete":false,"items":[[144219,"closed","Full static typing for `torch.distributions`","https://github.com/pytorch/pytorch/pull/144219"]]}
+
+"Continuous Bernoulli" "cdf" "expm1"
+{"count":1,"incomplete":false,"items":[[2245,"closed","General math bugs","https://github.com/SauersML/gam/issues/2245"]]}
+
+"torch.distributions.ContinuousBernoulli" "cdf" "returns zero"
+{"count":0,"incomplete":false,"items":[]}
+
+Exact class in recent release notes
+["v2.15.0",[]]
+["v2.14.1",[]]
+["v2.14.0",[]]
+["v2.13.0",[]]
+["v2.12.1",[]]
+["v2.12.0",[]]
+["v2.11.0",[]]
+https://github.com/pytorch/pytorch/pull/34619
+Continuous bernoulli distribution (take 2)
+closed
+
+https://github.com/pytorch/pytorch/pull/141518
+[BE] Use `torch.special.expm1`
+closed
+

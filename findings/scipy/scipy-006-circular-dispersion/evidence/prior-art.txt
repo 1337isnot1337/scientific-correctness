@@ -1,0 +1,145 @@
+
+repo:scipy/scipy "circvar" "tiny angles"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:scipy/scipy "circstd" "small angles" "zero"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:scipy/scipy "circvar" "rounds to one"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:scipy/scipy "circvar" "cancellation"
+{"count":0,"incomplete":false,"items":[]}
+
+"circstd" "small angles" "precision"
+{"count":0,"incomplete":false,"items":[]}
+
+"circvar" "tiny angles" "precision"
+{"count":0,"incomplete":false,"items":[]}
+
+Related release-note entries
+../.scipy-circular-dispersion-worktree/doc/source/release/1.12.0-notes.rst:232:  `scipy.stats.circvar`, `scipy.stats.circstd`, `scipy.stats.tmean`,
+../.scipy-circular-dispersion-worktree/doc/source/release/1.12.0-notes.rst:243:- Added support for masked arrays to `scipy.stats.circmean`, `scipy.stats.circvar`,
+../.scipy-circular-dispersion-worktree/doc/source/release/1.12.0-notes.rst:244:  `scipy.stats.circstd`, and `scipy.stats.entropy`.
+../.scipy-circular-dispersion-worktree/doc/source/release/1.14.0-notes.rst:176:  - `scipy.stats.circvar`
+../.scipy-circular-dispersion-worktree/doc/source/release/1.14.0-notes.rst:177:  - `scipy.stats.circstd`
+../.scipy-circular-dispersion-worktree/doc/source/release/1.14.0-notes.rst:678:* `#20726 <https://github.com/scipy/scipy/pull/20726>`__: DOC: stats.{circmean, circvar, circstd}: improve accuracy/clarity
+../.scipy-circular-dispersion-worktree/doc/source/release/1.6.0-notes.rst:557:* `#12740 <https://github.com/scipy/scipy/issues/12740>`__: circstd doesn't handle R = hypot(S, C) > 1
+
+Original circular-precision review
+#### Reference issue
+Closes gh-20240.
+
+#### What does this implement/fix?
+This PR makes the following numerical improvements to `scipy.stats.circmean`, `circvar` and `circstd` functions:
+
+1. Avoid [unnecessary loss of precision](https://stackoverflow.com/questions/61761300/how-to-not-lose-precision-on-division-and-multiplication) when `high == 2*pi` and `low == 0` by computing `(high-low)/(2*pi)` as a "unit". (Test case: `test_circmean_accuracy_tiny_input`)
+
+2. Remove redundant `np.errstate(invalid='ignore')` guard because the guarded statement is no more subject to invalid operation (`nan`) than the unguarded statements before or after it. This has the additional benefit of removing reference to `np` from an otherwise `xp`-compatible function.
+
+3. Make sure the same `pi` is used in function signature (as default value for `high`) and used in scaling.
+
+4. `circstd` should return `+0.0` instead of `-0.0` if mean resultant length is zero. (Test case: `test_circstd_zero`)
+
+5. Do not rotate the input before computing the mean resultant vector. (Test case: `test_circmean_accuracy_huge_input`)
+
+#### Additional information
+Points 1-4 are straightforward. Let me elaborate Point 5 below. Let $\theta_1, \cdots, \theta_n$ denote the input observations, $H$ denote `high`, $L$ denote `low`, and let $\rho \equiv 2\pi/(H-L)$ denote the scaling factor to convert the input into radians. The current code (mainly `_circfuncs_common`) computes the mean resultant vector ${z}$ by
+
+$$
+\begin{align*}
+{z} &= \frac{1}{n} \sum_{k=1}^n e^{ i \rho (\theta_k-L) }
+\end{align*}
+$$
+
+${z}$ in the above expression depends on the individual values of $L$ and $H$. 
+
+To factor the expression into one that only depends on the difference $(H-L)$, rewrite the (rotated and scaled) mean resultant vector ${z}$ as
+
+$$
+\begin{align*}
+{z} &= \frac{1}{n} \sum_{k=1}^n e^{ -i\rho L + i \rho \theta_k} \\
+&=e^{ -i\rho L } \left( \frac{1}{n}  \sum_{k=1}^n e^{ i \rho \theta_k} \right)\\
+&= e^{ -i\rho L } z_0
+\end{align*}
+$$
+
+where we denote by
+
+$$
+z_0 := \frac{1}{n}  \sum_{k=1}^n e^{ i \rho \theta_k}
+$$
+
+to be the scaled but unrotated mean resultant vector. $z_0$ only depends on $(H-L)$ (through $\rho$).
+
+We proceed to examine `circvar`, `circstd`, and `circmean`'s dependency on $L$ and $H$. `circvar` is computed by 
+
+$$
+\textrm{circvar} = 1-|z| =1-| e^{ -i\rho L } z_0 | = 1-| e^{ -i\rho L }|\cdot | z_0 |=1-|z_0|
+$$
+
+This shows `circvar` depends on $z_0$ and thus $(H-L)$ only. By a similar argument, one can show that $\textrm{circstd}=\sqrt{-2\log|{z}|}$ depends on $(H-L)$ only. This is intuitive because `circvar` and `circstd` measure the dispersion of data, and dispersion is unaffected by rotation.
+
+A little more notation is needed to show the dependence of `circmean` on $(H-L)$:
+
+- For complex number $z \ne 0$, let $\arg (z)$ denote the principal value of its arguments, taking value in an arbitrary interval (say $[-\pi,\pi)$).
+- For real numbers $a,b,c$, let $a \cong b \\,(\mathop{\mathrm{mod}} c)$ denote congruence modulo $c$, i.e. $a-b=kc$ for some integer $k$.
+
+The current code computes $\bar\theta \equiv$ `circmean` such that both of the following conditions hold:
+
+$$
+\begin{align*}
+&\rho(\bar\theta-L) \cong \arg(z) \\,(\textrm{mod} \\, 2\pi) &(1) \\
+&L \le \bar\theta < H &(2) \\
+\end{align*}
+$$
+
+Using the fact that
+
+$$
+\arg(z) = \arg(e^{-i\rho L}z_0)
+\cong -\rho L+\arg(z_0) \\,(\mathrm{mod}\\,2\pi)
+$$
+
+Condition (1) is equivalent to
+
+$$
+\begin{align*}
+&\rho\bar\theta \cong \arg(z_0) \\,(\mathrm{mod}\\,2\pi) &(1’) \\
+\end{align*}
+$$
+
+Now define $\bar\theta$ as
+
+$$
+\bar\theta := (\arg(z_0)/\rho - L) \textrm{ mod } (H-L) + L
+$$
+
+Such defined $\bar\theta$ trivially satisfies Condition (2). It follows that
+
+$$
+\bar\theta -L\cong \arg(z_0)/\rho - L \\, (\mathrm{mod}\\, (H-L))
+$$
+
+and therefore
+
+$$
+\rho \bar\theta \cong \arg(z_0) \\, (\mathrm{mod}\\, \rho(H-L))
+$$
+
+But $\rho(H-L)=2\pi$. This shows $\bar\theta$ also satisfies Condition (1’). Hence it gives the desired `circmean`.
+https://github.com/scipy/scipy/pull/20766#issuecomment-2134663874	I have an idea to work around the `signbit` thing and the `torch.pow` thing; will try it out later.\r
+https://github.com/scipy/scipy/issues/20240
+ENH: multiple small improvements to scipy.stats.circmean
+
+https://github.com/scipy/scipy/issues/12740	circstd doesn't handle R = hypot(S, C) > 1
+
+Resultant-length overshoot issue
+https://github.com/scipy/scipy/issues/12740
+circstd doesn't handle R = hypot(S, C) > 1
+
+
+Circular mean issue and status
+https://github.com/scipy/scipy/issues/20240
+ENH: multiple small improvements to scipy.stats.circmean
+closed

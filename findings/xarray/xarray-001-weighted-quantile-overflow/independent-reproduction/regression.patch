@@ -1,0 +1,29 @@
+diff --git a/xarray/tests/test_weighted.py b/xarray/tests/test_weighted.py
+index e221233..8777608 100644
+--- a/xarray/tests/test_weighted.py
++++ b/xarray/tests/test_weighted.py
+@@ -280,6 +280,24 @@ def test_weighted_quantile_zero_weights():
+     assert_allclose(expected, result)
+ 
+ 
++@pytest.mark.parametrize(
++    ("scale", "dtype"), [(100, "uint8"), (1e155, "float64"), (1e-170, "float64")]
++)
++def test_weighted_quantile_preserves_weight_scale(
++    scale: int | float, dtype: str, use_dask: bool
++) -> None:
++    da = DataArray([0.0, 10.0, 20.0], dims="x")
++    weights = DataArray(np.full(3, scale, dtype=dtype), dims="x")
++    q = [0.25, 0.75]
++    expected = da.quantile(q)
++    if use_dask:
++        da = da.chunk({"x": -1})
++        weights = weights.chunk({"x": -1})
++
++    result = da.weighted(weights).quantile(q)
++    assert_allclose(result, expected)
++
++
+ def test_weighted_quantile_simple():
+     # Check that weighted quantiles return the same value as numpy quantiles
+     da = DataArray([0, 1, 2, 3])

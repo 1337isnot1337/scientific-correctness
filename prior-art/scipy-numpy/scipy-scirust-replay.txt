@@ -1,0 +1,11 @@
+Unpatched current SciPy
+SciPy 2.0.0.dev0+git20261203.80a1a3e
+Reference variance = 8750.062500446431, chi-square = 2857.122448979592
+Actual z = 111.0442274950783, chi-square = 12330.8204599787
+Matches reference: False
+
+Patched current SciPy
+SciPy 2.0.0.dev0+git20261203.80a1a3e
+Reference variance = 8750.062500446431, chi-square = 2857.122448979592
+Actual z = 53.45205748125691, chi-square = 2857.122448979593
+Matches reference: True

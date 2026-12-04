@@ -1,0 +1,32 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ TestLogRank.test_log_rank_large_tie ______________________
+
+self = <scipy.stats.tests.test_survival.TestLogRank object at 0x7fa3948d9d90>
+
+    def test_log_rank_large_tie(self):
+        k, excess = 40_000, 70
+        x = stats.CensoredData(uncensored=np.ones(k + excess),
+                               right=np.full(k - excess, 2.0))
+        y = stats.CensoredData(uncensored=np.ones(k - excess),
+                               right=np.full(k + excess, 2.0))
+    
+        # At the only event time, 2k events occur among 4k subjects, of
+        # whom 2k are in X. The hypergeometric variance is k**2 / (4k - 1).
+        variance = k**2 / (4*k - 1)
+        z = excess / math.sqrt(variance)
+        res = stats.logrank(x, y)
+>       assert_allclose(res.statistic, z, rtol=1e-12)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-12, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 1.52160101
+E       Max relative difference among violations: 2.17372251
+E        ACTUAL: array(2.221599)
+E        DESIRED: array(0.699998)
+
+01-scipy-logrank/.dev-build/scipy/stats/tests/test_survival.py:478: AssertionError
+=========================== short test summary info ============================
+FAILED 01-scipy-logrank/.dev-build/scipy/stats/tests/test_survival.py::TestLogRank::test_log_rank_large_tie
+1 failed, 24 deselected in 0.49s

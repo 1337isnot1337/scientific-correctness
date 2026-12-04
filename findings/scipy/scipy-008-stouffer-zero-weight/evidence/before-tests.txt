@@ -1,0 +1,53 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____ TestCombinePvalues.test_stouffer_zero_weight_at_endpoint[numpy-0.0] ______
+
+self = <scipy.stats.tests.test_stats.TestCombinePvalues object at 0x7fdc75714850>
+xp = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/scientific-correctness-audit/.scipy-dev/lib/python3.14/site-packages/scipy/_external/array_api_compat/numpy/__init__.py'>
+endpoint = 0.0
+
+    @pytest.mark.parametrize('endpoint', [0., 1.])
+    def test_stouffer_zero_weight_at_endpoint(self, xp, endpoint):
+        pvalues = xp.asarray([endpoint, 0.05])
+        weights = xp.asarray([0., 1.])
+        res = stats.combine_pvalues(pvalues, method='stouffer', weights=weights)
+>       xp_assert_close(res.statistic, xp.asarray(1.6448536269514722))
+E       AssertionError: 
+E       Not equal to tolerance rtol=5.96046e-08, atol=0
+E       
+E       nan location mismatch:
+E        ACTUAL: array(nan)
+E        DESIRED: array(1.644854)
+
+.scipy-dev/lib/python3.14/site-packages/scipy/stats/tests/test_stats.py:8236: AssertionError
+_____ TestCombinePvalues.test_stouffer_zero_weight_at_endpoint[numpy-1.0] ______
+
+self = <scipy.stats.tests.test_stats.TestCombinePvalues object at 0x7fdc75714a50>
+xp = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/scientific-correctness-audit/.scipy-dev/lib/python3.14/site-packages/scipy/_external/array_api_compat/numpy/__init__.py'>
+endpoint = 1.0
+
+    @pytest.mark.parametrize('endpoint', [0., 1.])
+    def test_stouffer_zero_weight_at_endpoint(self, xp, endpoint):
+        pvalues = xp.asarray([endpoint, 0.05])
+        weights = xp.asarray([0., 1.])
+        res = stats.combine_pvalues(pvalues, method='stouffer', weights=weights)
+>       xp_assert_close(res.statistic, xp.asarray(1.6448536269514722))
+E       AssertionError: 
+E       Not equal to tolerance rtol=5.96046e-08, atol=0
+E       
+E       nan location mismatch:
+E        ACTUAL: array(nan)
+E        DESIRED: array(1.644854)
+
+.scipy-dev/lib/python3.14/site-packages/scipy/stats/tests/test_stats.py:8236: AssertionError
+=============================== warnings summary ===============================
+.scipy-dev/lib/python3.14/site-packages/scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_zero_weight_at_endpoint[numpy-0.0]
+.scipy-dev/lib/python3.14/site-packages/scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_zero_weight_at_endpoint[numpy-1.0]
+  /home/cinna/scientific-correctness-audit/.scipy-dev/lib/python3.14/site-packages/scipy/stats/_stats_py.py:9105: RuntimeWarning: invalid value encountered in multiply
+    statistic = (xp.sum(weights * Zi, axis=axis)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED .scipy-dev/lib/python3.14/site-packages/scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_zero_weight_at_endpoint[numpy-0.0]
+FAILED .scipy-dev/lib/python3.14/site-packages/scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_zero_weight_at_endpoint[numpy-1.0]
+2 failed, 42 deselected, 2 warnings in 3.66s

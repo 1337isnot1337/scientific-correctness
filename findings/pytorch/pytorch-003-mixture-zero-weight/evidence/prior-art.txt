@@ -1,0 +1,38 @@
+
+repo:pytorch/pytorch "MixtureSameFamily" "zero-weight"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:pytorch/pytorch "MixtureSameFamily" "zero probability" "mean"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:pytorch/pytorch "MixtureSameFamily" "nan variance"
+{"count":1,"incomplete":false,"items":[[72765,"closed","[KL divergence] Adding details in error when KL divergence registered between two distributions and improving the doctstring. ","https://github.com/pytorch/pytorch/issues/72765"]]}
+
+"MixtureSameFamily" "zero-weight" "variance"
+{"count":1,"incomplete":false,"items":[[374,"closed","feat(modeling): add dependent interfaces and reusable model workflows","https://github.com/quivers-dev/quivers/pull/374"]]}
+
+"MixtureSameFamily" "zero weight" "StudentT"
+{"count":1,"incomplete":false,"items":[[2250,"closed","Drop the masked logsumexp reduction in mixture `log_prob`","https://github.com/pyro-ppl/numpyro/pull/2250"]]}
+
+"MixtureSameFamily" "zero" "infinite variance"
+{"count":1,"incomplete":false,"items":[[120,"closed","Calibrate single smooths with SDPrior","https://github.com/liesel-devs/liesel_gam/pull/120"]]}
+
+repo:tensorflow/probability "MixtureSameFamily" "variance" "NaN"
+{"count":1,"incomplete":false,"items":[[1224,"open","Mixture model (Zero-inflated) gives nan log-probablity at 0","https://github.com/tensorflow/probability/issues/1224"]]}
+
+repo:pyro-ppl/numpyro "MixtureSameFamily" "variance" "NaN"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:pyro-ppl/pyro "MixtureSameFamily" "variance"
+{"count":0,"incomplete":false,"items":[]}
+
+Original implementation PR discussion, moment-related excerpts
+
+Recent release notes, exact class hits
+["v2.15.0",[]]
+["v2.14.1",[]]
+["v2.14.0",[]]
+["v2.13.0",[]]
+["v2.12.1",[]]
+["v2.12.0",[]]
+["v2.11.0",[]]

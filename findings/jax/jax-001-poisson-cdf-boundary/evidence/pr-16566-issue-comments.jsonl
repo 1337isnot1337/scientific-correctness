@@ -1,0 +1,3 @@
+["https://github.com/jax-ml/jax/pull/16566#issuecomment-1608937225","CI failure is unrelated; seems to be due to https://github.com/tensorflow/tensorflow/pull/56908#issuecomment-1608926955"]
+["https://github.com/jax-ml/jax/pull/16566#issuecomment-1682859358","@jakevdp Are `jax.scipy.stats.binom` and `jax.scipy.stats.nbinom` missing from [the documentation](https://jax.readthedocs.io/en/latest/jax.scipy.html)?"]
+["https://github.com/jax-ml/jax/pull/16566#issuecomment-1682862318","Thanks for the note - Yes, it looks like they're missing. I'll add them!\r\n\r\nEdit: added in #17163"]

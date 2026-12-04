@@ -1,0 +1,5 @@
+SciPy 1.18.1, NumPy 2.5.5
+logrank source = /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/01-scipy-logrank/.dev-overlay/scipy/stats/_survival.py
+Exact variance = 1600000000/159999 = 10000.06250039063
+Expected z = 0.699997812496582, p = 0.483928670560285
+Actual   z = 2.221598817558578, p = 0.02631042986384198

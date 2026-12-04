@@ -1,0 +1,28 @@
+SciPy runtime 2.0.0.dev0+git20261203.80a1a3e
+Least-squares reference: [0.1836653085613863, 0.2026821401385145]
+Weights scaled by 2**-1032: [2.1729236899484e-311, 1.6296927674613e-311, 1.086461844974e-311, 2.1729236899484e-311, 0.0]
+/home/cinna/bugs/prior-art/.scipy-main/scipy/signal/_spectral_py.py:247: RuntimeWarning: overflow encountered in scalar divide
+  weights = weights * (1.0 / weights.sum())
+/home/cinna/bugs/prior-art/.scipy-main/scipy/signal/_spectral_py.py:247: RuntimeWarning: invalid value encountered in multiply
+  weights = weights * (1.0 / weights.sum())
+/home/cinna/bugs/prior-art/.scipy-main/scipy/signal/_spectral_py.py:263: RuntimeWarning: invalid value encountered in dot
+  Y = np.dot(weights.T, y)  # Eq. 7
+/home/cinna/bugs/prior-art/.scipy-main/scipy/signal/_spectral_py.py:266: RuntimeWarning: invalid value encountered in dot
+  CS = np.dot(weights.T, coswt * sinwt)  # Eq. 15
+/home/cinna/bugs/prior-art/.scipy-main/scipy/signal/_spectral_py.py:269: RuntimeWarning: invalid value encountered in dot
+  C = np.dot(weights.T, coswt)  # Eq. 8
+/home/cinna/bugs/prior-art/.scipy-main/scipy/signal/_spectral_py.py:270: RuntimeWarning: invalid value encountered in dot
+  S = np.dot(weights.T, sinwt)  # Eq. 9
+Normalized power: [nan, nan]
+Weights scaled by 2**0: [1.0, 0.75, 0.5, 1.0, 0.0]
+Normalized power: [0.18366530856137273, 0.20268214013851463]
+Weights scaled by 2**1023: [8.98846567431158e+307, 6.741349255733685e+307, 4.49423283715579e+307, 8.98846567431158e+307, 0.0]
+/home/cinna/bugs/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+/home/cinna/bugs/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:49: RuntimeWarning: overflow encountered in reduce
+  return umr_sum(a, axis, dtype, out, keepdims, initial, where)
+/home/cinna/bugs/prior-art/.scipy-main/scipy/signal/_spectral_py.py:328: RuntimeWarning: divide by zero encountered in divide
+  pgram *= 0.5 / np.squeeze(YY)  # Eq. 20
+/home/cinna/bugs/prior-art/.scipy-main/scipy/signal/_spectral_py.py:328: RuntimeWarning: invalid value encountered in multiply
+  pgram *= 0.5 / np.squeeze(YY)  # Eq. 20
+Normalized power: [nan, nan]

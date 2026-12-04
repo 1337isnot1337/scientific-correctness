@@ -1,0 +1,4 @@
+Matplotlib 0.1.0.dev1+unknown.g8737c377d
+data coordinates: [1, 2, 2]
+plotted probabilities: [1.0, 0.0, 0.0]
+P(X > 1): actual=0.0, expected=1e-20

@@ -1,0 +1,460 @@
+FFFFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+______________ JaxNumpyReducerTests.testQuantileMidpointOverflow0 ______________
+
+self = <tests.lax_numpy_reducers_test.JaxNumpyReducerTests testMethod=testQuantileMidpointOverflow0>
+op = 'quantile', dtype = <class 'numpy.float16'>
+
+    @parameterized.product(op=["quantile", "nanquantile", "median", "nanmedian"],
+                           dtype=[np.float16, np.float32])
+    def testQuantileMidpointOverflow(self, op, dtype):
+      limit = np.finfo(dtype).max
+      values = np.asarray([[0.75 * limit, limit], [-limit, -0.75 * limit],
+                           [-limit, limit]], dtype=dtype)
+      expected = values.astype(np.float64).mean(axis=-1).astype(dtype)
+      if op.startswith("nan"):
+        values = np.pad(values, ((0, 0), (0, 1)), constant_values=np.nan)
+      if op.endswith("median"):
+        result = getattr(jnp, op)(values, axis=-1)
+      else:
+        result = getattr(jnp, op)(values, 0.5, method="midpoint", axis=-1)
+>     self.assertArraysEqual(result, expected)
+
+tests/lax_numpy_reducers_test.py:969: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.lax_numpy_reducers_test.JaxNumpyReducerTests testMethod=testQuantileMidpointOverflow0>
+actual = array([ inf, -inf,   0.], dtype=float16)
+desired = array([ 5.73e+04, -5.73e+04,  0.00e+00], dtype=float16)
+check_dtypes = True, err_msg = '', allow_object_dtype = False, verbose = True
+
+    def assertArraysEqual(self, actual, desired, *, check_dtypes=True, err_msg='',
+                          allow_object_dtype=False, verbose=True):
+      """Assert that x and y arrays are exactly equal."""
+      if check_dtypes:
+        self.assertDtypesMatch(actual, desired)
+      actual = np.asarray(actual)
+      desired = np.asarray(desired)
+    
+      if (not allow_object_dtype) and (actual.dtype == object or desired.dtype == object):
+        # See https://github.com/jax-ml/jax/issues/17867
+        raise TypeError(
+          "assertArraysEqual may be poorly behaved when np.asarray casts to dtype=object. "
+          "If comparing PRNG keys, consider random_test.KeyArrayTest.assertKeysEqual. "
+          "If comparing collections of arrays, consider using assertAllClose. "
+          "To let this test proceed anyway, pass allow_object_dtype=True.")
+    
+      # Work around https://github.com/numpy/numpy/issues/18992
+      with np.errstate(over='ignore'):
+>       np.testing.assert_array_equal(actual, desired, err_msg=err_msg,
+                                      verbose=verbose)
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       inf location mismatch:
+E        ACTUAL: array([ inf, -inf,   0.], dtype=float16)
+E        DESIRED: array([ 5.73e+04, -5.73e+04,  0.00e+00], dtype=float16)
+
+jax/_src/test_util.py:1335: AssertionError
+______________ JaxNumpyReducerTests.testQuantileMidpointOverflow1 ______________
+
+self = <tests.lax_numpy_reducers_test.JaxNumpyReducerTests testMethod=testQuantileMidpointOverflow1>
+op = 'quantile', dtype = <class 'numpy.float32'>
+
+    @parameterized.product(op=["quantile", "nanquantile", "median", "nanmedian"],
+                           dtype=[np.float16, np.float32])
+    def testQuantileMidpointOverflow(self, op, dtype):
+      limit = np.finfo(dtype).max
+      values = np.asarray([[0.75 * limit, limit], [-limit, -0.75 * limit],
+                           [-limit, limit]], dtype=dtype)
+      expected = values.astype(np.float64).mean(axis=-1).astype(dtype)
+      if op.startswith("nan"):
+        values = np.pad(values, ((0, 0), (0, 1)), constant_values=np.nan)
+      if op.endswith("median"):
+        result = getattr(jnp, op)(values, axis=-1)
+      else:
+        result = getattr(jnp, op)(values, 0.5, method="midpoint", axis=-1)
+>     self.assertArraysEqual(result, expected)
+
+tests/lax_numpy_reducers_test.py:969: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.lax_numpy_reducers_test.JaxNumpyReducerTests testMethod=testQuantileMidpointOverflow1>
+actual = array([ inf, -inf,   0.], dtype=float32)
+desired = array([ 2.9774705e+38, -2.9774705e+38,  0.0000000e+00], dtype=float32)
+check_dtypes = True, err_msg = '', allow_object_dtype = False, verbose = True
+
+    def assertArraysEqual(self, actual, desired, *, check_dtypes=True, err_msg='',
+                          allow_object_dtype=False, verbose=True):
+      """Assert that x and y arrays are exactly equal."""
+      if check_dtypes:
+        self.assertDtypesMatch(actual, desired)
+      actual = np.asarray(actual)
+      desired = np.asarray(desired)
+    
+      if (not allow_object_dtype) and (actual.dtype == object or desired.dtype == object):
+        # See https://github.com/jax-ml/jax/issues/17867
+        raise TypeError(
+          "assertArraysEqual may be poorly behaved when np.asarray casts to dtype=object. "
+          "If comparing PRNG keys, consider random_test.KeyArrayTest.assertKeysEqual. "
+          "If comparing collections of arrays, consider using assertAllClose. "
+          "To let this test proceed anyway, pass allow_object_dtype=True.")
+    
+      # Work around https://github.com/numpy/numpy/issues/18992
+      with np.errstate(over='ignore'):
+>       np.testing.assert_array_equal(actual, desired, err_msg=err_msg,
+                                      verbose=verbose)
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       inf location mismatch:
+E        ACTUAL: array([ inf, -inf,   0.], dtype=float32)
+E        DESIRED: array([ 2.977471e+38, -2.977471e+38,  0.000000e+00], dtype=float32)
+
+jax/_src/test_util.py:1335: AssertionError
+______________ JaxNumpyReducerTests.testQuantileMidpointOverflow2 ______________
+
+self = <tests.lax_numpy_reducers_test.JaxNumpyReducerTests testMethod=testQuantileMidpointOverflow2>
+op = 'nanquantile', dtype = <class 'numpy.float16'>
+
+    @parameterized.product(op=["quantile", "nanquantile", "median", "nanmedian"],
+                           dtype=[np.float16, np.float32])
+    def testQuantileMidpointOverflow(self, op, dtype):
+      limit = np.finfo(dtype).max
+      values = np.asarray([[0.75 * limit, limit], [-limit, -0.75 * limit],
+                           [-limit, limit]], dtype=dtype)
+      expected = values.astype(np.float64).mean(axis=-1).astype(dtype)
+      if op.startswith("nan"):
+        values = np.pad(values, ((0, 0), (0, 1)), constant_values=np.nan)
+      if op.endswith("median"):
+        result = getattr(jnp, op)(values, axis=-1)
+      else:
+        result = getattr(jnp, op)(values, 0.5, method="midpoint", axis=-1)
+>     self.assertArraysEqual(result, expected)
+
+tests/lax_numpy_reducers_test.py:969: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.lax_numpy_reducers_test.JaxNumpyReducerTests testMethod=testQuantileMidpointOverflow2>
+actual = array([ inf, -inf,   0.], dtype=float16)
+desired = array([ 5.73e+04, -5.73e+04,  0.00e+00], dtype=float16)
+check_dtypes = True, err_msg = '', allow_object_dtype = False, verbose = True
+
+    def assertArraysEqual(self, actual, desired, *, check_dtypes=True, err_msg='',
+                          allow_object_dtype=False, verbose=True):
+      """Assert that x and y arrays are exactly equal."""
+      if check_dtypes:
+        self.assertDtypesMatch(actual, desired)
+      actual = np.asarray(actual)
+      desired = np.asarray(desired)
+    
+      if (not allow_object_dtype) and (actual.dtype == object or desired.dtype == object):
+        # See https://github.com/jax-ml/jax/issues/17867
+        raise TypeError(
+          "assertArraysEqual may be poorly behaved when np.asarray casts to dtype=object. "
+          "If comparing PRNG keys, consider random_test.KeyArrayTest.assertKeysEqual. "
+          "If comparing collections of arrays, consider using assertAllClose. "
+          "To let this test proceed anyway, pass allow_object_dtype=True.")
+    
+      # Work around https://github.com/numpy/numpy/issues/18992
+      with np.errstate(over='ignore'):
+>       np.testing.assert_array_equal(actual, desired, err_msg=err_msg,
+                                      verbose=verbose)
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       inf location mismatch:
+E        ACTUAL: array([ inf, -inf,   0.], dtype=float16)
+E        DESIRED: array([ 5.73e+04, -5.73e+04,  0.00e+00], dtype=float16)
+
+jax/_src/test_util.py:1335: AssertionError
+______________ JaxNumpyReducerTests.testQuantileMidpointOverflow3 ______________
+
+self = <tests.lax_numpy_reducers_test.JaxNumpyReducerTests testMethod=testQuantileMidpointOverflow3>
+op = 'nanquantile', dtype = <class 'numpy.float32'>
+
+    @parameterized.product(op=["quantile", "nanquantile", "median", "nanmedian"],
+                           dtype=[np.float16, np.float32])
+    def testQuantileMidpointOverflow(self, op, dtype):
+      limit = np.finfo(dtype).max
+      values = np.asarray([[0.75 * limit, limit], [-limit, -0.75 * limit],
+                           [-limit, limit]], dtype=dtype)
+      expected = values.astype(np.float64).mean(axis=-1).astype(dtype)
+      if op.startswith("nan"):
+        values = np.pad(values, ((0, 0), (0, 1)), constant_values=np.nan)
+      if op.endswith("median"):
+        result = getattr(jnp, op)(values, axis=-1)
+      else:
+        result = getattr(jnp, op)(values, 0.5, method="midpoint", axis=-1)
+>     self.assertArraysEqual(result, expected)
+
+tests/lax_numpy_reducers_test.py:969: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.lax_numpy_reducers_test.JaxNumpyReducerTests testMethod=testQuantileMidpointOverflow3>
+actual = array([ inf, -inf,   0.], dtype=float32)
+desired = array([ 2.9774705e+38, -2.9774705e+38,  0.0000000e+00], dtype=float32)
+check_dtypes = True, err_msg = '', allow_object_dtype = False, verbose = True
+
+    def assertArraysEqual(self, actual, desired, *, check_dtypes=True, err_msg='',
+                          allow_object_dtype=False, verbose=True):
+      """Assert that x and y arrays are exactly equal."""
+      if check_dtypes:
+        self.assertDtypesMatch(actual, desired)
+      actual = np.asarray(actual)
+      desired = np.asarray(desired)
+    
+      if (not allow_object_dtype) and (actual.dtype == object or desired.dtype == object):
+        # See https://github.com/jax-ml/jax/issues/17867
+        raise TypeError(
+          "assertArraysEqual may be poorly behaved when np.asarray casts to dtype=object. "
+          "If comparing PRNG keys, consider random_test.KeyArrayTest.assertKeysEqual. "
+          "If comparing collections of arrays, consider using assertAllClose. "
+          "To let this test proceed anyway, pass allow_object_dtype=True.")
+    
+      # Work around https://github.com/numpy/numpy/issues/18992
+      with np.errstate(over='ignore'):
+>       np.testing.assert_array_equal(actual, desired, err_msg=err_msg,
+                                      verbose=verbose)
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       inf location mismatch:
+E        ACTUAL: array([ inf, -inf,   0.], dtype=float32)
+E        DESIRED: array([ 2.977471e+38, -2.977471e+38,  0.000000e+00], dtype=float32)
+
+jax/_src/test_util.py:1335: AssertionError
+______________ JaxNumpyReducerTests.testQuantileMidpointOverflow4 ______________
+
+self = <tests.lax_numpy_reducers_test.JaxNumpyReducerTests testMethod=testQuantileMidpointOverflow4>
+op = 'median', dtype = <class 'numpy.float16'>
+
+    @parameterized.product(op=["quantile", "nanquantile", "median", "nanmedian"],
+                           dtype=[np.float16, np.float32])
+    def testQuantileMidpointOverflow(self, op, dtype):
+      limit = np.finfo(dtype).max
+      values = np.asarray([[0.75 * limit, limit], [-limit, -0.75 * limit],
+                           [-limit, limit]], dtype=dtype)
+      expected = values.astype(np.float64).mean(axis=-1).astype(dtype)
+      if op.startswith("nan"):
+        values = np.pad(values, ((0, 0), (0, 1)), constant_values=np.nan)
+      if op.endswith("median"):
+        result = getattr(jnp, op)(values, axis=-1)
+      else:
+        result = getattr(jnp, op)(values, 0.5, method="midpoint", axis=-1)
+>     self.assertArraysEqual(result, expected)
+
+tests/lax_numpy_reducers_test.py:969: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.lax_numpy_reducers_test.JaxNumpyReducerTests testMethod=testQuantileMidpointOverflow4>
+actual = array([ inf, -inf,   0.], dtype=float16)
+desired = array([ 5.73e+04, -5.73e+04,  0.00e+00], dtype=float16)
+check_dtypes = True, err_msg = '', allow_object_dtype = False, verbose = True
+
+    def assertArraysEqual(self, actual, desired, *, check_dtypes=True, err_msg='',
+                          allow_object_dtype=False, verbose=True):
+      """Assert that x and y arrays are exactly equal."""
+      if check_dtypes:
+        self.assertDtypesMatch(actual, desired)
+      actual = np.asarray(actual)
+      desired = np.asarray(desired)
+    
+      if (not allow_object_dtype) and (actual.dtype == object or desired.dtype == object):
+        # See https://github.com/jax-ml/jax/issues/17867
+        raise TypeError(
+          "assertArraysEqual may be poorly behaved when np.asarray casts to dtype=object. "
+          "If comparing PRNG keys, consider random_test.KeyArrayTest.assertKeysEqual. "
+          "If comparing collections of arrays, consider using assertAllClose. "
+          "To let this test proceed anyway, pass allow_object_dtype=True.")
+    
+      # Work around https://github.com/numpy/numpy/issues/18992
+      with np.errstate(over='ignore'):
+>       np.testing.assert_array_equal(actual, desired, err_msg=err_msg,
+                                      verbose=verbose)
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       inf location mismatch:
+E        ACTUAL: array([ inf, -inf,   0.], dtype=float16)
+E        DESIRED: array([ 5.73e+04, -5.73e+04,  0.00e+00], dtype=float16)
+
+jax/_src/test_util.py:1335: AssertionError
+______________ JaxNumpyReducerTests.testQuantileMidpointOverflow5 ______________
+
+self = <tests.lax_numpy_reducers_test.JaxNumpyReducerTests testMethod=testQuantileMidpointOverflow5>
+op = 'median', dtype = <class 'numpy.float32'>
+
+    @parameterized.product(op=["quantile", "nanquantile", "median", "nanmedian"],
+                           dtype=[np.float16, np.float32])
+    def testQuantileMidpointOverflow(self, op, dtype):
+      limit = np.finfo(dtype).max
+      values = np.asarray([[0.75 * limit, limit], [-limit, -0.75 * limit],
+                           [-limit, limit]], dtype=dtype)
+      expected = values.astype(np.float64).mean(axis=-1).astype(dtype)
+      if op.startswith("nan"):
+        values = np.pad(values, ((0, 0), (0, 1)), constant_values=np.nan)
+      if op.endswith("median"):
+        result = getattr(jnp, op)(values, axis=-1)
+      else:
+        result = getattr(jnp, op)(values, 0.5, method="midpoint", axis=-1)
+>     self.assertArraysEqual(result, expected)
+
+tests/lax_numpy_reducers_test.py:969: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.lax_numpy_reducers_test.JaxNumpyReducerTests testMethod=testQuantileMidpointOverflow5>
+actual = array([ inf, -inf,   0.], dtype=float32)
+desired = array([ 2.9774705e+38, -2.9774705e+38,  0.0000000e+00], dtype=float32)
+check_dtypes = True, err_msg = '', allow_object_dtype = False, verbose = True
+
+    def assertArraysEqual(self, actual, desired, *, check_dtypes=True, err_msg='',
+                          allow_object_dtype=False, verbose=True):
+      """Assert that x and y arrays are exactly equal."""
+      if check_dtypes:
+        self.assertDtypesMatch(actual, desired)
+      actual = np.asarray(actual)
+      desired = np.asarray(desired)
+    
+      if (not allow_object_dtype) and (actual.dtype == object or desired.dtype == object):
+        # See https://github.com/jax-ml/jax/issues/17867
+        raise TypeError(
+          "assertArraysEqual may be poorly behaved when np.asarray casts to dtype=object. "
+          "If comparing PRNG keys, consider random_test.KeyArrayTest.assertKeysEqual. "
+          "If comparing collections of arrays, consider using assertAllClose. "
+          "To let this test proceed anyway, pass allow_object_dtype=True.")
+    
+      # Work around https://github.com/numpy/numpy/issues/18992
+      with np.errstate(over='ignore'):
+>       np.testing.assert_array_equal(actual, desired, err_msg=err_msg,
+                                      verbose=verbose)
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       inf location mismatch:
+E        ACTUAL: array([ inf, -inf,   0.], dtype=float32)
+E        DESIRED: array([ 2.977471e+38, -2.977471e+38,  0.000000e+00], dtype=float32)
+
+jax/_src/test_util.py:1335: AssertionError
+______________ JaxNumpyReducerTests.testQuantileMidpointOverflow6 ______________
+
+self = <tests.lax_numpy_reducers_test.JaxNumpyReducerTests testMethod=testQuantileMidpointOverflow6>
+op = 'nanmedian', dtype = <class 'numpy.float16'>
+
+    @parameterized.product(op=["quantile", "nanquantile", "median", "nanmedian"],
+                           dtype=[np.float16, np.float32])
+    def testQuantileMidpointOverflow(self, op, dtype):
+      limit = np.finfo(dtype).max
+      values = np.asarray([[0.75 * limit, limit], [-limit, -0.75 * limit],
+                           [-limit, limit]], dtype=dtype)
+      expected = values.astype(np.float64).mean(axis=-1).astype(dtype)
+      if op.startswith("nan"):
+        values = np.pad(values, ((0, 0), (0, 1)), constant_values=np.nan)
+      if op.endswith("median"):
+        result = getattr(jnp, op)(values, axis=-1)
+      else:
+        result = getattr(jnp, op)(values, 0.5, method="midpoint", axis=-1)
+>     self.assertArraysEqual(result, expected)
+
+tests/lax_numpy_reducers_test.py:969: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.lax_numpy_reducers_test.JaxNumpyReducerTests testMethod=testQuantileMidpointOverflow6>
+actual = array([ inf, -inf,   0.], dtype=float16)
+desired = array([ 5.73e+04, -5.73e+04,  0.00e+00], dtype=float16)
+check_dtypes = True, err_msg = '', allow_object_dtype = False, verbose = True
+
+    def assertArraysEqual(self, actual, desired, *, check_dtypes=True, err_msg='',
+                          allow_object_dtype=False, verbose=True):
+      """Assert that x and y arrays are exactly equal."""
+      if check_dtypes:
+        self.assertDtypesMatch(actual, desired)
+      actual = np.asarray(actual)
+      desired = np.asarray(desired)
+    
+      if (not allow_object_dtype) and (actual.dtype == object or desired.dtype == object):
+        # See https://github.com/jax-ml/jax/issues/17867
+        raise TypeError(
+          "assertArraysEqual may be poorly behaved when np.asarray casts to dtype=object. "
+          "If comparing PRNG keys, consider random_test.KeyArrayTest.assertKeysEqual. "
+          "If comparing collections of arrays, consider using assertAllClose. "
+          "To let this test proceed anyway, pass allow_object_dtype=True.")
+    
+      # Work around https://github.com/numpy/numpy/issues/18992
+      with np.errstate(over='ignore'):
+>       np.testing.assert_array_equal(actual, desired, err_msg=err_msg,
+                                      verbose=verbose)
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       inf location mismatch:
+E        ACTUAL: array([ inf, -inf,   0.], dtype=float16)
+E        DESIRED: array([ 5.73e+04, -5.73e+04,  0.00e+00], dtype=float16)
+
+jax/_src/test_util.py:1335: AssertionError
+______________ JaxNumpyReducerTests.testQuantileMidpointOverflow7 ______________
+
+self = <tests.lax_numpy_reducers_test.JaxNumpyReducerTests testMethod=testQuantileMidpointOverflow7>
+op = 'nanmedian', dtype = <class 'numpy.float32'>
+
+    @parameterized.product(op=["quantile", "nanquantile", "median", "nanmedian"],
+                           dtype=[np.float16, np.float32])
+    def testQuantileMidpointOverflow(self, op, dtype):
+      limit = np.finfo(dtype).max
+      values = np.asarray([[0.75 * limit, limit], [-limit, -0.75 * limit],
+                           [-limit, limit]], dtype=dtype)
+      expected = values.astype(np.float64).mean(axis=-1).astype(dtype)
+      if op.startswith("nan"):
+        values = np.pad(values, ((0, 0), (0, 1)), constant_values=np.nan)
+      if op.endswith("median"):
+        result = getattr(jnp, op)(values, axis=-1)
+      else:
+        result = getattr(jnp, op)(values, 0.5, method="midpoint", axis=-1)
+>     self.assertArraysEqual(result, expected)
+
+tests/lax_numpy_reducers_test.py:969: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.lax_numpy_reducers_test.JaxNumpyReducerTests testMethod=testQuantileMidpointOverflow7>
+actual = array([ inf, -inf,   0.], dtype=float32)
+desired = array([ 2.9774705e+38, -2.9774705e+38,  0.0000000e+00], dtype=float32)
+check_dtypes = True, err_msg = '', allow_object_dtype = False, verbose = True
+
+    def assertArraysEqual(self, actual, desired, *, check_dtypes=True, err_msg='',
+                          allow_object_dtype=False, verbose=True):
+      """Assert that x and y arrays are exactly equal."""
+      if check_dtypes:
+        self.assertDtypesMatch(actual, desired)
+      actual = np.asarray(actual)
+      desired = np.asarray(desired)
+    
+      if (not allow_object_dtype) and (actual.dtype == object or desired.dtype == object):
+        # See https://github.com/jax-ml/jax/issues/17867
+        raise TypeError(
+          "assertArraysEqual may be poorly behaved when np.asarray casts to dtype=object. "
+          "If comparing PRNG keys, consider random_test.KeyArrayTest.assertKeysEqual. "
+          "If comparing collections of arrays, consider using assertAllClose. "
+          "To let this test proceed anyway, pass allow_object_dtype=True.")
+    
+      # Work around https://github.com/numpy/numpy/issues/18992
+      with np.errstate(over='ignore'):
+>       np.testing.assert_array_equal(actual, desired, err_msg=err_msg,
+                                      verbose=verbose)
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       inf location mismatch:
+E        ACTUAL: array([ inf, -inf,   0.], dtype=float32)
+E        DESIRED: array([ 2.977471e+38, -2.977471e+38,  0.000000e+00], dtype=float32)
+
+jax/_src/test_util.py:1335: AssertionError
+=========================== short test summary info ============================
+FAILED tests/lax_numpy_reducers_test.py::JaxNumpyReducerTests::testQuantileMidpointOverflow0
+FAILED tests/lax_numpy_reducers_test.py::JaxNumpyReducerTests::testQuantileMidpointOverflow1
+FAILED tests/lax_numpy_reducers_test.py::JaxNumpyReducerTests::testQuantileMidpointOverflow2
+FAILED tests/lax_numpy_reducers_test.py::JaxNumpyReducerTests::testQuantileMidpointOverflow3
+FAILED tests/lax_numpy_reducers_test.py::JaxNumpyReducerTests::testQuantileMidpointOverflow4
+FAILED tests/lax_numpy_reducers_test.py::JaxNumpyReducerTests::testQuantileMidpointOverflow5
+FAILED tests/lax_numpy_reducers_test.py::JaxNumpyReducerTests::testQuantileMidpointOverflow6
+FAILED tests/lax_numpy_reducers_test.py::JaxNumpyReducerTests::testQuantileMidpointOverflow7
+8 failed, 1062 deselected in 1.44s

@@ -1,0 +1,736 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_____ TestCombinePvalues.test_stouffer_zero_weight_at_endpoint[numpy-0.0] ______
+
+self = <scipy.stats.tests.test_stats.TestCombinePvalues object at 0x7f3d2466aa50>
+xp = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/scientific-correctness-audit/scipy/subprojects/array_api_compat/src/array_api_compat/numpy/__init__.py'>
+endpoint = 0.0
+
+    @pytest.mark.parametrize('endpoint', [0., 1.])
+    def test_stouffer_zero_weight_at_endpoint(self, xp, endpoint):
+        pvalues = xp.asarray([endpoint, 0.05])
+        weights = xp.asarray([0., 1.])
+>       res = stats.combine_pvalues(pvalues, method='stouffer', weights=weights)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+endpoint   = 0.0
+pvalues    = array([0.  , 0.05])
+self       = <scipy.stats.tests.test_stats.TestCombinePvalues object at 0x7f3d2466aa50>
+weights    = array([0., 1.])
+xp         = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/scientific-correctness-audit/scipy/subprojects/array_api_compat/src/array_api_compat/numpy/__init__.py'>
+
+scipy/stats/tests/test_stats.py:8235: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scipy/stats/_axis_nan_policy.py:620: in axis_nan_policy_wrapper
+    res = hypotest_fun_out(*samples, **kwds)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        NaN        = np.float64(nan)
+        _no_deco   = False
+        any_contains_nan = False
+        axis       = -1
+        contains_nan = [np.False_, np.False_]
+        d_args     = {'pvalues': array([0.  , 0.05])}
+        default_axis = 0
+        hypotest_fun_in = <function combine_pvalues at 0x7f3d24cd56f0>
+        hypotest_fun_out = <function _axis_nan_policy_factory.<locals>.axis_nan_policy_decorator.<locals>.axis_nan_policy_wrapper.<locals>.hypotest_fun_out at 0x7f3d2410c5c0>
+        intersection = set()
+        is_too_small = <function _axis_nan_policy_factory.<locals>.is_too_small at 0x7f3d24cd5380>
+        keepdims   = False
+        kwd_samp   = ['weights']
+        kwd_samples = ['weights']
+        kwds       = {'method': 'stouffer'}
+        maxarg     = 3
+        n_axes     = 1
+        n_kwd_samp = 1
+        n_out      = 2
+        n_outputs  = 2
+        n_samp     = 1
+        n_samples  = 1
+        nan_policy = 'propagate'
+        ndims      = array([1, 1])
+        new_shapes = [(2,), (2,)]
+        override   = {'vectorization': False, 'nan_propagation': True}
+        paired     = True
+        params     = ['pvalues', 'method', 'weights', 'axis']
+        reduced_axes = 0
+        result_to_tuple = <function _axis_nan_policy_factory.<locals>.result_to_tuple at 0x7f3d24cd5640>
+        samples    = [array([0.  , 0.05]), array([0., 1.])]
+        sentinel   = None
+        shapes     = [(2,), (2,)]
+        temp       = array([0.  , 0.05])
+        too_small_msg = 'One or more sample arguments is too small; all returned values will be NaN. See documentation for sample size requirements.'
+        tuple_to_result = <class 'scipy.stats._stats_py.SignificanceResult'>
+        vectorized = True
+        xp         = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/scientific-correctness-audit/scipy/subprojects/array_api_compat/src/array_api_compat/numpy/__init__.py'>
+scipy/stats/_axis_nan_policy.py:523: in hypotest_fun_out
+    return hypotest_fun_in(*samples[:n_samp], **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        hypotest_fun_in = <function combine_pvalues at 0x7f3d24cd56f0>
+        kwd_samp   = ['weights']
+        kwds       = {'method': 'stouffer', 'weights': array([0., 1.])}
+        n_samp     = 1
+        new_kwds   = {'weights': array([0., 1.])}
+        samples    = (array([0.  , 0.05]), array([0., 1.]))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+pvalues = array([0.  , 0.05]), method = 'stouffer', weights = array([0., 1.])
+axis = 0
+
+    @xp_capabilities(cpu_only=True, exceptions=['cupy', 'jax.numpy'],
+        reason='Delegation for `special.stdtr` only implemented for CuPy and JAX.',
+        marray=True)
+    @_axis_nan_policy_factory(SignificanceResult, kwd_samples=['weights'], paired=True)
+    def combine_pvalues(pvalues, method='fisher', weights=None, *, axis=0):
+        """
+        Combine p-values from independent tests that bear upon the same hypothesis.
+    
+        These methods are intended only for combining p-values from hypothesis
+        tests based upon continuous distributions.
+    
+        Each method assumes that under the null hypothesis, the p-values are
+        sampled independently and uniformly from the interval [0, 1]. A test
+        statistic (different for each method) is computed and a combined
+        p-value is calculated based upon the distribution of this test statistic
+        under the null hypothesis.
+    
+        Parameters
+        ----------
+        pvalues : array_like
+            Array of p-values assumed to come from independent tests based on
+            continuous distributions.
+        method : {'fisher', 'pearson', 'tippett', 'stouffer', 'mudholkar_george'}
+    
+            Name of method to use to combine p-values.
+    
+            The available methods are (see Notes for details):
+    
+            * 'fisher': Fisher's method (Fisher's combined probability test)
+            * 'pearson': Pearson's method
+            * 'mudholkar_george': Mudholkar's and George's method
+            * 'tippett': Tippett's method
+            * 'stouffer': Stouffer's Z-score method
+    
+        weights : array_like, optional
+            Optional array of weights used only for Stouffer's Z-score method.
+            Ignored by other methods.
+    
+        Returns
+        -------
+        res : SignificanceResult
+            An object containing attributes:
+    
+            statistic : float
+                The statistic calculated by the specified method.
+            pvalue : float
+                The combined p-value.
+    
+        Examples
+        --------
+        Suppose we wish to combine p-values from four independent tests
+        of the same null hypothesis using Fisher's method (default).
+    
+        >>> from scipy.stats import combine_pvalues
+        >>> pvalues = [0.1, 0.05, 0.02, 0.3]
+        >>> combine_pvalues(pvalues)
+        SignificanceResult(statistic=20.828626352604235, pvalue=0.007616871850449092)
+    
+        When the individual p-values carry different weights, consider Stouffer's
+        method.
+    
+        >>> weights = [1, 2, 3, 4]
+        >>> res = combine_pvalues(pvalues, method='stouffer', weights=weights)
+        >>> res.pvalue
+        0.009578891494533616
+    
+        Notes
+        -----
+        If this function is applied to tests with a discrete statistics such as
+        any rank test or contingency-table test, it will yield systematically
+        wrong results, e.g. Fisher's method will systematically overestimate the
+        p-value [1]_. This problem becomes less severe for large sample sizes
+        when the discrete distributions become approximately continuous.
+    
+        The differences between the methods can be best illustrated by their
+        statistics and what aspects of a combination of p-values they emphasise
+        when considering significance [2]_. For example, methods emphasising large
+        p-values are more sensitive to strong false and true negatives; conversely
+        methods focussing on small p-values are sensitive to positives.
+    
+        * The statistics of Fisher's method (also known as Fisher's combined
+          probability test) [3]_ is :math:`-2\\sum_i \\log(p_i)`, which is
+          equivalent (as a test statistics) to the product of individual p-values:
+          :math:`\\prod_i p_i`. Under the null hypothesis, this statistics follows
+          a :math:`\\chi^2` distribution. This method emphasises small p-values.
+        * Pearson's method uses :math:`-2\\sum_i\\log(1-p_i)`, which is equivalent
+          to :math:`\\prod_i \\frac{1}{1-p_i}` [2]_.
+          It thus emphasises large p-values.
+        * Mudholkar and George compromise between Fisher's and Pearson's method by
+          averaging their statistics [4]_. Their method emphasises extreme
+          p-values, both close to 1 and 0.
+        * Stouffer's method [5]_ uses Z-scores and the statistic:
+          :math:`\\sum_i \\Phi^{-1} (p_i)`, where :math:`\\Phi` is the CDF of the
+          standard normal distribution. The advantage of this method is that it is
+          straightforward to introduce weights, which can make Stouffer's method
+          more powerful than Fisher's method when the p-values are from studies
+          of different size [6]_ [7]_.
+        * Tippett's method uses the smallest p-value as a statistic.
+          (Mind that this minimum is not the combined p-value.)
+    
+        Fisher's method may be extended to combine p-values from dependent tests
+        [8]_. Extensions such as Brown's method and Kost's method are not currently
+        implemented.
+    
+        .. versionadded:: 0.15.0
+    
+        References
+        ----------
+        .. [1] Kincaid, W. M., "The Combination of Tests Based on Discrete
+               Distributions." Journal of the American Statistical Association 57,
+               no. 297 (1962), 10-19.
+        .. [2] Heard, N. and Rubin-Delanchey, P. "Choosing between methods of
+               combining p-values."  Biometrika 105.1 (2018): 239-246.
+        .. [3] https://en.wikipedia.org/wiki/Fisher%27s_method
+        .. [4] George, E. O., and G. S. Mudholkar. "On the convolution of logistic
+               random variables." Metrika 30.1 (1983): 1-13.
+        .. [5] https://en.wikipedia.org/wiki/Fisher%27s_method#Relation_to_Stouffer.27s_Z-score_method
+        .. [6] Whitlock, M. C. "Combining probability from independent tests: the
+               weighted Z-method is superior to Fisher's approach." Journal of
+               Evolutionary Biology 18, no. 5 (2005): 1368-1373.
+        .. [7] Zaykin, Dmitri V. "Optimally weighted Z-test is a powerful method
+               for combining probabilities in meta-analysis." Journal of
+               Evolutionary Biology 24, no. 8 (2011): 1836-1841.
+        .. [8] https://en.wikipedia.org/wiki/Extensions_of_Fisher%27s_method
+    
+        """
+        xp = array_namespace(pvalues, weights)
+        pvalues, weights = xp_promote(pvalues, weights, broadcast=True,
+                                      force_floating=True, xp=xp)
+    
+        if xp_size(pvalues) == 0:
+            # This is really only needed for *testing* _axis_nan_policy decorator
+            # It won't happen when the decorator is used.
+            NaN = _get_nan(pvalues)
+            return SignificanceResult(NaN, NaN)
+    
+        n = _count_nonmasked(pvalues, axis)
+        n = xp.asarray(n, dtype=pvalues.dtype, device=xp_device(pvalues))
+    
+        if method == 'fisher':
+            statistic = -2 * xp.sum(xp.log(pvalues), axis=axis)
+            chi2 = _SimpleChi2(2*n)
+            pval = _get_pvalue(statistic, chi2, alternative='greater',
+                               symmetric=False, xp=xp)
+        elif method == 'pearson':
+            statistic = 2 * xp.sum(xp.log1p(-pvalues), axis=axis)
+            chi2 = _SimpleChi2(2*n)
+            pval = _get_pvalue(-statistic, chi2, alternative='less', symmetric=False, xp=xp)
+        elif method == 'mudholkar_george':
+            normalizing_factor = xp.sqrt(3/n)/xp.pi
+            statistic = (-xp.sum(xp.log(pvalues), axis=axis)
+                         + xp.sum(xp.log1p(-pvalues), axis=axis))
+            nu = 5*n + 4
+            approx_factor = xp.sqrt(nu / (nu - 2))
+            t = _SimpleStudentT(nu)
+            pval = _get_pvalue(statistic * normalizing_factor * approx_factor, t,
+                               alternative="greater", xp=xp)
+        elif method == 'tippett':
+            statistic = xp.min(pvalues, axis=axis)
+            beta = _SimpleBeta(xp.ones_like(n), n)
+            pval = _get_pvalue(statistic, beta, alternative='less', symmetric=False, xp=xp)
+        elif method == 'stouffer':
+            if weights is None:
+                weights = xp.ones_like(pvalues, dtype=pvalues.dtype)
+            pvalues, weights = _share_masks(pvalues, weights, xp=xp)
+    
+            norm = _SimpleNormal()
+            Zi = norm.isf(pvalues)
+            # Consider `vecdot` when data-apis/array-api#910 is resolved
+>           statistic = (xp.sum(weights * Zi, axis=axis)
+                                ^^^^^^^^^^^^
+                         / xp_vector_norm(weights, axis=axis))
+E           RuntimeWarning: invalid value encountered in multiply
+
+Zi         = array([       inf, 1.64485363])
+axis       = 0
+method     = 'stouffer'
+n          = array(2.)
+norm       = <scipy.stats._stats_py._SimpleNormal object at 0x7f3d46f37a10>
+pvalues    = array([0.  , 0.05])
+weights    = array([0., 1.])
+xp         = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/scientific-correctness-audit/scipy/subprojects/array_api_compat/src/array_api_compat/numpy/__init__.py'>
+
+scipy/stats/_stats_py.py:9105: RuntimeWarning
+_____ TestCombinePvalues.test_stouffer_zero_weight_at_endpoint[numpy-1.0] ______
+
+self = <scipy.stats.tests.test_stats.TestCombinePvalues object at 0x7f3d2466abd0>
+xp = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/scientific-correctness-audit/scipy/subprojects/array_api_compat/src/array_api_compat/numpy/__init__.py'>
+endpoint = 1.0
+
+    @pytest.mark.parametrize('endpoint', [0., 1.])
+    def test_stouffer_zero_weight_at_endpoint(self, xp, endpoint):
+        pvalues = xp.asarray([endpoint, 0.05])
+        weights = xp.asarray([0., 1.])
+>       res = stats.combine_pvalues(pvalues, method='stouffer', weights=weights)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+endpoint   = 1.0
+pvalues    = array([1.  , 0.05])
+self       = <scipy.stats.tests.test_stats.TestCombinePvalues object at 0x7f3d2466abd0>
+weights    = array([0., 1.])
+xp         = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/scientific-correctness-audit/scipy/subprojects/array_api_compat/src/array_api_compat/numpy/__init__.py'>
+
+scipy/stats/tests/test_stats.py:8235: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scipy/stats/_axis_nan_policy.py:620: in axis_nan_policy_wrapper
+    res = hypotest_fun_out(*samples, **kwds)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        NaN        = np.float64(nan)
+        _no_deco   = False
+        any_contains_nan = False
+        axis       = -1
+        contains_nan = [np.False_, np.False_]
+        d_args     = {'pvalues': array([1.  , 0.05])}
+        default_axis = 0
+        hypotest_fun_in = <function combine_pvalues at 0x7f3d24cd56f0>
+        hypotest_fun_out = <function _axis_nan_policy_factory.<locals>.axis_nan_policy_decorator.<locals>.axis_nan_policy_wrapper.<locals>.hypotest_fun_out at 0x7f3d2410ecf0>
+        intersection = set()
+        is_too_small = <function _axis_nan_policy_factory.<locals>.is_too_small at 0x7f3d24cd5380>
+        keepdims   = False
+        kwd_samp   = ['weights']
+        kwd_samples = ['weights']
+        kwds       = {'method': 'stouffer'}
+        maxarg     = 3
+        n_axes     = 1
+        n_kwd_samp = 1
+        n_out      = 2
+        n_outputs  = 2
+        n_samp     = 1
+        n_samples  = 1
+        nan_policy = 'propagate'
+        ndims      = array([1, 1])
+        new_shapes = [(2,), (2,)]
+        override   = {'vectorization': False, 'nan_propagation': True}
+        paired     = True
+        params     = ['pvalues', 'method', 'weights', 'axis']
+        reduced_axes = 0
+        result_to_tuple = <function _axis_nan_policy_factory.<locals>.result_to_tuple at 0x7f3d24cd5640>
+        samples    = [array([1.  , 0.05]), array([0., 1.])]
+        sentinel   = None
+        shapes     = [(2,), (2,)]
+        temp       = array([1.  , 0.05])
+        too_small_msg = 'One or more sample arguments is too small; all returned values will be NaN. See documentation for sample size requirements.'
+        tuple_to_result = <class 'scipy.stats._stats_py.SignificanceResult'>
+        vectorized = True
+        xp         = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/scientific-correctness-audit/scipy/subprojects/array_api_compat/src/array_api_compat/numpy/__init__.py'>
+scipy/stats/_axis_nan_policy.py:523: in hypotest_fun_out
+    return hypotest_fun_in(*samples[:n_samp], **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        hypotest_fun_in = <function combine_pvalues at 0x7f3d24cd56f0>
+        kwd_samp   = ['weights']
+        kwds       = {'method': 'stouffer', 'weights': array([0., 1.])}
+        n_samp     = 1
+        new_kwds   = {'weights': array([0., 1.])}
+        samples    = (array([1.  , 0.05]), array([0., 1.]))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+pvalues = array([1.  , 0.05]), method = 'stouffer', weights = array([0., 1.])
+axis = 0
+
+    @xp_capabilities(cpu_only=True, exceptions=['cupy', 'jax.numpy'],
+        reason='Delegation for `special.stdtr` only implemented for CuPy and JAX.',
+        marray=True)
+    @_axis_nan_policy_factory(SignificanceResult, kwd_samples=['weights'], paired=True)
+    def combine_pvalues(pvalues, method='fisher', weights=None, *, axis=0):
+        """
+        Combine p-values from independent tests that bear upon the same hypothesis.
+    
+        These methods are intended only for combining p-values from hypothesis
+        tests based upon continuous distributions.
+    
+        Each method assumes that under the null hypothesis, the p-values are
+        sampled independently and uniformly from the interval [0, 1]. A test
+        statistic (different for each method) is computed and a combined
+        p-value is calculated based upon the distribution of this test statistic
+        under the null hypothesis.
+    
+        Parameters
+        ----------
+        pvalues : array_like
+            Array of p-values assumed to come from independent tests based on
+            continuous distributions.
+        method : {'fisher', 'pearson', 'tippett', 'stouffer', 'mudholkar_george'}
+    
+            Name of method to use to combine p-values.
+    
+            The available methods are (see Notes for details):
+    
+            * 'fisher': Fisher's method (Fisher's combined probability test)
+            * 'pearson': Pearson's method
+            * 'mudholkar_george': Mudholkar's and George's method
+            * 'tippett': Tippett's method
+            * 'stouffer': Stouffer's Z-score method
+    
+        weights : array_like, optional
+            Optional array of weights used only for Stouffer's Z-score method.
+            Ignored by other methods.
+    
+        Returns
+        -------
+        res : SignificanceResult
+            An object containing attributes:
+    
+            statistic : float
+                The statistic calculated by the specified method.
+            pvalue : float
+                The combined p-value.
+    
+        Examples
+        --------
+        Suppose we wish to combine p-values from four independent tests
+        of the same null hypothesis using Fisher's method (default).
+    
+        >>> from scipy.stats import combine_pvalues
+        >>> pvalues = [0.1, 0.05, 0.02, 0.3]
+        >>> combine_pvalues(pvalues)
+        SignificanceResult(statistic=20.828626352604235, pvalue=0.007616871850449092)
+    
+        When the individual p-values carry different weights, consider Stouffer's
+        method.
+    
+        >>> weights = [1, 2, 3, 4]
+        >>> res = combine_pvalues(pvalues, method='stouffer', weights=weights)
+        >>> res.pvalue
+        0.009578891494533616
+    
+        Notes
+        -----
+        If this function is applied to tests with a discrete statistics such as
+        any rank test or contingency-table test, it will yield systematically
+        wrong results, e.g. Fisher's method will systematically overestimate the
+        p-value [1]_. This problem becomes less severe for large sample sizes
+        when the discrete distributions become approximately continuous.
+    
+        The differences between the methods can be best illustrated by their
+        statistics and what aspects of a combination of p-values they emphasise
+        when considering significance [2]_. For example, methods emphasising large
+        p-values are more sensitive to strong false and true negatives; conversely
+        methods focussing on small p-values are sensitive to positives.
+    
+        * The statistics of Fisher's method (also known as Fisher's combined
+          probability test) [3]_ is :math:`-2\\sum_i \\log(p_i)`, which is
+          equivalent (as a test statistics) to the product of individual p-values:
+          :math:`\\prod_i p_i`. Under the null hypothesis, this statistics follows
+          a :math:`\\chi^2` distribution. This method emphasises small p-values.
+        * Pearson's method uses :math:`-2\\sum_i\\log(1-p_i)`, which is equivalent
+          to :math:`\\prod_i \\frac{1}{1-p_i}` [2]_.
+          It thus emphasises large p-values.
+        * Mudholkar and George compromise between Fisher's and Pearson's method by
+          averaging their statistics [4]_. Their method emphasises extreme
+          p-values, both close to 1 and 0.
+        * Stouffer's method [5]_ uses Z-scores and the statistic:
+          :math:`\\sum_i \\Phi^{-1} (p_i)`, where :math:`\\Phi` is the CDF of the
+          standard normal distribution. The advantage of this method is that it is
+          straightforward to introduce weights, which can make Stouffer's method
+          more powerful than Fisher's method when the p-values are from studies
+          of different size [6]_ [7]_.
+        * Tippett's method uses the smallest p-value as a statistic.
+          (Mind that this minimum is not the combined p-value.)
+    
+        Fisher's method may be extended to combine p-values from dependent tests
+        [8]_. Extensions such as Brown's method and Kost's method are not currently
+        implemented.
+    
+        .. versionadded:: 0.15.0
+    
+        References
+        ----------
+        .. [1] Kincaid, W. M., "The Combination of Tests Based on Discrete
+               Distributions." Journal of the American Statistical Association 57,
+               no. 297 (1962), 10-19.
+        .. [2] Heard, N. and Rubin-Delanchey, P. "Choosing between methods of
+               combining p-values."  Biometrika 105.1 (2018): 239-246.
+        .. [3] https://en.wikipedia.org/wiki/Fisher%27s_method
+        .. [4] George, E. O., and G. S. Mudholkar. "On the convolution of logistic
+               random variables." Metrika 30.1 (1983): 1-13.
+        .. [5] https://en.wikipedia.org/wiki/Fisher%27s_method#Relation_to_Stouffer.27s_Z-score_method
+        .. [6] Whitlock, M. C. "Combining probability from independent tests: the
+               weighted Z-method is superior to Fisher's approach." Journal of
+               Evolutionary Biology 18, no. 5 (2005): 1368-1373.
+        .. [7] Zaykin, Dmitri V. "Optimally weighted Z-test is a powerful method
+               for combining probabilities in meta-analysis." Journal of
+               Evolutionary Biology 24, no. 8 (2011): 1836-1841.
+        .. [8] https://en.wikipedia.org/wiki/Extensions_of_Fisher%27s_method
+    
+        """
+        xp = array_namespace(pvalues, weights)
+        pvalues, weights = xp_promote(pvalues, weights, broadcast=True,
+                                      force_floating=True, xp=xp)
+    
+        if xp_size(pvalues) == 0:
+            # This is really only needed for *testing* _axis_nan_policy decorator
+            # It won't happen when the decorator is used.
+            NaN = _get_nan(pvalues)
+            return SignificanceResult(NaN, NaN)
+    
+        n = _count_nonmasked(pvalues, axis)
+        n = xp.asarray(n, dtype=pvalues.dtype, device=xp_device(pvalues))
+    
+        if method == 'fisher':
+            statistic = -2 * xp.sum(xp.log(pvalues), axis=axis)
+            chi2 = _SimpleChi2(2*n)
+            pval = _get_pvalue(statistic, chi2, alternative='greater',
+                               symmetric=False, xp=xp)
+        elif method == 'pearson':
+            statistic = 2 * xp.sum(xp.log1p(-pvalues), axis=axis)
+            chi2 = _SimpleChi2(2*n)
+            pval = _get_pvalue(-statistic, chi2, alternative='less', symmetric=False, xp=xp)
+        elif method == 'mudholkar_george':
+            normalizing_factor = xp.sqrt(3/n)/xp.pi
+            statistic = (-xp.sum(xp.log(pvalues), axis=axis)
+                         + xp.sum(xp.log1p(-pvalues), axis=axis))
+            nu = 5*n + 4
+            approx_factor = xp.sqrt(nu / (nu - 2))
+            t = _SimpleStudentT(nu)
+            pval = _get_pvalue(statistic * normalizing_factor * approx_factor, t,
+                               alternative="greater", xp=xp)
+        elif method == 'tippett':
+            statistic = xp.min(pvalues, axis=axis)
+            beta = _SimpleBeta(xp.ones_like(n), n)
+            pval = _get_pvalue(statistic, beta, alternative='less', symmetric=False, xp=xp)
+        elif method == 'stouffer':
+            if weights is None:
+                weights = xp.ones_like(pvalues, dtype=pvalues.dtype)
+            pvalues, weights = _share_masks(pvalues, weights, xp=xp)
+    
+            norm = _SimpleNormal()
+            Zi = norm.isf(pvalues)
+            # Consider `vecdot` when data-apis/array-api#910 is resolved
+>           statistic = (xp.sum(weights * Zi, axis=axis)
+                                ^^^^^^^^^^^^
+                         / xp_vector_norm(weights, axis=axis))
+E           RuntimeWarning: invalid value encountered in multiply
+
+Zi         = array([      -inf, 1.64485363])
+axis       = 0
+method     = 'stouffer'
+n          = array(2.)
+norm       = <scipy.stats._stats_py._SimpleNormal object at 0x7f3d46ed3c50>
+pvalues    = array([1.  , 0.05])
+weights    = array([0., 1.])
+xp         = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/scientific-correctness-audit/scipy/subprojects/array_api_compat/src/array_api_compat/numpy/__init__.py'>
+
+scipy/stats/_stats_py.py:9105: RuntimeWarning
+_ TestCombinePvalues.test_stouffer_zero_weight_at_endpoint[array_api_strict-0.0] _
+
+self = <scipy.stats.tests.test_stats.TestCombinePvalues object at 0x7f3d2410d180>
+xp = <module 'array_api_strict' from '/home/cinna/scientific-correctness-audit/.scipy-head/lib/python3.14/site-packages/array_api_strict/__init__.py'>
+endpoint = 0.0
+
+    @pytest.mark.parametrize('endpoint', [0., 1.])
+    def test_stouffer_zero_weight_at_endpoint(self, xp, endpoint):
+        pvalues = xp.asarray([endpoint, 0.05])
+        weights = xp.asarray([0., 1.])
+>       res = stats.combine_pvalues(pvalues, method='stouffer', weights=weights)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+endpoint   = 0.0
+pvalues    = Array([0.  , 0.05], dtype=array_api_strict.float64)
+self       = <scipy.stats.tests.test_stats.TestCombinePvalues object at 0x7f3d2410d180>
+weights    = Array([0., 1.], dtype=array_api_strict.float64)
+xp         = <module 'array_api_strict' from '/home/cinna/scientific-correctness-audit/.scipy-head/lib/python3.14/site-packages/array_api_strict/__init__.py'>
+
+scipy/stats/tests/test_stats.py:8235: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scipy/stats/_axis_nan_policy.py:620: in axis_nan_policy_wrapper
+    res = hypotest_fun_out(*samples, **kwds)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        NaN        = Array(nan, dtype=array_api_strict.float64)
+        _no_deco   = False
+        any_contains_nan = False
+        axis       = -1
+        contains_nan = [Array(False, dtype=array_api_strict.bool), Array(False, dtype=array_api_strict.bool)]
+        d_args     = {'pvalues': Array([0.  , 0.05], dtype=array_api_strict.float64)}
+        default_axis = 0
+        hypotest_fun_in = <function combine_pvalues at 0x7f3d24cd56f0>
+        hypotest_fun_out = <function _axis_nan_policy_factory.<locals>.axis_nan_policy_decorator.<locals>.axis_nan_policy_wrapper.<locals>.hypotest_fun_out at 0x7f3d23ec6140>
+        intersection = set()
+        is_too_small = <function _axis_nan_policy_factory.<locals>.is_too_small at 0x7f3d24cd5380>
+        keepdims   = False
+        kwd_samp   = ['weights']
+        kwd_samples = ['weights']
+        kwds       = {'method': 'stouffer'}
+        maxarg     = 3
+        n_axes     = 1
+        n_kwd_samp = 1
+        n_out      = 2
+        n_outputs  = 2
+        n_samp     = 1
+        n_samples  = 1
+        nan_policy = 'propagate'
+        ndims      = array([1, 1])
+        new_shapes = [(2,), (2,)]
+        override   = {'vectorization': False, 'nan_propagation': True}
+        paired     = True
+        params     = ['pvalues', 'method', 'weights', 'axis']
+        reduced_axes = 0
+        result_to_tuple = <function _axis_nan_policy_factory.<locals>.result_to_tuple at 0x7f3d24cd5640>
+        samples    = [Array([0.  , 0.05], dtype=array_api_strict.float64), Array([0., 1.], dtype=array_api_strict.float64)]
+        sentinel   = None
+        shapes     = [(2,), (2,)]
+        temp       = Array([0.  , 0.05], dtype=array_api_strict.float64)
+        too_small_msg = 'One or more sample arguments is too small; all returned values will be NaN. See documentation for sample size requirements.'
+        tuple_to_result = <class 'scipy.stats._stats_py.SignificanceResult'>
+        vectorized = True
+        xp         = <module 'array_api_strict' from '/home/cinna/scientific-correctness-audit/.scipy-head/lib/python3.14/site-packages/array_api_strict/__init__.py'>
+scipy/stats/_axis_nan_policy.py:523: in hypotest_fun_out
+    return hypotest_fun_in(*samples[:n_samp], **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        hypotest_fun_in = <function combine_pvalues at 0x7f3d24cd56f0>
+        kwd_samp   = ['weights']
+        kwds       = {'method': 'stouffer', 'weights': Array([0., 1.], dtype=array_api_strict.float64)}
+        n_samp     = 1
+        new_kwds   = {'weights': Array([0., 1.], dtype=array_api_strict.float64)}
+        samples    = (Array([0.  , 0.05], dtype=array_api_strict.float64), Array([0., 1.], dtype=array_api_strict.float64))
+scipy/stats/_stats_py.py:9105: in combine_pvalues
+    statistic = (xp.sum(weights * Zi, axis=axis)
+                        ^^^^^^^^^^^^
+        Zi         = Array([       inf, 1.64485363], dtype=array_api_strict.float64)
+        axis       = 0
+        method     = 'stouffer'
+        n          = Array(2., dtype=array_api_strict.float64)
+        norm       = <scipy.stats._stats_py._SimpleNormal object at 0x7f3d23f9f110>
+        pvalues    = Array([0.  , 0.05], dtype=array_api_strict.float64)
+        weights    = Array([0., 1.], dtype=array_api_strict.float64)
+        xp         = <module 'array_api_strict' from '/home/cinna/scientific-correctness-audit/.scipy-head/lib/python3.14/site-packages/array_api_strict/__init__.py'>
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Array([0., 1.], dtype=array_api_strict.float64)
+other = Array([       inf, 1.64485363], dtype=array_api_strict.float64)
+
+    def __mul__(self, other: Array | complex, /) -> Array:
+        """
+        Performs the operation __mul__.
+        """
+        self._check_type_device(other)
+        other = self._check_allowed_dtypes(other, "numeric", "__mul__")
+        if other is NotImplemented:
+            return other
+        self, other = self._normalize_two_args(self, other)
+>       res = self._array.__mul__(other._array)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       RuntimeWarning: invalid value encountered in multiply
+
+other      = Array([       inf, 1.64485363], dtype=array_api_strict.float64)
+self       = Array([0., 1.], dtype=array_api_strict.float64)
+
+../.scipy-head/lib/python3.14/site-packages/array_api_strict/_array_object.py:846: RuntimeWarning
+_ TestCombinePvalues.test_stouffer_zero_weight_at_endpoint[array_api_strict-1.0] _
+
+self = <scipy.stats.tests.test_stats.TestCombinePvalues object at 0x7f3d2410d2e0>
+xp = <module 'array_api_strict' from '/home/cinna/scientific-correctness-audit/.scipy-head/lib/python3.14/site-packages/array_api_strict/__init__.py'>
+endpoint = 1.0
+
+    @pytest.mark.parametrize('endpoint', [0., 1.])
+    def test_stouffer_zero_weight_at_endpoint(self, xp, endpoint):
+        pvalues = xp.asarray([endpoint, 0.05])
+        weights = xp.asarray([0., 1.])
+>       res = stats.combine_pvalues(pvalues, method='stouffer', weights=weights)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+endpoint   = 1.0
+pvalues    = Array([1.  , 0.05], dtype=array_api_strict.float64)
+self       = <scipy.stats.tests.test_stats.TestCombinePvalues object at 0x7f3d2410d2e0>
+weights    = Array([0., 1.], dtype=array_api_strict.float64)
+xp         = <module 'array_api_strict' from '/home/cinna/scientific-correctness-audit/.scipy-head/lib/python3.14/site-packages/array_api_strict/__init__.py'>
+
+scipy/stats/tests/test_stats.py:8235: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scipy/stats/_axis_nan_policy.py:620: in axis_nan_policy_wrapper
+    res = hypotest_fun_out(*samples, **kwds)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        NaN        = Array(nan, dtype=array_api_strict.float64)
+        _no_deco   = False
+        any_contains_nan = False
+        axis       = -1
+        contains_nan = [Array(False, dtype=array_api_strict.bool), Array(False, dtype=array_api_strict.bool)]
+        d_args     = {'pvalues': Array([1.  , 0.05], dtype=array_api_strict.float64)}
+        default_axis = 0
+        hypotest_fun_in = <function combine_pvalues at 0x7f3d24cd56f0>
+        hypotest_fun_out = <function _axis_nan_policy_factory.<locals>.axis_nan_policy_decorator.<locals>.axis_nan_policy_wrapper.<locals>.hypotest_fun_out at 0x7f3d2410ce00>
+        intersection = set()
+        is_too_small = <function _axis_nan_policy_factory.<locals>.is_too_small at 0x7f3d24cd5380>
+        keepdims   = False
+        kwd_samp   = ['weights']
+        kwd_samples = ['weights']
+        kwds       = {'method': 'stouffer'}
+        maxarg     = 3
+        n_axes     = 1
+        n_kwd_samp = 1
+        n_out      = 2
+        n_outputs  = 2
+        n_samp     = 1
+        n_samples  = 1
+        nan_policy = 'propagate'
+        ndims      = array([1, 1])
+        new_shapes = [(2,), (2,)]
+        override   = {'vectorization': False, 'nan_propagation': True}
+        paired     = True
+        params     = ['pvalues', 'method', 'weights', 'axis']
+        reduced_axes = 0
+        result_to_tuple = <function _axis_nan_policy_factory.<locals>.result_to_tuple at 0x7f3d24cd5640>
+        samples    = [Array([1.  , 0.05], dtype=array_api_strict.float64), Array([0., 1.], dtype=array_api_strict.float64)]
+        sentinel   = None
+        shapes     = [(2,), (2,)]
+        temp       = Array([1.  , 0.05], dtype=array_api_strict.float64)
+        too_small_msg = 'One or more sample arguments is too small; all returned values will be NaN. See documentation for sample size requirements.'
+        tuple_to_result = <class 'scipy.stats._stats_py.SignificanceResult'>
+        vectorized = True
+        xp         = <module 'array_api_strict' from '/home/cinna/scientific-correctness-audit/.scipy-head/lib/python3.14/site-packages/array_api_strict/__init__.py'>
+scipy/stats/_axis_nan_policy.py:523: in hypotest_fun_out
+    return hypotest_fun_in(*samples[:n_samp], **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        hypotest_fun_in = <function combine_pvalues at 0x7f3d24cd56f0>
+        kwd_samp   = ['weights']
+        kwds       = {'method': 'stouffer', 'weights': Array([0., 1.], dtype=array_api_strict.float64)}
+        n_samp     = 1
+        new_kwds   = {'weights': Array([0., 1.], dtype=array_api_strict.float64)}
+        samples    = (Array([1.  , 0.05], dtype=array_api_strict.float64), Array([0., 1.], dtype=array_api_strict.float64))
+scipy/stats/_stats_py.py:9105: in combine_pvalues
+    statistic = (xp.sum(weights * Zi, axis=axis)
+                        ^^^^^^^^^^^^
+        Zi         = Array([      -inf, 1.64485363], dtype=array_api_strict.float64)
+        axis       = 0
+        method     = 'stouffer'
+        n          = Array(2., dtype=array_api_strict.float64)
+        norm       = <scipy.stats._stats_py._SimpleNormal object at 0x7f3d23ff6b10>
+        pvalues    = Array([1.  , 0.05], dtype=array_api_strict.float64)
+        weights    = Array([0., 1.], dtype=array_api_strict.float64)
+        xp         = <module 'array_api_strict' from '/home/cinna/scientific-correctness-audit/.scipy-head/lib/python3.14/site-packages/array_api_strict/__init__.py'>
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Array([0., 1.], dtype=array_api_strict.float64)
+other = Array([      -inf, 1.64485363], dtype=array_api_strict.float64)
+
+    def __mul__(self, other: Array | complex, /) -> Array:
+        """
+        Performs the operation __mul__.
+        """
+        self._check_type_device(other)
+        other = self._check_allowed_dtypes(other, "numeric", "__mul__")
+        if other is NotImplemented:
+            return other
+        self, other = self._normalize_two_args(self, other)
+>       res = self._array.__mul__(other._array)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       RuntimeWarning: invalid value encountered in multiply
+
+other      = Array([      -inf, 1.64485363], dtype=array_api_strict.float64)
+self       = Array([0., 1.], dtype=array_api_strict.float64)
+
+../.scipy-head/lib/python3.14/site-packages/array_api_strict/_array_object.py:846: RuntimeWarning
+=========================== short test summary info ============================
+FAILED scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_zero_weight_at_endpoint[numpy-0.0]
+FAILED scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_zero_weight_at_endpoint[numpy-1.0]
+FAILED scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_zero_weight_at_endpoint[array_api_strict-0.0]
+FAILED scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_zero_weight_at_endpoint[array_api_strict-1.0]
+4 failed, 2406 deselected in 2.20s

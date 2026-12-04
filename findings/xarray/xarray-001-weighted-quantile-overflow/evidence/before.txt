@@ -1,0 +1,17 @@
+xarray 10000.dev1+g3539ba4f1, NumPy 2.5.5
+uint8 [12, 20]: 2.8888888888888884, expected 2.4705882352941178
+int64 [12, 20]: 2.4705882352941178, expected 2.4705882352941178
+uint8 [16, 16]: nan, expected 2.0
+  RuntimeWarning: divide by zero encountered in scalar divide
+  RuntimeWarning: invalid value encountered in divide
+  RuntimeWarning: invalid value encountered in divide
+uint64 [9223372036854775808, 9223372036854775808]: nan, expected 2.0
+  RuntimeWarning: invalid value encountered in scalar divide
+  RuntimeWarning: divide by zero encountered in divide
+float64 [1e-200, 1e-200]: nan, expected 2.0
+  RuntimeWarning: invalid value encountered in scalar divide
+float64 [1e+308, 1e+308]: nan, expected 2.0
+  RuntimeWarning: overflow encountered in reduce
+  RuntimeWarning: overflow encountered in square
+  RuntimeWarning: invalid value encountered in scalar divide
+  RuntimeWarning: overflow encountered in reduce

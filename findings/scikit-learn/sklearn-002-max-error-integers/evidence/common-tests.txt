@@ -1,0 +1,26 @@
+............ssssssssssssssssss.s.                                        [100%]
+=============================== warnings summary ===============================
+../.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: .dev/sklearn/metrics/tests/test_common.py::test_continuous_inf_nan_input, argvalues type: chain
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+../.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+../.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: .dev/sklearn/metrics/tests/test_common.py::test_array_api_compliance, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+../.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: .dev/sklearn/metrics/tests/test_common.py::test_array_api_classification_mixed_string_numeric_input, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+14 passed, 19 skipped, 6101 deselected, 4 warnings in 1.15s

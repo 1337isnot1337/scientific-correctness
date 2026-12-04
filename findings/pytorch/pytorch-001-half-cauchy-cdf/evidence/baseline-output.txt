@@ -1,0 +1,7 @@
+PyTorch 2.17.0.dev20261203+cpu (05929eeea0cdee9514cacf43f59c3356fcbc0ef5), CPU
+torch.float32 x=0: PyTorch=0, formula=0, SciPy=0
+torch.float32 x=9.9999996826552254e-21: PyTorch=0, formula=1.591549380411964e-21, SciPy=1.591549380411964e-21
+torch.float32 x=4: PyTorch=0.5, formula=0.5, SciPy=0.5
+torch.float64 x=0: PyTorch=0, formula=0, SciPy=0
+torch.float64 x=9.9999999999999995e-21: PyTorch=0, formula=1.5915494309189533e-21, SciPy=1.5915494309189533e-21
+torch.float64 x=4: PyTorch=0.5, formula=0.5, SciPy=0.5

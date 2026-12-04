@@ -1,0 +1,15 @@
+
+"MaskedArray.std" "drops"
+{"incomplete":false,"items":[],"total":0}
+
+"MaskedArray.std" "precomputed mean"
+{"incomplete":false,"items":[],"total":0}
+
+"maskedarray" "std" "mean is ignored"
+{"incomplete":false,"items":[],"total":0}
+
+"numpy.ma.std" "mean" ignored
+{"incomplete":false,"items":[],"total":0}
+
+"masked array" "precalculated mean" "std"
+{"incomplete":false,"items":[[532,"open","Update numpy to 2.1.0","https://github.com/davewd/sho/pull/532"],[642,"open","Pin numpy to latest version 2.1.0","https://github.com/abrahamnunes/newton-raphson/pull/642"],[565,"open","Pin numpy to latest version 2.1.0","https://github.com/kalebswartz7/nfl-statistic-book/pull/565"],[145,"open","Pin numpy to latest version 2.1.0","https://github.com/kirschte/rlopt/pull/145"],[61,"open","Pin numpy to latest version 2.1.0","https://github.com/Liam-Deacon/wgrib-python/pull/61"],[266,"open","Pin numpy to latest version 2.1.0","https://github.com/NRshka/stvae/pull/266"],[68,"open","Pin numpy to latest version 2.1.0","https://github.com/sugatoray/stackoverflow/pull/68"],[711,"open","Pin numpy to latest version 2.1.0","https://github.com/willsheffler/homog/pull/711"],[3029,"open","Pin numpy to latest version 2.1.0","https://github.com/tnir/pandas/pull/3029"],[320,"open","Pin numpy to latest version 2.1.0","https://github.com/mgarg123/Store_Sales_Prediction/pull/320"],[469,"open","Pin numpy to latest version 2.1.0","https://github.com/abrahamnunes/fitr/pull/469"],[283,"open","Pin numpy to latest version 2.1.0","https://github.com/victorhunguyen/covidsimulation/pull/283"],[228,"open","Pin numpy to latest version 2.1.0","https://github.com/QAInsights/Streamlit-JMeter/pull/228"],[372,"open","Pin numpy to latest version 2.1.0","https://github.com/mlsploit/mlsploit-py/pull/372"],[683,"open","Pin numpy to latest version 2.1.0","https://github.com/neuralsignal/puffbird/pull/683"],[133,"open","Pin numpy to latest version 2.1.0","https://github.com/francosax/DiagAnalyzer/pull/133"],[7,"closed","Pin numpy to latest version 2.1.0","https://github.com/transientlunatic/heron/pull/7"],[34,"closed","Pin numpy to latest version 2.1.0","https://github.com/maljovec/nglpy/pull/34"],[115,"closed","Update numpy to 2.1.0","https://github.com/uGokalp/FaceVerification/pull/115"],[556,"closed","Update numpy to 2.1.0","https://github.com/tiagocordeiro/macambira/pull/556"],[112,"closed","Update numpy to 2.1.0","https://github.com/robertopreste/prestools/pull/112"],[2234,"closed","Update numpy to 2.1.0","https://github.com/jelitox/django_async/pull/2234"],[1096,"closed","Update numpy to 2.1.0","https://github.com/vince-wu/electrochem/pull/1096"],[214,"closed","Update numpy to 2.1.0","https://github.com/JaneliaSciComp/PyWaveSurfer/pull/214"],[926,"closed","Update numpy to 2.1.0","https://github.com/HEP-DL/proton_decay_study/pull/926"]],"total":156}

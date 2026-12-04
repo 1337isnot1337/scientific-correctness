@@ -1,0 +1,6 @@
+SciPy 2.0.0.dev0+git20261203.80a1a3e
+Distinct integer timestamps: 4
+Distinct float64 timestamps: 2
+Analytic reference: xi=0.4, exact p=0.08333333333333333
+Epoch timestamps: SignificanceResult(statistic=np.float64(0.4), pvalue=np.float64(0.08333333333333333))
+Elapsed time: SignificanceResult(statistic=np.float64(0.4), pvalue=np.float64(0.08333333333333333))

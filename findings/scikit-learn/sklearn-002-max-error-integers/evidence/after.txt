@@ -1,0 +1,7 @@
+scikit-learn 1.10.dev0, NumPy 2.5.5
+uint8 [1, 4] vs uint8 [2, 3]: actual=1.0, exact=1, expected float=1.0
+int8 [-128] vs int8 [127]: actual=255.0, exact=255, expected float=255.0
+int64 [-9223372036854775808] vs int64 [9223372036854775807]: actual=1.8446744073709552e+19, exact=18446744073709551615, expected float=1.8446744073709552e+19
+int64 [1152921504606846976] vs int64 [1152921504606846975]: actual=1.0, exact=1, expected float=1.0
+uint64 [9223372036854775808] vs uint64 [9223372036854775809]: actual=1.0, exact=1, expected float=1.0
+uint64 [9223372036854775808] vs int64 [9223372036854775807]: actual=1.0, exact=1, expected float=1.0

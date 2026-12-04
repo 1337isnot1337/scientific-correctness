@@ -1,0 +1,63 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_______________ test_cov_insufficient_degrees_of_freedom[numpy] ________________
+
+use_dask = False
+
+    def test_cov_insufficient_degrees_of_freedom(use_dask: bool) -> None:
+        data = xr.DataArray(
+            [[1, 2, np.nan, np.nan], [1, 2, 3, np.nan], [1, 2, 3, 4]],
+            dims=("site", "time"),
+        )
+        if use_dask:
+            data = data.chunk({"time": 2})
+    
+        # With ddof=3, only the last site has positive degrees of freedom.
+        expected = xr.DataArray([np.nan, np.nan, 5.0], dims="site")
+>       assert_allclose(xr.cov(data, data, dim="time", ddof=3), expected)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-07, atol=0
+E       
+E       nan location mismatch:
+E        ACTUAL: array([-0.5,  inf,  5. ])
+E        DESIRED: array([nan, nan,  5.])
+
+/home/cinna/scientific-correctness-audit/xarray/xarray/tests/test_computation.py:1951: AssertionError
+________________ test_cov_insufficient_degrees_of_freedom[dask] ________________
+
+use_dask = True
+
+    def test_cov_insufficient_degrees_of_freedom(use_dask: bool) -> None:
+        data = xr.DataArray(
+            [[1, 2, np.nan, np.nan], [1, 2, 3, np.nan], [1, 2, 3, 4]],
+            dims=("site", "time"),
+        )
+        if use_dask:
+            data = data.chunk({"time": 2})
+    
+        # With ddof=3, only the last site has positive degrees of freedom.
+        expected = xr.DataArray([np.nan, np.nan, 5.0], dims="site")
+>       assert_allclose(xr.cov(data, data, dim="time", ddof=3), expected)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-07, atol=0
+E       
+E       nan location mismatch:
+E        ACTUAL: array([-0.5,  inf,  5. ])
+E        DESIRED: array([nan, nan,  5.])
+
+/home/cinna/scientific-correctness-audit/xarray/xarray/tests/test_computation.py:1951: AssertionError
+=============================== warnings summary ===============================
+../../../../usr/lib/python3.14/site-packages/_pytest/config/__init__.py:1636
+  /usr/lib/python3.14/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_default_fixture_loop_scope
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+xarray/tests/test_computation.py::test_cov_insufficient_degrees_of_freedom[dask]
+  /home/cinna/scientific-correctness-audit/.xarray-head/lib/python3.14/site-packages/dask/_task_spec.py:768: RuntimeWarning: divide by zero encountered in divide
+    return self.func(*new_argspec)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED xarray/tests/test_computation.py::test_cov_insufficient_degrees_of_freedom[numpy]
+FAILED xarray/tests/test_computation.py::test_cov_insufficient_degrees_of_freedom[dask]
+2 failed, 323 deselected, 2 warnings in 2.30s

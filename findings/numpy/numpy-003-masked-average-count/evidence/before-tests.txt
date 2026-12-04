@@ -1,0 +1,92 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___________ TestAverage.test_unweighted_returned_keepdims_with_mask ____________
+
+self = <numpy.ma.tests.test_extras.TestAverage object at 0x7f1e3e78c320>
+
+    def test_unweighted_returned_keepdims_with_mask(self):
+        a = masked_array([[1, 2, 3], [4, 5, 6]],
+                         mask=[[False, False, False], [False, True, False]])
+>       avg, count = average(a, axis=1, returned=True, keepdims=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.numpy-dev/lib/python3.14/site-packages/numpy/ma/tests/test_extras.py:420: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.numpy-dev/lib/python3.14/site-packages/numpy/ma/extras.py:700: in average
+    scl = np.broadcast_to(scl, avg.shape).copy()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.numpy-dev/lib/python3.14/site-packages/numpy/lib/_stride_tricks_impl.py:517: in broadcast_to
+    return _broadcast_to(array, shape, subok=subok, readonly=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+array = array([3., 2.]), shape = (2, 1), subok = False, readonly = True
+
+    def _broadcast_to(array, shape, subok, readonly):
+        shape = tuple(shape) if np.iterable(shape) else (shape,)
+        array = np.array(array, copy=None, subok=subok)
+        if not shape and array.shape:
+            raise ValueError('cannot broadcast a non-scalar to a scalar array')
+        if any(size < 0 for size in shape):
+            raise ValueError('all elements of broadcast shape must be non-'
+                             'negative')
+        extras = []
+>       it = np.nditer(
+            (array,), flags=['multi_index', 'refs_ok', 'zerosize_ok'] + extras,
+            op_flags=['readonly'], itershape=shape, order='C')
+E       ValueError: operands could not be broadcast together with remapped shapes [original->remapped]: (2,)  and requested shape (2,1)
+
+.numpy-dev/lib/python3.14/site-packages/numpy/lib/_stride_tricks_impl.py:456: ValueError
+___________ TestAverage.test_unweighted_returned_float16_large_count ___________
+
+self = <numpy.ma.tests.test_extras.TestAverage object at 0x7f1e3e6a8050>
+
+    def test_unweighted_returned_float16_large_count(self):
+        a = masked_array(np.full((256, 256), 0.5, dtype=np.float16))
+        avg, count = average(a, returned=True)
+        assert_equal(avg, 0.5)
+>       assert_equal(float(count), 65536)
+
+.numpy-dev/lib/python3.14/site-packages/numpy/ma/tests/test_extras.py:428: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = inf, desired = 65536, err_msg = ''
+
+    def assert_equal(actual, desired, err_msg=''):
+        """
+        Asserts that two items are equal.
+    
+        """
+        # Case #1: dictionary .....
+        if isinstance(desired, dict):
+            if not isinstance(actual, dict):
+                raise AssertionError(repr(type(actual)))
+            assert_equal(len(actual), len(desired), err_msg)
+            for k in desired:
+                if k not in actual:
+                    raise AssertionError(f"{k} not in {actual}")
+                assert_equal(actual[k], desired[k], f'key={k!r}\n{err_msg}')
+            return
+        # Case #2: lists .....
+        if isinstance(desired, (list, tuple)) and isinstance(actual, (list, tuple)):
+            return _assert_equal_on_sequences(actual, desired, err_msg='')
+        if not (isinstance(actual, ndarray) or isinstance(desired, ndarray)):
+            msg = build_err_msg([actual, desired], err_msg,)
+            if not desired == actual:
+>               raise AssertionError(msg)
+E               AssertionError: 
+E               Items are not equal:
+E                ACTUAL: inf
+E                DESIRED: 65536
+
+.numpy-dev/lib/python3.14/site-packages/numpy/ma/testutils.py:135: AssertionError
+=============================== warnings summary ===============================
+.numpy-dev/lib/python3.14/site-packages/numpy/ma/tests/test_extras.py::TestAverage::test_unweighted_returned_float16_large_count
+  /home/cinna/scientific-correctness-audit/.numpy-dev/lib/python3.14/site-packages/numpy/ma/extras.py:665: RuntimeWarning: overflow encountered in cast
+    scl = avg.dtype.type(a.count(axis))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED .numpy-dev/lib/python3.14/site-packages/numpy/ma/tests/test_extras.py::TestAverage::test_unweighted_returned_keepdims_with_mask
+FAILED .numpy-dev/lib/python3.14/site-packages/numpy/ma/tests/test_extras.py::TestAverage::test_unweighted_returned_float16_large_count
+2 failed, 146 deselected, 1 warning in 0.70s

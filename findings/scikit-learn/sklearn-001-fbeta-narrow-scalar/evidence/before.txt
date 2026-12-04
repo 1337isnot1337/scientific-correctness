@@ -1,0 +1,10 @@
+scikit-learn 1.10.dev0, NumPy 2.5.5
+Type, beta, actual, exact rounded to float64, warnings
+int 16 0.6675324675324675 0.6675324675324675 []
+int8 16 1.0 0.6675324675324675 []
+int8 12 0.6646706586826348 0.6682027649769585 []
+float16 300.0 nan 0.6666691357841794 ['overflow encountered in scalar power', 'invalid value encountered in divide']
+float 1e+154 nan 0.6666666666666666 ['overflow encountered in multiply', 'overflow encountered in multiply', 'invalid value encountered in divide']
+float 1e+200 OverflowError: (34, 'Numerical result out of range') 0.6666666666666666 []
+No true positives, beta=1e-200, actual=1.0, expected=0.0
+No true positives, beta=1e+200, actual=OverflowError: (34, 'Numerical result out of range'), expected=0.0

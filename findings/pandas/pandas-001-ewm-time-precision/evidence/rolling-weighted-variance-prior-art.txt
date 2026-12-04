@@ -1,0 +1,12 @@
+
+repo:pandas-dev/pandas "roll_weighted_var"
+{"count":3,"incomplete":false,"items":[[54333,"open","BUG: rolling window variance with customized window type behaves badly","https://github.com/pandas-dev/pandas/issues/54333"],[46760,"closed","BUG: Series rolling .var with window\u003e14, center=True, and any win_type crashes python with no error message","https://github.com/pandas-dev/pandas/issues/46760"],[46772,"closed","BUG: Prevent segfault in roll_weighted_var","https://github.com/pandas-dev/pandas/pull/46772"]]}
+
+repo:pandas-dev/pandas "weighted" "variance" "gaussian"
+{"count":2,"incomplete":false,"items":[[54333,"open","BUG: rolling window variance with customized window type behaves badly","https://github.com/pandas-dev/pandas/issues/54333"],[70252,"closed","BUG: weighted rolling var used rotating weights and the window length…","https://github.com/pandas-dev/pandas/pull/70252"]]}
+
+repo:pandas-dev/pandas "rolling var" "weights" "incorrect"
+{"count":3,"incomplete":false,"items":[[70252,"closed","BUG: weighted rolling var used rotating weights and the window length…","https://github.com/pandas-dev/pandas/pull/70252"],[55153,"closed","BUG: Fix weighted rolling variance implementation","https://github.com/pandas-dev/pandas/pull/55153"],[7926,"closed","API/BUG/ENH: ewmvar/cov debiasing factors; add 'adjust' to ewmvar/std/vol/cov/corr; ewm*() min_periods","https://github.com/pandas-dev/pandas/pull/7926"]]}
+
+repo:pandas-dev/pandas "rolling" "variance" "cyclic"
+{"count":0,"incomplete":false,"items":[]}

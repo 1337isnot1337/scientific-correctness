@@ -1,0 +1,18 @@
+
+repo:pydata/xarray "weighted" "quantile" "overflow"
+{"count":1,"incomplete":false,"items":[[11833,"closed","Skip nonnumeric variables in Dataset weighted arithmetic","https://github.com/pydata/xarray/pull/11833"]]}
+
+repo:pydata/xarray "weighted_quantile" "integer"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:pydata/xarray "weighted" "quantile" "underflow"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:pydata/xarray "Kish" "overflow"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:pydata/xarray "11867" "quantile"
+{"count":1,"incomplete":false,"items":[[11867,"closed","Weighted reductions overflow with uint8 / bool weights","https://github.com/pydata/xarray/issues/11867"]]}
+
+"xarray" "weighted quantile" "overflow"
+{"count":1,"incomplete":false,"items":[[29591,"closed","TYP: Fix reverse operators typing for objects with __array__ and __array_ufunc__","https://github.com/numpy/numpy/pull/29591"]]}

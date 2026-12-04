@@ -1,0 +1,63 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/cinna/scientific-correctness-audit/.statsmodels-dev, got /home/cinna/scientific-correctness-audit/statsmodels/../.statsmodels-dev
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/cinna/scientific-correctness-audit/.statsmodels-dev, got /home/cinna/scientific-correctness-audit/statsmodels/../.statsmodels-dev
+Collected 0 items to run in parallel
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____________ test_conf_int_samples_with_cached_interval_and_ci_func ____________
+
+    def test_conf_int_samples_with_cached_interval_and_ci_func():
+        effect = np.array([0.2, 0.5, 0.8])
+        res = combine_effects(effect, np.full(3, 0.04))
+        res.conf_int_samples(use_t=False)
+        custom = (effect - 0.5, effect + 0.6)
+    
+>       assert res.conf_int_samples(use_t=False, ci_func=lambda **kw: custom) is custom
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+statsmodels/stats/tests/test_meta.py:673: AssertionError
+__________________ test_conf_int_samples_with_cached_fallback __________________
+
+    def test_conf_int_samples_with_cached_fallback():
+        from scipy.stats import t
+    
+        from statsmodels.tools.sm_exceptions import InvalidTestWarning
+    
+        effect = np.array([0.2, 0.5, 0.8])
+        variance = np.full(3, 0.04)
+        res = combine_effects(effect, variance, use_t=True)
+        with pytest.warns(InvalidTestWarning, match="requires `nobs`"):
+            res.summary_frame(use_t=True)
+    
+        for nobs in (np.array([8, 12, 20]), np.array([16, 24, 40])):
+            half_width = t.ppf(0.975, nobs - 1) * np.sqrt(variance)
+            expected = (effect - half_width, effect + half_width)
+>           assert_allclose(res.conf_int_samples(use_t=True, nobs=nobs), expected)
+E           AssertionError: 
+E           Not equal to tolerance rtol=1e-07, atol=0
+E           
+E           Mismatched elements: 6 / 6 (100%)
+E           First 5 mismatches are at indices:
+E            [0, 0]: -0.1919927969080109 (ACTUAL), -0.2729248503185568 (DESIRED)
+E            [0, 1]: 0.10800720309198908 (ACTUAL), 0.05980296798167223 (DESIRED)
+E            [0, 2]: 0.4080072030919891 (ACTUAL), 0.38139518911833825 (DESIRED)
+E            [1, 0]: 0.591992796908011 (ACTUAL), 0.6729248503185568 (DESIRED)
+E            [1, 1]: 0.8919927969080109 (ACTUAL), 0.9401970320183277 (DESIRED)
+E           Max absolute difference among violations: 0.08093205
+E           Max relative difference among violations: 0.80605088
+E            ACTUAL: array([[-0.191993,  0.108007,  0.408007],
+E                  [ 0.591993,  0.891993,  1.191993]])
+E            DESIRED: array([[-0.272925,  0.059803,  0.381395],
+E                  [ 0.672925,  0.940197,  1.218605]])
+
+statsmodels/stats/tests/test_meta.py:660: AssertionError
+============================= slowest 30 durations =============================
+0.38s setup    statsmodels/stats/tests/test_meta.py::test_conf_int_samples_with_cached_interval_and_ci_func
+0.01s teardown statsmodels/stats/tests/test_meta.py::test_conf_int_samples_with_cached_interval_and_ci_func
+0.01s call     statsmodels/stats/tests/test_meta.py::test_conf_int_samples_with_cached_fallback
+
+(3 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED statsmodels/stats/tests/test_meta.py::test_conf_int_samples_with_cached_interval_and_ci_func
+FAILED statsmodels/stats/tests/test_meta.py::test_conf_int_samples_with_cached_fallback
+2 failed, 59 deselected in 1.75s

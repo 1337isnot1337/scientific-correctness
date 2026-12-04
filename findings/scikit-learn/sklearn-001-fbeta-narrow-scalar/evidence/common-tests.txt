@@ -1,0 +1,114 @@
+........................................................................ [  6%]
+........................................................................ [ 12%]
+...........................................ssssssssssss...ssssssssssss.. [ 18%]
+.ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssssssssss [ 24%]
+s...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssss [ 31%]
+ssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssss [ 37%]
+sssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ss [ 43%]
+ssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss.. [ 49%]
+.ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssssssssss [ 56%]
+s...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssss [ 62%]
+ssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssss [ 68%]
+sssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssssssssssssssss [ 74%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 81%]
+sssssssssssssssssssssssssssssssssssssssssss...........................ss [ 87%]
+ssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss.. [ 93%]
+.ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssssssssss [ 99%]
+s                                                                        [100%]
+=============================== warnings summary ===============================
+.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: .venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_common.py::test_continuous_inf_nan_input, argvalues type: chain
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: .venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_common.py::test_array_api_compliance, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: .venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_common.py::test_array_api_classification_mixed_string_numeric_input, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_common.py: 2076 warnings
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/utils/_sparse.py:34: DeprecationWarning: csr_matrix is being replaced by csr_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    return getattr(sp.sparse, X.format + "_matrix")(X)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_common.py: 64 warnings
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:425: DeprecationWarning: csr_matrix is being replaced by csr_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    differing_labels = _count_nonzero(y_true - y_pred, xp=xp, device=device, axis=1)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_common.py: 18 warnings
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3304: DeprecationWarning: csr_matrix is being replaced by csr_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    y_true - y_pred, xp=xp, device=device, sample_weight=sample_weight
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_common.py: 1401 warnings
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:824: DeprecationWarning: csr_matrix is being replaced by csr_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    true_and_pred = y_true.multiply(y_pred)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_common.py: 15 warnings
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: F-score is ill-defined and being set to 0.0 in samples with no true nor predicted labels. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_common.py::test_multilabel_sample_weight_invariance[samples_jaccard_score]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: Jaccard is ill-defined and being set to 0.0 in samples with no true or predicted labels. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_common.py: 13 warnings
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in samples with no predicted labels. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_common.py: 25 warnings
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: Recall is ill-defined and being set to 0.0 in samples with no true labels. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_common.py: 48 warnings
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_common.py: 48 warnings
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: Recall is ill-defined and being set to 0.0 in labels with no true samples. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+373 passed, 780 skipped, 4981 deselected, 3713 warnings in 6.72s

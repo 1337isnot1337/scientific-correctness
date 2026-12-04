@@ -1,0 +1,2144 @@
+### solveset.py
+
+<details><summary><b>V1</b> <code>_solve_as_poly</code> throws away the "incomplete roots" ConditionSet when the generator is not the symbol, so it returns EmptySet or a partial FiniteSet (solveset.py:1055)</summary>
+
+> Related: #23510 and #10226 (other wrong EmptySet results).
+
+- Where: [sympy/solvers/solveset.py:1055](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solveset.py#L1055)-1067
+- Severity: wrong-result (the result claims to be complete and is not)
+- Reproducer:
+  ```
+  >>> solveset(exp(5*x) - exp(x) - 1, x, S.Reals)
+  EmptySet
+  >>> solveset(exp(5*x) - exp(x) - 1, x)
+  EmptySet
+  >>> solveset(2**(5*x) - 2**x - 1, x, S.Reals)
+  EmptySet
+  >>> solveset(log(x)**5 - log(x) - 1, x, S.Reals)
+  EmptySet
+  >>> solveset(atan(x)**5 - atan(x) - 1, x, S.Reals)
+  EmptySet
+  >>> solveset((exp(x) - 2)*(exp(5*x) - exp(x) - 1), x, S.Reals)
+  {log(2)}
+  ```
+- Expected: the real root x = log(t0) with t0 the real root of t\*\*5 - t - 1 (t0 = 1.16730...).
+  mpmath: x = 0.154696797758926829306743721088, residual of exp(5x)-exp(x)-1 = 3.9e-31.
+  The complex domain also has infinitely many roots, for example
+  x = 0.09440096217891107 + 1.4051329766350604j (residual 2.8e-31). For log: x = exp(1.1673) = 3.2132.
+  For atan: x = tan(1.1673) = 2.36. The correct output is the ImageSet/FiniteSet built from the
+  CRootOf roots (as `sinh(x)**5 - sinh(x) - 1` already gives `{asinh(CRootOf(x**5 - x - 1, 0))}`),
+  or a ConditionSet.
+- Root cause: `roots()` cannot solve the irreducible quintic, so `poly_solns` is empty and
+  `if len(poly_solns) < deg: result = ConditionSet(...)` runs. The next block
+  `if gen != symbol: ... result = Union(*[rhs_s.subs(y, s) for s in poly_solns])` then overwrites
+  that ConditionSet with the union over the (empty or partial) root list. The `gen == symbol` branch
+  falls back to `all_roots()`. This branch has no fallback, and it does not keep the ConditionSet.
+- Existing issue: none found (searched "solveset exp quintic", "solveset returns EmptySet exponential
+  polynomial", "solveset incorrectly returns EmptySet"; #23510 is a Float problem and not this).
+
+</details>
+
+<details><summary><b>V2</b> Real radical equations: spurious roots survive when the candidate set is an <code>Intersection(..., Reals)</code>, because <code>_solve_radical.check_set</code> does not check Intersections (solveset.py:1117)</summary>
+
+> Related: open PR #30995 edits the same `check_finiteset`, only for real cube roots.
+
+- Where: [sympy/solvers/solveset.py:1117](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solveset.py#L1117)-1140 (`check_set`, the final `else: return solutions`)
+- Severity: wrong-result (an element of the result does not satisfy the equation)
+- Reproducer:
+  ```
+  >>> s = solveset(sqrt(x)*(x - 3) + 1, x, S.Reals); s
+  Intersection({2 - 2*cos(pi/9), ... + 2, ... + 2}, Reals)      # three casus-irreducibilis roots
+     element ~ 0.120614758428  residual 0
+     element ~ 2.34729635533   residual -1.97e-31
+     element ~ 3.53208888624   residual 2.00000000000             <- spurious
+  >>> solveset(3*sqrt(-x)*(x + 2) + 1, x, S.Reals)
+  Intersection({...three cubic roots...}, Reals)
+     element ~ -0.0285892830406  residual 2.00000000000           <- spurious
+     element ~ -2.22354050255    residual -5.9e-31
+     element ~ -1.74787021441    residual 2.00000000000           <- spurious
+  ```
+  The fuzzer found more cases with the same cause: `10*x + 4 + sqrt(1 - 2*x)/(6*x)`,
+  `-2*x + 2*(2 - x/3)**(3/2) + 3*(5*x + 1)**2 - 3`, `5*sqrt(3)*sqrt(-x)*Abs(x/2 + 1)/3 + 1`
+  (the last one has no real solution at all, since its LHS is >= 1).
+- Expected: {0.1206..., 2.3473...} and {-2.2235...} (mpmath residuals above). The unradicalized
+  cubics are x\*\*3 - 6x\*\*2 + 9x - 1 and 9x\*\*3 + 36x\*\*2 + 36x + 1, and all three of their roots are real.
+- Root cause: `unrad` gives a cubic with three real roots. `_solve_as_poly` returns them in
+  trigonometric/Cardano form with symbolic `I*(...)` parts, and `result.intersection(S.Reals)`
+  cannot decide that they are real, so it stays an unevaluated `Intersection`. `check_set` handles
+  only EmptySet/ConditionSet/FiniteSet/Complement/Union. For anything else it returns the set
+  unchecked (the code says "XXX: There should be more cases checked here"). `_solveset(..., _check=True)`
+  later checks only plain FiniteSets, and only with `domain_check`, which is not `checksol`.
+- Existing issue: none found ("solveset sqrt spurious", "solveset sqrt extraneous", "\_solve_radical").
+
+</details>
+
+<details><summary><b>V3</b> Real inversion of <code>b**f(x)</code> with negative <code>b</code> crashes for any right-hand side that is not a nonzero integer, and uses only <code>g_ys.args[0]</code> (solveset.py:304)</summary>
+
+- Where: [sympy/solvers/solveset.py:304](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solveset.py#L304)-315 (`_invert_real`, `base.is_negative` branch: `rhs = g_ys.args[0]`, `integer_log(rhs, base)`)
+- Severity: crash (ValueError on valid input). Also invariant: it ignores every element of `g_ys` except the first, and it accesses `.args[0]` of an ImageSet.
+- Reproducer:
+  ```
+  >>> solveset((-2)**x - Rational(1, 4), x, S.Reals)
+  ValueError: 1/4 is not an integer
+  >>> solveset((-2)**x + Rational(1, 8), x, S.Reals)
+  ValueError: -1/8 is not an integer
+  >>> solveset((-S.Half)**x - 4, x, S.Reals)
+  ValueError: -1/2 is not an integer
+  >>> solveset((-2)**x - 4.0, x, S.Reals)
+  ValueError: 4.00000000000000 is not an integer
+  >>> solveset((-2)**x - y, x, S.Reals)
+  ValueError: y is not an integer
+  >>> solveset(exp((-2)**x) - 1, x, S.Reals)
+  ValueError: n cannot be 0
+  >>> solveset(sin((-2)**x), x, S.Reals)
+  ValueError: ImageSet(Lambda(_n, 2*_n*pi), Integers) is not an integer
+  >>> solveset((-2)**(2*x) - 3*(-2)**x - 4, x, S.Reals)     # via _solve_as_poly -> invert_real(gen, Dummy y)
+  ValueError: _y is not an integer
+  ```
+- Expected: {-2} ((-2)\*\*-2 = 1/4), {-3} ((-2)\*\*-3 = -1/8), {-2} ((-1/2)\*\*-2 = 4), {2}, a ConditionSet,
+  EmptySet ((-2)\*\*x is never 0), EmptySet (for real x, (-2)\*\*x is real only at integers, and an integer
+  equals n\*pi only for n = 0, which (-2)\*\*x never reaches), and {2} ((-2)\*\*4 - 3\*(-2)\*\*2 - 4 = 0).
+- Root cause: `integer_log` requires integers and raises otherwise. The branch never guards for a
+  Rational/Float/symbolic/zero rhs or a non-FiniteSet `g_ys`, and for a multi-element FiniteSet it
+  looks only at the first element. The test at [test_solveset.py:899](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/tests/test_solveset.py#L899) covers only integer rhs.
+- Existing issue: none found ("solveset negative base", "is not an integer solveset", "integer_log").
+
+</details>
+
+<details><summary><b>V4</b> <code>_invert_modular</code> ignores the sign of <code>rhs</code> relative to <code>m</code>, so it returns a full residue class for an unsatisfiable equation (solveset.py:1555)</summary>
+
+> Related: #30996 (closed) and open PR #31142 (other modular solving changes).
+
+- Where: [sympy/solvers/solveset.py:1555](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solveset.py#L1555) (`if abs(rhs) >= abs(m)`) and 1560 (`a == symbol` returns `m*n + rhs`)
+- Severity: wrong-result (no element of the returned set is a solution)
+- Reproducer:
+  ```
+  >>> solveset(Mod(x, 5) + 2, x, S.Integers)
+  ImageSet(Lambda(_n, 5*_n - 2), Integers)        # Mod(x,5) = -2 is impossible; element 5*0-2 gives Mod(-2,5)+2 = 5
+  >>> solveset(Mod(-x, 5) + 2, x, S.Integers)
+  ImageSet(Lambda(_n, 5*_n + 2), Integers)        # value at the n=0 element: 5
+  >>> solveset(Mod(x, -5) - 2, x, S.Integers)
+  ImageSet(Lambda(_n, 2 - 5*_n), Integers)        # Mod(x,-5) is in (-5, 0]; value at the n=0 element: -5
+  ```
+  A brute force over x in [-30, 30] finds no integer solution in any of the three cases.
+- Expected: EmptySet for all three.
+- Root cause: `Mod(a, m)` takes values in [0, m) for m > 0 and in (m, 0] for m < 0. The code checks
+  only `abs(rhs) >= abs(m)`. A test covers the negative-m case with negative rhs
+  ([test_solveset.py:3368](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/tests/test_solveset.py#L3368)), but no test covers rhs of the wrong sign.
+- Existing issue: none found (#30996, closed, was about discrete-log cases).
+
+</details>
+
+<details><summary><b>V5</b> <code>_invert_modular</code> Mul/Add branches: wrong residue class for a symbolic or non-integer coefficient, a crash for a rational coefficient, and EmptySet when the constant inside Mod is not an integer (solveset.py:1547)</summary>
+
+> Related: #27562 (TypeError on the same line).
+
+- Where: [sympy/solvers/solveset.py:1547](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solveset.py#L1547)-1548 (`if rhs.is_integer is False: return symbol, S.EmptySet`) and 1580-1585 (`x_indep_term = rhs*invert(g, m)` with no check that `g` is an integer coprime to `m`)
+- Severity: wrong-result and crash
+- Reproducer:
+  ```
+  >>> solveset(Mod(x*y, 5) - 1, x, S.Integers)
+  ImageSet(Lambda(_n, 5*_n), Integers)         # invert(y, 5) returns 0; at x=0,y=1 the value is -1; x=1,y=1 solves it
+  >>> solveset(Mod(x/2, 3) - 1, x, S.Integers)
+  NotInvertible: zero divisor                  # integer solutions: [-16, -10, -4, 2, 8, 14, 20] (x = 6n+2)
+  >>> solveset(Mod(x + Rational(1, 2), 3) - Rational(1, 2), x, S.Integers)
+  EmptySet                                     # integer solutions: [-9, -6, -3, 0, 3, 6, 9] (x = 3n)
+  ```
+- Expected: a ConditionSet (or the y-dependent answer), {6n + 2}, {3n}.
+- Root cause: (a) the early `rhs.is_integer is False -> EmptySet` is valid only when `a` is
+  integer-valued. Here `a = x + 1/2`, so `Mod(a, m)` is a half-integer and rhs = 1/2 is reachable.
+  (b) the Mul branch calls `invert(g, m)` for any symbol-independent `g`. `invert(y, 5)` silently
+  returns 0, and `invert(1/2, 3)` raises NotInvertible.
+- Existing issue: none for these cases. The symbolic-rhs TypeError
+  (`solveset(Mod(x, 5) - y, x, S.Integers)` -> `TypeError: cannot determine truth value of Relational: Abs(y) >= 5`, line 1555) is #27562.
+
+</details>
+
+<details><summary><b>V6</b> <code>_solve_modular</code> builds an ImageSet whose elements are sets (solveset.py:1735)</summary>
+
+- Where: [sympy/solvers/solveset.py:1735](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solveset.py#L1735)-1742 (the `sol_set = _solveset(f_x - lamda_expr, symbol, S.Integers)` / `ImageSet(Lambda(lamda_vars, sol_set), *base_sets)` fallback)
+- Severity: invariant (the returned object is not a set of numbers. It is a set of sets.)
+- Reproducer:
+  ```
+  >>> solveset(Mod(2**(2*x), 7) - 2, x, S.Integers)
+  Intersection(ImageSet(Lambda(_n, Intersection({3*_n/2 + 1/2}, Integers)), Naturals0), Integers)
+  >>> solveset(Mod(2**(x**2), 7) - 2, x, S.Integers)
+  Intersection(ImageSet(Lambda(_n, Intersection({-sqrt(3*_n + 1), sqrt(3*_n + 1)}, Integers)), Naturals0), Integers)
+  ```
+  Brute force for the first: x in {2, 5, 8, 11, 14, ...} = {3n + 2 : n >= 0}.
+- Expected: ImageSet(Lambda(n, 3\*n + 2), Naturals0), or a ConditionSet.
+- Root cause: when `_solveset(..., S.Integers)` returns an `Intersection(FiniteSet, Integers)` and not
+  a FiniteSet, the else branch wraps the whole set as the Lambda body.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>V7</b> <code>_invert_abs</code> returns EmptySet for <code>|f| = g</code> when <code>g</code> is known nonpositive but may be zero (solveset.py:613)</summary>
+
+> Related: #9588 (closed) and V260 of #31275.
+
+- Where: [sympy/solvers/solveset.py:613](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solveset.py#L613)-617 (`ok = a.is_nonnegative if a.is_Number else a.is_positive`; `elif not ok: return symbol, S.EmptySet`)
+- Severity: wrong-result
+- Reproducer (p = Symbol('p', nonpositive=True), yr = Symbol('yr', real=True)):
+  ```
+  >>> solveset(Abs(x) - p, x, S.Reals)
+  EmptySet
+  >>> solveset(Abs(x) + yr**2, x, S.Reals)
+  EmptySet
+  ```
+  At p = 0 (or yr = 0), x = 0 is a solution: `(Abs(x) - p).subs({p: 0, x: 0})` -> 0.
+- Expected: ConditionSet(x, Eq(p, 0), {0}) or ConditionSet(x, Contains(p, Interval(0, oo)), {-p, p}).
+- Root cause: for a symbolic `a`, `is_positive is False` means only `a <= 0`, not `a < 0`. The test
+  should be `a.is_nonnegative` (False only for a < 0). Symbols that are None for it then go to `unknown`.
+- Existing issue: none found. Related but distinct: V260 in #31275 (the And over all conditions for nested Abs).
+
+</details>
+
+<details><summary><b>V8</b> <code>_solve_abs</code> does not exclude singularities of the coefficient/remainder, so <code>Abs(x)/x - 1</code> includes x = 0 (solveset.py:1143)</summary>
+
+- Where: [sympy/solvers/solveset.py:1143](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solveset.py#L1143)-1166
+- Severity: wrong-result
+- Reproducer:
+  ```
+  >>> solveset(Abs(x)/x - 1, x, S.Reals)
+  Interval(0, oo)
+  >>> solveset(Abs(x - 1)/(x - 1) - 1, x, S.Reals)
+  Interval(1, oo)
+  >>> (Abs(x)/x - 1).subs(x, 0)
+  nan
+  ```
+  (The mirror case `solveset(Abs(x)/x + 1, x, S.Reals)` correctly gives `Interval.open(-oo, 0)`.)
+- Expected: Interval.open(0, oo) and Interval.open(1, oo).
+- Root cause: with p = 1/x, q = x, r = -1, the branch solves `p*q + r` = `x/x - 1`, which auto-cancels
+  to 0 and gives Reals, then intersects with `q >= 0`. Nothing removes the points where `p` or `r`
+  are undefined. `_solveset`'s final `_check` filters only FiniteSets.
+- Existing issue: none found (#22259 is a different sqrt/Abs sign error).
+
+</details>
+
+<details><summary><b>V9</b> nonlinsolve returns spurious solutions of radical equations when the unradicalized equations do not contain every polynomial symbol (solveset.py:4084)</summary>
+
+- Where: [sympy/solvers/solveset.py:4084](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solveset.py#L4084)-4089 (`if unrad_syms == poly_syms and unrad_changed: poly_sol = [... checksol ...]`)
+- Severity: wrong-result
+- Reproducer:
+  ```
+  >>> nonlinsolve([sqrt(y) + 1, x - 1], [x, y])
+  {(1, 1)}                                   # sqrt(1) + 1 = 2
+  >>> nonlinsolve([sqrt(y) - y + 1, x - 1], [x, y])
+  {(1, 3/2 - sqrt(5)/2), (1, sqrt(5)/2 + 3/2)}   # residual at y = 3/2 - sqrt(5)/2: 1.23606797749979
+  >>> solveset(sqrt(y) - y + 1, y)
+  {sqrt(5)/2 + 3/2}
+  ```
+  The fuzzer found the same pattern in `[-y + sqrt(y) + 1, x*y + 3*x - 2*y]`,
+  `[-x + sqrt(x) + 1, -x**2 + y**2 + 3]` and `[-y + sqrt(y) + 1, y + z**2 - 1, ...]`.
+- Expected: EmptySet and {(1, 3/2 + sqrt(5)/2)}.
+- Root cause: `_separate_poly_nonpoly` replaces each radical equation with its `unrad` polynomial,
+  which adds extraneous roots. The candidate solutions are checked against the original equations
+  only when the set of symbols in the unrad-ed equations equals the set of symbols in all
+  polynomials. Here `{y} != {x, y}`, so no check runs. It should always check (as the substitution
+  branch at 4122-4127 does).
+- Existing issue: none found ("nonlinsolve sqrt", "nonlinsolve radical", "nonlinsolve unrad").
+
+</details>
+
+<details><summary><b>V10</b> linsolve with <code>(A, b)</code> or an augmented matrix does not validate shapes against <code>symbols</code> or <code>b</code>, and silently drops columns or equations (solveset.py:3110)</summary>
+
+- Where: [sympy/solvers/solveset.py:3110](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solveset.py#L3110)-3117 (`for rowi, bi in zip(rows, b)` / `zip(rowi, symbols)`)
+- Severity: wrong-result (a silent truncation that should be a ValueError)
+- Reproducer (A = Matrix([[1, 1], [1, -1]]), b = Matrix([2, 0]); the true unique solution is (1, 1)):
+  ```
+  >>> linsolve((A, b), [x])
+  EmptySet
+  >>> linsolve(Matrix([[1, 1, 2], [1, -1, 0]]), [x])
+  EmptySet
+  >>> linsolve((A, Matrix([2])), [x, y])
+  {(2 - y, y)}                 # second equation dropped
+  >>> linsolve((A, Matrix([2, 0, 5])), [x, y])
+  {(1, 1)}                     # third equation 0 = 5 dropped; system is inconsistent
+  >>> linsolve((A, b), [x, y, Symbol("z")])
+  {(1, 1, z)}
+  ```
+- Expected: a ValueError for a mismatch between len(symbols) and A.cols, or between A.rows and b.rows.
+- Root cause: `zip` truncates silently. The only checks are for generator symbols.
+- Existing issue: none found ("linsolve shape", "linsolve number of symbols", "linsolve dimension mismatch").
+
+</details>
+
+<details><summary><b>V11</b> nonlinsolve crashes when a radical system's solution has an ImageSet value: the guard iterates over dict keys and not values (solveset.py:4125)</summary>
+
+- Where: [sympy/solvers/solveset.py:4125](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solveset.py#L4125)-4126 (`any(isinstance(v, Set) for v in sol)` where `sol` is a dict)
+- Severity: crash
+- Reproducer:
+  ```
+  >>> nonlinsolve([sqrt(x) - y, sin(y)], [x, y])
+  ValueError: 1/2: Exponent must be a positive Integer
+  >>> nonlinsolve([x + sqrt(y), exp(x) - 1], [x, y])
+  ValueError: 1/2: Exponent must be a positive Integer
+  ```
+  The traceback goes through [solveset.py:4126](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solveset.py#L4126) -> checksol -> subs -> `ImageSet**(1/2)` (sets.py:844).
+- Expected: {(n\*\*2\*pi\*\*2 ..., n\*pi)} (y = n\*pi, x = y\*\*2 with y >= 0 in the principal branch) or a
+  ConditionSet. In any case, no exception.
+- Root cause: iterating over a dict yields keys (Symbols), so the "skip solutions with Set values"
+  guard never fires, and `checksol` substitutes an ImageSet into `sqrt`. The fix is `sol.values()`.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>V12</b> Code quality: <code>substitution</code> mutates the caller's <code>system</code> list; <code>_is_lambert</code> is dead code (solveset.py:3289)</summary>
+
+> Related: #20545 (closed), about `_is_lambert` returning a wrong True.
+
+- Where: [sympy/solvers/solveset.py:3289](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solveset.py#L3289)-3291 (`system[i] = e.lhs - e.rhs`); 2084-2173 (`_is_lambert`, referenced nowhere in the code base except its own doctest)
+- Severity: code-quality
+- Reproducer:
+  ```
+  >>> L = [Eq(x, 1), Eq(y, x)]; substitution(L, [x, y]); L
+  {(1, 1)}
+  [x - 1, y - x]
+  ```
+- Note: `substitution` is a public function, so it should copy its input. `_is_lambert` is documented
+  as gating `_solve_lambert`, which does not exist in solveset. The function and its docstring mislead.
+
+</details>
+
+### solvers.py, bivariate.py
+
+<details><summary><b>S1</b> <code>bivariate_type</code> returns <code>P(u) = nan</code>, so <code>solve</code> returns <code>[]</code> for equations (and systems) that have real roots (bivariate.py:500)</summary>
+
+- Where: [sympy/solvers/bivariate.py:500](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/bivariate.py#L500)-510 (the `f(a*x*y + b*y)` test). It is reached from
+  `_tsolve` at [solvers.py:2915](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solvers.py#L2915).
+- Severity: wrong-result (an empty list is returned for solvable equations).
+- Reproducer:
+  ```python
+  >>> bivariate_type(x**2 + y**2 + x, x, y)
+  (y, nan, _u)
+  >>> solve(x**2 + x + exp(2*x) - 3, x)
+  []
+  >>> solve((exp(x) - 5*x)**2 + (exp(x) - 5*x) - 1, x)
+  []
+  >>> solve([-2*x*exp(y) + y - 2, 2*x**2 - x*y + 3*y], [x, y], dict=True)
+  []
+  ```
+- Expected: real roots 0.433321431964496 and -2.29998552026267 for the first equation (mpmath
+  findroot, residual ~1e-30). The second equation has the 4 real roots 0.0967, 0.7448, 2.2811 and
+  2.6180 (sign-change scan). The system has the root (x, y) = (-0.670167414 + 0.821497581i,
+  -0.010753605 + 0.597610226i), with residuals 1.3e-31 and 2.0e-31. Raising NotImplementedError
+  would be acceptable; `[]` is not.
+- Root cause: for `degree(x) == degree(y) == d`, the third test uses
+  `a = root(p.coeff_monomial(x**d*y**d), d)` without checking that the coefficient is nonzero.
+  If there is no `x**d*y**d` term, `a = 0` and `(u - b*y)/a/y` is `zoo*(...)`. `ok()` then gets
+  `nan`, which has no free symbols, so `nan` is accepted as `P(u)`. `_tsolve` then solves
+  `_vsolve(nan, u) -> []` and returns `[]` as a complete answer. In the system, the second equation
+  is solved for x, the substitution is passed to `unrad`, and that gives an
+  `exp(y)`/`exp(2*y)` polynomial that hits the same path.
+  Separately (not reported as a bug), `root(coeff, d)` drops the sign of the coefficients, so
+  `y - 5*x` is never recognised as `a*x + b*y`.
+- Existing issue: none found (searched "bivariate_type", "bivariate_type nan").
+
+</details>
+
+<details><summary><b>S2</b> Lambert equations in a symbol with no assumptions lose the real W_{-1} root (e.g. <code>exp(x) = 3*x</code>) (bivariate.py:372)</summary>
+
+> Related: #4333 (missing branches in tsolve) and H6 of #31281.
+
+- Where: [sympy/solvers/bivariate.py:372](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/bivariate.py#L372)-388 (forms 2a/2b build `log(exp(...))`) and 184-188
+  (the k = -1 branch is kept only if `LambertW(arg, -1).is_real`). The fallback is
+  [solvers.py:2911](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solvers.py#L2911)-2925 (`bivariate_type` with a `Dummy('u', positive=True)`).
+- Severity: wrong-result (a real root is missing; with `real=True` the same equation gives both).
+- Reproducer:
+  ```python
+  >>> solve(exp(x) - 3*x, x)
+  [-LambertW(-1/3)]                       # 0.619061286735945
+  >>> solve(x*exp(-x) - Rational(1, 4), x)
+  [-LambertW(-1/4)]
+  >>> solve((x + 1)*exp(-x/2) - Rational(1, 5), x)
+  [-2*LambertW(-exp(-1/2)/10) - 1]
+  >>> solve(exp(x) - x - 2, x)
+  [-LambertW(-exp(-2)) - 2]
+  >>> xr = Symbol('x', real=True); solve(exp(xr) - 3*xr, xr)
+  [-LambertW(-1/3), -LambertW(-1/3, -1)]
+  >>> N(-LambertW(Rational(-1, 3), -1)), N((exp(x) - 3*x).subs(x, -LambertW(Rational(-1, 3), -1)))
+  (1.51213455165784, -0.e-124)
+  ```
+- Expected: both real roots, i.e. also `-LambertW(-1/3, -1)` = 1.51213, `-LambertW(-1/4, -1)` =
+  2.15329, `-2*LambertW(-exp(-1/2)/10, -1) - 1` = 7.49870 and `-LambertW(-exp(-2), -1) - 2` =
+  1.14619. Each value was confirmed as a real root by the sign-change scan. `3**x - x - 3` (missing 1.33509) fails in the same way.
+- Root cause (instrumented `_lambert` calls):
+  1. Form 2b passes `log(exp(x)) - log(3*x)` to `_lambert`. For a symbol without assumptions,
+     `expand_log` does not reduce `log(exp(x))` to `x`. The main log and the linear part then
+     do not match (`X1 != X2`), so `_lambert` returns `[]`. With `real=True`, `log(exp(x))`
+     auto-simplifies, so that path works.
+  2. `_tsolve` then falls back to `bivariate_type`, which substitutes `u = exp(x) - 3*x` (a positive
+     Dummy) and solves `exp(x) - 3*x - u`. The LambertW argument is now symbolic, for example
+     `-exp(-_u/3)/3`. The test `if k and not w.is_real: continue` can never keep k = -1 for a
+     symbolic argument, because `is_real` is None or False. In fact
+     `LambertW(-exp(-u/3)/3, -1).is_real` returns **False** for positive u, which is H6 of #31281.
+     `u = 0` is substituted only afterwards, so the branch is already gone.
+  3. Side effect: the same path turns `exp(-u/3)` into the three cube roots of `exp(-u)`
+     ([bivariate.py:176](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/bivariate.py#L176)-180), which creates spurious candidates. `solve(exp(x) - 3*x, x, check=False)`
+     returns `[-LambertW(-1/3), -LambertW(1/6 - sqrt(3)*I/6), -LambertW(1/6 + sqrt(3)*I/6)]`.
+     The last two have residuals 1.368 -/+ 0.449i, so they are not solutions of the equation.
+- Existing issue: none for this mechanism. #4333 ("solve() should give all solutions") is the
+  generic umbrella. H6 of #31281 (LambertW(x, -1).is_real) is a contributing cause, but fixing it
+  alone does not help, because None is also rejected.
+
+</details>
+
+<details><summary><b>S3</b> <code>_tsolve</code> inverts <code>g(x)**n = c</code> (integer n) with the principal n-th root only, so real roots are lost (solvers.py:2749)</summary>
+
+> Related: #4333.
+
+- Where: [sympy/solvers/solvers.py:2749](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solvers.py#L2749)-2750
+  (`if sym not in lhs.exp.free_symbols: return _vsolve(lhs.base - rhs**(1/lhs.exp), ...)`).
+- Severity: wrong-result (missing real roots).
+- Reproducer:
+  ```python
+  >>> solve((x + exp(x))**2 - 3, x)
+  [sqrt(3) - LambertW(exp(sqrt(3)))]
+  >>> solve((x + log(x))**3 + 8, x)
+  [LambertW(exp(2*(-1)**(1/3)))]
+  >>> solve((x + exp(x))**4 - 16, x)
+  [2 - LambertW(exp(2))]
+  ```
+- Expected: the branch with base `-sqrt(3)` is missing from the first, which gives the real root
+  -1.88402758036492 (residual 0.0). In the second, `x + log(x) = -2` gives the real root
+  `LambertW(exp(-2))` = 0.120028238987641 (residual 0.e-124). The fourth-power case misses
+  `x + exp(x) = -2, +-2*I` (the -2 case is the real root -2 - LambertW(exp(-2))).
+- Root cause: for an Integer exponent, every n-th root `rhs**(1/n)*exp(2*pi*I*k/n)`,
+  k = 0..n-1, has to be tried (`roots(t**n - rhs)`). The code uses only the principal one.
+  `solve(sin(x)**2 - 1/4)` is not affected, because the polynomial path takes it.
+- Existing issue: #4333 asks for "all four branches when computing x^(1/4) in tsolve" (2013),
+  without a reproducer for this branch. It is still open.
+
+</details>
+
+<details><summary><b>S4</b> <code>_solve_system</code>: a <code>break</code> inside the per-solution loop drops the partial updates, so a returned solution omits an unknown (solvers.py:1991)</summary>
+
+- Where: [sympy/solvers/solvers.py:1991](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solvers.py#L1991)-1994 (`if not ok_syms: if r: newresult.append(r); break`).
+- Severity: wrong-result.
+- Reproducer:
+  ```python
+  >>> eqs = [x**2 - 1, (x + 1)*exp(y) - 2 - a*(x - 1)]
+  >>> solve(eqs, [x, y], dict=True)
+  [{x: 1}]
+  >>> [e.subs({x: 1, y: 1}) for e in eqs]
+  [0, 2*E - 2]
+  ```
+- Expected: `[{x: 1, y: 0}]`, the generic solution. `{x: 1}` claims that y is arbitrary,
+  but y = 1 gives a residual of 2e - 2. With `a = 1` the same call correctly returns
+  `[{x: -1}, {x: 1, y: 0}]`. Replacing that `break` with `continue` (patched in memory with exec
+  on the function source; the repo was not modified) gives `[{x: 1, y: 0}]`, and `[{x: -1, y: I*pi}]` for the mirrored system
+  `[x**2 - 1, (x - 1)*exp(y) - 2 - a*(x + 1)]`, which currently returns `[{x: -1}]`.
+- Root cause: when one candidate `r` turns `eq` into an expression free of the unknowns (here
+  `2*a - 2` for x = -1), the loop `break`s. Because of `for ... else`,
+  `result = newresult` is then skipped, so all the extensions already computed for the other
+  candidates (here `y = 0` for x = 1) are discarded. The not-yet-processed candidates are not
+  checked against `eq` either.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>S5</b> <code>unrad</code> returns a change-of-variable equation that still contains the original symbol, so <code>solve</code> returns <code>[]</code> (solvers.py:3619)</summary>
+
+- Where: [sympy/solvers/solvers.py:3619](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solvers.py#L3619)-3620
+  (`neweq = r0.subs(x, sol[0]) + covsym*r1/_rads1 + others`).
+- Severity: wrong-result (violates the `unrad` contract; `solve` returns `[]` although a real root exists).
+- Reproducer:
+  ```python
+  >>> eq = 2*x*sqrt(x**2 + 2*x) - 2*x - root(2*x - 2, 3) - 3
+  >>> solve(eq, x)
+  []
+  >>> unrad(eq, x)
+  (_p**12 + 12*_p**9 + 48*_p**6 + 80*_p**3 - 4*_p**2 - 16*_p*x - 24*_p - 16*x**2 - 48*x + 12, [_p, _p**3 - 2*x + 2])
+  >>> unrad(sqrt(x) + root(x + 1, 3) - x, x)
+  (_p**3 - 3*_p**2*x + _p**2 + 3*_p*x**2 - x**3 + 1, [_p, _p**2 - x])
+  ```
+- Expected: an equation in `_p` only, and the root x = 1.52403052298415 (residual -7.9e-31).
+  The radical fuzzer also found `-3*x*(x**2 + 1)**(1/3) - 5*x - (2*x + 2)**(1/3)`: it returns `[]`,
+  but has the real root -0.148843821805486, and its unrad output contains `480*_p**2*x + ... + 4000*x**3`.
+- Root cause: in the two-term branch with a non-power-of-2 lcm, only `r0` gets the substitution
+  `x -> sol[0]`. The coefficient `r1/_rads1` and `others` keep x. `_solve` then solves the mixed
+  equation for `_p` with x as a parameter and inverts it, which is meaningless. Substituting into
+  the whole expression, `(r0 + covsym*r1/_rads1 + others).subs(x, sol[0])`, fixes the unrad output.
+  I applied that patch in memory with exec on the function source (the repo was not modified). It gives
+  `(_p**12 + 12*_p**9 + 44*_p**6 - 8*_p**4 + 40*_p**3 - 4*_p**2 - 40*_p - 52, [_p, _p**3 - 2*x + 2])`,
+  which has no x and vanishes at `_p = cbrt(2*1.52403... - 2)` (residual -3.6e-14 at 15 digits).
+  For the second example it gives `-_p**6 + 3*_p**5 - 3*_p**4 + _p**3 + _p**2 + 1`.
+- Existing issue: none found. V257 of #31275 concerns a different unrad expectation.
+
+</details>
+
+<details><summary><b>S6</b> <code>inv_quick</code> returns the zero matrix for every 2x2 matrix that has a numeric entry; <code>det_minor</code> of a 1x1 matrix is 0 (solvers.py:2594)</summary>
+
+> Related: #12473 (closed), about inv_quick being slow.
+
+- Where: [sympy/solvers/solvers.py:2594](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solvers.py#L2594)-2606 (`det_minor` has no n == 1 base case) and 2637-2668 (`inv_quick`).
+- Severity: wrong-result (public functions `sympy.inv_quick` and `sympy.solvers.solvers.det_minor`).
+- Reproducer:
+  ```python
+  >>> inv_quick(Matrix([[x, 0], [0, y]])), inv_quick(Matrix([[x, 1], [2, y]]))
+  (Matrix([[0, 0], [0, 0]]), Matrix([[0, 0], [0, 0]]))
+  >>> det_minor(Matrix([[x]]))
+  0
+  >>> inv_quick(Matrix([[x]]))
+  ValueError: n must be a positive integer
+  ```
+- Expected: `Matrix([[1/x, 0], [0, 1/y]])` and `M.inv()`. For 3x3 the result agrees with `M.inv()`.
+- Root cause: `inv_quick` uses `det_minor` for the cofactors whenever some entry is a Number.
+  For n = 2 the cofactors are 1x1, and `det_minor(1x1)` recurses into a 0x0 minor whose
+  `sum(...)` is 0. For n = 1, `det_perm` on the 0x0 minor calls `generate_bell(0)`, which raises.
+- Existing issue: none found (only #12473, about speed).
+
+</details>
+
+<details><summary><b>S7</b> <code>checksol</code> posifies free parameters by default and returns True for values that are not roots; <code>solve</code> then rejects valid solutions as "zero denominators" (solvers.py:304)</summary>
+
+- Where: [sympy/solvers/solvers.py:304](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solvers.py#L304)-310 (`if flags.get('force', True): val, reps = posify(val)` and
+  the decision taken from `exval`). The docstring (line 233) says `force` defaults to False.
+- Severity: wrong-result (checksol answers True wrongly, and solve drops a solution).
+- Reproducer:
+  ```python
+  >>> checksol(x*y - 2*sqrt(y**2), {x: 2}), checksol(sqrt(y**2) - y, {x: 0})
+  (True, True)
+  >>> eq = (x - 2)/(x*y - 2*sqrt(y**2))
+  >>> solve(eq, x)
+  []
+  >>> eq.subs({x: 2, y: -1}), solve(eq.subs(y, -1), x)
+  (0, [2])
+  >>> solve(eq, x, force=False)
+  [2]
+  ```
+- Expected: checksol should return None, since the value is 0 only for y with `sqrt(y**2) == y`.
+  `solve(eq, x)` should be `[2]`: x = 2 is a root with a nonzero denominator whenever
+  `sqrt(y**2) != y`, for example for every y with Re(y) < 0 (`eq.subs({x: 2, y: -1})` = 0, `solve` at y = -1 gives [2]).
+- Root cause: attempt 2 of checksol replaces every free symbol by a positive Dummy, and if the
+  expanded value is then a number it returns that verdict, which is only valid for positive
+  parameters. `_reject_by_denominator` (line 366) and `_solve_system`'s `checkdens` (line 2044)
+  treat True as "the denominator is zero" and discard the candidate. `solve` does not set
+  `force`, so checksol's undocumented default `True` applies.
+- Existing issue: none found (searched "checksol posify", "checksol force", "checksol wrong True").
+
+</details>
+
+<details><summary><b>S8</b> One substitution <code>t = f(x)</code> keeps only the first inverse of <code>f</code>, so <code>solve(sin(x) + log(sin(x)))</code> loses <code>pi - asin(...)</code> (solvers.py:1610)</summary>
+
+- Where: [sympy/solvers/solvers.py:1610](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solvers.py#L1610) (`cv_inv = list(ordered(_vsolve(t - f1, symbol, **flags)))[0]`).
+- Severity: wrong-result (missing solutions in the principal period).
+- Reproducer:
+  ```python
+  >>> solve(sin(x) + log(sin(x)), x)
+  [asin(LambertW(1))]
+  >>> N(pi - asin(LambertW(1))), N((sin(x) + log(sin(x))).subs(x, pi - asin(LambertW(1))))
+  (2.53855944107794, 0.e-125)
+  >>> solve(cos(x)**2 + log(cos(x)), x)
+  [acos(exp(-LambertW(2)/2))]          # -acos(...) = -0.859364902565535 is also a root (residual -0.e-124)
+  ```
+- Expected: `[asin(LambertW(1)), pi - asin(LambertW(1))]`, which is what `solve(sin(x) - c)` returns
+  for a constant c, and both `acos(c)` and `2*pi - acos(c)` for the cos case.
+- Root cause: `_vsolve(t - sin(x), x)` returns `[asin(t), pi - asin(t)]`, but only element `[0]` is used.
+  All inverses should be combined with all `cv_sols`.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>S9</b> <code>_invert</code> assumes that every single-argument function is injective: f(a) = f(b) becomes a = b (solvers.py:3290)</summary>
+
+- Where: [sympy/solvers/solvers.py:3290](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solvers.py#L3290)-3295 (two-term Add `f(A) - f(B)`) and 3321-3323
+  (`lhs.func == rhs.func`, f(A) = f(c)).
+- Severity: wrong-result (missing solutions; `[]` returned when solutions exist).
+- Reproducer:
+  ```python
+  >>> solve(gamma(x) - gamma(2*x), x)
+  []                       # x = 1: gamma(1) = gamma(2) = 1
+  >>> solve(sinc(x) - sinc(1), x)
+  [1]                      # sinc is even: x = -1
+  >>> solve(sinc(x) - sinc(2*x), x)
+  [0]                      # x = pi: both are 0
+  >>> solve(zeta(x) - zeta(2*x), x)
+  [0]                      # x = -2: zeta(-2) = zeta(-4) = 0
+  >>> solve(gamma(x) - gamma(Rational(1, 3)), x)
+  [1/3]                    # also 3.29837808316322 (mpmath findroot)
+  ```
+- Expected: the extra roots listed, or NotImplementedError. Each was verified by substitution
+  (`eq.subs(x, s)` = 0), and for gamma with mpmath.
+- Root cause: functions without `.inverse` (gamma, sinc, zeta, besselj and others) are treated as
+  injective. The `x = 0` candidate from `gamma(x) = gamma(2*x)` is then rejected (pole), and `[]`
+  is returned. This is the intended design only for undefined functions
+  (`solve(f(x + 1) - f(2*x - 1)) == [2]`, test_solvers.py:1928). For known non-injective
+  functions it silently loses roots.
+- Existing issue: none found (searched "solve gamma(x)", "solve sinc").
+
+</details>
+
+<details><summary><b>S10</b> <code>particular=True</code> (exhaustive <code>minsolve_linear_system</code>) never tries supports of size 1, which breaks the documented guarantee (solvers.py:2307)</summary>
+
+> Related: #22718 (closed), a different `particular=True` crash.
+
+- Where: [sympy/solvers/solvers.py:2307](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solvers.py#L2307) (`for n in range(n0 - 1, 1, -1):`).
+- Severity: wrong-result w.r.t. documented behaviour. The solve docstring says that `quick=False`
+  "uses the very slow method guaranteed to find the largest number of zeros possible".
+- Reproducer:
+  ```python
+  >>> x0, x1, x2 = symbols('x0:3')
+  >>> eqs = [3*x0 + 3*x1 + 3*x2 + 1, 2*x0 - 2*x2]
+  >>> solve(eqs, [x0, x1, x2], particular=True)
+  {x0: -1/6, x1: 0, x2: -1/6}
+  >>> [e.subs({x0: 0, x1: Rational(-1, 3), x2: 0}) for e in eqs]
+  [0, 0]
+  ```
+- Expected: `{x0: 0, x1: -1/3, x2: 0}` (one nonzero). A fuzz run found 22 of about 300
+  random inhomogeneous systems where the "exhaustive" result has 2 nonzeros although a single
+  nonzero solves the system (brute force over all supports).
+- Root cause: the range stops at 2. It should be `range(n0 - 1, 0, -1)`.
+- Existing issue: none found (#22718 is a different IndexError).
+
+</details>
+
+<details><summary><b>S11</b> <code>nsolve</code> returns non-roots without error when |f| is small far from any root (solvers.py:3138)</summary>
+
+> Related: #23875 (nsolve bisect returns a non-root for `exp(x)`) and #6869.
+
+- Where: [sympy/solvers/solvers.py:3138](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solvers.py#L3138)-3139 (the scalar path passes mpmath `findroot`'s absolute
+  `verify` check through unchanged).
+- Severity: wrong-result (a converged "root" that is not a root, with no error).
+- Reproducer (default precision):
+  ```python
+  >>> nsolve(exp(-x), x, 1)
+  22.1816620378446          # exp(-22.18) = 2.3e-10; exp(-x) has no root
+  >>> nsolve(x*exp(-x**2), x, 2)
+  5.20831097372464          # residual 8.6e-12; the only root is 0
+  ```
+- Expected: ValueError ("Could not find root within given tolerance"), as it already raises for
+  `nsolve(1/x, x, 1)` and `nsolve(atan(x) - pi/2, x, 1)`.
+- Root cause: findroot accepts x when `|f(x)|**2 < tol` (an absolute tolerance of about 2e-19),
+  so any function that decays to 0 is accepted. nsolve neither checks the step-size/derivative ratio
+  nor scales f. This is a mpmath design that nsolve exposes. Its docstring only covers the
+  opposite failure (steep functions).
+- Existing issue: related #6869 ("nsolve could employ scaling", the opposite symptom). No report of
+  false acceptance was found.
+
+</details>
+
+<details><summary><b>S12</b> <code>checksol</code>'s numerical test uses an absolute tolerance of 1e-9 and calls non-roots roots (solvers.py:353)</summary>
+
+- Where: [sympy/solvers/solvers.py:353](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solvers.py#L353)-359 (`return (abs(val_n) < 1e-9) is S.true`).
+- Severity: invariant (checksol answers True for a value that is not a solution).
+- Reproducer:
+  ```python
+  >>> checksol(x - 1, x, 1 + exp(-30)), checksol(x - 1, x, 1 + pi/10**12)
+  (True, True)
+  >>> checksol(exp(x) - 1, x, Rational(1, 10**12))
+  True
+  ```
+- Expected: False. The residuals are exactly exp(-30), pi\*1e-12 and exp(1e-12) - 1, which are nonzero
+  (`fuzzy_not(val.is_zero)` already knows this). I found no `solve` call where this lets a spurious
+  root through (tried `sqrt(x) + exp(-30)`, `(x + exp(-40))**(2*x) - 1` and others; these are caught
+  earlier symbolically), so the impact is on direct checksol users and `_tsolve`'s duplicate test
+  (`equal`, [solvers.py:2770](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solvers.py#L2770)).
+- Existing issue: none found.
+
+</details>
+
+### diophantine/diophantine.py
+
+<details><summary><b>D1</b> <code>sqf_normal</code> divides the wrong coefficient by <code>gcd(A, C)</code>, so ternary quadratics get unsound solutions or report that no solution exists when there is one (diophantine.py:3014)</summary>
+
+> Root cause of the wrong test expectation V236 of #31275.
+
+- Location: `sympy/solvers/diophantine/diophantine.py:3014-3016` (`sqf_normal`). The code is
+  ```python
+  pb = igcd(A, C)
+  A /= pb
+  B /= pb      # should be  C /= pb
+  ```
+  Every other step divides the two coefficients that share the gcd. This one divides `A` and `B`, so `B`
+  becomes a fraction, and then `B *= pb` multiplies it back. `C` keeps its common factor with `A`, and the
+  "normal form" that comes out is a different equation.
+- Severity: **wrong-result (unsound solutions and missed solutions)**. It affects
+  `HomogeneousTernaryQuadraticNormal`, `diop_ternary_quadratic_normal`, `diop_ternary_quadratic`,
+  `parametrize_ternary_quadratic`, `HomogeneousTernaryQuadratic` (which reduces to the normal form), and
+  `diophantine()` for all of them. Any time `gcd(a', c') != 1` after the first two steps, the result is wrong.
+- Reproducer (actual output):
+  ```
+  >>> sqf_normal(2, 1, -2)
+  (1, 1, -2)                      # correct: (1, 2, -1)
+  >>> sqf_normal(6, 1, -3)
+  (2, 1, -3)                      # correct: (2, 3, -1)
+  >>> diop_ternary_quadratic(2*x**2 + y**2 - 2*z**2)
+  (1, 2, 1)                       # 2 + 4 - 2 = 4 != 0
+  >>> diophantine(-3*x**2 + 4*y**2 - 6*z**2)
+  {(6*q**2 - 4*p**2, 6*p**2 + 12*p*r + 9*q**2, 12*p*q + 12*q*r)}
+  >>> expand((-3*x**2 + 4*y**2 - 6*z**2).subs({x:6*u**2 - 4*t**2, y:6*t**2 + 9*u**2, z:12*t*u}))   # r = 0
+  96*t**4 - 288*t**2*u**2 + 216*u**4            # nonzero: (p,q,r)=(1,0,0) -> (-4,6,0), value 96
+  >>> diophantine(-2*x**2 + 3*y**2 + 2*z**2)
+  {(0, 0, 0)}                     # but (1, 0, 1) is a solution
+  >>> diophantine(-4*x**2 - 6*x*z - 6*y**2 - 6*y*z - 3*z**2)
+  {(0, 0, 0)}                     # unpatched base solution (0,0,1) gives -3; brute force finds nonzero solutions
+  ```
+- Verification: brute force over |x|,|y|,|z| <= 12. In 300 random normal forms `a x^2 + b y^2 + c z^2`
+  with |a|,|b|,|c| <= 12, 18 gave an unsound base solution and parametrisation, and
+  9 that have nonzero solutions got only `(0,0,0)`. In 300 general ternary forms,
+  4 were missed and 1 was unsound. With `C //= pb` patched in (and `//` throughout), the
+  same runs gave **0** unsound and **0** missed (and the normal run with `--fix`).
+  Patched, `diop_ternary_quadratic(2*x**2+y**2-2*z**2) == (1, 0, 1)` and
+  `diophantine(2*x**2+y**2-2*z**2) == {(p**2 - 2*q**2, 4*p*q, p**2 + 2*q**2)}`, which satisfies the
+  equation identically.
+- Tests: this is the **root cause of the known V236** (#31275). The 3-parameter "solution" that
+  `test_ternary_quadratic` ([test_diophantine.py:983](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/diophantine/tests/test_diophantine.py#L983)-987, "solution with 3 parameters") asserts exists only
+  because of this bug. With `sqf_normal` fixed, this is the only test in `test_diophantine.py` that fails.
+  The `parametrize_ternary_quadratic` docstring example ([diophantine.py:2832](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/diophantine/diophantine.py#L2832)-2833) shows the same unsound
+  output. The `sqf_normal` test ([test_diophantine.py:829](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/diophantine/tests/test_diophantine.py#L829)) passes only because it uses inputs with `pb == 1`.
+- Existing issue: none found (searched "sqf_normal", "diop_ternary_quadratic", "diophantine ternary
+  quadratic wrong").
+
+</details>
+
+<details><summary><b>D2</b> <code>check_param</code> treats a constant coordinate as if it were the parameter, so <code>diop_quadratic</code>/<code>BinaryQuadratic</code> return unsound families and drop the real ones (diophantine.py:2650)</summary>
+
+> Root cause of the wrong test expectation V237 of #31275.
+
+- Location: `sympy/solvers/diophantine/diophantine.py:2650-2659` (`check_param`), called from
+  `BinaryQuadratic.solve` at lines 604-607 (square-discriminant branch).
+- Severity: **wrong-result (unsound + missed)**. This is reachable through the public `diop_quadratic`,
+  `diop_solve` and `BinaryQuadratic(...).solve()` for reducible binary quadratics in which one family has a
+  constant coordinate. `diophantine()` factors such equations first, so it is not affected.
+- Reproducer (actual output):
+  ```
+  >>> diop_quadratic(x**2 + x*y + 2*x)          # = x*(x + y + 2)
+  {(2*t, t), (t, -t - 2)}                     # (2t, t) is unsound (6t^2 + 4t); the family (0, t) is missing
+  >>> diop_quadratic((x - 3)*(x + 2*y + 1))
+  {(-2*t - 1, t), (4*t + 9, t)}               # (4t+9, t) is unsound; the family (3, t) is missing
+  >>> check_param(S(0), -t/22, 44, [t, u])
+  DiophantineSolutionSet({(-22*t, t)})        # expected {(0, t)}
+  ```
+- Root cause: `check_param` solves `x(t) = m`, `y(t) = n` for `t` via `clear_coefficients(x, m)[1]` and
+  equates the two. When `x` does not depend on `t` (here `x = 0`), `clear_coefficients(0, m)[1]` is just
+  `m`, so the code builds the equation `m = t(n)` instead of `m = 0`. The early exits only catch
+  *non-integer* constants (`x.is_number and not x.is_Integer`). Integer constants fall through to the
+  wrong equation.
+- Tests: this is the **root cause of the known V237** (`BinaryQuadratic(-33*x*y + 3*y**2)` →
+  `{(t, 11*t), (t, -22*t)}`). Traced: `check_param(0, -t/22, 44, [t, u]) -> {(-22*t, t)}`. The test at
+  [test_diophantine.py:1060](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/diophantine/tests/test_diophantine.py#L1060)-1063 asserts the buggy value.
+- Existing issue: none found (the test-review entry V237 records only the symptom).
+
+</details>
+
+<details><summary><b>D3</b> <code>_parametrize_ternary_quadratic</code> drops every base solution with two zero coordinates, so <code>diophantine()</code> returns only <code>(0,0,0)</code> for solvable ternary forms without some square terms (diophantine.py:2893)</summary>
+
+> Related: #11697 (closed), incomplete ternary parametrisations through an older mechanism.
+
+- Location: `sympy/solvers/diophantine/diophantine.py:2893-2898`.
+  ```python
+  if solution.count(0) >= 2:
+      # if there are 2 zeros the equation reduces
+      # to k*X**2 == 0 ... So there is only the trivial solution.
+      return (None, None, None)
+  ```
+  The premise is false. A base solution such as `(1, 0, 0)` only means that the coefficient of `x**2` is 0.
+  The conic is still nonsingular and has infinitely many points. `diop_ternary_quadratic` legitimately
+  returns such base solutions for forms without `x**2`/`y**2` terms.
+- Severity: **wrong-result (missed solutions)**. Through `diophantine()`, the `None` triple is dropped by
+  `merge_solution`, and the "no solution" fallback then adds only the trivial solution.
+- Reproducer (actual output):
+  ```
+  >>> diop_ternary_quadratic(x*y + x*z + z**2)
+  (1, 0, 0)
+  >>> parametrize_ternary_quadratic(x*y + x*z + z**2)
+  (None, None, None)
+  >>> diophantine(x*y + x*z + z**2)
+  {(0, 0, 0)}                       # (1, 0, 0), (1, -1, 1)... are solutions
+  >>> diophantine(2*x*y - 2*x*z + 2*y*z + z**2)
+  {(0, 0, 0)}                       # base solution (0, 1, 0) was found and then thrown away
+  ```
+- Verification: I re-implemented `_parametrize_ternary_quadratic` without the early return, moving the
+  nonzero coordinate first. It gives `(q**2, -p**2 - p*q, -p*q - q**2)` for `x*y + x*z + z**2` and
+  `(-2*p**2 - 2*p*q, q**2 - 2*p*q, -2*p*q - 2*q**2)` for the second equation. Both expand to 0
+  identically. In the general-ternary sweep, 19 of 296 random forms hit this path
+  (`PARAM-None`).
+- Existing issue: none found (#11697 "Parametrized solutions of ternary quadratics is incomplete" is closed
+  and about something else).
+
+</details>
+
+<details><summary><b>D4</b> Sum-of-even-powers solutions that contain a zero are never returned (<code>GeneralSumOfEvenPowers</code> passes no <code>zeros=True</code>, and <code>power_representation(n, p, 2, zeros=True)</code> returns early on a perfect p-th power) (diophantine.py:1188)</summary>
+
+- Location:
+  - `sympy/solvers/diophantine/diophantine.py:1188`. `GeneralSumOfEvenPowers.solve` calls
+    `power_representation(n, p, k)` without `zeros=True`. Compare `GeneralSumOfSquares.solve` at line
+    1022, which passes `zeros=True`.
+  - `sympy/solvers/diophantine/diophantine.py:3853-3856`. The Fermat shortcut in `power_representation`
+    (`k == 2 and p > 2` and `n` a perfect p-th power → `return`) also runs when `zeros=True`, which
+    removes the valid representation `(0, n**(1/p))`.
+- Severity: **wrong-result (missed solutions)** for `diophantine()` on every `x1**e + ... + xk**e = n`
+  that has a solution with a zero coordinate. Without permute this means the equation is reported as
+  having no solutions at all.
+- Reproducer (actual output):
+  ```
+  >>> diophantine(x**4 + y**4 - 1)
+  set()                                       # (0, 1), (1, 0), ...
+  >>> diophantine(x**4 + y**4 - 16, permute=True)
+  set()                                       # (0, ±2), (±2, 0)
+  >>> diophantine(x**4 + y**4 + z**4 - 17)
+  set()                                       # (0, 1, 2)
+  >>> list(power_representation(16, 4, 2, zeros=True))
+  []                                          # expected [(0, 2)]
+  >>> list(power_representation(8, 3, 2, zeros=True))
+  []                                          # expected [(0, 2)]
+  >>> list(power_representation(16, 4, 3, zeros=True))
+  [(0, 0, 2)]                                 # k=3 is fine
+  ```
+- Verification: brute force with permute=True. All `x**2+y**2+z**2(+w**2)-k` for k < 60
+  matched exactly. 16 of the `x**4+y**4(+z**4)-k` cases (k < 300) were missing exactly the zero-containing
+  solutions. A fuzz run: all 20 `power_representation` mismatches (p = 3..6, n up to 1500) are
+  `k=2, zeros=True`, missing `(0, b)`.
+- Existing issue: none found (#11021 and #11418 are closed and unrelated).
+
+</details>
+
+<details><summary><b>D5</b> The rational-function branch of <code>diophantine()</code> returns tuples of the wrong length and filters them with a misaligned substitution (diophantine.py:1343)</summary>
+
+- Location: `sympy/solvers/diophantine/diophantine.py:1343-1346`.
+  ```python
+  if not d.is_number:
+      dsol = diophantine(d)
+      good = diophantine(n) - dsol
+      return {s for s in good if _mexpand(d.subs(zip(var, s)))}
+  ```
+  `diophantine(n)` returns tuples over the free symbols of `n` only, not over `var`. The tuples are then
+  substituted positionally against `var` (`zip(var, s)`), so values are assigned to the wrong symbols, and
+  the result tuples have the wrong length. `dsol` is also over `d`'s own symbols, so the set difference is
+  meaningless. `param`, `syms` and `permute` are not passed down either.
+- Severity: **wrong-result**.
+- Reproducer (actual output):
+  ```
+  >>> diophantine((y - 2)/(x - 2))
+  set()                       # (0, 2), (1, 2), ... are solutions: (n1, 2) with n1 != 2
+  >>> diophantine((y**2 - 4)/(x - 2))
+  {(-2,)}                     # 1-tuple for 2 variables; y = 2 dropped because x := 2 was substituted
+  >>> diophantine((x - 1)/y)
+  {(1,)}                      # should be (1, n1), n1 != 0
+  >>> diophantine((x + y - 3)/z)
+  {(t_0, 3 - t_0)}            # z missing
+  ```
+- Verification: by hand. For `(y-2)/(x-2)`, `(x, y) = (0, 2)` makes the expression `0/(-2) = 0`.
+  `diophantine(y - 2) == {(2,)}`, then `d.subs(x, 2) == 0`, so the only candidate is discarded.
+- Existing issue: none found (searched "diophantine denominator", "diophantine rational expression",
+  "diophantine fraction").
+
+</details>
+
+<details><summary><b>D6</b> Crash (<code>TypeError: object of type 'NoneType' has no len()</code>) on irreducible but degenerate (rank-2) ternary quadratic forms (diophantine.py:836)</summary>
+
+- Location: `sympy/solvers/diophantine/diophantine.py:836-839` (`unpack_sol`) together with
+  `_diop_ternary_quadratic` (2713-2718), which returns `None` when the transformed form, for example after
+  `x -> X - (B*y + C*z)/(2A)` at 865-883, has fewer than three variables and matches neither ternary class.
+- Severity: **crash**. `diophantine()` crashes on valid, irreducible input. `diop_ternary_quadratic`
+  crashes the same way on reducible forms.
+- Reproducer (actual output):
+  ```
+  >>> diophantine((x + z)**2 - 2*y**2)
+  TypeError: object of type 'NoneType' has no len()      # expected {(t, 0, -t)}
+  >>> diophantine(x**2 + 2*x*y + y**2 + 3*z**2)
+  TypeError: object of type 'NoneType' has no len()      # expected {(t, -t, 0)}
+  >>> diop_ternary_quadratic(2*x*y + 2*x*z + 3*y**2 - 3*y*z - 6*z**2)
+  TypeError: object of type 'NoneType' has no len()      # = (y + z)*(2*x + 3*y - 6*z)
+  ```
+  For `(x+z)**2 - 2*y**2`, `A=1, C=2` gives the transformed coefficients `4*x**2 - 8*y**2 + 0*z**2`.
+  That form has only two variables, so `_diop_ternary_quadratic` returns `None` and `unpack_sol(None)`
+  raises.
+- Expected: the integer solutions of `(x+z)**2 = 2*y**2` are `y = 0, x = -z` (sqrt(2) is irrational).
+  Two of the 296 random general forms in a fuzz run hit this crash.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>D7</b> Hang: <code>diophantine()</code> never returns for a univariate polynomial with a <code>CRootOf</code> real root (e.g. an irreducible quintic) (diophantine.py:254)</summary>
+
+- Location: `sympy/solvers/diophantine/diophantine.py:254` (`Univariate.solve`) and 1850-1851
+  (`diop_univariate`): `for i in solveset_real(eq, x).intersect(S.Integers)`.
+- Severity: **hang**.
+- Reproducer:
+  ```
+  >>> diophantine(x**5 - x - 1)        # killed after 400 s wall / 96 s CPU, no result
+  ```
+  `solveset_real(x**5 - x - 1, x)` returns `{CRootOf(x**5 - x - 1, 0)}` in 0.3 s. The intersection with
+  `S.Integers` stays unevaluated (`Intersection({CRootOf(...)}, Integers)`). Iterating it
+  (`Intersection.__iter__`, sets.py:1635-1645) first tries the FiniteSet. Membership of the CRootOf in
+  Integers is undecidable (TypeError), so `completed = False`, and it then iterates **all of
+  `S.Integers`**, testing each integer against `CRootOf` via `Eq` (faulthandler trace: sets.py:1641 →
+  1615 → 391 → 2127 → [relational.py:1882](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/core/relational.py#L1882) → [rootoftools.py:1112](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/polys/rootoftools.py#L1112)). This never terminates. Factored inputs
+  hang the same way, because each factor is solved separately:
+  `diophantine((x**5 - x - 1)*(y - 2))` was killed after 110 s of CPU with no result.
+- Expected: `set()`. By the rational root theorem the only candidates are ±1, and neither is a root.
+  Integer roots of a univariate integer polynomial can be found exactly, for example from the linear
+  factors of `factor_list`.
+- Existing issue: none found (searched "diophantine univariate", "diophantine CRootOf", "diophantine
+  hangs"). #15355 is only loosely related.
+
+</details>
+
+<details><summary><b>D8</b> <code>ldescent</code> crashes when a recursive call finds no solution, and misses solutions for non-square-free coefficients (diophantine.py:3113)</summary>
+
+> Related: #25955 (closed); its fix PR #25963 covered only the top-level call, not the recursion.
+
+- Location: `sympy/solvers/diophantine/diophantine.py:3113-3115` and 3129-3134. The recursive results of
+  `ldescent(B, A)` and `ldescent(A, B_0)` are unpacked without checking for `None`. The docstring promises
+  "return None if there is no such solution". The function is public and is tested with non-square-free
+  arguments (`(4, -7)`, `(4, 32)`), but the solver itself uses `descent`, not `ldescent`.
+- Severity: **crash / wrong-result in a public helper** (no impact on `diophantine()`).
+- Reproducer (actual output):
+  ```
+  >>> ldescent(-1, -2)
+  TypeError: cannot unpack non-iterable NoneType object   # expected None (w^2 = -x^2 - 2y^2)
+  >>> ldescent(-12, 7)
+  TypeError: cannot unpack non-iterable NoneType object   # (2, -3, 4) is a solution: 4 = -108 + 112
+  >>> ldescent(-1, 4)
+  None                                                    # (2, 0, 1) is a solution
+  ```
+- Verification: with A, B in [-15, 15], 408 inputs crash; 44 of them have a
+  solution. For square-free A, B in [-30, 30], 727 inputs crash, all of them with no solution, and there
+  were no wrong values and no misses. The misses (`ldescent(-1,4)`, `(-2,4)`, `(-3,9)`, ...) all involve
+  non-square-free arguments.
+- Existing issue: none found.
+
+</details>
+
+
+### ode/ode.py, ode/subscheck.py, deutils.py
+
+<details><summary><b>O1</b> <code>2nd_power_series_ordinary</code> accepts non-polynomial coefficients and returns a wrong series (default <code>dsolve</code>) (ode.py:1158)</summary>
+
+> Related: W2 of #31017 and open PR #31082 (same function, different bug).
+
+- File: `sympy/solvers/ode/ode.py:1158-1180` (classification) and `ode.py:2352-2494` (`ode_2nd_power_series_ordinary`)
+- Severity: wrong-result (default hint)
+- Reproducer:
+  ```python
+  >>> classify_ode(f(x).diff(x,2) + sin(x)*f(x), f(x))
+  ('2nd_power_series_ordinary',)
+  >>> dsolve(f(x).diff(x,2) + sin(x)*f(x), f(x))
+  Eq(f(x), C2*(x**4*sin(x)**2/24 - x**2*sin(x)/2 + 1) + C1*x*(1 - x**2*sin(x)/6) + O(x**6))
+  >>> dsolve(f(x).diff(x,2) + exp(x)*f(x).diff(x) + f(x), f(x))
+  Eq(f(x), C2*(-x**4*exp(2*x)/24 + x**4/24 + x**3*exp(x)/6 - x**2/2 + 1) + C1*x*(x**3*exp(x)/12 - x**3*exp(3*x)/24 + ...) + O(x**6))
+  >>> dsolve(f(x).diff(x,2) + cos(x)*f(x).diff(x) + x*f(x), f(x))
+  Eq(f(x), C2*(x**4*cos(x)/24 - x**3/6 + 1) + C1*x*(-x**3*cos(x)**3/24 - ...) + O(x**6))
+  ```
+  The "power series" coefficients contain `sin(x)`, `exp(x)` and `cos(x)`.
+- Expected: for `f'' + sin(x) f = 0` the recurrence gives `a2 = 0, a3 = -a0/6`, so the `C2` series starts `1 - x**3/6 + ...`. The returned series expands to `1 - x**3/2 + ...`.
+- Verified: substituting the returned series into the ODE leaves a low-order residual: `-x**2 + O(x**4)` for the `C1` part and `-2*x + 3*x**3/2 + O(x**4)` for the `C2` part, where a correct 6-term series would leave a residual of order x^4 or higher. Also checked against `mpmath.odefun` with f(0)=1, f'(0)=0, which is C2=1, C1=0: at t=0.1 the numerical solution is 0.9998334222 and the dsolve series gives 0.9995008744; at t=0.3, 0.9955242131 vs 0.9867310653. A correct 6-term Taylor series would agree to about 1e-7 at t=0.3.
+- Root cause: `classify_ode` only re-matches the numerator when the coefficients are not polynomial and never rejects coefficients that stay non-polynomial. `ode_2nd_power_series_ordinary` assumes polynomial `P, Q, R`: `arg.match(s*x**k)` succeeds with `s = sin(x)`, so `sin(x)` becomes part of the recurrence "coefficient". The hint should require `r[a3], r[b3], r[c3]` to be polynomials in x (or expand them in series first).
+- Existing issue: none found. #31017 W2 is a different defect in the same function (polynomial coefficients, wrong stripping of the initial terms, leaked `r(3)`).
+
+</details>
+
+<details><summary><b>O2</b> <code>homogeneous_order</code> checks only the first argument of a function, so <code>1st_homogeneous_coeff_*</code> gives wrong solutions (default <code>dsolve</code>) (ode.py:2336)</summary>
+
+- File: `sympy/solvers/ode/ode.py:2336-2339`
+- Severity: wrong-result (default hint)
+- Reproducer:
+  ```python
+  >>> x, y = symbols('x y')
+  >>> homogeneous_order(besselj(y/x, x), x, y), homogeneous_order(lowergamma(y/x, x), x, y), homogeneous_order(atan2(y/x, x), x, y)
+  (0, 0, 0)
+  >>> classify_ode(f(x).diff(x) + besselj(f(x)/x, x), f(x))[:3]
+  ('1st_homogeneous_coeff_best', '1st_homogeneous_coeff_subs_indep_div_dep', '1st_homogeneous_coeff_subs_dep_div_indep')
+  >>> dsolve(f(x).diff(x) + besselj(f(x)/x, x), f(x), hint='1st_homogeneous_coeff_subs_dep_div_indep_Integral', simplify=False)
+  Eq(log(x), log(C1) + Integral(-1/(_u1 + besselj(_u1, 1)), (_u1, f(x)/x)))
+  ```
+- Expected: `besselj(t*y/(t*x), t*x) != besselj(y/x, x)`, so the function is not homogeneous and the result should be `None`. Differentiating the returned relation gives `f' = -besselj(f/x, 1)`, not `f' = -besselj(f/x, x)`: the solver has set x = 1 inside the second argument. The same happens with `atan2(f/x, x)`.
+- Verified: numerically. Integrate the ODE with `mpmath.odefun` from f(1) = 0.5, then evaluate the claimed first integral `log(x) + Integral(1/(u + J_u(1)), (u, 0, f/x))` along the trajectory. It must be constant if the solution is right, and it is not: 0.511888 at x=1, 0.537807 at x=1.5 and 0.672770 at x=2.
+- Root cause: for `isinstance(eq, Function)` the code returns 0 when `homogeneous_order(eq.args[0])` is 0 and ignores `eq.args[1:]`. It should require order 0 for every argument (or fall through to the generic `t`-scaling test).
+- Existing issue: none found (the old ones, #5112 #4863 #5430, are closed crashes).
+
+</details>
+
+<details><summary><b>O3</b> <code>constant_renumber</code> skips <code>Piecewise</code>, so independent constants are merged (default <code>dsolve</code> loses a constant) (ode.py:2217)</summary>
+
+- File: `sympy/solvers/ode/ode.py:2217-2218` (`elif expr.is_Piecewise: return expr`), called from `odesimp`
+- Severity: wrong-result (missing family, invariant 3/5)
+- Reproducer:
+  ```python
+  >>> a = Symbol('a'); eq = f(x).diff(x,2) - f(x).diff(x)**a
+  >>> dsolve(eq, simplify=False)[1]
+  Eq(f(x), C2 + Piecewise((C1*exp(x), Eq(a, 1)), (nan, True)))
+  >>> dsolve(eq)
+  [Eq(f(x), C1 + Piecewise((-Piecewise((-(-C1*a + C1 - a*x + x)**(1 - 1/(a - 1))/(1/(a - 1) - 1), Ne(1/(a - 1), 1)), (log(-C1*a + C1 - a*x + x), True))/(a - 1), (a > -oo) & (a < oo) & Ne(a, 1)), (nan, True))),
+   Eq(f(x), C1 + Piecewise((C1*exp(x), Eq(a, 1)), (nan, True)))]
+  ```
+  The unsimplified result has `C2` outside and `C1` inside the Piecewise. After `odesimp` both are `C1`.
+- Expected: two independent constants. With a = 3 the merged branch is `C1 - sqrt(-2*C1 - 2*x)`. It satisfies the ODE (residual 0), but `solve([r(0), r'(0) - 1], C1)` returns `[]`: the true solution with f(0)=0, f'(0)=1, `1 - sqrt(1 - 2*x)` (residual 0, ICs hold), is not in the returned family.
+- Root cause: `_constant_renumber` returns `Piecewise` unchanged, so constants inside it are never added to `constants_found`. The outer `C2` is then renamed to the first free name, `C1`, which collides with the `C1` inside. The same blind spot affects every class returned as-is (any atom-like container).
+- Related, same function: for classes not in (Mul, Add, Pow, Function) that contain a constant, `ode.py:2226-2229` sorts **all** `expr.args` and rebuilds, which scrambles order-sensitive classes. `constant_renumber(C3 + Subs(C1*f(y), y, 0))` gives `C1 + Subs(C2*f(y), 0, y)`, which swaps variable and point, and `constant_renumber(C3*x + Subs(C1*y, y, x)).doit()` gives `C1*x + C2*y`. Through `dsolve` I found no path that reaches this: the only `Subs` in a solver (FirstExact) holds no constants.
+- Existing issue: none found (#13691 is a closed, different renumbering crash).
+
+</details>
+
+<details><summary><b>O4</b> <code>solve_ics</code> silently drops inconsistent initial conditions, so <code>dsolve(..., ics=...)</code> returns a function that violates them (ode.py:799)</summary>
+
+> Related: open PR #24848 mentions this check but does not fix it.
+
+- File: `sympy/solvers/ode/ode.py:799-803`
+- Severity: wrong-result (invariant 2)
+- Reproducer:
+  ```python
+  >>> dsolve(f(x).diff(x), ics={f(0): 1, f(x).diff(x).subs(x, 0): 2})
+  Eq(f(x), 1)                       # f'(0) = 0, not 2
+  >>> dsolve(f(x).diff(x, 2), ics={f(0): 1, f(x).diff(x).subs(x, 0): 2, f(x).diff(x, 2).subs(x, 0): 5})
+  Eq(f(x), 2*x + 1)                 # f''(0) = 0, not 5
+  ```
+- Expected: an error, or `[]` as for `dsolve(f(x).diff(x) - f(x), ics={f(0): 1, f'(0): 2})`, which does return `[]`. These conditions have no solution.
+- Root cause: when a substituted condition evaluates to `BooleanFalse` (here `Eq(2, 0)`), the issue-#15724 workaround keeps it only if `subs_sols` is still empty, and then removes every `BooleanAtom` before calling `solve`. A `False` condition is discarded instead of making the system inconsistent. Only a `True` condition can be dropped safely.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>O5</b> Initial conditions are silently ignored for the power-series hints and for <code>hint='all'</code>/<code>'best'</code> (ode.py:700)</summary>
+
+- File: `sympy/solvers/ode/ode.py:700` (`if ics and 'power_series' not in hint`) and `ode.py:618` (the `all`/`best` branch calls `_helper_simplify` without `ics`)
+- Severity: wrong-result (invariant 2; reachable on the default path)
+- Reproducer:
+  ```python
+  >>> dsolve(f(x).diff(x,2) + f(x), ics={f(0): 1, f(x).diff(x).subs(x, 0): 0}, hint='2nd_power_series_ordinary')
+  Eq(f(x), C2*(x**4/24 - x**2/2 + 1) + C1*x*(1 - x**2/6) + O(x**6))
+  >>> dsolve(f(x).diff(x,2) + x**3*f(x).diff(x) + f(x), f(x), ics={f(0): 1, f(x).diff(x).subs(x, 0): 0})   # default hint
+  Eq(f(x), -x**5*r(3)/20 + C2*(x**4/24 - x**2/2 + 1) + C1*x*(1 - x**4/20) + O(x**6))
+  >>> dsolve(x**2*f(x).diff(x,2) + x*f(x).diff(x) + (x**2 - S(1)/4)*f(x), hint='2nd_power_series_regular', ics={f(1): 1, f(x).diff(x).subs(x, 1): 0})
+  Eq(f(x), C2*sqrt(x)*(x**4/120 - x**2/6 + 1) + C1*(x**4/24 - x**2/2 + 1)/sqrt(x) + O(x**6))
+  >>> dsolve(f(x).diff(x) - f(x), ics={f(0): 3}, hint='best')
+  Eq(f(x), C1*exp(x))
+  >>> dsolve(f(x).diff(x) - f(x), ics={f(0): 3}, hint='all')['1st_linear']
+  Eq(f(x), C1*exp(x))
+  ```
+  Compare `dsolve(f(x).diff(x) - f(x), ics={f(0): 3}, hint='1st_linear')`, which gives `Eq(f(x), 3*exp(x))`.
+- Expected: the constants fixed by the ICs, for example `1 - x**2/2 + x**4/24 + O(x**6)` in the first case, or at least an error. Neither the docstring nor the code warns that `ics` is dropped.
+- Root cause: `1st_power_series` consumes `f(x0)` in `classify_ode`, and the blanket `'power_series' not in hint` test also skips the second-order series hints, which never use `ics`. The `all` loop never forwards `ics`. (The leaked `r(3)` in the second example is #31017 W2.)
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>O6</b> <code>2nd_power_series_regular</code> calls <code>series(ser, x=x0, ...)</code>, so non-polynomial <code>p</code>/<code>q</code> lose every correction term (ode.py:2640)</summary>
+
+- File: `sympy/solvers/ode/ode.py:2640-2642` (`_frobenius`)
+- Severity: wrong-result (explicit hint; also offered by `classify_ode`)
+- Reproducer (and the x0=1 run):
+  ```python
+  >>> dsolve(x**2*f(x).diff(x,2) + x*exp(x)*f(x).diff(x) - f(x)/4, hint='2nd_power_series_regular')
+  Eq(f(x), C2*sqrt(x) + C1/sqrt(x) + O(x**6))
+  >>> dsolve(x**2*f(x).diff(x,2) + x/(1 - x)*f(x).diff(x) + (x - S(1)/4)*f(x), hint='2nd_power_series_regular')
+  Eq(f(x), C1*sqrt(x)*(x**4/2880 - x**3/144 + x**2/12 - x/2 + 1) + O(x**6))
+  >>> dsolve((x-1)**2*f(x).diff(x,2) + (x-1)*exp(x)*f(x).diff(x) - f(x)/4, hint='2nd_power_series_regular', x0=1)
+  Eq(f(x), C2*(x - 1)**(-E/2 + sqrt(exp(2) - 2*E + 2)/2 + 1/2) + C1*(x - 1)**(-E/2 - sqrt(exp(2) - 2*E + 2)/2 + 1/2) + O(x**6))
+  ```
+- Expected: Frobenius series whose residual is of order x^(m+N). Substituting the returned series leaves `-sqrt(x)/2 - x**(3/2)/4 - ...` (first example, `C1` part) and `x**(3/2)/2 - x**(5/2)/4 - ...` (second example). Check by hand: for `f = sqrt(x)` in the first example the residual is `sqrt(x)*(exp(x) - 1)/2 != 0`.
+- Root cause: `series(ser, x=x0, n=n+1)` passes the expansion **point** as the variable. With x0 = 0, `series(exp(x), x=0, n=4)` returns `exp(x)` unchanged (verified), and with x0 = 1 it is similar. Then `Poly(list(ordered(tseries.args))[:-1], x)` treats the args of the unexpanded expression as a **dense coefficient list**: `[]` for `exp(x)`, which gives p = 0, and garbage for `1/(1-x)`. It should be `series(ser, x, x0, n+1).removeO()` (shifted to powers of x - x0) and then `Poly(..., x)`.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>O7</b> <code>1st_power_series</code> uses the hard-coded <code>Symbol('C1')</code> as the arbitrary initial value (ode.py:1048)</summary>
+
+- File: `sympy/solvers/ode/ode.py:1048`, `ode.py:1143`
+- Severity: wrong-result (missing family; explicit hint)
+- Reproducer:
+  ```python
+  >>> C1 = Symbol('C1')
+  >>> dsolve(f(x).diff(x) - C1*f(x), hint='1st_power_series')
+  Eq(f(x), C1 + C1**2*x + C1**3*x**2/2 + C1**4*x**3/6 + C1**5*x**4/24 + C1**6*x**5/120 + O(x**6))
+  ```
+- Expected: `C2*(1 + C1*x + C1**2*x**2/2 + ...)`, the series of `C2*exp(C1*x)`. The returned series is the single solution with f(0) equal to the parameter, and it has no arbitrary constant. Every other hint uses `get_numbered_constants`, which avoids the clash.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>O8</b> <code>1st_power_series</code> returns <code>Eq(f(x), oo)</code> as a solution (ode.py:2847)</summary>
+
+> Related: #27392 and open PR #27403 cover only the classifier check, not the `oo` return value.
+
+- File: `sympy/solvers/ode/ode.py:2847-2849`, `2856-2858`
+- Severity: wrong-result (explicit hint)
+- Reproducer:
+  ```python
+  >>> dsolve(f(x).diff(x) - sqrt(x) - f(x)**2, hint='1st_power_series')
+  Eq(f(x), oo)
+  >>> dsolve(f(x).diff(x) - x**Rational(3,2)*f(x)**3 - sin(f(x)), hint='1st_power_series')
+  Eq(f(x), oo)
+  ```
+- Expected: `NotImplementedError` (no Taylor series exists at the point), never `f = oo`, which is not a solution.
+- Root cause: when a derivative of h is singular at the point, the solver returns `Eq(f(x), oo)` as a sentinel. The classifier's guard differentiates `check1`, which is already evaluated at the point, so it is always 0 and never rejects anything. That part is the open issue #27392. Fixing #27392 alone would still let the second example through, because it is singular only at the second derivative.
+- Existing issue: #27392 (classifier `check2` only); the `oo` return value is not reported.
+
+</details>
+
+<details><summary><b>O9</b> <code>checkodesol</code> returns <code>(True, 0)</code> for non-solutions because of <code>expand(force=True)</code>/<code>posify</code> (subscheck.py:192)</summary>
+
+- File: `sympy/solvers/ode/subscheck.py:192` (`ss.expand(force=True)`), `subscheck.py:276` (`posify`)
+- Severity: invariant (checker accepts a wrong solution)
+- Reproducer:
+  ```python
+  >>> checkodesol(f(x).diff(x) - sqrt(x**2) + x, Eq(f(x), C1))
+  (True, 0)        # residual at x = -1 is -2
+  >>> checkodesol(f(x).diff(x) - sqrt(x**2), Eq(f(x), x**2/2))
+  (True, 0)
+  >>> checkodesol(f(x).diff(x) - sqrt(x**2), Eq(f(x), -x**2/2))
+  (False, 2*x)     # the true solution on x < 0 is rejected
+  >>> checkodesol(f(x).diff(x) - log(exp(x)), Eq(f(x), x**2/2))
+  (True, 0)        # residual at x = 1+4I is 6.2832*I
+  >>> checkodesol(f(x).diff(x) - (x**3)**Rational(1,3), Eq(f(x), x**2/2))
+  (True, 0)        # residual at x = -1 is -1.5 - 0.866*I
+  >>> checkodesol(f(x).diff(x) - sqrt(x**2), Eq(2*f(x), x**2))   # implicit path: posify
+  (True, 0)
+  ```
+- Expected: `False`, or at least not `True`. x is a plain complex symbol, and the residuals above are nonzero at the given points (evaluated with `N`). The docstring promises that a `True` result proves the solution.
+- Root cause: in pass 0 the residual is passed through `expand(force=True)`, which rewrites `(x**2)**(1/2) -> x`, `log(exp(x)) -> x` and `(x**3)**(1/3) -> x` with no assumptions. Pass 2 `posify`s every symbol, including x. Both make the check valid only for x > 0. A comment says this matches `solve(..., force=True)`, but that justification covers the constants of an implicit solution, not the independent variable. The test suite relies on `checkodesol` as its oracle, so this can mask wrong solutions.
+- Existing issue: none found (#5929, closed, is where `force` was introduced).
+
+</details>
+
+<details><summary><b>O10</b> <code>checkodesol</code> drops the user's <code>func</code> when it recurses (subscheck.py:133)</summary>
+
+- File: `sympy/solvers/ode/subscheck.py:133`, `subscheck.py:149`
+- Severity: crash (valid input)
+- Reproducer:
+  ```python
+  >>> g = Function('g'); eq = f(x).diff(x) - g(x).diff(x)
+  >>> checkodesol(eq, Eq(f(x), g(x) + C1), f(x))
+  (True, 0)
+  >>> checkodesol(eq, [Eq(f(x), g(x) + C1)], f(x))
+  ValueError: must pass func arg to checkodesol for this case.
+  >>> checkodesol(eq, Eq(f(x)**2, (g(x) + C1)**2), f(x))          # solve_for_func path
+  ValueError: must pass func arg to checkodesol for this case.
+  ```
+- Root cause: the recursive calls for a list/set of solutions and for the solved branches do not pass `func=func`.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>O11</b> <code>dsolve(..., hint='all'|'best')</code> calls <code>classify_ode</code> without <code>func</code> (ode.py:614)</summary>
+
+- File: `sympy/solvers/ode/ode.py:614`
+- Severity: crash (valid input)
+- Reproducer:
+  ```python
+  >>> g = Function('g'); eq = f(x).diff(x) - f(x) - g(x).diff(x)
+  >>> dsolve(eq, f(x), hint='best')
+  ValueError: The function cannot be automatically detected for -f(x) + Derivative(f(x), x) - Derivative(g(x), x).
+  ```
+  The same happens with `hint='all'`. The default hint works on this input (although its result is wrong, see X1).
+- Root cause: `gethints = classify_ode(eq, dict=True, hint='all')` is called without `func`. Passing `func` (already known from `hints`) fixes it.
+
+</details>
+
+<details><summary><b>O12</b> <code>2nd_power_series_regular</code> returns a one-constant "general" solution when the indicial roots coincide or differ by an integer (ode.py:2580)</summary>
+
+- File: `sympy/solvers/ode/ode.py:2580-2600`
+- Severity: invariant (missing family; partly documented)
+- Reproducer:
+  ```python
+  >>> dsolve(x**2*f(x).diff(x,2) + x*f(x).diff(x) + x**2*f(x), hint='2nd_power_series_regular')
+  Eq(f(x), C1*(x**4/64 - x**2/4 + 1) + O(x**6))
+  ```
+  This is a second-order ODE (Bessel of order 0), and the result has one constant. O6's second example (roots ±1/2, with the `num != 0` branch) also has only `C1`.
+- Expected: the second (logarithmic) solution, or `NotImplementedError`. The docstring states "If m1 = m2, there exists only one solution", which is mathematically false: there is always a second solution, `y1*log(x) + ...`. ICs given for both f and f' cannot be satisfied from this result.
+- Note: I report this because the result is presented as the general solution. If returning one constant is considered a documented limitation, the docstring sentence is still wrong.
+
+</details>
+
+### ode/single.py, ode/nonhomogeneous.py
+
+<details><summary><b>E1</b> <code>1st_exact</code> substitutes y -&gt; f(x) inside unevaluated x-integrals. The default dsolve returns a wrong implicit solution for linear ODEs with a non-elementary integral. (single.py:554)</summary>
+
+> Already reported as #23380 (a different example of the same `1st_exact` defect; open PR #23400, stale since 2022).
+
+- File: [single.py:554](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/ode/single.py#L554)-566 (`FirstExact._get_general_solution`). The Subs is resolved through `_handle_Integral` -> `expr.doit()` ([ode.py:2251](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/ode/ode.py#L2251)).
+- Severity: wrong-result. `1st_exact` comes first in the hint order for every first-order linear ODE (the integrating factor makes it exact), so the default `dsolve` is affected.
+- Reproducer:
+  ```
+  >>> eq = f(x).diff(x) - f(x) - 1/log(x)
+  >>> classify_ode(eq, f(x))[0]
+  '1st_exact'
+  >>> s = dsolve(eq); s
+  Eq(-Integral(f(x)*exp(-x), x) - Integral(exp(-x)/log(x), x), C1)
+  >>> simplify((s.lhs - s.rhs).diff(x))
+  (-f(x)*log(x) - 1)*exp(-x)/log(x)
+  >>> dsolve(f(x).diff(x) + x*f(x) - exp(-x**3))
+  Eq(Integral((x*f(x)*exp(x**3) - 1)*exp(x**2/2)*exp(-x**3), x), C1)
+  ```
+- Expected: an implicit solution F(x, f) = C1 must satisfy dF/dx = 0 along every solution. Here dF/dx = 0 forces f = -1/log(x), and that function does not solve the ODE: the residual is 1/(x\*log(x)\*\*2), not 0. The second example forces f = exp(-x\*\*3)/x, which is also not a solution. The correct answer is the 1st_linear form `(C1 + Integral(exp(-x)/log(x), x))*exp(x)`, which `hint='1st_linear'` returns.
+- Root cause: `integrate((-y - 1/log(x))*exp(-x), x)` returns `-Integral(y*exp(-x), x) - Integral(exp(-x)/log(x), x)`, so even the trivial `y*exp(-x)` part is left unevaluated. `Subs(..., y, f(x)).doit()` then puts f(x) inside an integral over x, where it is no longer a constant with respect to the integration variable. The solver should not perform the Subs when `Integral(m, x)` still contains y. Alternatively it could integrate the y-dependent and y-free parts separately, or decline the match.
+- Found independently from two entry points.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>E2</b> <code>2nd_linear_bessel_transform</code> uses <code>sqrt(Abs(A))</code>, so the default dsolve is wrong for y'' - A x^k y = 0 (A &gt; 0) and for complex A (single.py:2875)</summary>
+
+- File: [single.py:2875](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/ode/single.py#L2875) (`z = (2*sqrt(Abs(A))/(k + 2))*x**((k + 2)/2)`). The matcher (2810-2861) accepts any A.
+- Severity: wrong-result. This is the first hint for every `y'' + A*x**k*y` except the Airy case k=1 (for k=1 with A<0 Airy comes first; with `hint='all'` the bessel_transform answer is also wrong there). The solver was added in 1e925fca57 (2025-10-03).
+- Reproducer ():
+  ```
+  >>> dsolve(f(x).diff(x, 2) - x**3*f(x))
+  Eq(f(x), sqrt(x)*(C1*besselj(1/5, 2*x**(5/2)/5) + C2*bessely(1/5, 2*x**(5/2)/5)))
+  residual at x=1.1, C1=1, C2=1/2: -1.2244088487780599
+  >>> dsolve(f(x).diff(x, 2) - sqrt(x)*f(x))
+  Eq(f(x), sqrt(x)*(C1*besselj(2/5, 4*x**(5/4)/5) + C2*bessely(2/5, 4*x**(5/4)/5)))
+  residual: -1.07494240908007
+  >>> dsolve(f(x).diff(x, 2) - x**k*f(x)) == dsolve(f(x).diff(x, 2) + x**k*f(x))
+  True     # both: sqrt(x)*(C1*besselj(1/(k+2), 2*x**(k/2+1)/(k+2)) + C2*bessely(...))
+  ```
+  The Bessel fuzzer also flags `f'' - x*f` and `f'' - 3*sqrt(x)*f` under this hint. For `f'' + I*x**k*f` the factor I is dropped.
+- Expected: for A < 0 (or complex A) the solution is sqrt(x)\*Z_nu(2\*sqrt(A)/(k+2)\*x\*\*((k+2)/2)) with the principal sqrt(A), that is modified Bessel functions I/K for A < 0. Using sqrt(A) instead of sqrt(Abs(A)) gives a valid solution for every nonzero A. Verified: the numeric residual of the returned solution is nonzero, as shown above.
+- Tests: [test_single.py:2123](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/ode/tests/test_single.py#L2123) declares `A` positive, so the test is correct and does not catch the bug.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>E3</b> Euler-equation hints accept non-Euler coefficients: <code>_test_term</code> checks <code>x**order in coeff.args</code> (nonhomogeneous.py:46)</summary>
+
+- File: [nonhomogeneous.py:46](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/ode/nonhomogeneous.py#L46)-51 (`_test_term`, Mul branch). Used by [single.py:2449](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/ode/single.py#L2449)-2466 (homogeneous), 2532-2550 (VoP) and 2613-2633 (UC).
+- Severity: wrong-result (default dsolve).
+- Reproducer ():
+  ```
+  >>> eq = x**2*f(x).diff(x, 2) + x/(x + 1)*f(x).diff(x) + f(x)
+  >>> classify_ode(eq, f(x), dict=True)['default']
+  'nth_linear_euler_eq_homogeneous'
+  >>> dsolve(eq)
+  Eq(f(x), x**(re(x/(x + 1))/2 - re(sqrt(-(x + 2)*(3*x + 2))/(x + 1))/2)*(C1*sin(...) + C2*cos(...)) + x**(...)*(C3*sin(...) + C4*cos(...)))
+  constants: [C1, C2, C3, C4]
+  residual at x=0.7, C_i = i/3: 0.0567632518501166
+  >>> eq = x**2*f(x).diff(x, 2) + x*exp(x)*f(x).diff(x) - f(x)/4
+  >>> dsolve(eq)   # default hint again nth_linear_euler_eq_homogeneous
+  4 constants, residual -2.41392110101447
+  ```
+  `x**2*f'' + x/(x+1)*f' + f - x` also matches the Euler VoP and UC hints. With those it hangs or raises.
+- Expected: these are not Euler equations, so the hints must not match. A second-order ODE cannot have 4 independent constants, and the residual is nonzero.
+- Root cause: for a Mul coefficient the test only checks that `x**order` is one of the factors. It does not check that the other factors are free of x, so `x/(x+1)`, `x*exp(x)` and `x*(x+2)` all pass. The characteristic "polynomial" then has x in its coefficients. The fix is to require `(coeff/x**order).has(x) is False`.
+- The `x*exp(x)` example was found independently and has the same root cause.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>E4</b> <code>almost_linear</code> matches equations where l(y) also depends on x (single.py:703)</summary>
+
+- File: [single.py:703](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/ode/single.py#L703)-718 (`AlmostLinear._verify`).
+- Severity: wrong-result (default dsolve; `almost_linear` is the first hint).
+- Reproducer:
+  ```
+  >>> eq = (1 + 2*x*f(x))*f(x).diff(x) + f(x) + x*f(x)**2
+  >>> classify_ode(eq, f(x))
+  ('almost_linear', '1st_power_series', 'lie_group', 'almost_linear_Integral')
+  >>> dsolve(eq)
+  [Eq(f(x), (-sqrt((C1*x + exp(x))*exp(x))*exp(-x) - 1)/(2*x)), Eq(f(x), (sqrt((C1*x + exp(x))*exp(x))*exp(-x) - 1)/(2*x))]
+  residuals at x=1.3, C1=2/5: -0.63294959436778, -0.00069435012266
+  >>> eq = (1 + x*cos(f(x)))*f(x).diff(x) + f(x) + x*sin(f(x))
+  >>> dsolve(eq, hint='almost_linear')
+  Eq(x*sin(f(x)) + f(x), C1*exp(-x))
+  dF/dx with f' taken from the ODE: C1*exp(-x) - x*sin(f(x)) - f(x) + sin(f(x))   (not 0)
+  ```
+- Expected: the method needs b(x,y) = b(x)\*l(y) and a = a(x)\*l'(y), so that (l(y))' = l'(y) y'. The test `b.diff(y)/a` free of y holds for b = y + x\*y\*\*2, a = 1 + 2\*x\*y, but l = y + x\*y\*\*2 depends on x. Then d/dx l = l_y y' + l_x has an extra term l_x = y\*\*2 that the substitution ignores. Numeric residuals are shown above.
+- Root cause: `_verify` never checks that `self.ly` (the f-dependent factor of `factor_terms(b)`) is free of x. Adding `not self.ly.has(x)` fixes it.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>E5</b> <code>2nd_linear_bessel</code> matches Euler equations (constant coefficient of f) and returns a one-constant non-solution (single.py:2745)</summary>
+
+- File: [single.py:2745](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/ode/single.py#L2745)-2759 (`SecondLinearBessel._matches`). `coeff2[a4] == 0` (the power d of x in a\*\*2\*x\*\*(2d)) is accepted, and then `n/d4` and `x**d4/d4` divide by zero.
+- Severity: wrong-result with `hint='2nd_linear_bessel'` or `hint='all'`. The default dsolve picks the Euler hint first, so it is not affected.
+- Reproducer (a fuzz run flagged 25 Euler equations):
+  ```
+  >>> classify_ode(x**2*f(x).diff(x, 2) + x*f(x).diff(x) + f(x), f(x))
+  ('nth_linear_euler_eq_homogeneous', '2nd_linear_bessel', '2nd_power_series_regular')
+  >>> dsolve(x**2*f(x).diff(x, 2) + x*f(x).diff(x) + f(x), hint='2nd_linear_bessel')
+  Eq(f(x), C1)                    residual at x=1.3, C1=1: 1.0
+  >>> dsolve(x**2*f(x).diff(x, 2) - x*f(x).diff(x) - 3*f(x), hint='2nd_linear_bessel')
+  Eq(f(x), C1*x)                  residual: -5.2
+  ```
+- Expected: the hint should not match (there is no x\*\*(2d) term with d != 0). If it did match, it should give a 2-constant solution. The true solutions of the first equation are cos(log x) and sin(log x).
+- Root cause: the `_coeff2 = expand(r[c3]).match(a - b)` / `factor(a).match(c4**2*x**(2*a4))` sequence matches a constant `a` with a4 = 0. The matcher needs `coeff2[a4] != 0`.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>E6</b> Undetermined coefficients: trial set wrong when only part of a sinh/cosh forcing term is resonant. The default hint fails although VoP solves the equation. (nonhomogeneous.py:396)</summary>
+
+> Related: #15996 (closed, same symptom with another forcing term) and #29904.
+
+- File: [nonhomogeneous.py:396](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/ode/nonhomogeneous.py#L396)-415 (`is_homogeneous_solution` and the `while any(...)` loop of `_undetermined_coefficients_match`).
+- Severity: invariant (a hint matches an equation it cannot solve). It is the default hint, so `dsolve(eq)` raises.
+- Reproducer:
+  ```
+  >>> eq = f(x).diff(x, 2) - 3*f(x).diff(x) + 2*f(x) - sinh(x)
+  >>> classify_ode(eq, f(x))[0]
+  'nth_linear_constant_coeff_undetermined_coefficients'
+  >>> _undetermined_coefficients_match(sinh(x), x, f(x), eq + sinh(x))
+  {'test': True, 'trialset': {cosh(x), sinh(x)}}
+  >>> dsolve(eq)
+  NotImplementedError: Could not solve `2*f(x) - sinh(x) - 3*Derivative(f(x), x) + Derivative(f(x), (x, 2))` using the method of undetermined coefficients (unable to solve for coefficients).
+  >>> dsolve(eq, hint='nth_linear_constant_coeff_variation_of_parameters')
+  Eq(f(x), C1*exp(x) + C2*exp(2*x) - x*sinh(x)/2 - x*cosh(x)/2 - sinh(x)/6 - cosh(x)/3)   residual -5.7e-30
+  ```
+  The same happens for `cosh(x)`, and for the 4th-order `f'''' - f''' - f' + f - sinh(x)` (characteristic roots 1 (double), complex pair).
+- Expected: a solution such as the VoP one, which `classify_ode` lists second.
+- Root cause: sinh(x) = (e^x - e^-x)/2 mixes a resonant exponential (e^x, a root of the characteristic polynomial) with a non-resonant one. `is_homogeneous_solution(sinh(x))` is False, so no term gets the needed factor of x. The resonance test should run on the exponential parts (rewrite sinh/cosh as exp, or test e^{+x} and e^{-x} separately).
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>E7</b> <code>Riccati_special_minus2</code> loses the constant when 4*b*d = (a - c)**2 (single.py:952)</summary>
+
+- File: [single.py:952](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/ode/single.py#L952)-960.
+- Severity: invariant (the solution is not general). The default dsolve uses `factorable`/`1st_rational_riccati` and is correct.
+- Reproducer:
+  ```
+  >>> eq = f(x).diff(x) + f(x)**2 - f(x)/x + 1/x**2
+  >>> dsolve(eq, hint='Riccati_special_minus2')
+  Eq(f(x), 1/x)
+  >>> dsolve(eq)
+  Eq(f(x), (C1 + log(x) + 1)/(x*(C1 + log(x))))
+  ```
+- Expected: the general solution f = 1/x + 1/(x\*(log(x) + C)) (substituted into the ODE it simplifies to 0). With mu = sqrt(4bd - (a-c)\*\*2) = 0, `mu*tan(... + C1)` vanishes and with it C1. The degenerate case needs u = (a-c)/(2b) + a/(b\*(log x + C)), or the hint should decline the match.
+- Existing issue: none found.
+
+</details>
+
+### ode/systems.py, ode/lie_group.py
+
+<details><summary><b>Y1</b> Second-order "type2" systems <code>(a*t**2+b*t+c)**2 * X'' = A*X + b(t)</code>: the inhomogeneous term is silently dropped (systems.py:1493)</summary>
+
+- File: `sympy/solvers/ode/systems.py:1493` (classification calls `_match_second_order_type(A1, A0, t)` without `b`), `:1207` (the type2 guard `b is None or b.is_zero_matrix` is therefore always true), `:1846` (`_second_order_to_first_order` type2 branch never uses `b`)
+- Severity: wrong-result
+- Reproducer:
+  ```python
+  t = symbols('t'); X, Y = symbols('X Y', cls=Function)
+  q = (t**2 + 1)**2
+  eqs = [Eq(X(t).diff(t, 2), (2*X(t) + Y(t))/q + 1), Eq(Y(t).diff(t, 2), (X(t) + 2*Y(t))/q)]
+  sol = dsolve(eqs)
+  ```
+  Actual output: exactly the homogeneous solution, with floats (see Y4):
+  ```
+  [Eq(X(t), -1.0*C1*sqrt(t**2 + 1) + 1.4142135623731*C2*sqrt(t**2 + 1)/exp(-1.4142135623731*atan(t))**1.0 - 1.4142135623731*C3*sqrt(t**2 + 1)*exp(-1.4142135623731*atan(t)) - 1.0*C4*sqrt(t**2 + 1)*atan(t)), Eq(Y(t), 1.0*C1*sqrt(t**2 + 1) + ... )]
+  ```
+  Residuals at C_i = i, t = 1/2: `[-0.999999999999999, 6.6e-16]`. The first equation is off by exactly the dropped `+1`. The same happens with `b = [t, 1]` (residual -0.545 at t=6/11).
+- Expected: a particular solution has to be included, or the system has to be routed away from type2. `_classify_linear_system` sets `match['rhs'] = b` but never passes it to `_match_second_order_type`. In `_match_second_order_type`, `b` is also overwritten by the polynomial coefficient `a, b, c = ...` (line 1210).
+- Verified numerically: residual computed by substituting the returned solution.
+- Existing issue: none found (searched "dsolve system second order nonhomogeneous", "dsolve system").
+
+</details>
+
+<details><summary><b>Y2</b> <code>lie_heuristic_function_sum</code> returns non-symmetries (it only enforces the x-derivative of the determining equation) (lie_group.py:622)</summary>
+
+> Related: #30643 (a different non-symmetry mechanism).
+
+- File: `sympy/solvers/ode/lie_group.py:622-710`, in particular `:681-683`
+- Severity: wrong-result. `infinitesimals()` with the default hint returns them too.
+- Reproducer:
+  ```python
+  x = symbols('x'); f = Function('f')
+  eq = Eq(f(x).diff(x), x**2 + f(x)*log(f(x))/x)
+  inf = infinitesimals(eq)                  # default hint
+  print(inf, checkinfsol(eq, inf))
+  eq2 = Eq(f(x).diff(x), f(x)/(x*log(x) + f(x)**3))
+  inf2 = infinitesimals(eq2, hint='function_sum'); print(inf2, checkinfsol(eq2, inf2))
+  ```
+  Actual:
+  ```
+  [{eta(x, f(x)): x**3 + f(x)*log(f(x)), xi(x, f(x)): 0}] [(False, 3*x**2)]
+  [{xi(x, f(x)): x*log(x) + f(x)**3, eta(x, f(x)): 0}] [(False, -3*f(x)**4/(x*log(x) + f(x)**3)**2)]
+  ```
+  An independent determining-equation residual `eta_x + eta_y*h - eta*h_y` for the first case is `3*x**2`, not 0. Fuzzing found more instances: `h = 1/2 + 3/(x**2*y)` returns `eta = x**2/2 + 3/y`; `h = log(x*y)/(2x) - 1/x`; `h = (y*log y + sin x)/x` returns `eta = y*log(y) + sin(x)` with residual `cos(x)`. Both the h branch (xi != 0) and the inverse-ODE branch (eta != 0) are affected.
+- Expected: no infinitesimal (ValueError) or a real one. Verified numerically at three complex points with the generic PDE residual and symbolically with `simplify`.
+- Root cause: for `eta = 0, xi = F(x) + G(y)` and `u = 1/h`, the determining equation is `(F+G)*u_x - F'*u = G'`. The heuristic uses only its x-derivative, `u_xx/u = F''/(F+G)`, and `check` (line 681) only verifies `F''` against `fdd`. The undifferentiated equation is never checked, so the integration "constant" `G'(y)` is wrong whenever `G` is not constant. A final check of the full determining equation, as `abaco2_unique_unknown` does, would fix it.
+- Existing issue: #30643 is a different defect (ODEs nonlinear in y'). No match for "function_sum".
+
+</details>
+
+<details><summary><b>Y3</b> <code>linodesolve</code> cannot solve type5/type6 systems: <code>type="auto"</code> raises ValueError, and an explicit <code>type="type5"/"type6"</code> raises KeyError (systems.py:955)</summary>
+
+- File: `sympy/solvers/ode/systems.py:955-968`
+- Severity: crash (public API, documented types)
+- Reproducer:
+  ```python
+  t = symbols('t'); A = Matrix([[1, 2], [3, 4]])/t
+  linodesolve(A, t)                                     # auto
+  linodesolve(A, t, type="type5")
+  linodesolve(A, t, b=Matrix([t, 1]), type="type6")
+  ```
+  Actual:
+  ```
+  ValueError Matrix A should not depend on t
+  type5 KeyError KeyError('A')
+  type6 KeyError KeyError('A')
+  ```
+  `linodesolve_type(A, t)` correctly reports `'type5'` with `tau = log(t)`.
+- Root cause: with `type="auto"` the substitution block is guarded by `if passed_type != "auto"`, so `A` and `t` are never transformed and `matrix_exp_jordan_form` gets a t-dependent `A`. With an explicit type, the block reads `system_info['A']` and `system_info['b']`, but `_first_order_type5_6_subs` returns the keys `'func_coeff'` and `'rhs'`. Only `dsolve`, which passes `tau` itself, works.
+- Expected: a solution. `dsolve` on the same system gives a correct one (residual 0).
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>Y4</b> Exact input produces Float output in second-order type2 systems (Python <code>int</code> division) (systems.py:1179)</summary>
+
+- File: `sympy/solvers/ode/systems.py:1179` (`cs = [0 for _ in range(order+1)]`) used at `:1211` (`b**2/4 - a*c`)
+- Severity: invariant (floats from exact input)
+- Reproducer:
+  ```python
+  q = (t**2 + 1)**2
+  dsolve([Eq(X(t).diff(t, 2), (2*X(t) + Y(t))/q), Eq(Y(t).diff(t, 2), (X(t) + 2*Y(t))/q)])
+  ```
+  Actual: `[Eq(X(t), -1.0*C1*sqrt(t**2 + 1) + 1.4142135623731*C2*sqrt(t**2 + 1)/exp(-1.4142135623731*atan(t))**1.0 - ...` The matched `A0` is `Matrix([[1.0, 1], [1, 1.0]])`.
+- Root cause: `_get_poly_coeffs` fills missing coefficients with the Python int `0`. When the middle coefficient of the quadratic is zero (`t**2 + 1`), `b**2/4` is `0/4 = 0.0`, a float, and it propagates through the whole solution. The float solution happens to satisfy the ODE (residual ~1e-15), but exactness is lost. The fix is `S.Zero` in `_get_poly_coeffs`.
+- Existing issue: none found ("dsolve system float").
+
+</details>
+
+<details><summary><b>Y5</b> <code>dsolve</code> returns <code>[]</code> (no solutions) for a consistent system whose leading-derivative matrix is singular (systems.py:1072)</summary>
+
+> Related: #26717 and PR #24848 (DAE handling in dsolve_system).
+
+- File: `sympy/solvers/ode/systems.py:1072` (`canonical_odes`) and `:2101-2121` (`dsolve_system` does not check an empty `canon_eqs`)
+- Severity: wrong-result (it claims no solution exists)
+- Reproducer:
+  ```python
+  dsolve([Eq(X(t).diff(t) + Y(t).diff(t), X(t) + Y(t)), Eq(X(t).diff(t) + Y(t).diff(t), X(t) - Y(t))])
+  ```
+  Actual: `[]`
+- Expected: subtracting the equations gives `Y = 0`, so `X = C1*exp(t), Y = 0` solves it (residual 0 by hand). Either a solution or NotImplementedError is expected. `solve` for the highest derivatives returns `[]` because the leading matrix is singular, and the empty list is returned as the answer.
+- Existing issue: none found. This is related to the DAE family (#26717) but shows a different failure mode: an empty result instead of a wrong one.
+
+</details>
+
+<details><summary><b>Y6</b> <code>2nd_linear_airy</code> ignores the inhomogeneous term (found through the higher-order type2 system path; the code is in single.py) (single.py:2902)</summary>
+
+- File: `sympy/solvers/ode/single.py:2902-2918` (`SecondLinearAiry._matches` never checks `match[-1]`)
+- Severity: wrong-result
+- Reproducer:
+  ```python
+  x = symbols('x'); f = Function('f')
+  eq = f(x).diff(x, 2) - x*f(x) - 1
+  classify_ode(eq)  # ('2nd_linear_airy',)
+  dsolve(eq)        # Eq(f(x), C1*airyai(x) + C2*airybi(x))
+  checkodesol(eq, dsolve(eq))  # (False, -1)
+  ```
+  Through systems: `dsolve([Eq(x(t).diff(t,2), t*(x(t)+2*y(t)) + 1), Eq(y(t).diff(t,2), t*(3*x(t)+2*y(t)))])` is classified as higher-order type2 (`X'' = t*A*X + b`). The decoupled subsystem correctly contains `+1/5` and `-3/10`, but the Airy solver returns only the homogeneous part. The final residual is `[-1, 0]` at C_i=i, t=1/2.
+- Expected: either a particular solution or no match (so that variation of parameters is used). The match should require `match[-1] == 0`.
+- Note: The single.py items above cover only the homogeneous Airy branches.
+- Existing issue: none found ("airy").
+
+</details>
+
+<details><summary><b>Y7</b> lie heuristics <code>chi</code> and <code>bivariate</code> crash, or solve for the user's parameter, when the ODE contains a symbol named <code>chi</code>, <code>xi0</code>, <code>eta0</code>, <code>xi_i_j</code>, <code>eta_i_j</code> or <code>chi_i_j</code> (lie_group.py:518)</summary>
+
+> Related: #30644 (closed), other crashes in the same heuristics.
+
+- File: `sympy/solvers/ode/lie_group.py:518-541` (bivariate: `Symbol("xi0")`, `Symbol("xi_%d_%d")`, ...), `:593-607` (chi: `Symbol("chi")`, `Symbol("chi_%d_%d")`)
+- Severity: crash
+- Reproducer:
+  ```python
+  chi = Symbol('chi'); xi0 = Symbol('xi0')
+  infinitesimals(Eq(f(x).diff(x), chi*f(x)/x + x), hint='chi')
+  infinitesimals(Eq(f(x).diff(x), xi0*f(x)/x + x), hint='bivariate')
+  ```
+  Actual: `AttributeError: 'tuple' object has no attribute 'values'` ([lie_group.py:607](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/ode/lie_group.py#L607) and :541). With `Symbol('a')` instead, both return valid infinitesimals (residual 0), e.g. `bivariate: xi = x/2, eta = y`.
+- Root cause: the ansatz coefficients are plain `Symbol`s, not `Dummy`s, and `solsyms = chieq.free_symbols - {x, y}` then includes the user's parameter. The coefficient system becomes nonlinear, and `solve` returns a list of tuples. `lie_heuristic_linear` already uses `numbered_symbols(cls=Dummy)`, which is the right pattern.
+- Existing issue: #30644 (closed) covered other crashes in these heuristics. This trigger is new.
+
+</details>
+
+<details><summary><b>Y8</b> <code>lie_heuristic_linear</code> never succeeds when the numerator of the determining equation has a bare constant term (e.g. polynomial h) (lie_group.py:1015)</summary>
+
+- File: `sympy/solvers/ode/lie_group.py:1015-1030`
+- Severity: invariant/code-quality (a heuristic that wrongly finds nothing; no wrong result)
+- Reproducer: `infinitesimals(Eq(f(x).diff(x), f(x) + 1), hint='linear')` and `... x + f(x) ...` both give `ValueError: Infinitesimals could not be found using the given heuristic`. Yet `xi = 1, eta = 0` (for y'=y+1) is a linear symmetry. The correct coefficient system `solve(Poly(pde, x, y).coeffs(), C0..C5)` gives `{C0: 0, C1: 0, C3: 0, C4: C5}`, with C2 and C4 free.
+- Root cause: after `expand`, the terms of `pde` include bare symbols `C3`, `C4`, which are not `Mul`. The `else` branch stores them as `coeffdict[C3] = S.One`, i.e. it treats `C3` as an x,y monomial with coefficient 1. That adds the equation `1 = 0`, so `solve` returns `[]`. Collecting coefficients with `Poly(pde, x, y)` (or `as_independent(x, y)`) would fix it.
+- Existing issue: none found ("lie_heuristic_linear").
+
+</details>
+
+<details><summary><b>Y9</b> <code>dsolve(..., hint='lie_group', xi=..., eta=...)</code> with infinitesimals that fail <code>checkinfsol</code> disables every heuristic (lie_group.py:145)</summary>
+
+- File: `sympy/solvers/ode/lie_group.py:145-160` together with `:64`
+- Severity: code-quality (spurious NotImplementedError on an ODE that the same hint solves without the hint arguments)
+- Reproducer:
+  ```python
+  eq = Eq(f(x).diff(x), f(x)/x + x)
+  dsolve(eq, hint='lie_group')                # Eq(f(x), x*(C1 + x))
+  dsolve(eq, hint='lie_group', xi=0, eta=1)   # NotImplementedError: ... cannot be solved by the lie group method
+  ```
+- Root cause: `inf` is assigned the user's pair before `checkinfsol` is called. When the check fails, `"user_defined"` is not prepended, but the non-empty `inf` is still passed to `_ode_lie_group_try_heuristic` for every heuristic. `if not inf:` then skips computing the heuristic's own infinitesimals, and the invalid pair is retried 9 times. `inf` should be reset to `{}` (or not passed) when the check fails. No wrong result follows from this, since separable canonical coordinates still give a correct solution.
+
+</details>
+
+<details><summary><b>Y10</b> <code>_combine_type1_subsystems</code> is dead code (<code>has()</code> is called with a list) (systems.py:1568)</summary>
+
+- File: `sympy/solvers/ode/systems.py:1568`
+- Severity: code-quality
+- `eq2.has(funcs[i])`: here `funcs` is the list of SCCs, so `funcs[i]` is a Python list of functions and `Basic.has([x(t)])` is always False (`Eq(x.diff(t), 2*x).has([x])` gives `False`). Moreover, `j` is required to be type1 itself (homogeneous after isolating its SCC), which is impossible if it references `funcs[i]`. So the merge never happens. Harmless for results (the components are solved sequentially), but the function does nothing.
+
+</details>
+
+### inequalities.py, simplex.py, polysys.py, decompogen.py
+
+<details><summary><b>I1</b> linprog ignores negative or missing lower bounds: every variable stays &gt;= 0, so results are wrong or "infeasible" (simplex.py:850)</summary>
+
+- File: [sympy/solvers/simplex.py:850](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/simplex.py#L850)-900 (`_handle_bounds`) and 981-1011 (`linprog`)
+- Severity: wrong-result
+- Reproducer:
+  ```python
+  >>> linprog([1], bounds=(-3, 5))
+  (0, [0])
+  >>> linprog([1], [[-1]], [2], bounds=(None, None))      # min x s.t. x >= -2, x free
+  (0, [0])
+  >>> linprog([1], bounds=(None, 0))                      # docstring: "(None, 0) indicates nonpositive values"
+  (0, [0])
+  >>> linprog([-1], bounds=(None, -2))
+  InfeasibleLPError: The constraint set is empty!
+  >>> linprog([3, 1], A_eq=[[-1, 1]], b_eq=[-4], bounds=[(0, None), (None, 5)])
+  (12, [4, 0])
+  >>> lpmin(3*x1 + x2, [Eq(-x1 + x2, -4), x1 >= 0, x2 <= 5])   # same problem through lpmin
+  (-4, {x1: 0, x2: -4})
+  ```
+- Expected: -3 at [-3]; -2 at [-2]; UnboundedLPError; (2, [-2]); (-4, [0, -4]). Each was checked with
+  `scipy.optimize.linprog(..., method='highs')`, and the last one also with lpmin. Witness: x = -3 is feasible for
+  the first problem and has objective -3 < 0.
+- Root cause: `_handle_bounds` encodes a bound by adding equality rows that tie x to auxiliary columns:
+  `x + u = b` for (None, b), `x - u = a` for (a, ...), and `x + u - v = 0` for (None, None).
+  The original column x is still a `_simplex` variable, though, and `_simplex` makes every column nonnegative.
+  So x >= 0 is still enforced. The bounds then only work when they lie inside [0, oo). This is why the existing tests,
+  which use (2, 3), (3, None), (0, 1) and a free variable whose optimum is positive, pass.
+  `_rel_as_nonpos` in the same file does it correctly: it substitutes x -> b - u, a + u, or u - x.
+  linprog should eliminate or shift the column in the same way, not keep it alongside the auxiliaries.
+- Fuzz: every linprog mismatch with an optimum or status different from scipy has a bound with lower None or < 0
+  (about 85 per 300 random problems). None was found with only nonnegative lower bounds.
+- Existing issue: none found ("linprog bounds", "linprog negative"; only #29368 and #29382, both closed and unrelated).
+
+</details>
+
+<details><summary><b>I2</b> solve_univariate_inequality / reduce_inequalities / solveset: <code>Ne</code> includes intervals where the expression is not real (gaps in the domain) (inequalities.py:604)</summary>
+
+> Related: closed PR #30152 tried this fix and stalled on the expected semantics, discussed in #23028.
+
+- File: [sympy/solvers/inequalities.py:604](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/inequalities.py#L604)-629 (`valid`) and 743-744 (final intersection with `_domain`)
+- Severity: wrong-result
+- Reproducer:
+  ```python
+  >>> solve_univariate_inequality(Ne(sqrt(x**2 - 1) + 1, 0), x, relational=False)
+  Interval(-oo, oo)
+  >>> solve_univariate_inequality(Ne(log(x**2 - 1), 5), x, relational=False)
+  Union(Interval.open(-oo, -sqrt(exp(5) + 1)), Interval.open(-sqrt(exp(5) + 1), sqrt(exp(5) + 1)), Interval.open(sqrt(exp(5) + 1), oo))
+  >>> reduce_inequalities(Ne(x*sqrt(x**2 - 1) + 1, 0), x)
+  Ne(x, -sqrt(2)*sqrt(sqrt(5) + 1)/2)
+  >>> solveset(Ne(sqrt(x**2 - 1) + 1, 0), x, S.Reals)
+  Interval(-oo, oo)
+  >>> solve_univariate_inequality(sqrt(x**2 - 1) + 1 > 0, x, relational=False)   # the same function, with >
+  Union(Interval(-oo, -1), Interval(1, oo))
+  >>> (sqrt(x**2 - 1) + 1).subs(x, 0)
+  1 + I
+  ```
+- Expected: `Union(Interval(-oo, -1), Interval(1, oo))` for the first and fourth. For the second, the same set minus
+  the two roots ±sqrt(e^5+1), and (-1, 1) excluded. For the third, the result should exclude (-1, 1).
+  Witness: x = 0 (or 1/2 for the third), where the left side is 1 + I, 5 - I\*pi, 1 + sqrt(3)\*I/4, i.e. not real.
+  The routine itself excludes these points for `>`, `>=`, `<`, `<=` and `==`, and also for `Ne(sqrt(x) + 1, 0)`,
+  which gives `Interval(0, oo)`. Only domain gaps strictly inside (inf, sup) leak through, and only for `Ne`.
+- Root cause: `continuous_domain` correctly gives `(-oo, -1] U [1, oo)` (stored in `domain`). Then the loop tests the
+  midpoint of every gap between critical points, including (-1, 1), which is not in `domain`, with `valid(_pt)`.
+  For `<`/`>` a non-real value makes `expr.func(v, 0)` raise TypeError, which becomes S.false. But `Ne(1 + I, 0)`
+  is S.true, so the gap is added. The final result is intersected with `_domain` (the caller's domain, Reals), not
+  with the continuous domain. A fix: in `valid`, return S.false when `v.is_extended_real is False` before evaluating
+  the relation, or intersect `sol_sets` with `domain`.
+- Existing issue: none found ("solve_univariate_inequality Ne domain", "Ne inequality complex domain").
+
+</details>
+
+<details><summary><b>I3</b> solve_univariate_inequality / solveset with an explicit finite domain return only the solutions in [0, period) (inequalities.py:518)</summary>
+
+> Related: #27573 and #10033 (the Reals-domain version).
+
+- File: [sympy/solvers/inequalities.py:518](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/inequalities.py#L518)-523 (recursion with the default domain), together with 579-582
+- Severity: wrong-result
+- Reproducer:
+  ```python
+  >>> solve_univariate_inequality(sin(x) > 0, x, relational=False, domain=Interval(2*pi, 3*pi))
+  EmptySet
+  >>> solve_univariate_inequality(sin(x) > 0, x, relational=False, domain=Interval(0, 4*pi))
+  Interval.open(0, pi)
+  >>> solve_univariate_inequality(cos(x) < 0, x, relational=False, domain=Interval(-pi, 0))
+  EmptySet
+  >>> solveset(sin(x) > 0, x, Interval(2*pi, 3*pi))
+  EmptySet
+  >>> sin(5*pi/2) > 0
+  True
+  ```
+- Expected: `Interval.open(2*pi, 3*pi)`; `Union(Interval.open(0, pi), Interval.open(2*pi, 3*pi))`;
+  `Interval.Ropen(-pi, -pi/2)`; `Interval.open(2*pi, 3*pi)`. Witness x = 5\*pi/2 (and -3\*pi/4 for cos).
+- Root cause: for periodic functions the code restricts the work to one period only when the domain is infinite
+  (`if sup - inf is S.Infinity: domain = Interval(0, period) ∩ _domain`). That is the documented "restricted in its
+  periodic interval" behaviour for S.Reals, and a finite domain was meant to be honoured. But any domain that is
+  not S.Reals first takes the early branch at 518-523. That branch calls `solve_univariate_inequality(expr, gen,
+  relational=False)` with domain=S.Reals, so the solution is cut to [0, period) and only afterwards intersected with
+  the user's domain. Every finite domain outside [0, 2\*pi) therefore loses solutions. solveset of an inequality over
+  an Interval goes through this path.
+- Existing issue: related but not the same: #27573 (`solveset(sin(x) > 0, x)` over Reals gives only one period).
+  #31275 V83 (Piecewise.\_intervals) is the Reals case. The finite-domain case is not reported.
+
+</details>
+
+<details><summary><b>I4</b> solvify silently drops non-FiniteSet parts of a Union, so solve_univariate_inequality loses critical points and returns a wrong set (solveset.py:2709)</summary>
+
+> Related: open PR #28403 removes `solvify` from the `_solve_inequality` path only.
+
+- File: root cause [sympy/solvers/solveset.py:2709](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solveset.py#L2709)-2716 (`solvify`, the Union branch keeps only FiniteSet args), consumed at
+  [sympy/solvers/inequalities.py:591](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/inequalities.py#L591)
+- Severity: wrong-result
+- Reproducer:
+  ```python
+  >>> e = -2*x + Abs(x**2*(x + S.Half)**2*Abs(x + 1) - 2) - 3
+  >>> solve_univariate_inequality(e > 0, x, relational=False)
+  Interval.open(CRootOf(4*x**5 + 8*x**4 + 5*x**3 + x**2 - 8*x - 20, 0), oo)
+  >>> solveset(e > 0, x, S.Reals)
+  Interval.open(CRootOf(4*x**5 + 8*x**4 + 5*x**3 + x**2 - 8*x - 20, 0), oo)
+  >>> [s.n(6) for s in solvify(e, x, S.Reals)]
+  [1.13146]
+  >>> type(solveset(e, x, S.Reals)).__name__, [type(a).__name__ for a in solveset(e, x, S.Reals).args]
+  ('Union', ['FiniteSet', 'Intersection', 'Intersection'])
+  >>> e.subs(x, -S.Half), e.subs(x, -1), e.subs(x, -2)
+  (0, 1, 8)
+  >>> reduce_inequalities(e > 0, x)            # the Abs path gets it right
+  (x < -1/2) | (CRootOf(4*x**5 + 8*x**4 + 5*x**3 + x**2 - 8*x - 20, 0) < x)
+  ```
+- Expected: `Union(Interval.open(-oo, -1/2), Interval.open(r, oo))`, r = 1.13146. Witnesses: x = -1 and x = -2
+  satisfy e > 0 (values 1 and 8) but are not in the returned set.
+- Root cause: solveset returns `Union({r}, Intersection({-1/2, <three complex quartic radicals>}, [-1, r')), ...)`
+  because it cannot decide that the radicals are non-real. `solvify` (non-periodic case) keeps
+  `[sol for soln in solution.args for sol in soln.args if isinstance(soln, FiniteSet)]` and silently discards the
+  Intersection args, which contain the root -1/2. solve_univariate_inequality takes the result as the complete set of
+  zeros and tests one point per gap. Without -1/2 the gap (-oo, r) is tested at a point where e < 0 and is dropped.
+  solvify should raise NotImplementedError (or return None) when any Union arg is not a FiniteSet, instead of
+  returning a partial list. Found by the Abs fuzz (`abs2_11.txt`).
+- Existing issue: none found ("solvify", "solve_univariate_inequality missing interval").
+
+</details>
+
+<details><summary><b>I5</b> <code>Abs(x)**(2/3) &gt;= 1</code> reduces to False and <code>Abs(x)**(2/3) &lt; 1</code> to Reals: solveset loses both roots of <code>|x|**(2/3) = c</code> (solveset.py:613)</summary>
+
+> Same `_invert_abs` code as V7, a different defect.
+
+- File: root cause in [sympy/solvers/solveset.py:613](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/solveset.py#L613)-618 (`_invert_abs`), reached from [inequalities.py:591](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/inequalities.py#L591) (`solvify`)
+- Severity: wrong-result
+- Reproducer:
+  ```python
+  >>> reduce_inequalities(Abs(x)**Rational(2, 3) >= 1, x)
+  False
+  >>> solve_univariate_inequality(Abs(x)**Rational(2, 3) < 1, x, relational=False)
+  Interval(-oo, oo)
+  >>> solveset(Abs(x)**Rational(2, 3) - 4, x, S.Reals)
+  EmptySet
+  >>> (Abs(x)**Rational(2, 3) - 4).subs(x, 8)
+  0
+  ```
+- Expected: `(x <= -1) | (x >= 1)`, `Interval.open(-1, 1)`, `{-8, 8}`. Witnesses: x = 8 satisfies the first and
+  falsifies the second, and x = 8 is a root of the third. `solveset(x**Rational(2,3) - 4, x, S.Reals)` gives `{-8, 8}`.
+- Root cause: `_invert_real` for `f**(2/3) = 4` (odd denominator, even numerator) builds `{8} + {-8}` and calls
+  `_invert_abs(x, {-8, 8})`. `_invert_abs` returns `(symbol, EmptySet)` as soon as one element is negative
+  (`elif not ok: return symbol, S.EmptySet`). It should drop that element. The inequality solver then has no
+  critical points, so it tests one point and gets "always false" or "always true".
+  This is related to solveset finding V7 (same lines), but it is not the same defect. V7 is about symbolic values
+  that may be zero, and the V7 fix (`is_nonnegative`) does not fix this, because -8 is definitely negative.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>I6</b> decompogen gives wrong decompositions for Pow with a symbolic exponent and for multi-argument functions, so periodicity is wrong (decompogen.py:45)</summary>
+
+> Related: #26632 (multi-argument recursion) and U9 of #31282.
+
+- File: [sympy/solvers/decompogen.py:45](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/decompogen.py#L45)-52
+- Severity: wrong-result (invariant compogen(decompogen(f)) == f violated; periodicity wrong)
+- Reproducer (`x = Symbol('x')`):
+  ```python
+  >>> decompogen(2**x, x), compogen(decompogen(2**x, x), x)
+  ([x**x, 2], 4)
+  >>> decompogen(2**(x + 1), x)  -> [x**(x + 1), 2]         ; compogen -> 8
+  >>> decompogen((x + 1)**x, x)  -> [x**x, x + 1]           ; compogen -> (x + 1)**(x + 1)
+  >>> decompogen(atan2(x + 1, x), x) -> [atan2(x, x), x + 1] ; compogen -> atan2(x + 1, x + 1)
+  >>> decompogen(atan2(1, x), x) -> [atan2(x, x), 1]          ; compogen -> pi/4
+  >>> decompogen(besselj(2, x + 1), x) -> [besselj(x, x + 1), 2] ; compogen -> besselj(2, 3)
+  >>> periodicity(atan2(sin(x), x), x)
+  2*pi
+  >>> periodicity(atan2(1, sin(x)), x)
+  0
+  >>> [atan2(sin(1), 1).n(), atan2(sin(1+2*pi), 1+2*pi).n()]
+  [0.699521644348520, 0.115026118665447]
+  >>> [atan2(1, sin(0)).n(), atan2(1, sin(1)).n()]
+  [1.57079632679490, 0.871274682446377]
+  ```
+- Expected: compogen of the decomposition equals f. A valid answer is `[f]` (no decomposition) for 2\*\*x,
+  (x + 1)\*\*x, atan2(x + 1, x), and besselj(2, x + 1) -> `[besselj(2, x), x + 1]`.
+  periodicity(atan2(sin(x), x)) should be None (the witness values differ after one 2\*pi shift).
+  periodicity(atan2(1, sin(x))) should be 2\*pi, not 0 (0 means constant, and the function takes the values 1.5708
+  and 0.8713).
+- Root cause: the "simple functions" branch takes `arg = f.args[0]` for every Function and Pow (except base E) and
+  returns `[f.subs(arg, symbol)] + decompogen(arg)`. For a Pow, args[0] is the base. When the exponent contains
+  `symbol`, `subs(base, symbol)` produces `x**(x+1)` or `x**x`, and when the base is a constant (2) it even replaces
+  every literal 2. For a multi-argument Function (atan2, besselj, ...), the other arguments that contain `symbol`
+  get rewritten too, or args[0] is a constant that gets replaced by x. The branch should only apply when exactly one
+  argument contains `symbol` (and for Pow, when the exponent does not contain `symbol`), and should substitute in
+  that argument position, not with `subs`. periodicity ([calculus/util.py:598](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/calculus/util.py#L598)-607) composes the inner parts back with
+  compogen and accepts the period of a wrong inner function.
+- Existing issue: none found ("decompogen"; #13612 Min/Max closed; #20566 is a different recursion). Not the same
+  as #31282 U9 (the Derivative recursion at [decompogen.py:77](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/decompogen.py#L77)-83).
+
+</details>
+
+<details><summary><b>I7</b> lpmin/lpmax accept a nonlinear univariate constraint and replace it by its convex hull, so the returned point is infeasible (simplex.py:598)</summary>
+
+- File: [sympy/solvers/simplex.py:598](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/simplex.py#L598)-615 (`_rel_as_nonpos`, the univariate branch uses `Le(i, 0).as_set()` and then
+  only `inf`/`sup`) and 616-617
+- Severity: wrong-result (also a crash, low)
+- Reproducer:
+  ```python
+  >>> lpmin(Y, [X**2 >= 1, X >= -2, X <= 2, Y >= X, Y >= -X])
+  (0, {X: 0, Y: 0})
+  >>> lpmin(X, [X >= 0, X*Y <= 1])                 # a multivariate nonlinear constraint is rejected
+  NonlinearError: nonlinear cross-term: X*(_z1 - Y)
+  >>> lpmin(X, [X >= 0, Le(-1, 0, evaluate=False)])
+  TypeError: cannot unpack non-iterable bool object
+  ```
+- Expected: the first call should raise (NonlinearError or ValueError, as for the multivariate case), not return
+  X = 0, which violates `X**2 >= 1`. The true minimum over the stated set is 1 at X = ±1.
+  The third call is a true constant constraint and should be ignored, giving (0, {X: 0}).
+- Root cause: univariate constraints are turned into a set with `as_set()`, and only `ivl.inf`/`ivl.sup` are used.
+  A union like [-2, -1] U [1, 2] silently becomes [-2, 2]. There is no linearity check for univariate constraints.
+  Separately, for a constraint with no free symbols, `elif i: return False` (line 616-617) returns False, which is
+  truthy for -1 (a true constraint) as well as for 1. The caller checks only `is None` and then unpacks the bool.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>I8</b> reduce_inequalities / reduce_abs_inequality crash on any irrational constant power, e.g. <code>Abs(x) - sqrt(2) &lt; 0</code> (inequalities.py:390)</summary>
+
+- File: [sympy/solvers/inequalities.py:390](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/inequalities.py#L390)-393 (`_bottom_up_scan`, Pow branch)
+- Severity: crash
+- Reproducer:
+  ```python
+  >>> reduce_inequalities(Abs(x) - sqrt(2) < 0, x)
+  ValueError: Only Integer Powers are allowed on Abs.
+  >>> reduce_inequalities(sqrt(2)*Abs(x) - 1 < 0, x)
+  ValueError: Only Integer Powers are allowed on Abs.
+  >>> reduce_abs_inequality(Abs(x) - 2**Rational(1, 3), '<', x)
+  ValueError: Only Integer Powers are allowed on Abs.
+  >>> reduce_inequalities(pi*Abs(x) - 1 < 0, x)     # a non-Pow constant works
+  (x < 1/pi) & (-1/pi < x)
+  ```
+- Expected: `(-sqrt(2) < x) & (x < sqrt(2))`, `(-sqrt(2)/2 < x) & (x < sqrt(2)/2)`, and the same with 2\*\*(1/3).
+- Root cause: `_bottom_up_scan` raises for every Pow with a non-integer exponent, even when the Pow does not contain
+  `gen` (sqrt(2) is `Pow(2, 1/2)`). `_reduce_inequalities` sends the inequality to the Abs path because its
+  `components` filter ignores gen-free Pows (`u.has(gen)`), so these inputs always reach the raise.
+  The Pow branch should treat `not expr.has(gen)` as a leaf, like the final `else`.
+- Existing issue: none found ("Only Integer Powers are allowed on Abs", "Integer Powers Abs").
+
+</details>
+
+<details><summary><b>I9</b> linprog crashes when <code>bounds</code> is given but no auxiliary column is needed (e.g. <code>[(0, None), (0, None)]</code>) (simplex.py:999)</summary>
+
+- File: [sympy/solvers/simplex.py:999](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/simplex.py#L999)-1012
+- Severity: crash
+- Reproducer:
+  ```python
+  >>> linprog([1, 1], bounds=[(0, None), (0, None)])
+  ValueError: Cannot create a 1 x -2 matrix. Both dimensions must be positive
+  >>> linprog([-2], [[1], [-1]], [4, 1], bounds=[(0, None)])
+  ValueError: Cannot create a 2 x -1 matrix. Both dimensions must be positive
+  >>> linprog([-2], [[1], [-1]], [4, 1])           # same problem, bounds omitted
+  (-8, [4])
+  ```
+- Expected: (0, [0, 0]) and (-8, [4]). Explicit default bounds mean the same as no bounds.
+- Root cause: when every bound is (0, None), `_handle_bounds` returns `Matrix([])` (0 columns). Then
+  `aux = A_.cols - A.cols` is negative, and `zeros(A.rows, aux)` / `zeros(1, aux)` fail.
+  Only the scalar `bounds == (0, None)` and `{}` are special-cased (line 981), not a list or dict whose entries are
+  all (0, None). Even without the crash, `p[:-aux]` with `aux == 0` would return `[]`.
+  This crash is in the same fuzz logs as I1 (lines with `crash ValueError`).
+- Existing issue: none found.
+
+</details>
+
+
+### recurr.py, pde.py
+
+<details><summary><b>R1</b> rsolve_poly drops every polynomial solution of degree &gt; order when all of its equations vanish (<code>solve([0])</code> returns <code>[]</code>) (recurr.py:315)</summary>
+
+- Location: [sympy/solvers/recurr.py:315](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/recurr.py#L315)-325 (the Abramov-Bronstein-Petkovsek branch, `N > r`)
+- Severity: wrong-result. rsolve says the only solution is 0. rsolve_ratio and the kernel step of rsolve_hyper
+  both go through this code, so all three public functions are affected.
+- Reproducer:
+  ```
+  rsolve(n*y(n+1) - (n+2)*y(n), y(n)) -> 0                       # expected C0*n*(n+1)
+  rsolve((n+1)*y(n+1) - (n+4)*y(n), y(n)) -> 0                   # expected C0*(n+1)*(n+2)*(n+3)
+  rsolve(y(n+1) - (n+3)/(n+1)*y(n), y(n), {y(0): -1}) -> 0       # expected -(n+1)*(n+2)/2
+  rsolve_poly([n+4, -(n+2)], 0, n) -> 0                          # expected C0*(n+2)*(n+3)
+  rsolve_ratio([(n+1)*(n+3)**2, -n*(n+4)**2], 0, n) -> 0         # expected C0*n/(n+3)**2
+  rsolve_ratio([-n, n+2], n, n) -> None                          # expected (n-1)/3 + C0/(n*(n+1))
+  solve([S(0)], Symbol('C0')) -> []
+  ```
+- Verification: substitute the expected solutions (all residuals are exactly 0). fuzz_poly found a mismatch with
+  the brute-force linear-algebra solution space. fuzz_ratio found 20 of 60 planted rational bases missing, all with
+  0 constants returned. fuzz_hyper found the same pattern for first-order operators with polynomial solutions of
+  degree >= 2, e.g. `(n+2)*(n+4)*y(n) - (n+1)*(n+3)*y(n+1)` and `(n+3)**2*y(n) - (n+2)**2*y(n+1)`.
+- Root cause: when the remaining coefficients are already forced to zero, every equation in `E` simplifies to 0.
+  `solve([0, ...], *C)` then returns `[]`, and `if not solutions:` reads that as "no solution": the code returns
+  `S.Zero` (homogeneous) or `None`. The case "all C free" should go on with `solutions = {}`. Even a `{}` return
+  would be lost, because `{}` is also falsy. With `a local patch` (an all-zero `E` means all C free) every example above
+  returns the correct family. The XFAIL test `test_rsolve_ratio_missed` ([test_recurr.py:94](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/tests/test_recurr.py#L94)-98) also passes then, so
+  this is that XFAIL's cause.
+- Not W1 of #31017: here A = B = 1, and the missing piece is the polynomial factor C. `(n+3)**2*y(n) - (n+2)**2*y(n+1)`
+  looks like a W1 case, but it is fixed by this patch alone.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>R2</b> rsolve_poly returns the unsolved ansatz when the undetermined-coefficient system is inconsistent; through rsolve_hyper this reaches rsolve (recurr.py:198)</summary>
+
+- Location: [recurr.py:198](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/recurr.py#L198)-205 (the `N <= r` branch). It reaches rsolve through [recurr.py:576](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/recurr.py#L576), where the fallback
+  `rsolve_poly(polys, Mul(*denoms), n)` is called without `symbols=True`, so the leaked constants are not
+  registered as symbols.
+- Severity: wrong-result
+- Reproducer:
+  ```
+  rsolve_poly([n+3, -3], 2*n-1, n) -> C0          # (n+3)*C0 - 3*C0 = n*C0 != 2n-1: no polynomial solution exists
+  rsolve_poly([n, -2*n], n**2-1, n) -> C0 + C1*n
+  e2 = (-n-1)*y(n+1) + (n+3)*y(n) - (3*n+7)/(n**2+5*n+6)
+  rsolve(e2) -> (C0 + C1*n)*(3*n + 7)
+    residual at n=6, C0=C1=1: 479/72
+  ```
+- Expected: None from rsolve_poly. rsolve must not return a non-solution. fuzz_poly flagged about 115 cases in 6
+  seeds, all with the bare ansatz `C0 + C1*n + ...` returned. In e2 the free C0 and C1 are also missing from
+  the `symbols` list, so `init` could not even fix them.
+- Root cause: `solve_undetermined_coeffs` returns `[]` both when the identity holds for all C and when it is
+  inconsistent (checked: `solve_undetermined_coeffs(C0*n - 1, [C0], n) -> []` and
+  `solve_undetermined_coeffs(S(0), [C0], n) -> []`). rsolve_poly only tests `is not None` and then
+  does `y.subs([])`. The fix is to distinguish the two cases (`E - f` identically 0 or not), or to use linsolve.
+  With `a local patch` it returns None.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>R3</b> Linear dependence test uses an unsimplified Casoratian, so dependent kernels are kept: too many constants, and leftover constants after init (recurr.py:664)</summary>
+
+- Location: [recurr.py:664](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/recurr.py#L664) (`casoratian(kernel + [K], n, zero=False) != 0`)
+- Severity: invariant (an order-k recurrence gets k+1 "independent" constants). With `init` the "unique" solution
+  keeps a free constant.
+- Reproducer:
+  ```
+  e3 = -(n+2)*(n+3)*y(n) + 2*(n+3)*y(n+1) - y(n+2)
+  rsolve(e3) -> C0*n*factorial(n + 1)/2 + C1*RisingFactorial(2, n) + C2*RisingFactorial(3, n)
+  e3b = (n+1)*(n+2)*y(n) - 2*(n+2)*(n+3)*y(n+1) + (n+3)*(n+4)*y(n+2)
+  rsolve(e3b) -> 2*C0/((n + 1)*(n + 2)) + C1/(n + 1) + 2*C2/(n + 2)
+  rsolve(e3b, {y(0):1, y(1):2}) -> C1/(n + 1) + 2*(-C1/2 - 4)/((n + 1)*(n + 2)) + 2*(5 - C1/2)/(n + 2)
+  casoratian([2/((n+1)*(n+2)), 1/(n+1), 2/(n+2)], n, zero=False) != 0: True   simplified: 0
+  ```
+- Expected: 2 constants. `2/((n+1)(n+2)) = 2/(n+1) - 2/(n+2)`, and `n*(n+1)!/2 = (n+2)!/2 - (n+1)!`. A
+  second-order IVP must have no free constant left. Found by fuzz_hyper (3 constants for order 2, 3 times in 160
+  trials).
+- Root cause: `Matrix.det()` of the Casoratian returns a sum of rational terms that is zero but not
+  structurally 0. Comparing with `!= 0` without `cancel`/`simplify` keeps the dependent term. With `a local patch`
+  (simplify the determinant) e3b gives 2 constants.
+- Existing issue: none found (#15751 is a closed issue about casoratian speed).
+
+</details>
+
+<details><summary><b>R4</b> Recurrences without a y(n) term are not re-indexed, so variable-coefficient cases return 0 (recurr.py:792)</summary>
+
+> Related: #27902 (same "returns 0" symptom with a y(n) term present).
+
+- Location: [recurr.py:792](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/recurr.py#L792)-807 (only `K_min < 0` is shifted, `K_min > 0` is not). Then `coeffs[0] == 0` and
+  `roots(p)` at [recurr.py:592](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/recurr.py#L592) finds no factors for A.
+- Severity: wrong-result
+- Reproducer:
+  ```
+  rsolve(y(n+2) - (n+2)*y(n+1), y(n)) -> 0
+  rsolve(y(n+1) - (n+1)*y(n), y(n)) -> C0*factorial(n)          # the same recurrence shifted by one
+  rsolve(y(n+2) - (n+2)*y(n+1), y(n), {y(1): 1}) -> 0           # violates y(1) = 1
+  ```
+- Expected: `C0*factorial(n)` (valid for n >= 1; y(0) is unconstrained). Verified by substitution. A fuzz run reported
+  `MISMATCH at [0..4]` for this case. Constant-coefficient cases happen to work (e.g. `y(n+2) - 2*y(n+1) -> 2**n*C0`)
+  because A = B = 1 is enough there.
+- Fix: shift by `-K_min` whenever `K_min != 0`.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>R5</b> Non-integer shifts are truncated by <code>int()</code>: y(n + 1/2) is silently treated as y(n) (recurr.py:754)</summary>
+
+- Location: [recurr.py:754](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/recurr.py#L754) (`h_part[int(result[k])]`)
+- Severity: wrong-result (silent). The input should be rejected.
+- Reproducer:
+  ```
+  rsolve(y(n+S(1)/2) - 2*y(n), y(n)) -> 0        # read as y(n) - 2*y(n) = 0
+  rsolve(y(n+S(3)/2) - y(n), y(n)) -> C0         # read as y(n+1) - y(n) = 0
+  rsolve(y(n+1.5) - y(n), y(n)) -> C0
+  ```
+- Expected: ValueError (only integer shifts are supported). For instance `4**n` satisfies `y(n+1/2) = 2*y(n)`, so
+  the answer 0 is wrong. A symbolic shift `y(n+m)` raises a bare `TypeError: Cannot convert symbols to int` from
+  the same line, which is not a wrong result.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>R6</b> Products of shifted terms (nonlinear recurrences) are silently linearized (recurr.py:745)</summary>
+
+- Location: [recurr.py:745](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/recurr.py#L745)-755. `g.as_coeff_mul(y.func)` returns every y-factor of a product term, and the loop
+  appends the same coefficient once per factor.
+- Severity: wrong-result (silent; the input should raise ValueError, as `y(n)**2` already does)
+- Reproducer:
+  ```
+  rsolve(y(n+1)*y(n) - 1, y(n)) -> (-1)**n*C0 + 1/2                    # solved y(n+1) + y(n) = 1
+  rsolve(y(n+2) - y(n+1)*y(n), y(n)) -> C0*(1/2 - sqrt(5)/2)**n + C1*(sqrt(5)/2 + 1/2)**n   # Fibonacci
+  rsolve(y(n+1)*y(n) - 1, y(n), {y(0): 2}) -> 3*(-1)**n/2 + 1/2        # y(0)*y(1) = 2*(-1) = -2, not 1
+  ```
+- Expected: ValueError. Checked: the last result gives y(0)\*y(1) = -2.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>R7</b> PolynomialError when the coefficients are rational and the inhomogeneous term has a non-polynomial denominator (recurr.py:780)</summary>
+
+- Location: [recurr.py:780](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/recurr.py#L780)-790. If `i_denom` is not a polynomial (e.g. it contains `2**n`), it is left out of `common`,
+  but line 790 still calls `quo(common, i_denom, n)`.
+- Severity: crash on valid, solvable input
+- Reproducer:
+  ```
+  e7 = y(n+1) - (n+1)/n*y(n) + 2**(-n)*(n+2)/(2*n)
+  2**-n is a solution: 0
+  rsolve(e7) -> EXC PolynomialError: 2**(2*n) contains an element of the set of generators.
+  rsolve(y(n+1) - y(n)/(n+1) - 2**(-n), y(n)) -> EXC PolynomialError: 2**n contains an element of the set of generators.
+  ```
+- Expected: a solution such as `2**(-n) + C0*n`, or at least None. The fix is to compute
+  `i_part = i_part*common` (cancelled) when `i_denom` is not polynomial.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>R8</b> PolynomialDivisionFailed when a coefficient has irreducible cubic factors (Cardano roots used as candidate factors) (recurr.py:592)</summary>
+
+- Location: [recurr.py:592](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/recurr.py#L592)-593 (`roots(p, n)` returns radical roots of an irreducible cubic) and [recurr.py:617](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/recurr.py#L617)
+  (`quo(coeffs[i]*a*b, D, n)` in domain EX)
+- Severity: crash on valid input
+- Reproducer:
+  ```
+  e8 = (n+3)*(n**3+8*n**2+18*n+7)*y(n+1) - (n+3)*(n**3+9*n**2+24*n+17)*y(n) + (-n**3-6*n**2-9*n-1)*y(n+2)
+  basis check [0, 0]          # factorial(n+2) and (n+1)*(n+3) are solutions
+  rsolve(e8) -> EXC PolynomialDivisionFailed: couldn't reduce degree in a polynomial division algorithm when dividing [EX(-1), EX(sqrt(3)*I*(1/2 + sqrt(3)*I/2)**(1/3) - ...
+  ```
+  Traceback: rsolve ([recurr.py:809](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/recurr.py#L809)), rsolve_hyper ([recurr.py:617](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/recurr.py#L617)), polytools.quo, densearith.dup_ff_div.
+- Expected: `C0*factorial(n+2) + C1*(n+1)*(n+3)`. Found by fuzz_hyper (order 3 run). Only monic factors over Q
+  can make polynomial solutions for this recurrence, so it would be enough to use `factor_list` over QQ, or to
+  skip the irrational roots. Exact quo with nested radicals is not reliable.
+- Existing issue: none found ("rsolve PolynomialDivisionFailed").
+
+</details>
+
+<details><summary><b>R9</b> Generated constants clash with user symbols named C0, C1, ...; with init the user's parameter is solved for (recurr.py:668)</summary>
+
+- Location: [recurr.py:668](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/recurr.py#L668) (`numbered_symbols('C')` with no exclusion; the same goes for the `Symbol('C' + ...)` in
+  rsolve_poly at [recurr.py:192](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/recurr.py#L192)/306 and at [recurr.py:642](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/recurr.py#L642))
+- Severity: wrong-result
+- Reproducer:
+  ```
+  rsolve(y(n+1) - C0*y(n), y(n)) -> C0*C0**n
+  rsolve(y(n+1) - C0*y(n), y(n), {y(0): 5}) -> 5*5**n
+  ```
+- Expected: `K*C0**n` with a fresh constant, and `5*C0**n`. With init, `solve` treats the user's parameter C0 as
+  the unknown, which gives C0 = 5. The constants must exclude `f.free_symbols`.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>R10</b> Similar inhomogeneous terms are grouped into an unfactored Add that hypersimp cannot handle; rsolve's own <code>expand()</code> makes this hit <code>poly(n)*c**n</code> (recurr.py:528)</summary>
+
+> Related: #27975 (hypersimp gives None for sums) and open PR #27984.
+
+- Location: [recurr.py:528](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/recurr.py#L528)-552 (grouping `similar[h] += g` and then `hypersimp(g, n)` on the Add), together with
+  [recurr.py:741](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/recurr.py#L741) (`f.expand()`, which splits `(n+2)*3**n` into `n*3**n + 2*3**n`)
+- Severity: invariant (rsolve_hyper misses a hypergeometric particular solution of its own class and returns None).
+  Reported despite being a None result because the inputs are the most basic class (polynomial times
+  exponential), and because factored input gets broken up by rsolve itself.
+- Reproducer:
+  ```
+  rsolve(y(n+1) - 2*y(n) - 3**n*(n + 2)) -> None
+  rsolve(y(n+1) - 2*y(n) - 2**n*(n + 1)) -> None
+  rsolve(y(n+1) - 2*y(n) - 3**n*n) -> 2**n*C0 + 3**n*(n - 3)
+  hypersimp(3**n*n + 2*3**n, n) -> None ; hypersimp(3**n*(n+2), n) -> 3*(n + 3)/(n + 2)
+  ```
+- Expected: `2**n*C0 + 3**n*(n - 1)` and `2**n*C0 + 2**(n-2)*n*(n+1)`. With `a local patch` (call hypersimp on
+  `factor(g)` as a fallback) both come out right and verify exactly. In fuzz_hyper's inhomogeneous run, most of the
+  roughly 30 `NONE` results had a `poly*c**n` particular term.
+- Related: #27975 (open, "Improve hypersimp": it returns None for sums). The recurr-side fix is to factor (or
+  `factor_terms`/`powsimp`) the grouped term before calling hypersimp.
+
+</details>
+
+<details><summary><b>R11</b> Initial values are ignored when the computed solution has no free constants (recurr.py:819)</summary>
+
+> Related: W1 of #31017 lists ignored initial conditions as a symptom.
+
+- Location: [recurr.py:819](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/recurr.py#L819) (`if symbols and init is not None:`)
+- Severity: wrong-result. The returned value contradicts the user's initial values. It shows up whenever a kernel
+  element is lost (R1, R4, #31017 W1), and it converts "incomplete" into "wrong".
+- Reproducer:
+  ```
+  rsolve(y(n+1) - (n+3)/(n+1)*y(n), y(n), {y(0): -1}) -> 0
+  rsolve(y(n+2) - (n+2)*y(n+1), y(n), {y(1): 1}) -> 0
+  ```
+- Expected: check each initial value against the solution even when `symbols` is empty, and return None when
+  one fails.
+- Existing issue: #31017 W1 mentions "ignoring the initial condition" as a symptom, but blames only the factor
+  enumeration. This guard is a separate defect.
+
+</details>
+
+<details><summary><b>R12</b> rsolve_hyper throws away a complete answer when the polynomial part has non-real roots (recurr.py:655)</summary>
+
+- Location: [recurr.py:655](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/recurr.py#L655)-657 (`if n_root.has(I): return None`)
+- Severity: invariant (None for a fully solved case). The check only needs nonnegative integer roots of the ratio's
+  denominator. A root like ±2i never makes C(n) vanish at an integer, yet it aborts the whole solve, kernel found
+  so far included.
+- Reproducer:
+  ```
+  e11 = (n**2 + n - 4)*y(n + 2) - 2*(n**2 + 2*n - 4)*y(n + 1) + (n**2 + 3*n - 2)*y(n)
+  basis check [0, 0]          # n and n**2 + 4 are solutions
+  rsolve(e11) -> None
+  ```
+  Traced: `rsolve_poly` returns `C0*n + C1*(n**2 + 4)`. The second kernel element has ratio denominator `n**2 + 4`,
+  whose roots ±2i trigger `return None`.
+- Expected: `C0*n + C1*(n**2 + 4)`.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>R13</b> pdsolve: internal symbols <code>xi</code>/<code>eta</code> are plain Symbols and capture the user's symbols of the same name (pde.py:615)</summary>
+
+> Already reported as #25869 for the variable-coefficient hint; the constant-coefficient hint ([pde.py:615](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/pde.py#L615)) is not reported.
+
+- Location: [pde.py:615](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/pde.py#L615) (`xi, eta = symbols("xi eta")` in 1st_linear_constant_coeff), [pde.py:693](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/pde.py#L693) and [pde.py:768](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/pde.py#L768)
+  (`eta` in 1st_linear_variable_coeff and `_simplify_variable_coeff`)
+- Severity: wrong-result
+- Reproducer=sin z + z\*\*2):
+  ```
+  -eta + f_x + f_y -> Eq(f(x, y), (x - y)*(x + y)/2 + F(x - y))   residual: -2.7000000
+  -xi + f_x + f_y -> Eq(f(x, y), (x + y)**2/4 + F(x - y))          residual: 1.6000000
+  -eta + x*f_x + f_y -> Eq(f(x, y), (y - log(x))*log(x) + F(y - log(x)))   residual: -0.44332506
+  -eta*f + x*f_x + y*f_y -> Eq(f(x, y), F(y/x)*exp(y*log(x)/x))   residual: -0.55200523
+  pdsolve(g(xi,eta).diff(xi) + g(xi,eta).diff(eta) - xi) -> Eq(F(xi), g(xi, eta))
+  ```
+- Expected: e.g. `eta*x + F(x - y)`, `xi*x + F(x - y)`, `eta*y + F(y - log(x))`, `x**eta*F(y/x)`. Each has residual 0.
+  `xi` and `eta` are the usual names for characteristic coordinates, so this is easy to hit.
+- Existing issue: #25869 (open) reports the variable-coefficient case with a function of `(eta, xi)`. The
+  constant-coefficient hint ([pde.py:615](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/pde.py#L615)) and the parameter-capture cases above have the same root cause. Use Dummy.
+
+</details>
+
+<details><summary><b>R14</b> 1st_linear_variable_coeff keeps only one branch of the characteristic, so the solution is wrong on half the plane (pde.py:750)</summary>
+
+- Location: [pde.py:750](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/pde.py#L750) (`ysub = solve(eta - etat, y)[0]`)
+- Severity: wrong-result
+- Reproducer = sin z + z\*\*2):
+  ```
+  y*f_x - x*f_y - x -> Eq(f(x, y), sqrt(y**2) + F(x**2 + y**2))
+    residual at (0.6, 1.1): -1.2000000  at (0.6, -1.1): 0
+    -y + F(x**2+y**2) residual: 0
+  y*f_x + x*f_y - x -> Eq(f(x, y), F(y**2 - x**2) - sqrt(y**2))  residual at (0.6,1.1): -1.2000000
+  ```
+- Expected: `-y + F(x**2 + y**2)` (verified symbolically, residual 0). The y < 0 branch `y = -sqrt(eta - x**2)` is
+  used for the ODE along the characteristic. After back-substitution, `sqrt(y**2)` equals `-y` only for y < 0. One
+  option is to back-substitute with the original y instead of `ysub`; another is to reject the result when it
+  depends on the branch.
+- Existing issue: none found ("pdsolve sqrt", "1st_linear_variable_coeff").
+
+</details>
+
+<details><summary><b>R15</b> pdsolve 1st_linear_constant_coeff_homogeneous divides by b**2 + c**2 = 0 for complex coefficients (pde.py:330)</summary>
+
+- Location: [pde.py:330](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/pde.py#L330)-334 (classification has no `b**2 + c**2 != 0` guard, unlike the inhomogeneous branch at
+  [pde.py:335](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/pde.py#L335)) and [pde.py:532](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/pde.py#L532)
+- Severity: wrong-result (the output is `zoo` or the boolean `False`)
+- Reproducer:
+  ```
+  pdsolve(ux + I*uy + u) -> Eq(f(x, y), F(-y + I*x)*exp(zoo*(x + I*y)))
+  pdsolve(ux + I*uy) -> False
+  pdsolve(ux + I*uy - x) -> EXC NotImplementedError: psolve: Cannot solve ...    (inhomogeneous: guarded)
+  F(y - I*x)*exp(-x) residual: 0
+  ```
+- Expected: `F(y - I*x)*exp(-x)` and `F(y - I*x)` (the characteristic formula with `b*y - c*x` and `exp(-d*x/b)`),
+  or NotImplementedError as in the inhomogeneous case.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>R16</b> pde_separate_mul gives wrong separations when the substituted equation is a single term (pde.py:856)</summary>
+
+> Related: #26697, #27516 and #11342 (other pde_separate defects).
+
+- Location: [pde.py:856](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/pde.py#L856)-860. `for i in result.args: eq += i/functions` assumes `result` is an Add. For a Mul it
+  iterates over the factors, which turns `X'*T'` into `X'/(X*T) + T'/(X*T)`.
+- Severity: wrong-result
+- Reproducer:
+  ```
+  pde_separate_mul(Eq(u_xt, 0)) -> [Derivative(X(x), x), -Derivative(T(t), t)]     # claims X' = -T'
+  pde_separate_mul(Eq(u_x, 0)) -> [Derivative(X(x), x), -T(t)]                     # claims X' = -T
+  pde_separate_mul(Eq(x*u_xx, 0)) -> [x + Derivative(X(x), (x, 2)), -T(t)]
+  ```
+- Expected: `X'T' = 0` is not equivalent to `X' = -T'` (X = x, T = -t satisfies the returned relation but
+  `X'T' = -1`). The fix is `Add.make_args(result)`.
+- Existing issue: none found (#27516 and #11342 are about None results and argument order).
+
+</details>
+
+<details><summary><b>R17</b> pde_separate crashes with <code>reduce() of empty iterable</code> on separable equations (divisor hack cancels to 0) (pde.py:932)</summary>
+
+- Location: [pde.py:932](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/pde.py#L932)-944 (the eq is multiplied by `sum(1/i for i in div)`) and [pde.py:962](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/pde.py#L962)
+  (`reduce(operator.add, div)` with no initial value)
+- Severity: crash on valid input
+- Reproducer:
+  ```
+  pde_separate_mul(Eq(u_t, u_xx - u_x)) -> EXC TypeError: reduce() of empty iterable with no initial value
+  pde_separate_add(Eq(u_t, u_xx - u_x)) -> EXC TypeError: reduce() of empty iterable with no initial value
+  pde_separate_mul(Eq(u_t, u_xx + u_x)) -> [Derivative(X(x), x)/X(x) + Derivative(X(x), (x, 2))/X(x), Derivative(T(t), t)/T(t)]
+  ```
+- Expected: `[X''/X - X'/X, T'/T]` (the convection-diffusion equation separates). Root cause: the x-derivative terms
+  `X''` and `-X'` give the divisors `{1, -1}`. Their reciprocals sum to 0, so every term is multiplied by 0. The
+  second pass then sees no terms and calls `reduce` on an empty set. The "lcm of divisors" FIXME at line 939
+  (#4597) is the underlying hack. Dividing by the sum is only harmless while the sum is not 0.
+- Existing issue: none found (#27516 is about returning None silently).
+
+</details>
+
+<details><summary><b>R18</b> checkpdesol crashes in its own fallback for finding the function (pde.py:417)</summary>
+
+- Location: [pde.py:417](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/pde.py#L417)-420 (`funcs = set().union(funcs)`, where `funcs` is a list of sets, so it should be
+  `set().union(*funcs)`)
+- Severity: crash
+- Reproducer:
+  ```
+  checkpdesol(u - x, Eq(u, x)) -> EXC TypeError: unhashable type: 'set'
+  checkpdesol(ux + g(x,y).diff(y), Eq(u, -x*g(x,y).diff(y))) -> EXC TypeError: unhashable type: 'set'
+  ```
+- Expected: `(True, 0)` for the first case (there is a single function), and the documented "must pass func" ValueError
+  for the second. The branch can never have worked.
+- Existing issue: none found.
+
+</details>
+
+<details><summary><b>R19</b> classify_pde drops <code>dict=True</code> (and kwargs) when given an Eq with a nonzero right-hand side (pde.py:274)</summary>
+
+- Location: [pde.py:274](https://github.com/sympy/sympy/blob/2542c76f562a5a52444e22868a463c7aafa4c4a3/sympy/solvers/pde.py#L274)-276 (`return classify_pde(eq.lhs - eq.rhs, func)`)
+- Severity: code-quality / API inconsistency (pdsolve is not affected, because `_desolve` subtracts first)
+- Reproducer:
+  ```
+  classify_pde(Eq(ux + uy, 1), dict=True) -> ('1st_linear_constant_coeff', '1st_linear_constant_coeff_Integral')
+  classify_pde(ux + uy - 1, dict=True)['default'] -> 1st_linear_constant_coeff
+  ```
+- Expected: the same dict in both cases. Pass `dict=dict, prep=prep, **kwargs` through.
+- Existing issue: none found.
+
+</details>
+
+

@@ -1,0 +1,335 @@
+FFFFFF..FFFF                                                             [100%]
+=================================== FAILURES ===================================
+______ test_max_error_integer_targets[true0-pred0-uint8-uint8-1.0-numpy] _______
+
+array_namespace = 'numpy', true = [1, 4], pred = [2, 3], dtype_true = 'uint8'
+dtype_pred = 'uint8', expected = 1.0
+
+    @pytest.mark.parametrize("array_namespace", ["numpy", "array_api_strict"])
+    @pytest.mark.parametrize(
+        "true, pred, dtype_true, dtype_pred, expected",
+        [
+            ([1, 4], [2, 3], "uint8", "uint8", 1.0),
+            ([-128], [127], "int8", "int8", 255.0),
+            ([-(2**63)], [2**63 - 1], "int64", "int64", float(2**64 - 1)),
+            ([2**60], [2**60 - 1], "int64", "int64", 1.0),
+            ([2**63], [2**63 + 1], "uint64", "uint64", 1.0),
+            ([2**63], [2**63 - 1], "uint64", "int64", 1.0),
+        ],
+    )
+    def test_max_error_integer_targets(
+        array_namespace, true, pred, dtype_true, dtype_pred, expected
+    ):
+        xp = np if array_namespace == "numpy" else _array_api_for_tests(array_namespace)[0]
+        y_true = xp.asarray(true, dtype=getattr(xp, dtype_true))
+        y_pred = xp.asarray(pred, dtype=getattr(xp, dtype_pred))
+        with config_context(array_api_dispatch=array_namespace != "numpy"):
+>           assert max_error(y_true, y_pred) == expected
+E           assert 255.0 == 1.0
+E            +  where 255.0 = max_error(array([1, 4], dtype=uint8), array([2, 3], dtype=uint8))
+
+.dev/sklearn/metrics/tests/test_regression.py:244: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+I: Seeding RNGs with 500236020
+_ test_max_error_integer_targets[true0-pred0-uint8-uint8-1.0-array_api_strict] _
+
+array_namespace = 'array_api_strict', true = [1, 4], pred = [2, 3]
+dtype_true = 'uint8', dtype_pred = 'uint8', expected = 1.0
+
+    @pytest.mark.parametrize("array_namespace", ["numpy", "array_api_strict"])
+    @pytest.mark.parametrize(
+        "true, pred, dtype_true, dtype_pred, expected",
+        [
+            ([1, 4], [2, 3], "uint8", "uint8", 1.0),
+            ([-128], [127], "int8", "int8", 255.0),
+            ([-(2**63)], [2**63 - 1], "int64", "int64", float(2**64 - 1)),
+            ([2**60], [2**60 - 1], "int64", "int64", 1.0),
+            ([2**63], [2**63 + 1], "uint64", "uint64", 1.0),
+            ([2**63], [2**63 - 1], "uint64", "int64", 1.0),
+        ],
+    )
+    def test_max_error_integer_targets(
+        array_namespace, true, pred, dtype_true, dtype_pred, expected
+    ):
+        xp = np if array_namespace == "numpy" else _array_api_for_tests(array_namespace)[0]
+        y_true = xp.asarray(true, dtype=getattr(xp, dtype_true))
+        y_pred = xp.asarray(pred, dtype=getattr(xp, dtype_pred))
+        with config_context(array_api_dispatch=array_namespace != "numpy"):
+>           assert max_error(y_true, y_pred) == expected
+E           assert 255.0 == 1.0
+E            +  where 255.0 = max_error(Array([1, 4], dtype=array_api_strict.uint8), Array([2, 3], dtype=array_api_strict.uint8))
+
+.dev/sklearn/metrics/tests/test_regression.py:244: AssertionError
+______ test_max_error_integer_targets[true1-pred1-int8-int8-255.0-numpy] _______
+
+array_namespace = 'numpy', true = [-128], pred = [127], dtype_true = 'int8'
+dtype_pred = 'int8', expected = 255.0
+
+    @pytest.mark.parametrize("array_namespace", ["numpy", "array_api_strict"])
+    @pytest.mark.parametrize(
+        "true, pred, dtype_true, dtype_pred, expected",
+        [
+            ([1, 4], [2, 3], "uint8", "uint8", 1.0),
+            ([-128], [127], "int8", "int8", 255.0),
+            ([-(2**63)], [2**63 - 1], "int64", "int64", float(2**64 - 1)),
+            ([2**60], [2**60 - 1], "int64", "int64", 1.0),
+            ([2**63], [2**63 + 1], "uint64", "uint64", 1.0),
+            ([2**63], [2**63 - 1], "uint64", "int64", 1.0),
+        ],
+    )
+    def test_max_error_integer_targets(
+        array_namespace, true, pred, dtype_true, dtype_pred, expected
+    ):
+        xp = np if array_namespace == "numpy" else _array_api_for_tests(array_namespace)[0]
+        y_true = xp.asarray(true, dtype=getattr(xp, dtype_true))
+        y_pred = xp.asarray(pred, dtype=getattr(xp, dtype_pred))
+        with config_context(array_api_dispatch=array_namespace != "numpy"):
+>           assert max_error(y_true, y_pred) == expected
+E           assert 1.0 == 255.0
+E            +  where 1.0 = max_error(array([-128], dtype=int8), array([127], dtype=int8))
+
+.dev/sklearn/metrics/tests/test_regression.py:244: AssertionError
+_ test_max_error_integer_targets[true1-pred1-int8-int8-255.0-array_api_strict] _
+
+array_namespace = 'array_api_strict', true = [-128], pred = [127]
+dtype_true = 'int8', dtype_pred = 'int8', expected = 255.0
+
+    @pytest.mark.parametrize("array_namespace", ["numpy", "array_api_strict"])
+    @pytest.mark.parametrize(
+        "true, pred, dtype_true, dtype_pred, expected",
+        [
+            ([1, 4], [2, 3], "uint8", "uint8", 1.0),
+            ([-128], [127], "int8", "int8", 255.0),
+            ([-(2**63)], [2**63 - 1], "int64", "int64", float(2**64 - 1)),
+            ([2**60], [2**60 - 1], "int64", "int64", 1.0),
+            ([2**63], [2**63 + 1], "uint64", "uint64", 1.0),
+            ([2**63], [2**63 - 1], "uint64", "int64", 1.0),
+        ],
+    )
+    def test_max_error_integer_targets(
+        array_namespace, true, pred, dtype_true, dtype_pred, expected
+    ):
+        xp = np if array_namespace == "numpy" else _array_api_for_tests(array_namespace)[0]
+        y_true = xp.asarray(true, dtype=getattr(xp, dtype_true))
+        y_pred = xp.asarray(pred, dtype=getattr(xp, dtype_pred))
+        with config_context(array_api_dispatch=array_namespace != "numpy"):
+>           assert max_error(y_true, y_pred) == expected
+E           assert 1.0 == 255.0
+E            +  where 1.0 = max_error(Array([-128], dtype=array_api_strict.int8), Array([127], dtype=array_api_strict.int8))
+
+.dev/sklearn/metrics/tests/test_regression.py:244: AssertionError
+_ test_max_error_integer_targets[true2-pred2-int64-int64-1.8446744073709552e+19-numpy] _
+
+array_namespace = 'numpy', true = [-9223372036854775808]
+pred = [9223372036854775807], dtype_true = 'int64', dtype_pred = 'int64'
+expected = 1.8446744073709552e+19
+
+    @pytest.mark.parametrize("array_namespace", ["numpy", "array_api_strict"])
+    @pytest.mark.parametrize(
+        "true, pred, dtype_true, dtype_pred, expected",
+        [
+            ([1, 4], [2, 3], "uint8", "uint8", 1.0),
+            ([-128], [127], "int8", "int8", 255.0),
+            ([-(2**63)], [2**63 - 1], "int64", "int64", float(2**64 - 1)),
+            ([2**60], [2**60 - 1], "int64", "int64", 1.0),
+            ([2**63], [2**63 + 1], "uint64", "uint64", 1.0),
+            ([2**63], [2**63 - 1], "uint64", "int64", 1.0),
+        ],
+    )
+    def test_max_error_integer_targets(
+        array_namespace, true, pred, dtype_true, dtype_pred, expected
+    ):
+        xp = np if array_namespace == "numpy" else _array_api_for_tests(array_namespace)[0]
+        y_true = xp.asarray(true, dtype=getattr(xp, dtype_true))
+        y_pred = xp.asarray(pred, dtype=getattr(xp, dtype_pred))
+        with config_context(array_api_dispatch=array_namespace != "numpy"):
+>           assert max_error(y_true, y_pred) == expected
+E           assert 1.0 == 1.8446744073709552e+19
+E            +  where 1.0 = max_error(array([-9223372036854775808]), array([9223372036854775807]))
+
+.dev/sklearn/metrics/tests/test_regression.py:244: AssertionError
+_ test_max_error_integer_targets[true2-pred2-int64-int64-1.8446744073709552e+19-array_api_strict] _
+
+array_namespace = 'array_api_strict', true = [-9223372036854775808]
+pred = [9223372036854775807], dtype_true = 'int64', dtype_pred = 'int64'
+expected = 1.8446744073709552e+19
+
+    @pytest.mark.parametrize("array_namespace", ["numpy", "array_api_strict"])
+    @pytest.mark.parametrize(
+        "true, pred, dtype_true, dtype_pred, expected",
+        [
+            ([1, 4], [2, 3], "uint8", "uint8", 1.0),
+            ([-128], [127], "int8", "int8", 255.0),
+            ([-(2**63)], [2**63 - 1], "int64", "int64", float(2**64 - 1)),
+            ([2**60], [2**60 - 1], "int64", "int64", 1.0),
+            ([2**63], [2**63 + 1], "uint64", "uint64", 1.0),
+            ([2**63], [2**63 - 1], "uint64", "int64", 1.0),
+        ],
+    )
+    def test_max_error_integer_targets(
+        array_namespace, true, pred, dtype_true, dtype_pred, expected
+    ):
+        xp = np if array_namespace == "numpy" else _array_api_for_tests(array_namespace)[0]
+        y_true = xp.asarray(true, dtype=getattr(xp, dtype_true))
+        y_pred = xp.asarray(pred, dtype=getattr(xp, dtype_pred))
+        with config_context(array_api_dispatch=array_namespace != "numpy"):
+>           assert max_error(y_true, y_pred) == expected
+E           assert 1.0 == 1.8446744073709552e+19
+E            +  where 1.0 = max_error(Array([-9223372036854775808], dtype=array_api_strict.int64), Array([9223372036854775807], dtype=array_api_strict.int64))
+
+.dev/sklearn/metrics/tests/test_regression.py:244: AssertionError
+_____ test_max_error_integer_targets[true4-pred4-uint64-uint64-1.0-numpy] ______
+
+array_namespace = 'numpy', true = [9223372036854775808]
+pred = [9223372036854775809], dtype_true = 'uint64', dtype_pred = 'uint64'
+expected = 1.0
+
+    @pytest.mark.parametrize("array_namespace", ["numpy", "array_api_strict"])
+    @pytest.mark.parametrize(
+        "true, pred, dtype_true, dtype_pred, expected",
+        [
+            ([1, 4], [2, 3], "uint8", "uint8", 1.0),
+            ([-128], [127], "int8", "int8", 255.0),
+            ([-(2**63)], [2**63 - 1], "int64", "int64", float(2**64 - 1)),
+            ([2**60], [2**60 - 1], "int64", "int64", 1.0),
+            ([2**63], [2**63 + 1], "uint64", "uint64", 1.0),
+            ([2**63], [2**63 - 1], "uint64", "int64", 1.0),
+        ],
+    )
+    def test_max_error_integer_targets(
+        array_namespace, true, pred, dtype_true, dtype_pred, expected
+    ):
+        xp = np if array_namespace == "numpy" else _array_api_for_tests(array_namespace)[0]
+        y_true = xp.asarray(true, dtype=getattr(xp, dtype_true))
+        y_pred = xp.asarray(pred, dtype=getattr(xp, dtype_pred))
+        with config_context(array_api_dispatch=array_namespace != "numpy"):
+>           assert max_error(y_true, y_pred) == expected
+E           assert 1.8446744073709552e+19 == 1.0
+E            +  where 1.8446744073709552e+19 = max_error(array([9223372036854775808], dtype=uint64), array([9223372036854775809], dtype=uint64))
+
+.dev/sklearn/metrics/tests/test_regression.py:244: AssertionError
+_ test_max_error_integer_targets[true4-pred4-uint64-uint64-1.0-array_api_strict] _
+
+array_namespace = 'array_api_strict', true = [9223372036854775808]
+pred = [9223372036854775809], dtype_true = 'uint64', dtype_pred = 'uint64'
+expected = 1.0
+
+    @pytest.mark.parametrize("array_namespace", ["numpy", "array_api_strict"])
+    @pytest.mark.parametrize(
+        "true, pred, dtype_true, dtype_pred, expected",
+        [
+            ([1, 4], [2, 3], "uint8", "uint8", 1.0),
+            ([-128], [127], "int8", "int8", 255.0),
+            ([-(2**63)], [2**63 - 1], "int64", "int64", float(2**64 - 1)),
+            ([2**60], [2**60 - 1], "int64", "int64", 1.0),
+            ([2**63], [2**63 + 1], "uint64", "uint64", 1.0),
+            ([2**63], [2**63 - 1], "uint64", "int64", 1.0),
+        ],
+    )
+    def test_max_error_integer_targets(
+        array_namespace, true, pred, dtype_true, dtype_pred, expected
+    ):
+        xp = np if array_namespace == "numpy" else _array_api_for_tests(array_namespace)[0]
+        y_true = xp.asarray(true, dtype=getattr(xp, dtype_true))
+        y_pred = xp.asarray(pred, dtype=getattr(xp, dtype_pred))
+        with config_context(array_api_dispatch=array_namespace != "numpy"):
+>           assert max_error(y_true, y_pred) == expected
+E           assert 1.8446744073709552e+19 == 1.0
+E            +  where 1.8446744073709552e+19 = max_error(Array([9223372036854775808], dtype=array_api_strict.uint64), Array([9223372036854775809], dtype=array_api_strict.uint64))
+
+.dev/sklearn/metrics/tests/test_regression.py:244: AssertionError
+______ test_max_error_integer_targets[true5-pred5-uint64-int64-1.0-numpy] ______
+
+array_namespace = 'numpy', true = [9223372036854775808]
+pred = [9223372036854775807], dtype_true = 'uint64', dtype_pred = 'int64'
+expected = 1.0
+
+    @pytest.mark.parametrize("array_namespace", ["numpy", "array_api_strict"])
+    @pytest.mark.parametrize(
+        "true, pred, dtype_true, dtype_pred, expected",
+        [
+            ([1, 4], [2, 3], "uint8", "uint8", 1.0),
+            ([-128], [127], "int8", "int8", 255.0),
+            ([-(2**63)], [2**63 - 1], "int64", "int64", float(2**64 - 1)),
+            ([2**60], [2**60 - 1], "int64", "int64", 1.0),
+            ([2**63], [2**63 + 1], "uint64", "uint64", 1.0),
+            ([2**63], [2**63 - 1], "uint64", "int64", 1.0),
+        ],
+    )
+    def test_max_error_integer_targets(
+        array_namespace, true, pred, dtype_true, dtype_pred, expected
+    ):
+        xp = np if array_namespace == "numpy" else _array_api_for_tests(array_namespace)[0]
+        y_true = xp.asarray(true, dtype=getattr(xp, dtype_true))
+        y_pred = xp.asarray(pred, dtype=getattr(xp, dtype_pred))
+        with config_context(array_api_dispatch=array_namespace != "numpy"):
+>           assert max_error(y_true, y_pred) == expected
+E           assert 0.0 == 1.0
+E            +  where 0.0 = max_error(array([9223372036854775808], dtype=uint64), array([9223372036854775807]))
+
+.dev/sklearn/metrics/tests/test_regression.py:244: AssertionError
+_ test_max_error_integer_targets[true5-pred5-uint64-int64-1.0-array_api_strict] _
+
+array_namespace = 'array_api_strict', true = [9223372036854775808]
+pred = [9223372036854775807], dtype_true = 'uint64', dtype_pred = 'int64'
+expected = 1.0
+
+    @pytest.mark.parametrize("array_namespace", ["numpy", "array_api_strict"])
+    @pytest.mark.parametrize(
+        "true, pred, dtype_true, dtype_pred, expected",
+        [
+            ([1, 4], [2, 3], "uint8", "uint8", 1.0),
+            ([-128], [127], "int8", "int8", 255.0),
+            ([-(2**63)], [2**63 - 1], "int64", "int64", float(2**64 - 1)),
+            ([2**60], [2**60 - 1], "int64", "int64", 1.0),
+            ([2**63], [2**63 + 1], "uint64", "uint64", 1.0),
+            ([2**63], [2**63 - 1], "uint64", "int64", 1.0),
+        ],
+    )
+    def test_max_error_integer_targets(
+        array_namespace, true, pred, dtype_true, dtype_pred, expected
+    ):
+        xp = np if array_namespace == "numpy" else _array_api_for_tests(array_namespace)[0]
+        y_true = xp.asarray(true, dtype=getattr(xp, dtype_true))
+        y_pred = xp.asarray(pred, dtype=getattr(xp, dtype_pred))
+        with config_context(array_api_dispatch=array_namespace != "numpy"):
+>           assert max_error(y_true, y_pred) == expected
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.dev/sklearn/metrics/tests/test_regression.py:244: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.dev/sklearn/utils/_param_validation.py:218: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+.dev/sklearn/metrics/_regression.py:1375: in max_error
+    return float(xp.max(xp.abs(y_true - y_pred)))
+                               ^^^^^^^^^^^^^^^
+../.venv-sklearn-dev/lib/python3.12/site-packages/array_api_strict/_array_object.py:959: in __sub__
+    other = self._check_allowed_dtypes(other, "numeric", "__sub__")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv-sklearn-dev/lib/python3.12/site-packages/array_api_strict/_array_object.py:199: in _check_allowed_dtypes
+    res_dtype = _result_type(self.dtype, other.dtype)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+type1 = array_api_strict.uint64, type2 = array_api_strict.int64
+
+    def _result_type(type1: DType, type2: DType) -> DType:
+        if (type1, type2) in _promotion_table:
+            return _promotion_table[type1, type2]
+>       raise TypeError(f"{type1} and {type2} cannot be type promoted together")
+E       TypeError: array_api_strict.uint64 and array_api_strict.int64 cannot be type promoted together
+
+../.venv-sklearn-dev/lib/python3.12/site-packages/array_api_strict/_dtypes.py:231: TypeError
+=========================== short test summary info ============================
+FAILED .dev/sklearn/metrics/tests/test_regression.py::test_max_error_integer_targets[true0-pred0-uint8-uint8-1.0-numpy]
+FAILED .dev/sklearn/metrics/tests/test_regression.py::test_max_error_integer_targets[true0-pred0-uint8-uint8-1.0-array_api_strict]
+FAILED .dev/sklearn/metrics/tests/test_regression.py::test_max_error_integer_targets[true1-pred1-int8-int8-255.0-numpy]
+FAILED .dev/sklearn/metrics/tests/test_regression.py::test_max_error_integer_targets[true1-pred1-int8-int8-255.0-array_api_strict]
+FAILED .dev/sklearn/metrics/tests/test_regression.py::test_max_error_integer_targets[true2-pred2-int64-int64-1.8446744073709552e+19-numpy]
+FAILED .dev/sklearn/metrics/tests/test_regression.py::test_max_error_integer_targets[true2-pred2-int64-int64-1.8446744073709552e+19-array_api_strict]
+FAILED .dev/sklearn/metrics/tests/test_regression.py::test_max_error_integer_targets[true4-pred4-uint64-uint64-1.0-numpy]
+FAILED .dev/sklearn/metrics/tests/test_regression.py::test_max_error_integer_targets[true4-pred4-uint64-uint64-1.0-array_api_strict]
+FAILED .dev/sklearn/metrics/tests/test_regression.py::test_max_error_integer_targets[true5-pred5-uint64-int64-1.0-numpy]
+FAILED .dev/sklearn/metrics/tests/test_regression.py::test_max_error_integer_targets[true5-pred5-uint64-int64-1.0-array_api_strict]
+10 failed, 2 passed, 28 deselected in 0.70s

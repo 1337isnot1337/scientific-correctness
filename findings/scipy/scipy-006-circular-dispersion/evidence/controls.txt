@@ -1,0 +1,1 @@
+Twelve rotated and near-antipodal pairs and two NaN-omitting rows agree with exact references.

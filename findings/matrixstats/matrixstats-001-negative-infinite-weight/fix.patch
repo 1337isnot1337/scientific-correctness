@@ -1,0 +1,61 @@
+diff --git a/src/weightedMedian_lowlevel_template.h b/src/weightedMedian_lowlevel_template.h
+index 3b9b6ee..b99bd43 100644
+--- a/src/weightedMedian_lowlevel_template.h
++++ b/src/weightedMedian_lowlevel_template.h
+@@ -54,6 +54,14 @@ double CONCAT_MACROS(weightedMedian, X_C_SIGNATURE)(X_C_TYPE *x, R_xlen_t nx, do
+     } else if (weight <= 0) {
+       /* Drop non-positive weights */
+     } else if (isinf(weight)) {
++      value = R_INDEX_GET(x, ((idxs == NULL) ? (ii) : idxs[ii]), X_NA, idxsHasNA);
++      if (X_ISNAN(value)) {
++        if (!narm) {
++          R_Free(wtmp);
++          return NA_REAL;
++        }
++        continue;
++      }
+       /* Detected a +Inf.  From now on, treat all +Inf
+          weights equal and drop everything else */
+       nxt = 0;
+@@ -62,7 +70,7 @@ double CONCAT_MACROS(weightedMedian, X_C_SIGNATURE)(X_C_TYPE *x, R_xlen_t nx, do
+         wtmp[jj] = 0;
+ 
+         weight = R_INDEX_GET(w, ((idxs == NULL) ? (jj) : idxs[jj]), NA_REAL, 1);
+-        if (isinf(weight)) {
++        if (weight == R_PosInf) {
+           value = R_INDEX_GET(x, ((idxs == NULL) ? (jj) : idxs[jj]), X_NA, idxsHasNA);
+           if (X_ISNAN(value)) {
+             if (!narm) {
+@@ -70,7 +78,7 @@ double CONCAT_MACROS(weightedMedian, X_C_SIGNATURE)(X_C_TYPE *x, R_xlen_t nx, do
+               return NA_REAL;
+             }
+           } else {
+-            /* Infinite weight, i.e. use data point */
++            /* Positive infinite weight, i.e. use data point */
+             wtmp[jj] = 1;
+             nxt++;
+           }
+diff --git a/tests/weightedMedian.R b/tests/weightedMedian.R
+index 2d89396..652c51f 100644
+--- a/tests/weightedMedian.R
++++ b/tests/weightedMedian.R
+@@ -47,6 +47,19 @@ w[1] <- 1
+ w[n] <- Inf
+ y <- weightedMedian(x, w)                # 10
+ 
++# Negative infinite weights are zero, even with positive infinite weights.
++stopifnot(
++  weightedMedian(c(10L, 20L, 100L), w = c(Inf, Inf, -Inf)) == 15,
++  weightedMedian(c(10, 20, 100), w = c(-Inf, Inf, Inf)) == 60
++)
++
++x_na <- c(NA_real_, 10, 30)
++w_inf <- c(Inf, 1, 1)
++stopifnot(
++  weightedMedian(x_na, w = w_inf, na.rm = TRUE) == 20,
++  is.na(weightedMedian(x_na, w = w_inf, na.rm = FALSE))
++)
++
+ # All weights set to zero
+ w <- rep(0, times = n)
+ y <- weightedMedian(x, w)                # NA

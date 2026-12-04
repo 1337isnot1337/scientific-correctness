@@ -1,0 +1,2 @@
+1.16.0.dev211+g0e90dfe08 /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sympy-dev/lib/python3.12/site-packages/sympy/__init__.py
+Exact variance smoke test passed

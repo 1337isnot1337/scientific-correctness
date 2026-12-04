@@ -1,0 +1,15 @@
+Dask 0.0.post1+g62beea4a7
+Dask correlation matrix: [[ 1.0000000000000002 -1.0000000000000002]
+ [-1.0000000000000002  1.0000000000000002]]
+NumPy reference: [[ 1. -1.]
+ [-1.  1.]]
+angle from self-correlation: nan, expected 0
+RuntimeWarning: invalid value encountered in arccos
+Dask correlation matrix: [[1.0000000000000002+0.j
+  0.                -1.0000000000000002j]
+ [0.                +1.0000000000000002j
+  1.0000000000000002+0.j                ]]
+NumPy reference: [[1.+0.j 0.-1.j]
+ [0.+1.j 1.+0.j]]
+angle from self-correlation: nan, expected 0
+RuntimeWarning: invalid value encountered in arccos

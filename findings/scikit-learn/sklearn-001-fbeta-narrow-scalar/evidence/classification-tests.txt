@@ -1,0 +1,679 @@
+........................................................................ [ 24%]
+........................................................................ [ 49%]
+................FFF.FFFFFFF............................................. [ 74%]
+..............................sssssssssssssss.............ssssssssssssss [ 99%]
+s.                                                                       [100%]
+=================================== FAILURES ===================================
+___________________________ test_recall_warnings[0] ____________________________
+
+zero_division = 0
+
+    @pytest.mark.parametrize("zero_division", ["warn", 0, 1, np.nan])
+    def test_recall_warnings(zero_division):
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", category=UndefinedMetricWarning)
+    
+            recall_score(
+                np.array([[1, 1], [1, 1]]),
+                np.array([[0, 0], [0, 0]]),
+                average="micro",
+                zero_division=zero_division,
+            )
+    
+        with warnings.catch_warnings(record=True) as record:
+            warnings.simplefilter("always", category=UndefinedMetricWarning)
+            recall_score(
+                np.array([[0, 0], [0, 0]]),
+                np.array([[1, 1], [1, 1]]),
+                average="micro",
+                zero_division=zero_division,
+            )
+            if zero_division == "warn":
+                assert (
+                    str(record.pop().message) == "Recall is ill-defined and "
+                    "being set to 0.0 due to no true samples."
+                    " Use `zero_division` parameter to control"
+                    " this behavior."
+                )
+            else:
+>               assert len(record) == 0
+E               assert 7 == 0
+E                +  where 7 = len([<warnings.WarningMessage object at 0x7f25334360c0>, <warnings.WarningMessage object at 0x7f2533436240>, <warnings.War...33436300>, <warnings.WarningMessage object at 0x7f25334362d0>, <warnings.WarningMessage object at 0x7f2533436390>, ...])
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2413: AssertionError
+___________________________ test_recall_warnings[1] ____________________________
+
+zero_division = 1
+
+    @pytest.mark.parametrize("zero_division", ["warn", 0, 1, np.nan])
+    def test_recall_warnings(zero_division):
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", category=UndefinedMetricWarning)
+    
+            recall_score(
+                np.array([[1, 1], [1, 1]]),
+                np.array([[0, 0], [0, 0]]),
+                average="micro",
+                zero_division=zero_division,
+            )
+    
+        with warnings.catch_warnings(record=True) as record:
+            warnings.simplefilter("always", category=UndefinedMetricWarning)
+            recall_score(
+                np.array([[0, 0], [0, 0]]),
+                np.array([[1, 1], [1, 1]]),
+                average="micro",
+                zero_division=zero_division,
+            )
+            if zero_division == "warn":
+                assert (
+                    str(record.pop().message) == "Recall is ill-defined and "
+                    "being set to 0.0 due to no true samples."
+                    " Use `zero_division` parameter to control"
+                    " this behavior."
+                )
+            else:
+>               assert len(record) == 0
+E               assert 7 == 0
+E                +  where 7 = len([<warnings.WarningMessage object at 0x7f2533435c10>, <warnings.WarningMessage object at 0x7f2533434080>, <warnings.War...33435af0>, <warnings.WarningMessage object at 0x7f25334354c0>, <warnings.WarningMessage object at 0x7f2533435cd0>, ...])
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2413: AssertionError
+__________________________ test_recall_warnings[nan] ___________________________
+
+zero_division = nan
+
+    @pytest.mark.parametrize("zero_division", ["warn", 0, 1, np.nan])
+    def test_recall_warnings(zero_division):
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", category=UndefinedMetricWarning)
+    
+            recall_score(
+                np.array([[1, 1], [1, 1]]),
+                np.array([[0, 0], [0, 0]]),
+                average="micro",
+                zero_division=zero_division,
+            )
+    
+        with warnings.catch_warnings(record=True) as record:
+            warnings.simplefilter("always", category=UndefinedMetricWarning)
+            recall_score(
+                np.array([[0, 0], [0, 0]]),
+                np.array([[1, 1], [1, 1]]),
+                average="micro",
+                zero_division=zero_division,
+            )
+            if zero_division == "warn":
+                assert (
+                    str(record.pop().message) == "Recall is ill-defined and "
+                    "being set to 0.0 due to no true samples."
+                    " Use `zero_division` parameter to control"
+                    " this behavior."
+                )
+            else:
+>               assert len(record) == 0
+E               assert 7 == 0
+E                +  where 7 = len([<warnings.WarningMessage object at 0x7f2533436990>, <warnings.WarningMessage object at 0x7f25334368d0>, <warnings.War...33436c00>, <warnings.WarningMessage object at 0x7f2533436840>, <warnings.WarningMessage object at 0x7f2533436c60>, ...])
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2413: AssertionError
+__________________________ test_precision_warnings[0] __________________________
+
+zero_division = 0
+
+    @pytest.mark.parametrize("zero_division", ["warn", 0, 1, np.nan])
+    def test_precision_warnings(zero_division):
+        with warnings.catch_warnings(record=True) as record:
+            warnings.simplefilter("always", category=UndefinedMetricWarning)
+            precision_score(
+                np.array([[1, 1], [1, 1]]),
+                np.array([[0, 0], [0, 0]]),
+                average="micro",
+                zero_division=zero_division,
+            )
+            if zero_division == "warn":
+                assert (
+                    str(record.pop().message) == "Precision is ill-defined and "
+                    "being set to 0.0 due to no predicted samples."
+                    " Use `zero_division` parameter to control"
+                    " this behavior."
+                )
+            else:
+>               assert len(record) == 0
+E               assert 7 == 0
+E                +  where 7 = len([<warnings.WarningMessage object at 0x7f2533437c80>, <warnings.WarningMessage object at 0x7f2533437d70>, <warnings.War...33437f20>, <warnings.WarningMessage object at 0x7f2533437f80>, <warnings.WarningMessage object at 0x7f2533437fe0>, ...])
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2443: AssertionError
+__________________________ test_precision_warnings[1] __________________________
+
+zero_division = 1
+
+    @pytest.mark.parametrize("zero_division", ["warn", 0, 1, np.nan])
+    def test_precision_warnings(zero_division):
+        with warnings.catch_warnings(record=True) as record:
+            warnings.simplefilter("always", category=UndefinedMetricWarning)
+            precision_score(
+                np.array([[1, 1], [1, 1]]),
+                np.array([[0, 0], [0, 0]]),
+                average="micro",
+                zero_division=zero_division,
+            )
+            if zero_division == "warn":
+                assert (
+                    str(record.pop().message) == "Precision is ill-defined and "
+                    "being set to 0.0 due to no predicted samples."
+                    " Use `zero_division` parameter to control"
+                    " this behavior."
+                )
+            else:
+>               assert len(record) == 0
+E               assert 7 == 0
+E                +  where 7 = len([<warnings.WarningMessage object at 0x7f25334980e0>, <warnings.WarningMessage object at 0x7f2533498320>, <warnings.War...33498410>, <warnings.WarningMessage object at 0x7f25334983e0>, <warnings.WarningMessage object at 0x7f2533498440>, ...])
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2443: AssertionError
+_________________________ test_precision_warnings[nan] _________________________
+
+zero_division = nan
+
+    @pytest.mark.parametrize("zero_division", ["warn", 0, 1, np.nan])
+    def test_precision_warnings(zero_division):
+        with warnings.catch_warnings(record=True) as record:
+            warnings.simplefilter("always", category=UndefinedMetricWarning)
+            precision_score(
+                np.array([[1, 1], [1, 1]]),
+                np.array([[0, 0], [0, 0]]),
+                average="micro",
+                zero_division=zero_division,
+            )
+            if zero_division == "warn":
+                assert (
+                    str(record.pop().message) == "Precision is ill-defined and "
+                    "being set to 0.0 due to no predicted samples."
+                    " Use `zero_division` parameter to control"
+                    " this behavior."
+                )
+            else:
+>               assert len(record) == 0
+E               assert 7 == 0
+E                +  where 7 = len([<warnings.WarningMessage object at 0x7f2533498a10>, <warnings.WarningMessage object at 0x7f2533498b60>, <warnings.War...33498d40>, <warnings.WarningMessage object at 0x7f2533498d10>, <warnings.WarningMessage object at 0x7f2533498da0>, ...])
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2443: AssertionError
+__________________________ test_fscore_warnings[warn] __________________________
+
+zero_division = 'warn'
+
+    @pytest.mark.parametrize("zero_division", ["warn", 0, 1, np.nan])
+    def test_fscore_warnings(zero_division):
+        with warnings.catch_warnings(record=True) as record:
+            warnings.simplefilter("always", category=UndefinedMetricWarning)
+    
+            for score in [f1_score, partial(fbeta_score, beta=2)]:
+                score(
+                    np.array([[1, 1], [1, 1]]),
+                    np.array([[0, 0], [0, 0]]),
+                    average="micro",
+                    zero_division=zero_division,
+                )
+>               assert len(record) == 0
+E               assert 7 == 0
+E                +  where 7 = len([<warnings.WarningMessage object at 0x7f2533499640>, <warnings.WarningMessage object at 0x7f25334996d0>, <warnings.War...33499760>, <warnings.WarningMessage object at 0x7f2533499730>, <warnings.WarningMessage object at 0x7f25334997f0>, ...])
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2477: AssertionError
+___________________________ test_fscore_warnings[0] ____________________________
+
+zero_division = 0
+
+    @pytest.mark.parametrize("zero_division", ["warn", 0, 1, np.nan])
+    def test_fscore_warnings(zero_division):
+        with warnings.catch_warnings(record=True) as record:
+            warnings.simplefilter("always", category=UndefinedMetricWarning)
+    
+            for score in [f1_score, partial(fbeta_score, beta=2)]:
+                score(
+                    np.array([[1, 1], [1, 1]]),
+                    np.array([[0, 0], [0, 0]]),
+                    average="micro",
+                    zero_division=zero_division,
+                )
+>               assert len(record) == 0
+E               assert 7 == 0
+E                +  where 7 = len([<warnings.WarningMessage object at 0x7f253349a0c0>, <warnings.WarningMessage object at 0x7f2533499fa0>, <warnings.War...3349a1e0>, <warnings.WarningMessage object at 0x7f253349a150>, <warnings.WarningMessage object at 0x7f253349a270>, ...])
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2477: AssertionError
+___________________________ test_fscore_warnings[1] ____________________________
+
+zero_division = 1
+
+    @pytest.mark.parametrize("zero_division", ["warn", 0, 1, np.nan])
+    def test_fscore_warnings(zero_division):
+        with warnings.catch_warnings(record=True) as record:
+            warnings.simplefilter("always", category=UndefinedMetricWarning)
+    
+            for score in [f1_score, partial(fbeta_score, beta=2)]:
+                score(
+                    np.array([[1, 1], [1, 1]]),
+                    np.array([[0, 0], [0, 0]]),
+                    average="micro",
+                    zero_division=zero_division,
+                )
+>               assert len(record) == 0
+E               assert 7 == 0
+E                +  where 7 = len([<warnings.WarningMessage object at 0x7f253349a9c0>, <warnings.WarningMessage object at 0x7f253349ab10>, <warnings.War...336c2ab0>, <warnings.WarningMessage object at 0x7f25336c2c00>, <warnings.WarningMessage object at 0x7f253349aba0>, ...])
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2477: AssertionError
+__________________________ test_fscore_warnings[nan] ___________________________
+
+zero_division = nan
+
+    @pytest.mark.parametrize("zero_division", ["warn", 0, 1, np.nan])
+    def test_fscore_warnings(zero_division):
+        with warnings.catch_warnings(record=True) as record:
+            warnings.simplefilter("always", category=UndefinedMetricWarning)
+    
+            for score in [f1_score, partial(fbeta_score, beta=2)]:
+                score(
+                    np.array([[1, 1], [1, 1]]),
+                    np.array([[0, 0], [0, 0]]),
+                    average="micro",
+                    zero_division=zero_division,
+                )
+>               assert len(record) == 0
+E               assert 7 == 0
+E                +  where 7 = len([<warnings.WarningMessage object at 0x7f2533498980>, <warnings.WarningMessage object at 0x7f253349b560>, <warnings.War...3349b590>, <warnings.WarningMessage object at 0x7f253349b500>, <warnings.WarningMessage object at 0x7f253349b5c0>, ...])
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2477: AssertionError
+=============================== warnings summary ===============================
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2648
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2648: DeprecationWarning: csr_matrix is being replaced by csr_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    (sparse.csr_matrix([[1], [0], [1], [0]]), "binary"),
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2648
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2648: DeprecationWarning: coo_matrix is being replaced by coo_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    (sparse.csr_matrix([[1], [0], [1], [0]]), "binary"),
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2649
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2649: DeprecationWarning: csr_matrix is being replaced by csr_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    (sparse.csr_matrix([[0], [1], [2], [1]]), "multiclass"),
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2649
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2649: DeprecationWarning: coo_matrix is being replaced by coo_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    (sparse.csr_matrix([[0], [1], [2], [1]]), "multiclass"),
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2650
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2650: DeprecationWarning: csr_matrix is being replaced by csr_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    (sparse.csr_matrix([[1, 0, 1], [0, 1, 0], [1, 1, 0]]), "multilabel"),
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2650
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:2650: DeprecationWarning: coo_matrix is being replaced by coo_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    (sparse.csr_matrix([[1, 0, 1], [0, 1, 0], [1, 1, 0]]), "multilabel"),
+
+.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: .venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_d2_log_loss_score_array_api_precision, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: .venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_confusion_matrix_array_api, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_classification_report_labels_subset_superset[labels2-False]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_classification_report_labels_subset_superset[labels2-False]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_classification_report_labels_subset_superset[labels2-False]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_classification_report_labels_subset_superset[labels2-False]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_classification_report_labels_subset_superset[labels2-False]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_classification_report_labels_subset_superset[labels2-False]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: Recall is ill-defined and being set to 0.0 in labels with no true samples. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_classification_report_labels_subset_superset[labels2-False]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_classification_report_labels_subset_superset[labels2-False]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_classification_report_labels_subset_superset[labels2-False]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: F-score is ill-defined and being set to 0.0 in labels with no true nor predicted samples. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py: 1010 warnings
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/utils/_sparse.py:34: DeprecationWarning: csr_matrix is being replaced by csr_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    return getattr(sp.sparse, X.format + "_matrix")(X)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py: 28 warnings
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:425: DeprecationWarning: csr_matrix is being replaced by csr_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    differing_labels = _count_nonzero(y_true - y_pred, xp=xp, device=device, axis=1)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py: 57 warnings
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:820: DeprecationWarning: csr_matrix is being replaced by csr_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    y_true = y_true[:, labels[:n_labels]]
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py: 57 warnings
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:821: DeprecationWarning: csr_matrix is being replaced by csr_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    y_pred = y_pred[:, labels[:n_labels]]
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py: 753 warnings
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:824: DeprecationWarning: csr_matrix is being replaced by csr_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    true_and_pred = y_true.multiply(y_pred)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_matrix-csc_matrix]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_matrix-csc_array]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:569: DeprecationWarning: csr_matrix is being replaced by csr_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    y_true_csr = csr_container(y_true)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_matrix-csc_matrix]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_matrix-csc_array]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:569: DeprecationWarning: coo_matrix is being replaced by coo_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    y_true_csr = csr_container(y_true)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_matrix-csc_matrix]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_matrix-csc_array]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:570: DeprecationWarning: csr_matrix is being replaced by csr_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    y_pred_csr = csr_container(y_pred)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_matrix-csc_matrix]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_matrix-csc_array]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:570: DeprecationWarning: coo_matrix is being replaced by coo_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    y_pred_csr = csr_container(y_pred)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_matrix-csc_matrix]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_array-csc_matrix]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:571: DeprecationWarning: csc_matrix is being replaced by csc_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    y_true_csc = csc_container(y_true)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_matrix-csc_matrix]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_array-csc_matrix]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:571: DeprecationWarning: coo_matrix is being replaced by coo_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    y_true_csc = csc_container(y_true)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_matrix-csc_matrix]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_array-csc_matrix]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:572: DeprecationWarning: csc_matrix is being replaced by csc_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    y_pred_csc = csc_container(y_pred)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_matrix-csc_matrix]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_array-csc_matrix]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py:572: DeprecationWarning: coo_matrix is being replaced by coo_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    y_pred_csc = csc_container(y_pred)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_matrix-csc_matrix]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_matrix-csc_matrix]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_matrix-csc_matrix]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_array-csc_matrix]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_array-csc_matrix]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_array-csc_matrix]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:189: DeprecationWarning: csr_matrix is being replaced by csr_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    y_pred = _align_api_if_sparse(csr_array(y_pred))
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_matrix-csc_matrix]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_matrix-csc_matrix]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_matrix-csc_matrix]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_array-csc_matrix]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_array-csc_matrix]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_multilabel_confusion_matrix_multilabel[csr_array-csc_matrix]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:188: DeprecationWarning: csr_matrix is being replaced by csr_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    y_true = _align_api_if_sparse(csr_array(y_true))
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_warnings[params3-No samples of the positive class are present in `y_true`.]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2478: RuntimeWarning: invalid value encountered in scalar divide
+    positive_likelihood_ratio = pos_num / pos_denom
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_warnings[params3-No samples of the positive class are present in `y_true`.]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2497: RuntimeWarning: invalid value encountered in scalar divide
+    negative_likelihood_ratio = neg_num / neg_denom
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_worst
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_fp[replace_undefined_by0-1.0]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_fp[replace_undefined_by1-inf]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_fp[replace_undefined_by2-2.0]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_fp[replace_undefined_by3-nan]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_fp[nan-nan]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/utils/_param_validation.py:218: UndefinedMetricWarning: `positive_likelihood_ratio` is ill-defined and set to `np.nan`. Use the `replace_undefined_by` param to control this behavior. To suppress this warning or turn it into an error, see Python's `warnings` module and `warnings.catch_warnings()`.
+    return func(*args, **kwargs)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_worst
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_tn[replace_undefined_by0-1.0]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_tn[replace_undefined_by1-0.0]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_tn[replace_undefined_by2-0.5]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_tn[replace_undefined_by3-nan]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_tn[nan-nan]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/utils/_param_validation.py:218: UndefinedMetricWarning: `negative_likelihood_ratio` is ill-defined and set to `np.nan`. Use the `replace_undefined_by` param to control this behavior. To suppress this warning or turn it into an error, see Python's `warnings` module and `warnings.catch_warnings()`.
+    return func(*args, **kwargs)
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_undefined[0.0-test_case1]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_undefined[nan-test_case1]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef[42]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:614: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+    warnings.warn(
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py: 20 warnings
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3304: DeprecationWarning: csr_matrix is being replaced by csr_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    y_true - y_pred, xp=xp, device=device, sample_weight=sample_weight
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test__check_targets_sparse_inputs[y0-binary]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test__check_targets_sparse_inputs[y0-binary]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test__check_targets_sparse_inputs[y1-multiclass]
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test__check_targets_sparse_inputs[y1-multiclass]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/utils/multiclass.py:365: DeprecationWarning: csr_matrix is being replaced by csr_array.
+  
+          All sparse matrix classes (*_matrix) are being deprecated in favor of
+          sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+          is elementwise multiplication. See the spmatrix to sparray migration guide
+          https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+  
+          The spmatrix classes will be removed no earlier than v2.2.
+          
+    first_row_or_val = y[[0], :] if issparse(y) else y[0]
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_brier_score_loss_invalid_inputs
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:209: UserWarning: Labels passed were ['eggs', 'spam', 'ham', 'yams']. But this function assumes labels are ordered lexicographically. Pass the ordered labels=['eggs', 'ham', 'spam', 'yams'] and ensure that the columns of y_prob correspond to this ordering.
+    warnings.warn(
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_balanced_accuracy_score[y_true2-y_pred2]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2954: UserWarning: y_pred contains classes not in y_true
+    warnings.warn("y_pred contains classes not in y_true")
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_classification_metric_pos_label_types[classes3-precision_recall_fscore_support]
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1931: UserWarning: Note that pos_label (set to 'one') is ignored when average != 'binary' (got None). You may use labels=[pos_label] to specify a single positive class.
+    warnings.warn(
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_d2_log_loss_score_label_order
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:209: UserWarning: Labels passed were [0, 2, 1]. But this function assumes labels are ordered lexicographically. Pass the ordered labels=[0, 1, 2] and ensure that the columns of y_prob correspond to this ordering.
+    warnings.warn(
+
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_d2_brier_score_with_labels
+.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_d2_brier_score_with_labels
+  /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_classification.py:209: UserWarning: Labels passed were [2, 0, 1]. But this function assumes labels are ordered lexicographically. Pass the ordered labels=[0, 1, 2] and ensure that the columns of y_prob correspond to this ordering.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED .venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_recall_warnings[0]
+FAILED .venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_recall_warnings[1]
+FAILED .venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_recall_warnings[nan]
+FAILED .venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_precision_warnings[0]
+FAILED .venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_precision_warnings[1]
+FAILED .venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_precision_warnings[nan]
+FAILED .venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_fscore_warnings[warn]
+FAILED .venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_fscore_warnings[0]
+FAILED .venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_fscore_warnings[1]
+FAILED .venv-sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/tests/test_classification.py::test_fscore_warnings[nan]
+10 failed, 250 passed, 30 skipped, 1998 warnings in 3.73s

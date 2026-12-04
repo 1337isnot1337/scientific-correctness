@@ -1,0 +1,31 @@
+> **AI disclosure.** This issue text and the review behind it were produced by an AI agent (Claude Code, models Claude Opus 5.5 and Claude Fable 5.2) at the request of the account owner. Each finding was reproduced twice, first by the pass that found it and then by an independent re-run of its reproducer.
+
+This is a code review and bug hunt of `sympy/stats`, listing **81 verified defects**: wrong probabilities, expectations, densities and moments, distributions with the wrong support or unnormalised densities, wrong conditional queries, wrong Markov-chain and stochastic-process results, wrong symbolic variance/covariance expansions, samplers that draw from the wrong distribution or ignore the seed, crashes on valid input, and hangs. It follows the reviews of `sympy/core` (#31279), `sympy/functions` (#31281), `sympy/series` + `sympy/calculus` (#31282), `sympy/simplify` (#31283), `sympy/solvers` (#31286), `sympy/integrals` (#31287), `sympy/sets` + `sympy/concrete` (#31288), `sympy/polys` (#31289) and `sympy/assumptions` + `sympy/logic` (#31291), and leaves out what is already listed there and in #31275. Wrong stats results whose root cause is an integration, summation or solveset bug already filed in those issues are not repeated. It is one umbrella issue so the items can be triaged together and split out as needed.
+
+All links and line numbers refer to commit 2542c76f56 (master, 2026-11-20).
+
+### Method
+
+- The package was split into six parts (core machinery, continuous distributions, discrete and finite distributions, joint/compound/matrix distributions, stochastic processes, symbolic probability and error propagation) and each part was read in full. Hypotheses were confirmed with a minimal reproducer before being kept, and the reproducers were re-run afterwards.
+- Values were checked independently: probabilities, moments, cdfs, characteristic functions and MGFs by numerical integration or summation with mpmath, densities against the published formulas in SymPy's documented parameterisation, finite spaces and Markov chains by brute-force enumeration and plain matrix algebra, samplers by comparing sample statistics of large samples with the theoretical values.
+- About 85 hypotheses were checked and refuted; they are not listed.
+- Each item was searched for in the existing issues and PRs. Four are already reported, at least in part, and are marked in the item: P14 = #19011, J1 = #20541 (the crash only), P1 and R2 = #19931 (one instance each). Open PRs already fix C2 (#30806), C12 (#31186) and J10 (#31260, #31262). Another 13 items have a related issue or PR, noted in the item. They are kept here so the cases can be checked when those are resolved.
+
+### Summary
+
+| Area | Items | Examples |
+|---|---|---|
+| rv.py, rv_interface.py, crv.py | 16 (R1-R16) | `E(StudentT('T', 3))` and the means of LogNormal, GammaInverse, F, Benini raise `NotImplementedError`; `P(Or(Q > 0, R > 0))` for two Poissons gives 1.4968; `E(X**2, Eq(X**2, 4))` gives 8; `cdf(-A)(-1)` gives 0 and `density(exp(-A))(2)` gives 1 for an Exponential `A`; `density(X, X > 0)(-1)` is not zero |
+| crv_types.py and the samplers | 12 (C2-C13) | Kumaraswamy, Frechet and Davis have the wrong support (`E(Kumaraswamy('K', 2, 3))` is `oo`); several cdfs are not 0 below the support (Rayleigh `cdf(-1)` = 0.393); Triangular with the mode at an end gives nan moments; numpy samplers ignore `minimum=True` and `seed` |
+| drv.py, drv_types.py, frv.py, frv_types.py | 16 (D1-D16) | `E(Zeta('Z', 3/2))` = -0.559 and `E(YuleSimon('Y', 1/2))` = -1 (both infinite); `P(Ne(Poisson('P', 2), 5/2))` = 0; `P(2*X > n)` for a die is wrong at n = 7; Binomial ignores `succ`/`fail` in `density(B)(x)` |
+| joint_rv.py, joint_rv_types.py, compound_rv.py, matrix_distributions.py | 12 (J1-J12) | moments of every discrete joint distribution crash; `P(X < 1)` for `Exponential(Exponential(1))` recurses forever; `Poisson(DiscreteUniform([1, 3]))` has pmf(0) = 0; MVN marginals ignore the order of the indices |
+| stochastic_process_types.py | 14 (P1-P14) | `P(W(2) > 1, W(1) > 0)` = 1 for a Wiener process; `P(X(1) = 1, X(2) = 3)` for a Poisson process gives 0.068 instead of 3/8; `P(X(1) > X(2))` = 0.632; Markov chain periods and `is_regular` are wrong |
+| symbolic_probability.py, symbolic_multivariate_probability.py, error_prop.py | 11 (S1-S12, without S11) | `variance_prop(x - y, include_covar=True)` adds `+2*Cov(x, y)`; `variance_prop(2**x)` = 0; `Expectation(X*Expectation(Y)).doit(deep=False)` leaves a random `X`; `Variance(X + b).expand()` crashes for random vectors |
+
+C1 (the means that raise) was merged into R1, and S11 (`E(X, X > 2)` crashing for discrete variables) into D14.
+
+Each item gives the location, a severity label, a reproducer with the output it produced, the expected result and how it was checked, and the root cause when identified. The items are in the comments below, one collapsible block per item:
+
+- [Comment 1](https://github.com/sympy/sympy/issues/31294#issuecomment-7115796908): R1-D16 (rv.py, rv_interface.py, crv.py; crv_types.py and the samplers; drv.py, drv_types.py, frv.py, frv_types.py)
+- [Comment 2](https://github.com/sympy/sympy/issues/31294#issuecomment-7115798783): J1-S12 (joint_rv.py, joint_rv_types.py, compound_rv.py, matrix_distributions.py; stochastic_process_types.py; symbolic_probability.py, symbolic_multivariate_probability.py, error_prop.py)
+

@@ -1,0 +1,131 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____________________ test_spearmanrho_mixed_dtype[numpy] ______________________
+
+xp = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/03-scipy-spearmanrho/.dev/scipy/_external/array_api_compat/numpy/__init__.py'>
+
+    @make_xp_test_case(stats.spearmanrho)
+    def test_spearmanrho_mixed_dtype(xp):
+        mxp = marray._get_namespace(xp)
+        x = mxp.asarray([2**60, 2**60 + 64, 2**60 + 128, 2**60 + 256],
+                        dtype=xp.int64)
+        y = mxp.asarray([[1., 2., 3., 4.], [4., 3., 2., 1.]], dtype=xp.float64,
+                        mask=[[False, False, False, False],
+                              [False, True, False, False]])
+        res = stats.spearmanrho(x, y, axis=-1)
+>       mxp_assert_close(res.statistic, xp.asarray([1., -1.], dtype=xp.float64))
+
+03-scipy-spearmanrho/.dev/scipy/stats/tests/test_marray.py:645: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+res = MArray(array([ 0.77459667, -0.8660254 ]), array([False, False]))
+ref = array([ 1., -1.]), args = (), kwargs = {}
+
+    def mxp_assert_close(res, ref, *args, **kwargs):
+        xp = res._xp
+        ref_mask = xp.asarray(getattr(ref, 'mask', False))  # ref can be NumPy MaskedArray
+        ref = xp.asarray(ref)
+        nan = xp.isnan(ref) | ref_mask
+>       xp_assert_close(res[~nan].data, xp.asarray(ref[~nan]), *args, **kwargs)
+E       AssertionError: 
+E       Not equal to tolerance rtol=5.96046e-08, atol=0
+E       
+E       Mismatched elements: 2 / 2 (100%)
+E       Mismatch at indices:
+E        [0]: 0.7745966692414834 (ACTUAL), 1.0 (DESIRED)
+E        [1]: -0.8660254037844388 (ACTUAL), -1.0 (DESIRED)
+E       Max absolute difference among violations: 0.22540333
+E       Max relative difference among violations: 0.22540333
+E        ACTUAL: array([ 0.774597, -0.866025])
+E        DESIRED: array([ 1., -1.])
+
+03-scipy-spearmanrho/.dev/scipy/stats/tests/test_marray.py:55: AssertionError
+________________ test_spearmanrho_mixed_dtype[array_api_strict] ________________
+
+xp = <module 'array_api_strict' from '/home/cinna/Documents/Codex/2026-12-03/scientific-correctness/.venv/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+
+    @make_xp_test_case(stats.spearmanrho)
+    def test_spearmanrho_mixed_dtype(xp):
+        mxp = marray._get_namespace(xp)
+        x = mxp.asarray([2**60, 2**60 + 64, 2**60 + 128, 2**60 + 256],
+                        dtype=xp.int64)
+        y = mxp.asarray([[1., 2., 3., 4.], [4., 3., 2., 1.]], dtype=xp.float64,
+                        mask=[[False, False, False, False],
+                              [False, True, False, False]])
+>       res = stats.spearmanrho(x, y, axis=-1)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+03-scipy-spearmanrho/.dev/scipy/stats/tests/test_marray.py:644: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+03-scipy-spearmanrho/.dev/scipy/stats/_axis_nan_policy.py:695: in axis_nan_policy_wrapper
+    res = hypotest_fun_out(*samples, axis=-1, **kwds)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+03-scipy-spearmanrho/.dev/scipy/stats/_correlation.py:386: in spearmanrho
+    rx = stats.rankdata(x, axis=axis)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+03-scipy-spearmanrho/.dev/scipy/stats/_stats_py.py:10357: in rankdata
+    ranks, _, _ = _rankdata(x, method, xp=xp)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+03-scipy-spearmanrho/.dev/scipy/stats/_stats_py.py:10408: in _rankdata
+    data = uxp.where(mask, uxp.nan, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/array_api_strict/_searching_functions.py:110: in where
+    x1, x2 = _maybe_normalize_py_scalars(x1, x2, "all", "where")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/array_api_strict/_helpers.py:31: in _maybe_normalize_py_scalars
+    x1 = x2._promote_scalar(x1)
+         ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Array([[1152921504606846976,
+        1152921504606847040,
+        1152921504606847104,
+        1152921504606847232],
+ ...
+        1152921504606847040,
+        1152921504606847104,
+        1152921504606847232]], dtype=array_api_strict.int64)
+scalar = nan
+
+    def _promote_scalar(self, scalar: complex) -> Array:
+        """
+        Returns a promoted version of a Python scalar appropriate for use with
+        operations on self.
+    
+        This may raise an OverflowError in cases where the scalar is an
+        integer that is too large to fit in a NumPy integer dtype, or
+        TypeError when the scalar type is incompatible with the dtype of self.
+        """
+        from ._data_type_functions import iinfo
+    
+        target_dtype = self.dtype
+        # Note: Only Python scalar types that match the array dtype are
+        # allowed.
+        if isinstance(scalar, bool):
+            if self.dtype not in _boolean_dtypes:
+                raise TypeError(
+                    "Python bool scalars can only be promoted with bool arrays"
+                )
+        elif isinstance(scalar, int):
+            if self.dtype in _boolean_dtypes:
+                raise TypeError(
+                    "Python int scalars cannot be promoted with bool arrays"
+                )
+            if self.dtype in _integer_dtypes:
+                info = iinfo(self.dtype)
+                if not (info.min <= scalar <= info.max):
+                    raise OverflowError(
+                        "Python int scalars must be within the bounds of the dtype for integer arrays"
+                    )
+            # int + array(floating) is allowed
+        elif isinstance(scalar, float):
+            if self.dtype not in _floating_dtypes:
+>               raise TypeError(
+                    "Python float scalars can only be promoted with floating-point arrays."
+E                   TypeError: Python float scalars can only be promoted with floating-point arrays.
+
+.venv/lib/python3.12/site-packages/array_api_strict/_array_object.py:261: TypeError
+=========================== short test summary info ============================
+FAILED 03-scipy-spearmanrho/.dev/scipy/stats/tests/test_marray.py::test_spearmanrho_mixed_dtype[numpy]
+FAILED 03-scipy-spearmanrho/.dev/scipy/stats/tests/test_marray.py::test_spearmanrho_mixed_dtype[array_api_strict]
+2 failed, 2573 deselected in 0.59s

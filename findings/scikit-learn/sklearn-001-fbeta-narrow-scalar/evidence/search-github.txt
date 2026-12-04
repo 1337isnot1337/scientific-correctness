@@ -1,0 +1,39 @@
+
+repo:scikit-learn/scikit-learn "fbeta_score" "overflow"
+{"count":1,"incomplete":false,"items":[[14626,"closed","UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.   \"timeout or by a memory leak.\"","https://github.com/scikit-learn/scikit-learn/issues/14626"]]}
+
+repo:scikit-learn/scikit-learn "fbeta_score" "large beta"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:scikit-learn/scikit-learn "fbeta_score" "inf" "nan"
+{"count":4,"incomplete":false,"items":[[31762,"closed","Release 1.7.1","https://github.com/scikit-learn/scikit-learn/pull/31762"],[29048,"closed","Make `zero_division` parameter consistent in the different metric","https://github.com/scikit-learn/scikit-learn/issues/29048"],[30322,"closed","DOC add LaTeX to various linear models","https://github.com/scikit-learn/scikit-learn/pull/30322"],[23183,"closed","ENH add zero_division=nan for classification metrics","https://github.com/scikit-learn/scikit-learn/pull/23183"]]}
+
+repo:scikit-learn/scikit-learn "beta" "fbeta" "recall" "infinity"
+{"count":0,"incomplete":false,"items":[]}
+
+"fbeta_score" "beta" "overflow"
+{"count":4,"incomplete":false,"items":[[1540,"closed","FBeta returns NaN for a finite beta whose square overflows, where scikit-learn raises","https://github.com/CyrilB1531/lodestar/issues/1540"],[372,"closed","fix: resolve 10 SonarQube issues with float comparisons and legacy random","https://github.com/AutoCodeRoverSG/remediate-scikit-learn/pull/372"],[374,"closed","fix: resolve 10 SonarQube issues in test_classification.py","https://github.com/AutoCodeRoverSG/remediate-scikit-learn/pull/374"],[14626,"closed","UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.   \"timeout or by a memory leak.\"","https://github.com/scikit-learn/scikit-learn/issues/14626"]]}
+
+repo:scikit-learn/scikit-learn "fbeta_score" "float16"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:scikit-learn/scikit-learn "fbeta_score" "int8"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:scikit-learn/scikit-learn "fbeta_score" "underflow"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:scikit-learn/scikit-learn "precision_recall_fscore_support" "overflow"
+{"count":2,"incomplete":false,"items":[[30405,"closed","Release 1.6.0","https://github.com/scikit-learn/scikit-learn/pull/30405"],[3123,"closed","labels argument of classification_report is not useful when y is a list of strings","https://github.com/scikit-learn/scikit-learn/issues/3123"]]}
+
+repo:scikit-learn/scikit-learn "F-beta" "overflow"
+{"count":2,"incomplete":false,"items":[[27475,"closed","MAINT Parameters validation for sklearn.metrics.pairwise.check_paired_arrays","https://github.com/scikit-learn/scikit-learn/pull/27475"],[27155,"closed","Updated versions of pre-commit hooks and modified files accordingly.","https://github.com/scikit-learn/scikit-learn/pull/27155"]]}
+
+"fbeta_score" "beta" "int8" "overflow"
+{"count":0,"incomplete":false,"items":[]}
+
+"fbeta_score" "beta" "float16" "overflow"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:scikit-learn/scikit-learn "fbeta_score" "1e200"
+{"count":0,"incomplete":false,"items":[]}

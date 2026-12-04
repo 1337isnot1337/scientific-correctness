@@ -1,0 +1,1 @@
+{"body":"Adds `pmf` and `logpmf`; Fixes #16550","created_at":"2023-06-27T06:18:58Z","html_url":"https://github.com/jax-ml/jax/pull/16566","merged_at":"2023-06-27T18:07:44Z","title":"Add jax.scipy.stats.binom"}

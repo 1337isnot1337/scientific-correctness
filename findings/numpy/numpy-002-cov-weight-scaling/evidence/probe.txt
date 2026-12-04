@@ -1,0 +1,4 @@
+2.7.0.dev0+git20261204.f14ff1a /home/cinna/Documents/Codex/2026-12-03/scientific-correctness/prior-art/.numpy-main/numpy/__init__.py
+1.0 2.0 expected 2.0 []
+1e-200 1.0 expected 2.0 []
+1e+200 inf expected 2.0 ['overflow encountered in multiply', 'Degrees of freedom <= 0 for slice', 'divide by zero encountered in divide']

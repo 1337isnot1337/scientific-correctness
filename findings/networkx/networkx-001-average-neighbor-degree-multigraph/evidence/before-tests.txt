@@ -1,0 +1,104 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_ TestAverageNeighbor.test_parallel_edges[None-1.6666666666666667-MultiGraph] __
+
+self = <networkx.algorithms.assortativity.tests.test_neighbor_degree.TestAverageNeighbor object at 0x7f4939ffc050>
+graph_type = <class 'networkx.classes.multigraph.MultiGraph'>, weight = None
+expected = 1.6666666666666667
+
+    @pytest.mark.parametrize("graph_type", [nx.MultiGraph, nx.MultiDiGraph])
+    @pytest.mark.parametrize(("weight", "expected"), [(None, 5 / 3), ("weight", 12 / 7)])
+    def test_parallel_edges(self, graph_type, weight, expected):
+        G = graph_type()
+        G.add_edge(0, 1, weight=4)
+        G.add_edge(0, 1)
+        G.add_edge(0, 2, weight=2)
+        target = "in" if G.is_directed() else "out"
+>       assert nx.average_neighbor_degree(G, target=target, nodes=[0], weight=weight) == {
+            0: expected
+        }
+E       assert {0: 1.0} == {0: 1.6666666666666667}
+E         
+E         Differing items:
+E         {0: 1.0} != {0: 1.6666666666666667}
+E         Use -v to get more diff
+
+networkx/algorithms/assortativity/tests/test_neighbor_degree.py:90: AssertionError
+_ TestAverageNeighbor.test_parallel_edges[None-1.6666666666666667-MultiDiGraph] _
+
+self = <networkx.algorithms.assortativity.tests.test_neighbor_degree.TestAverageNeighbor object at 0x7f493a1527b0>
+graph_type = <class 'networkx.classes.multidigraph.MultiDiGraph'>, weight = None
+expected = 1.6666666666666667
+
+    @pytest.mark.parametrize("graph_type", [nx.MultiGraph, nx.MultiDiGraph])
+    @pytest.mark.parametrize(("weight", "expected"), [(None, 5 / 3), ("weight", 12 / 7)])
+    def test_parallel_edges(self, graph_type, weight, expected):
+        G = graph_type()
+        G.add_edge(0, 1, weight=4)
+        G.add_edge(0, 1)
+        G.add_edge(0, 2, weight=2)
+        target = "in" if G.is_directed() else "out"
+>       assert nx.average_neighbor_degree(G, target=target, nodes=[0], weight=weight) == {
+            0: expected
+        }
+E       assert {0: 1.0} == {0: 1.6666666666666667}
+E         
+E         Differing items:
+E         {0: 1.0} != {0: 1.6666666666666667}
+E         Use -v to get more diff
+
+networkx/algorithms/assortativity/tests/test_neighbor_degree.py:90: AssertionError
+_ TestAverageNeighbor.test_parallel_edges[weight-1.7142857142857142-MultiGraph] _
+
+self = <networkx.algorithms.assortativity.tests.test_neighbor_degree.TestAverageNeighbor object at 0x7f493a13b350>
+graph_type = <class 'networkx.classes.multigraph.MultiGraph'>, weight = 'weight'
+expected = 1.7142857142857142
+
+    @pytest.mark.parametrize("graph_type", [nx.MultiGraph, nx.MultiDiGraph])
+    @pytest.mark.parametrize(("weight", "expected"), [(None, 5 / 3), ("weight", 12 / 7)])
+    def test_parallel_edges(self, graph_type, weight, expected):
+        G = graph_type()
+        G.add_edge(0, 1, weight=4)
+        G.add_edge(0, 1)
+        G.add_edge(0, 2, weight=2)
+        target = "in" if G.is_directed() else "out"
+>       assert nx.average_neighbor_degree(G, target=target, nodes=[0], weight=weight) == {
+            0: expected
+        }
+E       assert {0: 0.42857142857142855} == {0: 1.7142857142857142}
+E         
+E         Differing items:
+E         {0: 0.42857142857142855} != {0: 1.7142857142857142}
+E         Use -v to get more diff
+
+networkx/algorithms/assortativity/tests/test_neighbor_degree.py:90: AssertionError
+_ TestAverageNeighbor.test_parallel_edges[weight-1.7142857142857142-MultiDiGraph] _
+
+self = <networkx.algorithms.assortativity.tests.test_neighbor_degree.TestAverageNeighbor object at 0x7f493a13b460>
+graph_type = <class 'networkx.classes.multidigraph.MultiDiGraph'>
+weight = 'weight', expected = 1.7142857142857142
+
+    @pytest.mark.parametrize("graph_type", [nx.MultiGraph, nx.MultiDiGraph])
+    @pytest.mark.parametrize(("weight", "expected"), [(None, 5 / 3), ("weight", 12 / 7)])
+    def test_parallel_edges(self, graph_type, weight, expected):
+        G = graph_type()
+        G.add_edge(0, 1, weight=4)
+        G.add_edge(0, 1)
+        G.add_edge(0, 2, weight=2)
+        target = "in" if G.is_directed() else "out"
+>       assert nx.average_neighbor_degree(G, target=target, nodes=[0], weight=weight) == {
+            0: expected
+        }
+E       assert {0: 0.42857142857142855} == {0: 1.7142857142857142}
+E         
+E         Differing items:
+E         {0: 0.42857142857142855} != {0: 1.7142857142857142}
+E         Use -v to get more diff
+
+networkx/algorithms/assortativity/tests/test_neighbor_degree.py:90: AssertionError
+=========================== short test summary info ============================
+FAILED networkx/algorithms/assortativity/tests/test_neighbor_degree.py::TestAverageNeighbor::test_parallel_edges[None-1.6666666666666667-MultiGraph]
+FAILED networkx/algorithms/assortativity/tests/test_neighbor_degree.py::TestAverageNeighbor::test_parallel_edges[None-1.6666666666666667-MultiDiGraph]
+FAILED networkx/algorithms/assortativity/tests/test_neighbor_degree.py::TestAverageNeighbor::test_parallel_edges[weight-1.7142857142857142-MultiGraph]
+FAILED networkx/algorithms/assortativity/tests/test_neighbor_degree.py::TestAverageNeighbor::test_parallel_edges[weight-1.7142857142857142-MultiDiGraph]
+4 failed, 6 deselected in 0.41s

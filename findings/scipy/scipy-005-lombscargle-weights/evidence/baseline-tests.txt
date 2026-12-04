@@ -1,0 +1,94 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+____________ TestLombscargle.test_extreme_weight_scale[False--1032] ____________
+.runtime/scipy/signal/tests/test_spectral.py:1213: in test_extreme_weight_scale
+    assert_allclose(result, expected, rtol=1e-12)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-12, atol=0
+E   
+E   nan location mismatch:
+E    ACTUAL: array([nan, nan])
+E    DESIRED: array([0.359901, 0.326187])
+____________ TestLombscargle.test_extreme_weight_scale[False-1023] _____________
+.runtime/scipy/signal/tests/test_spectral.py:1213: in test_extreme_weight_scale
+    assert_allclose(result, expected, rtol=1e-12)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-12, atol=0
+E   
+E   nan location mismatch:
+E    ACTUAL: array([nan, nan])
+E    DESIRED: array([0.359901, 0.326187])
+____________ TestLombscargle.test_extreme_weight_scale[True--1032] _____________
+.runtime/scipy/signal/tests/test_spectral.py:1213: in test_extreme_weight_scale
+    assert_allclose(result, expected, rtol=1e-12)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-12, atol=0
+E   
+E   nan location mismatch:
+E    ACTUAL: array([nan, nan])
+E    DESIRED: array([0.183665, 0.202682])
+_____________ TestLombscargle.test_extreme_weight_scale[True-1023] _____________
+.runtime/scipy/signal/tests/test_spectral.py:1213: in test_extreme_weight_scale
+    assert_allclose(result, expected, rtol=1e-12)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-12, atol=0
+E   
+E   nan location mismatch:
+E    ACTUAL: array([nan, nan])
+E    DESIRED: array([0.183665, 0.202682])
+=============================== warnings summary ===============================
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[False--1032]
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[True--1032]
+  /home/cinna/bugs/21-scipy-lombscargle-weights/.runtime/scipy/signal/_spectral_py.py:247: RuntimeWarning: overflow encountered in scalar divide
+    weights = weights * (1.0 / weights.sum())
+
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[False--1032]
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[True--1032]
+  /home/cinna/bugs/21-scipy-lombscargle-weights/.runtime/scipy/signal/_spectral_py.py:247: RuntimeWarning: invalid value encountered in multiply
+    weights = weights * (1.0 / weights.sum())
+
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[False--1032]
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[True--1032]
+  /home/cinna/bugs/21-scipy-lombscargle-weights/.runtime/scipy/signal/_spectral_py.py:263: RuntimeWarning: invalid value encountered in dot
+    Y = np.dot(weights.T, y)  # Eq. 7
+
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[False--1032]
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[True--1032]
+  /home/cinna/bugs/21-scipy-lombscargle-weights/.runtime/scipy/signal/_spectral_py.py:266: RuntimeWarning: invalid value encountered in dot
+    CS = np.dot(weights.T, coswt * sinwt)  # Eq. 15
+
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[False-1023]
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[True-1023]
+  /home/cinna/bugs/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+    return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[False-1023]
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[True-1023]
+  /home/cinna/bugs/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:49: RuntimeWarning: overflow encountered in reduce
+    return umr_sum(a, axis, dtype, out, keepdims, initial, where)
+
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[False-1023]
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[True-1023]
+  /home/cinna/bugs/21-scipy-lombscargle-weights/.runtime/scipy/signal/_spectral_py.py:328: RuntimeWarning: divide by zero encountered in divide
+    pgram *= 0.5 / np.squeeze(YY)  # Eq. 20
+
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[False-1023]
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[True-1023]
+  /home/cinna/bugs/21-scipy-lombscargle-weights/.runtime/scipy/signal/_spectral_py.py:328: RuntimeWarning: invalid value encountered in multiply
+    pgram *= 0.5 / np.squeeze(YY)  # Eq. 20
+
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[True--1032]
+  /home/cinna/bugs/21-scipy-lombscargle-weights/.runtime/scipy/signal/_spectral_py.py:269: RuntimeWarning: invalid value encountered in dot
+    C = np.dot(weights.T, coswt)  # Eq. 8
+
+.runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[True--1032]
+  /home/cinna/bugs/21-scipy-lombscargle-weights/.runtime/scipy/signal/_spectral_py.py:270: RuntimeWarning: invalid value encountered in dot
+    S = np.dot(weights.T, sinwt)  # Eq. 9
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED .runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[False--1032]
+FAILED .runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[False-1023]
+FAILED .runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[True--1032]
+FAILED .runtime/scipy/signal/tests/test_spectral.py::TestLombscargle::test_extreme_weight_scale[True-1023]
+4 failed, 129 deselected, 18 warnings in 2.67s

@@ -1,0 +1,76 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+_ TestCircFuncs.test_circdispersion_nearly_identical[numpy-float32-1e-05-circvar] _
+.baseline/scipy/stats/tests/test_circstats.py:322: in test_circdispersion_nearly_identical
+    xp_assert_close(func(sample), xp.asarray(expected, dtype=dtype), atol=0)
+E   AssertionError: 
+E   Not equal to tolerance rtol=0.00138107, atol=0
+E   
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 4.9999997e-11
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(0., dtype=float32)
+E    DESIRED: array(5.e-11, dtype=float32)
+_ TestCircFuncs.test_circdispersion_nearly_identical[numpy-float32-1e-05-circstd] _
+.baseline/scipy/stats/tests/test_circstats.py:322: in test_circdispersion_nearly_identical
+    xp_assert_close(func(sample), xp.asarray(expected, dtype=dtype), atol=0)
+E   AssertionError: 
+E   Not equal to tolerance rtol=0.00138107, atol=0
+E   
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 1.e-05
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(0., dtype=float32)
+E    DESIRED: array(1.e-05, dtype=float32)
+_ TestCircFuncs.test_circdispersion_nearly_identical[numpy-float64-1e-09-circvar] _
+.baseline/scipy/stats/tests/test_circstats.py:322: in test_circdispersion_nearly_identical
+    xp_assert_close(func(sample), xp.asarray(expected, dtype=dtype), atol=0)
+E   AssertionError: 
+E   Not equal to tolerance rtol=5.96046e-08, atol=0
+E   
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 5.e-19
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(0.)
+E    DESIRED: array(5.e-19)
+_ TestCircFuncs.test_circdispersion_nearly_identical[numpy-float64-1e-09-circstd] _
+.baseline/scipy/stats/tests/test_circstats.py:322: in test_circdispersion_nearly_identical
+    xp_assert_close(func(sample), xp.asarray(expected, dtype=dtype), atol=0)
+E   AssertionError: 
+E   Not equal to tolerance rtol=5.96046e-08, atol=0
+E   
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 1.e-09
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(0.)
+E    DESIRED: array(1.e-09)
+___ TestCircFuncs.test_circstd_when_variance_underflows[numpy-float32-1e-25] ___
+.baseline/scipy/stats/tests/test_circstats.py:329: in test_circstd_when_variance_underflows
+    xp_assert_close(stats.circstd(sample), sample[1], atol=0)
+E   AssertionError: 
+E   Not equal to tolerance rtol=0.00138107, atol=0
+E   
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 1.e-25
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(0., dtype=float32)
+E    DESIRED: array(1.e-25, dtype=float32)
+__ TestCircFuncs.test_circstd_when_variance_underflows[numpy-float64-1e-200] ___
+.baseline/scipy/stats/tests/test_circstats.py:329: in test_circstd_when_variance_underflows
+    xp_assert_close(stats.circstd(sample), sample[1], atol=0)
+E   AssertionError: 
+E   Not equal to tolerance rtol=5.96046e-08, atol=0
+E   
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 1.e-200
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(0.)
+E    DESIRED: array(1.e-200)
+=========================== short test summary info ============================
+FAILED .baseline/scipy/stats/tests/test_circstats.py::TestCircFuncs::test_circdispersion_nearly_identical[numpy-float32-1e-05-circvar]
+FAILED .baseline/scipy/stats/tests/test_circstats.py::TestCircFuncs::test_circdispersion_nearly_identical[numpy-float32-1e-05-circstd]
+FAILED .baseline/scipy/stats/tests/test_circstats.py::TestCircFuncs::test_circdispersion_nearly_identical[numpy-float64-1e-09-circvar]
+FAILED .baseline/scipy/stats/tests/test_circstats.py::TestCircFuncs::test_circdispersion_nearly_identical[numpy-float64-1e-09-circstd]
+FAILED .baseline/scipy/stats/tests/test_circstats.py::TestCircFuncs::test_circstd_when_variance_underflows[numpy-float32-1e-25]
+FAILED .baseline/scipy/stats/tests/test_circstats.py::TestCircFuncs::test_circstd_when_variance_underflows[numpy-float64-1e-200]
+6 failed, 105 deselected in 3.05s

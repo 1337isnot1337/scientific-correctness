@@ -1,0 +1,5 @@
+pandas 0+untagged.1.g4e25e60.dirty
+Series spearman: actual=1.0, expected=1.0
+DataFrame spearman: actual=-1.0, expected=-1.0
+Series kendall: actual=1.0, expected=1.0
+DataFrame kendall: actual=-1.0, expected=-1.0

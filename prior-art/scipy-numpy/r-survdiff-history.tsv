@@ -1,0 +1,5 @@
+f670e029c56989d39845214fd7cd2b1c3f84295e	2022-05-30T01:32:20Z	https://github.com/therneau/survival/commit/f670e029c56989d39845214fd7cd2b1c3f84295e	Remove "Sint" from all C code, per R core request.  (The existence of Sint
+0ece02fd1373890e2dafc06bd30cbbac25f4e68e	2018-04-10T22:39:52Z	https://github.com/therneau/survival/commit/0ece02fd1373890e2dafc06bd30cbbac25f4e68e	Remove extraneous subversion ID lines from several routines.
+c809e4067336e30768291d8b84fed82639549af2	2017-04-27T15:04:48Z	https://github.com/therneau/survival/commit/c809e4067336e30768291d8b84fed82639549af2	Centering was  off for plot.survfit with conf.times.
+28ed8f83f4651695d90ea2aa894c57f453f6cff2	2017-02-13T12:05:12Z	https://github.com/therneau/survival/commit/28ed8f83f4651695d90ea2aa894c57f453f6cff2	Update cch.R.  Turn off execute permission on the Mac
+f5ae811931ad15203f489ff64217860843eca213	2010-09-17T01:11:49Z	https://github.com/therneau/survival/commit/f5ae811931ad15203f489ff64217860843eca213	Initialize the directory

@@ -1,0 +1,506 @@
+{
+  "checked": "2026-12-04T17:13:20+00:00",
+  "projects": {
+    "scipy": {
+      "repo": "scipy/scipy",
+      "branch": "main",
+      "sha": "5d9605d01d086dbaa1f41f48636f39adabca85af"
+    },
+    "numpy": {
+      "repo": "numpy/numpy",
+      "branch": "main",
+      "sha": "a595280102bbf157cd583a72df75d3ac9bfc7181"
+    },
+    "jax": {
+      "repo": "jax-ml/jax",
+      "branch": "main",
+      "sha": "349358fc9d2f7f7e54035b03ed6afac61dbab8cc"
+    },
+    "pytorch": {
+      "repo": "pytorch/pytorch",
+      "branch": "main",
+      "sha": "2435648a40bb95f272d7e44017135d07cebf01ce"
+    },
+    "xarray": {
+      "repo": "pydata/xarray",
+      "branch": "main",
+      "sha": "3539ba4f15850b2eb4ff5cff2e8ddc11feabf3da"
+    },
+    "pandas": {
+      "repo": "pandas-dev/pandas",
+      "branch": "main",
+      "sha": "daa9bd97a5f42e1a904e6b32112807ea5fe167c3"
+    },
+    "sklearn": {
+      "repo": "scikit-learn/scikit-learn",
+      "branch": "main",
+      "sha": "5f8d767e4c65cf91f55486738ddbed226d71c7db"
+    },
+    "matplotlib": {
+      "repo": "matplotlib/matplotlib",
+      "branch": "main",
+      "sha": "8737c377dd8dd665a3ef08c5712cd1889a99b831"
+    },
+    "statsmodels": {
+      "repo": "statsmodels/statsmodels",
+      "branch": "main",
+      "sha": "64d1362e2ddc1519d11aad0eb9f17fb6fd00d677"
+    },
+    "networkx": {
+      "repo": "networkx/networkx",
+      "branch": "main",
+      "sha": "ca5b71c1ae9cc146dc0f16b3e796769da6502f06"
+    },
+    "matrixstats": {
+      "repo": "HenrikBengtsson/matrixStats",
+      "branch": "develop",
+      "sha": "197c138c2d041ef2f1694e4fcc2188d1f30eada9"
+    },
+    "dask": {
+      "repo": "dask/dask",
+      "branch": "main",
+      "sha": "62beea4a7024b1ff384ddd8901c14463de45288d"
+    }
+  },
+  "cases": {
+    "SCIPY-001": {
+      "tested_revision": "80a1a3efe377e0f0e68d247353b0cb80f49e3c0f",
+      "default_branch_revision": "5d9605d01d086dbaa1f41f48636f39adabca85af",
+      "files": {
+        "scipy/stats/_survival.py": {
+          "tested_blob": "cd6fbf3ce9c741bb10d8677e3e72db490767bb2a",
+          "snapshot_blob": "cd6fbf3ce9c741bb10d8677e3e72db490767bb2a"
+        }
+      },
+      "status": "same source files"
+    },
+    "NUMPY-001": {
+      "tested_revision": "f14ff1a5b61f361633abe7e708e28dd055837b70",
+      "default_branch_revision": "a595280102bbf157cd583a72df75d3ac9bfc7181",
+      "files": {
+        "numpy/ma/core.py": {
+          "tested_blob": "ab1bb6c6b387dc98b3eee73f5c10a3f071a534c3",
+          "snapshot_blob": "ab1bb6c6b387dc98b3eee73f5c10a3f071a534c3"
+        }
+      },
+      "status": "same source files"
+    },
+    "SCIPY-002": {
+      "tested_revision": "80a1a3efe377e0f0e68d247353b0cb80f49e3c0f",
+      "default_branch_revision": "5d9605d01d086dbaa1f41f48636f39adabca85af",
+      "files": {
+        "scipy/_lib/_array_api.py": {
+          "tested_blob": "7f03b8b4887c199a9e01515f4ccbb199396b8664",
+          "snapshot_blob": "7f03b8b4887c199a9e01515f4ccbb199396b8664"
+        },
+        "scipy/stats/_axis_nan_policy.py": {
+          "tested_blob": "e761b7256d994c608ad3a5b7601efacfaa7fc415",
+          "snapshot_blob": "e761b7256d994c608ad3a5b7601efacfaa7fc415"
+        },
+        "scipy/stats/_correlation.py": {
+          "tested_blob": "9a8e513b6edb0d2f760e11ebe1a5555b0c729c73",
+          "snapshot_blob": "9a8e513b6edb0d2f760e11ebe1a5555b0c729c73"
+        },
+        "scipy/stats/_stats_py.py": {
+          "tested_blob": "cede56db8ec3b04d6efe8179f8e5cb1b19faa7b7",
+          "snapshot_blob": "cede56db8ec3b04d6efe8179f8e5cb1b19faa7b7"
+        }
+      },
+      "status": "same source files"
+    },
+    "SCIPY-003": {
+      "tested_revision": "80a1a3efe377e0f0e68d247353b0cb80f49e3c0f",
+      "default_branch_revision": "5d9605d01d086dbaa1f41f48636f39adabca85af",
+      "files": {
+        "scipy/_lib/_array_api.py": {
+          "tested_blob": "7f03b8b4887c199a9e01515f4ccbb199396b8664",
+          "snapshot_blob": "7f03b8b4887c199a9e01515f4ccbb199396b8664"
+        },
+        "scipy/stats/_axis_nan_policy.py": {
+          "tested_blob": "e761b7256d994c608ad3a5b7601efacfaa7fc415",
+          "snapshot_blob": "e761b7256d994c608ad3a5b7601efacfaa7fc415"
+        },
+        "scipy/stats/_correlation.py": {
+          "tested_blob": "9a8e513b6edb0d2f760e11ebe1a5555b0c729c73",
+          "snapshot_blob": "9a8e513b6edb0d2f760e11ebe1a5555b0c729c73"
+        }
+      },
+      "status": "same source files"
+    },
+    "SKLEARN-001": {
+      "tested_revision": "5f8d767e4c65cf91f55486738ddbed226d71c7db",
+      "default_branch_revision": "5f8d767e4c65cf91f55486738ddbed226d71c7db",
+      "files": {
+        "sklearn/metrics/_classification.py": {
+          "tested_blob": "e7c2fd577a704ca7b5303c156d72b3b131eb0123",
+          "snapshot_blob": "e7c2fd577a704ca7b5303c156d72b3b131eb0123"
+        }
+      },
+      "status": "tested revision"
+    },
+    "PANDAS-001": {
+      "tested_revision": "4e25e60b8bf6b16f6c871a757c8b6d55f54f8629",
+      "default_branch_revision": "daa9bd97a5f42e1a904e6b32112807ea5fe167c3",
+      "files": {
+        "pandas/core/window/ewm.py": {
+          "tested_blob": "bd983b520ff5b0e648480f82ffb8b01912f1b6b4",
+          "snapshot_blob": "bd983b520ff5b0e648480f82ffb8b01912f1b6b4"
+        }
+      },
+      "status": "same source files"
+    },
+    "XARRAY-001": {
+      "tested_revision": "3539ba4f15850b2eb4ff5cff2e8ddc11feabf3da",
+      "default_branch_revision": "3539ba4f15850b2eb4ff5cff2e8ddc11feabf3da",
+      "files": {
+        "xarray/computation/weighted.py": {
+          "tested_blob": "715fd6f08242b8023074d2feb3bc12375594c226",
+          "snapshot_blob": "715fd6f08242b8023074d2feb3bc12375594c226"
+        }
+      },
+      "status": "tested revision"
+    },
+    "MATPLOTLIB-001": {
+      "tested_revision": "8737c377dd8dd665a3ef08c5712cd1889a99b831",
+      "default_branch_revision": "8737c377dd8dd665a3ef08c5712cd1889a99b831",
+      "files": {
+        "lib/matplotlib/colors.py": {
+          "tested_blob": "e8cfdf9d54b3f9e85a84d3ed540e96e37d11d1f6",
+          "snapshot_blob": "e8cfdf9d54b3f9e85a84d3ed540e96e37d11d1f6"
+        }
+      },
+      "status": "tested revision"
+    },
+    "MATPLOTLIB-002": {
+      "tested_revision": "8737c377dd8dd665a3ef08c5712cd1889a99b831",
+      "default_branch_revision": "8737c377dd8dd665a3ef08c5712cd1889a99b831",
+      "files": {
+        "lib/matplotlib/colors.py": {
+          "tested_blob": "e8cfdf9d54b3f9e85a84d3ed540e96e37d11d1f6",
+          "snapshot_blob": "e8cfdf9d54b3f9e85a84d3ed540e96e37d11d1f6"
+        }
+      },
+      "status": "tested revision"
+    },
+    "NUMPY-002": {
+      "tested_revision": "f14ff1a5b61f361633abe7e708e28dd055837b70",
+      "default_branch_revision": "a595280102bbf157cd583a72df75d3ac9bfc7181",
+      "files": {
+        "numpy/lib/_function_base_impl.py": {
+          "tested_blob": "893728cb9c0bf92e2e4b8ff51d18a843370d7adf",
+          "snapshot_blob": "893728cb9c0bf92e2e4b8ff51d18a843370d7adf"
+        }
+      },
+      "status": "same source files"
+    },
+    "SKLEARN-002": {
+      "tested_revision": "5f8d767e4c65cf91f55486738ddbed226d71c7db",
+      "default_branch_revision": "5f8d767e4c65cf91f55486738ddbed226d71c7db",
+      "files": {
+        "sklearn/metrics/_regression.py": {
+          "tested_blob": "19cece0c104022888e9709cf6c98924564eecb5c",
+          "snapshot_blob": "19cece0c104022888e9709cf6c98924564eecb5c"
+        }
+      },
+      "status": "tested revision"
+    },
+    "JAX-001": {
+      "tested_revision": "a7f09b89d4ca64c0b9a57836cde43e6294bead35",
+      "default_branch_revision": "349358fc9d2f7f7e54035b03ed6afac61dbab8cc",
+      "files": {
+        "jax/_src/scipy/stats/poisson.py": {
+          "tested_blob": "57f6d97e2fb93fb1390f77d63ebfb250d2fadab2",
+          "snapshot_blob": "57f6d97e2fb93fb1390f77d63ebfb250d2fadab2"
+        }
+      },
+      "status": "same source files"
+    },
+    "JAX-002": {
+      "tested_revision": "a5479643912f35a4f2e99952597ecfdf64340a26",
+      "default_branch_revision": "349358fc9d2f7f7e54035b03ed6afac61dbab8cc",
+      "files": {
+        "jax/_src/scipy/stats/poisson.py": {
+          "tested_blob": "57f6d97e2fb93fb1390f77d63ebfb250d2fadab2",
+          "snapshot_blob": "57f6d97e2fb93fb1390f77d63ebfb250d2fadab2"
+        }
+      },
+      "status": "same source files"
+    },
+    "PYTORCH-001": {
+      "tested_revision": "baa569be7876aa4196432e180a24a6d5edcde271",
+      "default_branch_revision": "2435648a40bb95f272d7e44017135d07cebf01ce",
+      "files": {
+        "torch/distributions/half_cauchy.py": {
+          "tested_blob": "6f79c762558e22c310f18b8ecce89b38b5f424c7",
+          "snapshot_blob": "6f79c762558e22c310f18b8ecce89b38b5f424c7"
+        }
+      },
+      "status": "same source files"
+    },
+    "PYTORCH-002": {
+      "tested_revision": "baa569be7876aa4196432e180a24a6d5edcde271",
+      "default_branch_revision": "2435648a40bb95f272d7e44017135d07cebf01ce",
+      "files": {
+        "aten/src/ATen/native/Sorting.cpp": {
+          "tested_blob": "807a14d9fa534b17c353f44f6375b83cda80b464",
+          "snapshot_blob": "807a14d9fa534b17c353f44f6375b83cda80b464"
+        },
+        "aten/src/ATen/native/Lerp.h": {
+          "tested_blob": "88ca08c9bf51cbd72a1cd14c107c07f28668da8b",
+          "snapshot_blob": "88ca08c9bf51cbd72a1cd14c107c07f28668da8b"
+        }
+      },
+      "status": "same source files"
+    },
+    "PYTORCH-003": {
+      "tested_revision": "61c6a1bc733c81fba35b1629a9279aa8d1b003b1",
+      "default_branch_revision": "2435648a40bb95f272d7e44017135d07cebf01ce",
+      "files": {
+        "torch/distributions/mixture_same_family.py": {
+          "tested_blob": "d3d1d5039c56cdab81b349ed3358efcb3980504e",
+          "snapshot_blob": "d3d1d5039c56cdab81b349ed3358efcb3980504e"
+        }
+      },
+      "status": "same source files"
+    },
+    "PYTORCH-004": {
+      "tested_revision": "61c6a1bc733c81fba35b1629a9279aa8d1b003b1",
+      "default_branch_revision": "2435648a40bb95f272d7e44017135d07cebf01ce",
+      "files": {
+        "torch/distributions/continuous_bernoulli.py": {
+          "tested_blob": "7bc82e4242f316abe275ec3d68ed1184d63917c4",
+          "snapshot_blob": "7bc82e4242f316abe275ec3d68ed1184d63917c4"
+        }
+      },
+      "status": "same source files"
+    },
+    "SCIPY-004": {
+      "tested_revision": "00e6b06ab98949389a49db878fcd36815878455d",
+      "default_branch_revision": "5d9605d01d086dbaa1f41f48636f39adabca85af",
+      "files": {
+        "scipy/signal/_spectral_py.py": {
+          "tested_blob": "5d749dd805c4677a22aafc5f98bf1e72f9f63a41",
+          "snapshot_blob": "5d749dd805c4677a22aafc5f98bf1e72f9f63a41"
+        }
+      },
+      "status": "same source files"
+    },
+    "SCIPY-005": {
+      "tested_revision": "40960087786198b6a7a35612ab3857e32d64598f",
+      "default_branch_revision": "5d9605d01d086dbaa1f41f48636f39adabca85af",
+      "files": {
+        "scipy/signal/_spectral_py.py": {
+          "tested_blob": "5d749dd805c4677a22aafc5f98bf1e72f9f63a41",
+          "snapshot_blob": "5d749dd805c4677a22aafc5f98bf1e72f9f63a41"
+        }
+      },
+      "status": "same source files"
+    },
+    "SCIPY-006": {
+      "tested_revision": "40960087786198b6a7a35612ab3857e32d64598f",
+      "default_branch_revision": "5d9605d01d086dbaa1f41f48636f39adabca85af",
+      "files": {
+        "scipy/stats/_circstats.py": {
+          "tested_blob": "675e78d4e739ce8f181467d001e47f8d16f5885a",
+          "snapshot_blob": "675e78d4e739ce8f181467d001e47f8d16f5885a"
+        }
+      },
+      "status": "same source files"
+    },
+    "DASK-001": {
+      "tested_revision": "62beea4a7024b1ff384ddd8901c14463de45288d",
+      "default_branch_revision": "62beea4a7024b1ff384ddd8901c14463de45288d",
+      "files": {
+        "dask/array/routines.py": {
+          "tested_blob": "a8f6fd97950de2267a7b3185e60c470493b4edef",
+          "snapshot_blob": "a8f6fd97950de2267a7b3185e60c470493b4edef"
+        }
+      },
+      "status": "tested revision"
+    },
+    "JAX-003": {
+      "tested_revision": "81ec5385caea16fa750cce3c3241ca3f8d6d2ee1",
+      "default_branch_revision": "349358fc9d2f7f7e54035b03ed6afac61dbab8cc",
+      "files": {
+        "jax/_src/numpy/reductions.py": {
+          "tested_blob": "1fe9d9809b501d5f816ccd18add673cda3dde613",
+          "snapshot_blob": "1fe9d9809b501d5f816ccd18add673cda3dde613"
+        }
+      },
+      "status": "same source files"
+    },
+    "MATPLOTLIB-003": {
+      "tested_revision": "8737c377dd8dd665a3ef08c5712cd1889a99b831",
+      "default_branch_revision": "8737c377dd8dd665a3ef08c5712cd1889a99b831",
+      "files": {
+        "lib/matplotlib/axes/_axes.py": {
+          "tested_blob": "18acb9363a843a8cfbe5136d4bcb8b380f3058cc",
+          "snapshot_blob": "18acb9363a843a8cfbe5136d4bcb8b380f3058cc"
+        }
+      },
+      "status": "tested revision"
+    },
+    "MATRIXSTATS-001": {
+      "tested_revision": "197c138c2d041ef2f1694e4fcc2188d1f30eada9",
+      "default_branch_revision": "197c138c2d041ef2f1694e4fcc2188d1f30eada9",
+      "files": {
+        "src/weightedMedian_lowlevel_template.h": {
+          "tested_blob": "3b9b6ee86b4ffd9454cff5d241f678efc6adbeea",
+          "snapshot_blob": "3b9b6ee86b4ffd9454cff5d241f678efc6adbeea"
+        }
+      },
+      "status": "tested revision"
+    },
+    "NETWORKX-001": {
+      "tested_revision": "ca5b71c1ae9cc146dc0f16b3e796769da6502f06",
+      "default_branch_revision": "ca5b71c1ae9cc146dc0f16b3e796769da6502f06",
+      "files": {
+        "networkx/algorithms/assortativity/neighbor_degree.py": {
+          "tested_blob": "6488d041a8bdc93ef3591283781b81bcf7f47dab",
+          "snapshot_blob": "6488d041a8bdc93ef3591283781b81bcf7f47dab"
+        }
+      },
+      "status": "tested revision"
+    },
+    "NUMPY-003": {
+      "tested_revision": "a595280102bbf157cd583a72df75d3ac9bfc7181",
+      "default_branch_revision": "a595280102bbf157cd583a72df75d3ac9bfc7181",
+      "files": {
+        "numpy/ma/extras.py": {
+          "tested_blob": "78c7b0d93b1d458a4c543f65c388a69da8dc41aa",
+          "snapshot_blob": "78c7b0d93b1d458a4c543f65c388a69da8dc41aa"
+        }
+      },
+      "status": "tested revision"
+    },
+    "PANDAS-002": {
+      "tested_revision": "4e25e60b8bf6b16f6c871a757c8b6d55f54f8629",
+      "default_branch_revision": "daa9bd97a5f42e1a904e6b32112807ea5fe167c3",
+      "files": {
+        "pandas/core/frame.py": {
+          "tested_blob": "45e2bdde1ee9da31081d68f5f11cb00e8eaba773",
+          "snapshot_blob": "45e2bdde1ee9da31081d68f5f11cb00e8eaba773"
+        }
+      },
+      "status": "same source files"
+    },
+    "PANDAS-003": {
+      "tested_revision": "4e25e60b8bf6b16f6c871a757c8b6d55f54f8629",
+      "default_branch_revision": "daa9bd97a5f42e1a904e6b32112807ea5fe167c3",
+      "files": {
+        "pandas/core/algorithms.py": {
+          "tested_blob": "0ae21edb018fbb3849c21f5ba45f4b18f77fd391",
+          "snapshot_blob": "0ae21edb018fbb3849c21f5ba45f4b18f77fd391"
+        },
+        "pandas/core/frame.py": {
+          "tested_blob": "45e2bdde1ee9da31081d68f5f11cb00e8eaba773",
+          "snapshot_blob": "45e2bdde1ee9da31081d68f5f11cb00e8eaba773"
+        },
+        "pandas/core/series.py": {
+          "tested_blob": "1cea9e22300b50676a522294e63b7d60715054b3",
+          "snapshot_blob": "1cea9e22300b50676a522294e63b7d60715054b3"
+        }
+      },
+      "status": "same source files"
+    },
+    "PYTORCH-005": {
+      "tested_revision": "75b7017820edada6f16fdc7d864a0843352cb47a",
+      "default_branch_revision": "2435648a40bb95f272d7e44017135d07cebf01ce",
+      "files": {
+        "torch/distributions/half_normal.py": {
+          "tested_blob": "9d7324a6bf5d48844c896da473766bef3f1bd6e7",
+          "snapshot_blob": "9d7324a6bf5d48844c896da473766bef3f1bd6e7"
+        }
+      },
+      "status": "same source files"
+    },
+    "PYTORCH-006": {
+      "tested_revision": "1aa1ac4522f00cffb0a530d3701457631bf53629",
+      "default_branch_revision": "2435648a40bb95f272d7e44017135d07cebf01ce",
+      "files": {
+        "torch/distributions/log_normal.py": {
+          "tested_blob": "259875d0bb48c4e8eb59f1c1ff90f8f62ff8c406",
+          "snapshot_blob": "259875d0bb48c4e8eb59f1c1ff90f8f62ff8c406"
+        }
+      },
+      "status": "same source files"
+    },
+    "PYTORCH-007": {
+      "tested_revision": "75b7017820edada6f16fdc7d864a0843352cb47a",
+      "default_branch_revision": "2435648a40bb95f272d7e44017135d07cebf01ce",
+      "files": {
+        "torch/distributions/relaxed_bernoulli.py": {
+          "tested_blob": "0ca1941893b8c6710553f191a280158d595667e2",
+          "snapshot_blob": "0ca1941893b8c6710553f191a280158d595667e2"
+        }
+      },
+      "status": "same source files"
+    },
+    "SCIPY-007": {
+      "tested_revision": "fcf6e75c2f0e5ca45b2729184587a55bf355c9a4",
+      "default_branch_revision": "5d9605d01d086dbaa1f41f48636f39adabca85af",
+      "files": {
+        "scipy/stats/_stats_py.py": {
+          "tested_blob": "cede56db8ec3b04d6efe8179f8e5cb1b19faa7b7",
+          "snapshot_blob": "cede56db8ec3b04d6efe8179f8e5cb1b19faa7b7"
+        }
+      },
+      "status": "same source files"
+    },
+    "SCIPY-008": {
+      "tested_revision": "fcf6e75c2f0e5ca45b2729184587a55bf355c9a4",
+      "default_branch_revision": "5d9605d01d086dbaa1f41f48636f39adabca85af",
+      "files": {
+        "scipy/stats/_stats_py.py": {
+          "tested_blob": "cede56db8ec3b04d6efe8179f8e5cb1b19faa7b7",
+          "snapshot_blob": "cede56db8ec3b04d6efe8179f8e5cb1b19faa7b7"
+        }
+      },
+      "status": "same source files"
+    },
+    "SKLEARN-003": {
+      "tested_revision": "5f8d767e4c65cf91f55486738ddbed226d71c7db",
+      "default_branch_revision": "5f8d767e4c65cf91f55486738ddbed226d71c7db",
+      "files": {
+        "sklearn/metrics/_classification.py": {
+          "tested_blob": "e7c2fd577a704ca7b5303c156d72b3b131eb0123",
+          "snapshot_blob": "e7c2fd577a704ca7b5303c156d72b3b131eb0123"
+        }
+      },
+      "status": "tested revision"
+    },
+    "STATSMODELS-001": {
+      "tested_revision": "64d1362e2ddc1519d11aad0eb9f17fb6fd00d677",
+      "default_branch_revision": "64d1362e2ddc1519d11aad0eb9f17fb6fd00d677",
+      "files": {
+        "statsmodels/duration/survfunc.py": {
+          "tested_blob": "6b1b2c726ae3dab5146f2416c4699aa01dd6bf49",
+          "snapshot_blob": "6b1b2c726ae3dab5146f2416c4699aa01dd6bf49"
+        }
+      },
+      "status": "tested revision"
+    },
+    "STATSMODELS-002": {
+      "tested_revision": "64d1362e2ddc1519d11aad0eb9f17fb6fd00d677",
+      "default_branch_revision": "64d1362e2ddc1519d11aad0eb9f17fb6fd00d677",
+      "files": {
+        "statsmodels/stats/meta_analysis.py": {
+          "tested_blob": "1ef3063ea70a3115cf1300ee17a96a169561857d",
+          "snapshot_blob": "1ef3063ea70a3115cf1300ee17a96a169561857d"
+        }
+      },
+      "status": "tested revision"
+    },
+    "XARRAY-002": {
+      "tested_revision": "3539ba4f15850b2eb4ff5cff2e8ddc11feabf3da",
+      "default_branch_revision": "3539ba4f15850b2eb4ff5cff2e8ddc11feabf3da",
+      "files": {
+        "xarray/computation/computation.py": {
+          "tested_blob": "04b42b290e2d8b60a2e9bf47d3fb08fca41fbff9",
+          "snapshot_blob": "04b42b290e2d8b60a2e9bf47d3fb08fca41fbff9"
+        }
+      },
+      "status": "tested revision"
+    }
+  }
+}

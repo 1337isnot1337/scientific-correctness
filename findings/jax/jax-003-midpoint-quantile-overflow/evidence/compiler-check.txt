@@ -1,0 +1,4 @@
+0.12.2.dev20261204+81ec538 cpu
+Separate halves without a barrier, eager: 2.5e+38 compiled: inf
+30,000 seeded float16 pairs match a float64 midpoint rounded to float16
+Gradient for the overflowing float32 pair: [0.5 0.5]

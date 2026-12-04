@@ -1,0 +1,15 @@
+
+repo:scikit-learn/scikit-learn "max_error" "uint8"
+{"count":1,"incomplete":false,"items":[[26024,"closed","Make more of the \"tools\" of scikit-learn Array API compatible","https://github.com/scikit-learn/scikit-learn/issues/26024"]]}
+
+repo:scikit-learn/scikit-learn "max_error" "overflow"
+{"count":2,"incomplete":false,"items":[[13186,"closed","Release 0.20.3","https://github.com/scikit-learn/scikit-learn/pull/13186"],[12383,"closed","[MRG] Release 0.20.1","https://github.com/scikit-learn/scikit-learn/pull/12383"]]}
+
+repo:scikit-learn/scikit-learn "mean_squared_error" "int64" "precision"
+{"count":3,"incomplete":false,"items":[[26024,"closed","Make more of the \"tools\" of scikit-learn Array API compatible","https://github.com/scikit-learn/scikit-learn/issues/26024"],[18737,"closed","FIX numerical rounding issue causing test_poisson_zero_nodes to fail at random","https://github.com/scikit-learn/scikit-learn/pull/18737"],[6697,"closed","[MRG+3] ENH Restructure grid_scores_ into a dict of 1D (numpy) (masked) arrays that can be imported into pandas as a DataFrame.","https://github.com/scikit-learn/scikit-learn/pull/6697"]]}
+
+repo:scikit-learn/scikit-learn "_check_reg_targets_with_floating_dtype" "overflow"
+{"count":0,"incomplete":false,"items":[]}
+
+"max_error" "uint8" "scikit-learn"
+{"count":4,"incomplete":false,"items":[[63,"open","OSS auto-contrib: fix drafted + candidates","https://github.com/Ankita7033/oss-autocontrib-inbox/issues/63"],[18,"open","OSS auto-contrib: fix drafted + candidates","https://github.com/Ankita7033/oss-autocontrib-inbox/issues/18"],[17,"open","OSS auto-contrib: fix drafted + candidates","https://github.com/Ankita7033/oss-autocontrib-inbox/issues/17"],[26024,"closed","Make more of the \"tools\" of scikit-learn Array API compatible","https://github.com/scikit-learn/scikit-learn/issues/26024"]]}

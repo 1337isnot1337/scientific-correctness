@@ -1,0 +1,5 @@
+R version 4.6.2 (2026-10-29) 
+matrixStats 1.5.0.9000 
+weights:  Inf  Inf -Inf  actual: 20 expected: 15 
+weights: -Inf  Inf  Inf  actual: 20 expected: 60 
+drop missing observation with Inf weight: actual: NA expected: 20 

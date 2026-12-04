@@ -1,0 +1,62 @@
+diff --git a/torch/distributions/log_normal.py b/torch/distributions/log_normal.py
+index 259875d..9186d5d 100644
+--- a/torch/distributions/log_normal.py
++++ b/torch/distributions/log_normal.py
+@@ -1,5 +1,6 @@
+ # mypy: allow-untyped-defs
+ 
++import torch
+ from torch import Tensor
+ from torch.distributions import constraints
+ from torch.distributions.normal import Normal
+@@ -69,7 +70,16 @@ class LogNormal(TransformedDistribution):
+     @property
+     def variance(self) -> Tensor:
+         scale_sq = self.scale.pow(2)
+-        return scale_sq.expm1() * (2 * self.loc + scale_sq).exp()
++        tiny = torch.finfo(scale_sq.dtype).tiny
++        safe_scale_sq = scale_sq.clamp_min(tiny)
++        # Below the normal range, log(1 - exp(-scale**2)) is 2 * log(scale)
++        # to working precision. Clamp the unused branch's log argument.
++        log_correction = torch.where(
++            scale_sq < tiny,
++            2 * self.scale.log(),
++            (-(-safe_scale_sq).expm1()).log(),
++        )
++        return (2 * (self.loc + scale_sq) + log_correction).exp()
+ 
+     def entropy(self):
+         return self.base_dist.entropy() + self.loc
+diff --git a/test/distributions/test_distributions.py b/test/distributions/test_distributions.py
+--- a/test/distributions/test_distributions.py
++++ b/test/distributions/test_distributions.py
+@@ -2632,6 +2686,29 @@ class TestDistributionsDevice(DistributionsTestCase):
+ 
+         self._check_forward_ad(lambda x: x.log_normal_())
+ 
++    @dtypes(torch.float, torch.double)
++    def test_lognormal_variance_extreme_scales(self, device, dtype):
++        if dtype == torch.float:
++            locations, scales = (-124.0, 60.0), (12.0, 1e-24)
++        else:
++            locations, scales = (-1000.0, 400.0), (32.0, 1e-180)
++        loc = torch.tensor(locations, dtype=dtype, device=device, requires_grad=True)
++        scale = torch.tensor(scales, dtype=dtype, device=device, requires_grad=True)
++        variance = LogNormal(loc, scale).variance
++
++        # The relative errors of these limiting formulas are negligible here.
++        expected = loc.new_tensor(
++            [
++                math.exp(2 * (locations[0] + scales[0] ** 2)),
++                math.exp(2 * (locations[1] + math.log(scale[1].item()))),
++            ]
++        )
++        self.assertEqual(variance, expected, rtol=2e-5, atol=0)
++        grad_loc, grad_scale = torch.autograd.grad(variance.sum(), (loc, scale))
++        expected_scale = expected * torch.stack((4 * scale[0], 2 / scale[1]))
++        self.assertEqual(grad_loc, 2 * expected, rtol=2e-5, atol=0)
++        self.assertEqual(grad_scale, expected_scale, rtol=2e-5, atol=0)
++
+     @unittest.skipIf(not TEST_NUMPY, "NumPy not found")
+     def test_lognormal_logprob(self):
+         mean = torch.randn(5, 1, requires_grad=True)

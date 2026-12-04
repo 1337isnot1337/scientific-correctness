@@ -1,0 +1,18 @@
+
+repo:scipy/scipy "lombscargle" "tiny weights"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:scipy/scipy "lombscargle" "weights" "underflow"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:scipy/scipy "lombscargle" "weights" "overflow"
+{"count":0,"incomplete":false,"items":[]}
+
+repo:scipy/scipy "lombscargle" "weight scaling"
+{"count":0,"incomplete":false,"items":[]}
+
+"lombscargle" "weight normalization" "overflow"
+{"count":0,"incomplete":false,"items":[]}
+
+Search upstream discussion for exact scale failure
+https://github.com/scipy/scipy/pull/21729#discussion_r1812946678	I did change it to epsneg, when it was that earlier block. When I moved it to later, just before the division, I changed it back. However, I don't have any justification for eps vs epsneg. Since both are wrt to `1.0` and not `0.0` (I guess a subnormal would work here, but that seems dangerous.) I am totally fine with either, so I'll just change it to epsneg.
