@@ -2,7 +2,7 @@
 
 A public review registry for numerical and statistical results in scientific software. Each finding links a small example, its expected result, the upstream revision examined, and the evidence gathered so far. The original investigations used AI assistance. The issues track independent review.
 
-**63 records across 14 projects.** 61 have draft fixes and regression tests. The pandas `corrwith` record has a regression test and earlier implementation proposals. The PyTorch interpolation record has a reproducer and an earlier report. Two investigations of xarray weighted quantiles share one record.
+**64 records across 14 projects.** 62 have draft fixes and regression tests. The pandas `corrwith` record has a regression test and earlier implementation proposals. The PyTorch interpolation record has a reproducer and an earlier report. Two investigations of xarray weighted quantiles share one record.
 
 [Open review queue](https://github.com/1337isnot1337/scientific-correctness/issues) · [Pilot reviews](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+label%3Apilot) · [Reviewer guide](REVIEWING.md) · [Screening and known cases](screening/README.md) · [Default-branch comparison](prior-art/default-branches.md) · [Fresh-clone verification](archive/clone-verification/README.md) · [Audit, December 4](archive/audit-2026-12-04/README.md)
 
@@ -33,6 +33,7 @@ The patch column describes the material in this repository. Review issues carry 
 | NUMPY-006 | [NumPy drops exact coordinate shifts when evaluating a polynomial](findings/numpy/numpy-006-polynomial-domain-translation/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/48) | Pending |
 | NUMPY-007 | [NumPy cov() changes frequency weights supplied by the caller](findings/numpy/numpy-007-cov-weight-mutation/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/52) | Pending |
 | NUMPY-008 | [NumPy histogram density changes with axis order or weight scale](findings/numpy/numpy-008-histogram-density-range/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/61) | Pending |
+| NUMPY-009 | [NumPy complex sign loses direction at the limits of the floating-point range](findings/numpy/numpy-009-complex-sign-magnitude/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/64) | Pending |
 | PANDAS-001 | [pandas time-based EWM loses short intervals and fractional half-lives](findings/pandas/pandas-001-ewm-time-precision/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/16) | [✅](archive/audit-2026-12-04/README.md) |
 | PANDAS-002 | [pandas `DataFrame.corrwith` ignores `min_periods` when both inputs are frames](findings/pandas/pandas-002-corrwith-min-periods/README.md) | Test only · prior work | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/17) | [✅](archive/audit-2026-12-04/README.md) |
 | PANDAS-003 | [pandas rank correlation loses the order of large integers](findings/pandas/pandas-003-rank-correlation-int64/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/18) | [✅](archive/audit-2026-12-04/README.md#pandas-003) |

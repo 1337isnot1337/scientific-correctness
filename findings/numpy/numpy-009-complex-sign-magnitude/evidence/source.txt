@@ -1,0 +1,23 @@
+NumPy source revision
+a595280102bbf157cd583a72df75d3ac9bfc7181
+
+Core source SHA-256 before the patch
+e67dd2aa670eba84da7b0b07234b89d91e2c796e43d4cba61c909984665eeba1  -
+
+Core source SHA-256 after applying the patch
+f6d769b713ea7ed2a00a50052474ce9d3a7170a2c926f0b78ee89ac1f4c83598  numpy/_core/src/umath/loops.c.src
+
+Pinned build submodules
+-36f4c898f2255e0c98eb6949cd67381552d5ffea doc/source/_static/scipy-mathjax
+ b8fe76f597af6593dfcb43a6dd388bab98938b91 numpy/_core/src/common/pythoncapi-compat (b8fe76f)
+ ee36c837129310be19c17c9108c6dc3f6ae06942 numpy/_core/src/highway (ee36c83)
+ fa944efbea1a33426b3f8a9a21e23794ab8aa300 numpy/_core/src/npysort/x86-simd-sort (fa944ef)
+ bd9d46e0c627ab16f3d2641f7cdb1bc15d303ba4 numpy/_core/src/umath/svml (bd9d46e)
+ 33ae5dc94c9cdc7f1c78346504a85de87cadaa12 numpy/fft/pocketfft (33ae5dc)
+ 11ed55a4f364a81d7eeef740b27d73cfb4d36a05 vendored-meson/meson (11ed55a)
+
+Built and installed patched native extension SHA-256
+f432e3a045aa6a7f5500fcf050de7eaf949408077fc9596d97ec0a8635d139af  build/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so
+
+Unmodified baseline native extension SHA-256
+dec0e466020bc0db6b71e004f2bb4965e96b07d64e3a2a8eb4363437089da9c4  /home/cinna/bugs/.numpy-complex-sign-baseline/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so

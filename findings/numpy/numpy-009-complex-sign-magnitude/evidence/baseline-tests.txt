@@ -1,0 +1,238 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+____________ TestSign.test_sign_complex_finite_range[max-complex64] ____________
+
+self = <test_umath.TestSign object at 0x7f609e7128b0>
+dtype = <class 'numpy.complex64'>, limit = 'max'
+
+    @pytest.mark.parametrize("dtype", [np.complex64, np.complex128, np.clongdouble])
+    @pytest.mark.parametrize("limit", ["max", "smallest_subnormal"])
+    def test_sign_complex_finite_range(self, dtype, limit):
+        finfo = np.finfo(dtype)
+        value = getattr(finfo, limit)
+        samples = np.empty(4, dtype=dtype)
+        samples.real = [value, -value, value, -value]
+        samples.imag = [value, value, -value, -value]
+    
+        unit = np.sqrt(finfo.dtype.type(0.5))
+        expected = np.empty_like(samples)
+        expected.real = [unit, -unit, unit, -unit]
+        expected.imag = [unit, unit, -unit, -unit]
+        with np.errstate(over='ignore', under='ignore'):
+            result = np.sign(samples)
+        assert_equal(result.dtype, expected.dtype)
+>       assert_allclose(result, expected, rtol=2 * finfo.eps, atol=0)
+E       AssertionError: 
+E       Not equal to tolerance rtol=2.38419e-07, atol=0
+E       
+E       Mismatched elements: 4 / 4 (100%)
+E       Mismatch at indices:
+E        [0]: 1j (ACTUAL), (0.7071067690849304+0.7071067690849304j) (DESIRED)
+E        [1]: 1j (ACTUAL), (-0.7071067690849304+0.7071067690849304j) (DESIRED)
+E        [2]: -1j (ACTUAL), (0.7071067690849304-0.7071067690849304j) (DESIRED)
+E        [3]: -1j (ACTUAL), (-0.7071067690849304-0.7071067690849304j) (DESIRED)
+E       Max absolute difference among violations: 0.76536685
+E       Max relative difference among violations: 0.7653669
+E        ACTUAL: array([0.+1.j, 0.+1.j, 0.-1.j, 0.-1.j], dtype=complex64)
+E        DESIRED: array([ 0.707107+0.707107j, -0.707107+0.707107j,  0.707107-0.707107j,
+E              -0.707107-0.707107j], dtype=complex64)
+
+../.numpy-complex-sign-baseline/numpy/_core/tests/test_umath.py:3307: AssertionError
+___________ TestSign.test_sign_complex_finite_range[max-complex128] ____________
+
+self = <test_umath.TestSign object at 0x7f609e7129e0>
+dtype = <class 'numpy.complex128'>, limit = 'max'
+
+    @pytest.mark.parametrize("dtype", [np.complex64, np.complex128, np.clongdouble])
+    @pytest.mark.parametrize("limit", ["max", "smallest_subnormal"])
+    def test_sign_complex_finite_range(self, dtype, limit):
+        finfo = np.finfo(dtype)
+        value = getattr(finfo, limit)
+        samples = np.empty(4, dtype=dtype)
+        samples.real = [value, -value, value, -value]
+        samples.imag = [value, value, -value, -value]
+    
+        unit = np.sqrt(finfo.dtype.type(0.5))
+        expected = np.empty_like(samples)
+        expected.real = [unit, -unit, unit, -unit]
+        expected.imag = [unit, unit, -unit, -unit]
+        with np.errstate(over='ignore', under='ignore'):
+            result = np.sign(samples)
+        assert_equal(result.dtype, expected.dtype)
+>       assert_allclose(result, expected, rtol=2 * finfo.eps, atol=0)
+E       AssertionError: 
+E       Not equal to tolerance rtol=4.44089e-16, atol=0
+E       
+E       Mismatched elements: 4 / 4 (100%)
+E       Mismatch at indices:
+E        [0]: 1j (ACTUAL), (0.7071067811865476+0.7071067811865476j) (DESIRED)
+E        [1]: 1j (ACTUAL), (-0.7071067811865476+0.7071067811865476j) (DESIRED)
+E        [2]: -1j (ACTUAL), (0.7071067811865476-0.7071067811865476j) (DESIRED)
+E        [3]: -1j (ACTUAL), (-0.7071067811865476-0.7071067811865476j) (DESIRED)
+E       Max absolute difference among violations: 0.76536686
+E       Max relative difference among violations: 0.76536686
+E        ACTUAL: array([0.+1.j, 0.+1.j, 0.-1.j, 0.-1.j])
+E        DESIRED: array([ 0.707107+0.707107j, -0.707107+0.707107j,  0.707107-0.707107j,
+E              -0.707107-0.707107j])
+
+../.numpy-complex-sign-baseline/numpy/_core/tests/test_umath.py:3307: AssertionError
+___________ TestSign.test_sign_complex_finite_range[max-clongdouble] ___________
+
+self = <test_umath.TestSign object at 0x7f609fb37ad0>
+dtype = <class 'numpy.clongdouble'>, limit = 'max'
+
+    @pytest.mark.parametrize("dtype", [np.complex64, np.complex128, np.clongdouble])
+    @pytest.mark.parametrize("limit", ["max", "smallest_subnormal"])
+    def test_sign_complex_finite_range(self, dtype, limit):
+        finfo = np.finfo(dtype)
+        value = getattr(finfo, limit)
+        samples = np.empty(4, dtype=dtype)
+        samples.real = [value, -value, value, -value]
+        samples.imag = [value, value, -value, -value]
+    
+        unit = np.sqrt(finfo.dtype.type(0.5))
+        expected = np.empty_like(samples)
+        expected.real = [unit, -unit, unit, -unit]
+        expected.imag = [unit, unit, -unit, -unit]
+        with np.errstate(over='ignore', under='ignore'):
+            result = np.sign(samples)
+        assert_equal(result.dtype, expected.dtype)
+>       assert_allclose(result, expected, rtol=2 * finfo.eps, atol=0)
+E       AssertionError: 
+E       Not equal to tolerance rtol=2.1684e-19, atol=0
+E       
+E       Mismatched elements: 4 / 4 (100%)
+E       Mismatch at indices:
+E        [0]: 1j (ACTUAL), (0.7071067811865476+0.7071067811865476j) (DESIRED)
+E        [1]: 1j (ACTUAL), (-0.7071067811865476+0.7071067811865476j) (DESIRED)
+E        [2]: -1j (ACTUAL), (0.7071067811865476-0.7071067811865476j) (DESIRED)
+E        [3]: -1j (ACTUAL), (-0.7071067811865476-0.7071067811865476j) (DESIRED)
+E       Max absolute difference among violations: 0.76536686
+E       Max relative difference among violations: 0.76536686
+E        ACTUAL: array([0.+1.j, 0.+1.j, 0.-1.j, 0.-1.j], dtype=complex256)
+E        DESIRED: array([ 0.707107+0.707107j, -0.707107+0.707107j,  0.707107-0.707107j,
+E              -0.707107-0.707107j], dtype=complex256)
+
+../.numpy-complex-sign-baseline/numpy/_core/tests/test_umath.py:3307: AssertionError
+____ TestSign.test_sign_complex_finite_range[smallest_subnormal-complex64] _____
+
+self = <test_umath.TestSign object at 0x7f609f385150>
+dtype = <class 'numpy.complex64'>, limit = 'smallest_subnormal'
+
+    @pytest.mark.parametrize("dtype", [np.complex64, np.complex128, np.clongdouble])
+    @pytest.mark.parametrize("limit", ["max", "smallest_subnormal"])
+    def test_sign_complex_finite_range(self, dtype, limit):
+        finfo = np.finfo(dtype)
+        value = getattr(finfo, limit)
+        samples = np.empty(4, dtype=dtype)
+        samples.real = [value, -value, value, -value]
+        samples.imag = [value, value, -value, -value]
+    
+        unit = np.sqrt(finfo.dtype.type(0.5))
+        expected = np.empty_like(samples)
+        expected.real = [unit, -unit, unit, -unit]
+        expected.imag = [unit, unit, -unit, -unit]
+        with np.errstate(over='ignore', under='ignore'):
+            result = np.sign(samples)
+        assert_equal(result.dtype, expected.dtype)
+>       assert_allclose(result, expected, rtol=2 * finfo.eps, atol=0)
+E       AssertionError: 
+E       Not equal to tolerance rtol=2.38419e-07, atol=0
+E       
+E       Mismatched elements: 4 / 4 (100%)
+E       Mismatch at indices:
+E        [0]: (1+1j) (ACTUAL), (0.7071067690849304+0.7071067690849304j) (DESIRED)
+E        [1]: (-1+1j) (ACTUAL), (-0.7071067690849304+0.7071067690849304j) (DESIRED)
+E        [2]: (1-1j) (ACTUAL), (0.7071067690849304-0.7071067690849304j) (DESIRED)
+E        [3]: (-1-1j) (ACTUAL), (-0.7071067690849304-0.7071067690849304j) (DESIRED)
+E       Max absolute difference among violations: 0.41421357
+E       Max relative difference among violations: 0.4142136
+E        ACTUAL: array([ 1.+1.j, -1.+1.j,  1.-1.j, -1.-1.j], dtype=complex64)
+E        DESIRED: array([ 0.707107+0.707107j, -0.707107+0.707107j,  0.707107-0.707107j,
+E              -0.707107-0.707107j], dtype=complex64)
+
+../.numpy-complex-sign-baseline/numpy/_core/tests/test_umath.py:3307: AssertionError
+____ TestSign.test_sign_complex_finite_range[smallest_subnormal-complex128] ____
+
+self = <test_umath.TestSign object at 0x7f609f385040>
+dtype = <class 'numpy.complex128'>, limit = 'smallest_subnormal'
+
+    @pytest.mark.parametrize("dtype", [np.complex64, np.complex128, np.clongdouble])
+    @pytest.mark.parametrize("limit", ["max", "smallest_subnormal"])
+    def test_sign_complex_finite_range(self, dtype, limit):
+        finfo = np.finfo(dtype)
+        value = getattr(finfo, limit)
+        samples = np.empty(4, dtype=dtype)
+        samples.real = [value, -value, value, -value]
+        samples.imag = [value, value, -value, -value]
+    
+        unit = np.sqrt(finfo.dtype.type(0.5))
+        expected = np.empty_like(samples)
+        expected.real = [unit, -unit, unit, -unit]
+        expected.imag = [unit, unit, -unit, -unit]
+        with np.errstate(over='ignore', under='ignore'):
+            result = np.sign(samples)
+        assert_equal(result.dtype, expected.dtype)
+>       assert_allclose(result, expected, rtol=2 * finfo.eps, atol=0)
+E       AssertionError: 
+E       Not equal to tolerance rtol=4.44089e-16, atol=0
+E       
+E       Mismatched elements: 4 / 4 (100%)
+E       Mismatch at indices:
+E        [0]: (1+1j) (ACTUAL), (0.7071067811865476+0.7071067811865476j) (DESIRED)
+E        [1]: (-1+1j) (ACTUAL), (-0.7071067811865476+0.7071067811865476j) (DESIRED)
+E        [2]: (1-1j) (ACTUAL), (0.7071067811865476-0.7071067811865476j) (DESIRED)
+E        [3]: (-1-1j) (ACTUAL), (-0.7071067811865476-0.7071067811865476j) (DESIRED)
+E       Max absolute difference among violations: 0.41421356
+E       Max relative difference among violations: 0.41421356
+E        ACTUAL: array([ 1.+1.j, -1.+1.j,  1.-1.j, -1.-1.j])
+E        DESIRED: array([ 0.707107+0.707107j, -0.707107+0.707107j,  0.707107-0.707107j,
+E              -0.707107-0.707107j])
+
+../.numpy-complex-sign-baseline/numpy/_core/tests/test_umath.py:3307: AssertionError
+___ TestSign.test_sign_complex_finite_range[smallest_subnormal-clongdouble] ____
+
+self = <test_umath.TestSign object at 0x7f609f3d4b50>
+dtype = <class 'numpy.clongdouble'>, limit = 'smallest_subnormal'
+
+    @pytest.mark.parametrize("dtype", [np.complex64, np.complex128, np.clongdouble])
+    @pytest.mark.parametrize("limit", ["max", "smallest_subnormal"])
+    def test_sign_complex_finite_range(self, dtype, limit):
+        finfo = np.finfo(dtype)
+        value = getattr(finfo, limit)
+        samples = np.empty(4, dtype=dtype)
+        samples.real = [value, -value, value, -value]
+        samples.imag = [value, value, -value, -value]
+    
+        unit = np.sqrt(finfo.dtype.type(0.5))
+        expected = np.empty_like(samples)
+        expected.real = [unit, -unit, unit, -unit]
+        expected.imag = [unit, unit, -unit, -unit]
+        with np.errstate(over='ignore', under='ignore'):
+            result = np.sign(samples)
+        assert_equal(result.dtype, expected.dtype)
+>       assert_allclose(result, expected, rtol=2 * finfo.eps, atol=0)
+E       AssertionError: 
+E       Not equal to tolerance rtol=2.1684e-19, atol=0
+E       
+E       Mismatched elements: 4 / 4 (100%)
+E       Mismatch at indices:
+E        [0]: (1+1j) (ACTUAL), (0.7071067811865476+0.7071067811865476j) (DESIRED)
+E        [1]: (-1+1j) (ACTUAL), (-0.7071067811865476+0.7071067811865476j) (DESIRED)
+E        [2]: (1-1j) (ACTUAL), (0.7071067811865476-0.7071067811865476j) (DESIRED)
+E        [3]: (-1-1j) (ACTUAL), (-0.7071067811865476-0.7071067811865476j) (DESIRED)
+E       Max absolute difference among violations: 0.41421356
+E       Max relative difference among violations: 0.41421356
+E        ACTUAL: array([ 1.+1.j, -1.+1.j,  1.-1.j, -1.-1.j], dtype=complex256)
+E        DESIRED: array([ 0.707107+0.707107j, -0.707107+0.707107j,  0.707107-0.707107j,
+E              -0.707107-0.707107j], dtype=complex256)
+
+../.numpy-complex-sign-baseline/numpy/_core/tests/test_umath.py:3307: AssertionError
+=========================== short test summary info ============================
+FAILED ../.numpy-complex-sign-baseline/numpy/_core/tests/test_umath.py::TestSign::test_sign_complex_finite_range[max-complex64]
+FAILED ../.numpy-complex-sign-baseline/numpy/_core/tests/test_umath.py::TestSign::test_sign_complex_finite_range[max-complex128]
+FAILED ../.numpy-complex-sign-baseline/numpy/_core/tests/test_umath.py::TestSign::test_sign_complex_finite_range[max-clongdouble]
+FAILED ../.numpy-complex-sign-baseline/numpy/_core/tests/test_umath.py::TestSign::test_sign_complex_finite_range[smallest_subnormal-complex64]
+FAILED ../.numpy-complex-sign-baseline/numpy/_core/tests/test_umath.py::TestSign::test_sign_complex_finite_range[smallest_subnormal-complex128]
+FAILED ../.numpy-complex-sign-baseline/numpy/_core/tests/test_umath.py::TestSign::test_sign_complex_finite_range[smallest_subnormal-clongdouble]
+6 failed, 4857 deselected, 2 warnings in 4.36s

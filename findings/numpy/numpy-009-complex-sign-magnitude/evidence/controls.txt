@@ -1,0 +1,2 @@
+168 comparisons across precisions, scales, orientations, and out= calls
+All tested magnitudes agree with one within two epsilons and raise no range exceptions
