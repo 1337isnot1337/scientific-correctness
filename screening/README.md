@@ -5,6 +5,7 @@ These records preserve earlier reports, known behavior, and leads with outstandi
 | Project | Observation | Evidence |
 | --- | --- | --- |
 | SciPy | A zero input with zero weight yields NaN in the geometric mean. Maintainers considered this an acceptable result and closed the report. | [Prior discussion](https://github.com/scipy/scipy/issues/19647) · [Recorded output](scipy/output.txt) |
+| SciPy | A log-uniform distribution with very close endpoints can return NaN probabilities and an infinite density. Earlier work identifies related log subtraction in SciPy and the same normalizing-width failure in Apache Commons Statistics. | [Reproduction and prior work](scipy/loguniform-narrow-support/README.md) |
 | SciPy | For integer samples `[2**53, 2**53 + 1, 2**53]`, `find_peaks` returns an empty index array. Direct neighboring integer comparisons give index 1. The contract, prior art and implications for peak properties still need review. | [Reproducer](scipy/reproduce.py) · [Output](scipy/output.txt) |
 | SymPy | The covariance term in product uncertainty propagation and the lower-bound behavior in linear programming each match earlier reports. | [Screening and primary sources](sympy/SCREENING.md) |
 | NumPy | Trapezoidal integration with narrow integer samples or coordinates already has an upstream patch. | [Screening and primary sources](numpy-trapezoid/SCREENING.md) |

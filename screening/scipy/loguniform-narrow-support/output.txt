@@ -1,0 +1,11 @@
+SciPy 2.0.0.dev0+git20261204.fcf6e75; NumPy 2.5.5
+narrow: a=0x1.0000000000000p+20 x=0x1.0000000000001p+20 b=0x1.0000000000002p+20
+  log(b) - log(a) = 0
+  cdf: observed=nan, reference=0.5
+  sf: observed=nan, reference=0.49999999999999994
+  pdf: observed=inf, reference=2147483648
+control: a=0x1.0000000000000p+0 x=0x1.0000000000000p+1 b=0x1.0000000000000p+2
+  log(b) - log(a) = 1.3862943611198906
+  cdf: observed=0.5, reference=0.5
+  sf: observed=0.5, reference=0.5
+  pdf: observed=0.3606737602222409, reference=0.36067376022224085
