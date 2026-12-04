@@ -1,0 +1,36 @@
+.......................ssssssssssss...ssssssssssssssssss...s.            [100%]
+=============================== warnings summary ===============================
+../.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  .venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: patched/sklearn/metrics/tests/test_common.py::test_continuous_inf_nan_input, argvalues type: chain
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+../.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+../.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  .venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: patched/sklearn/metrics/tests/test_common.py::test_array_api_compliance, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+../.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  .venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: patched/sklearn/metrics/tests/test_common.py::test_array_api_classification_mixed_string_numeric_input, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+patched/sklearn/metrics/tests/test_common.py::test_classification_inf_nan_input[y_true0-y_score0-matthews_corrcoef]
+patched/sklearn/metrics/tests/test_common.py::test_classification_inf_nan_input[y_true1-y_score1-matthews_corrcoef]
+patched/sklearn/metrics/tests/test_common.py::test_classification_inf_nan_input[y_true2-y_score2-matthews_corrcoef]
+patched/sklearn/metrics/tests/test_common.py::test_classification_inf_nan_input[y_true3-y_score3-matthews_corrcoef]
+patched/sklearn/metrics/tests/test_common.py::test_classification_inf_nan_input[y_true4-y_score4-matthews_corrcoef]
+patched/sklearn/metrics/tests/test_common.py::test_classification_inf_nan_input[y_true5-y_score5-matthews_corrcoef]
+patched/sklearn/metrics/tests/test_common.py::test_classification_inf_nan_input[y_true6-y_score6-matthews_corrcoef]
+  matthews-rare-class/patched/sklearn/externals/array_api_compat/numpy/_aliases.py:108: RuntimeWarning: invalid value encountered in cast
+    return x.astype(dtype=dtype, copy=copy)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+30 passed, 31 skipped, 6073 deselected, 11 warnings in 2.27s

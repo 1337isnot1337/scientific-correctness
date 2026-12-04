@@ -1,0 +1,9 @@
+scikit-learn 1.10.dev0
+perfect observed 0.9999999999999998 reference 1.0
+inverted observed -0.9999999999999998 reference -1.0
+one error observed 0.7071067811865475 reference 0.7071067811865475
+one error, weight 1e-15 observed 0.7071067811865472 reference 0.7071067811865471
+two rare labels observed 0.5 reference 0.49999999999999994
+constant prediction observed 0.0 reference 0.0
+large count in one cell observed 0.5773502691896258 reference 0.5773502691896257
+balanced control observed 1.0 reference 1.0

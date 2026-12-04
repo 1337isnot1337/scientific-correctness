@@ -1,0 +1,14 @@
+PyTorch 2.17.0.dev20261203+cpu
+observed 0.9999999999999998 reference 1.0
+observed -0.9999999999999998 reference -1.0
+observed 0.7071067811865475 reference 0.7071067811865475
+observed 0.5 reference 0.49999999999999994
+observed 0.9999999999999998 reference 1.0
+observed 0.0 reference 0.0
+
+JAX 0.12.2.dev20261203+a7f09b8 (Baseline)
+encoded[~matches] = -1
+TypeError: JAX arrays are immutable and do not support in-place item assignment. Instead of x[idx] = y, use x = x.at[idx].set(y) or another .at[] method: https://docs.jax.dev/en/latest/_autosummary/jax.numpy.ndarray.at.html
+JAX 0.12.2.dev20261203+a7f09b8 (Patched)
+encoded[~matches] = -1
+TypeError: JAX arrays are immutable and do not support in-place item assignment. Instead of x[idx] = y, use x = x.at[idx].set(y) or another .at[] method: https://docs.jax.dev/en/latest/_autosummary/jax.numpy.ndarray.at.html

@@ -1,0 +1,25 @@
+Baseline
+.venv-sklearn-dev/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+.venv-sklearn-dev/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:1908: RuntimeWarning: overflow encountered in reduce
+  return asanyarray(a).trace(
+matthews-rare-class/baseline/sklearn/metrics/_classification.py:1334: RuntimeWarning: invalid value encountered in scalar subtract
+  cov_ytyp = n_correct * n_samples - xp.sum(t_sum * p_sum)
+matthews-rare-class/baseline/sklearn/metrics/_classification.py:1335: RuntimeWarning: overflow encountered in multiply
+  cov_ypyp = n_samples**2 - xp.sum(p_sum * p_sum)
+matthews-rare-class/baseline/sklearn/metrics/_classification.py:1335: RuntimeWarning: invalid value encountered in scalar subtract
+  cov_ypyp = n_samples**2 - xp.sum(p_sum * p_sum)
+matthews-rare-class/baseline/sklearn/metrics/_classification.py:1336: RuntimeWarning: overflow encountered in multiply
+  cov_ytyt = n_samples**2 - xp.sum(t_sum * t_sum)
+matthews-rare-class/baseline/sklearn/metrics/_classification.py:1336: RuntimeWarning: invalid value encountered in scalar subtract
+  cov_ytyt = n_samples**2 - xp.sum(t_sum * t_sum)
+observed nan
+reference 0.5773502691896257
+
+Patched
+.venv-sklearn-dev/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+matthews-rare-class/patched/sklearn/metrics/_classification.py:1348: RuntimeWarning: invalid value encountered in divide
+  return (xp.maximum(a, b) / scale) * xp.minimum(a, b)
+observed nan
+reference 0.5773502691896257

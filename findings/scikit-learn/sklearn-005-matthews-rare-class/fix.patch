@@ -1,0 +1,119 @@
+diff --git a/sklearn/metrics/_classification.py b/sklearn/metrics/_classification.py
+index e7c2fd5..1135c7f 100644
+--- a/sklearn/metrics/_classification.py
++++ b/sklearn/metrics/_classification.py
+@@ -1317,29 +1317,53 @@ def matthews_corrcoef(y_true, y_pred, *, sample_weight=None):
+     y_true = lb.transform(y_true)
+     y_pred = lb.transform(y_pred)
+ 
++    dtype = _max_precision_float_dtype(xp, device=device)
++    if sample_weight is not None:
++        sample_weight = xp.astype(sample_weight, dtype, copy=False)
++        magnitude = xp.abs(sample_weight)
++        peak = xp.max(magnitude)
++        # Scale before accumulating counts when small weights retain precision.
++        if peak > 0 and xp.all(
++            (magnitude == 0) | (magnitude >= peak * xp.finfo(dtype).smallest_normal)
++        ):
++            sample_weight = sample_weight / peak
+     C = confusion_matrix(y_true, y_pred, sample_weight=sample_weight)
+-    # Cast the confusion matrix to the maximum-precision float dtype for two
+-    # reasons:
+-    # 1. The covariance terms below reach n_samples**4, which overflows int64
+-    #    for n_samples as small as ~55k (see issue #9622); floats keep the
+-    #    computation exact up to 2**53 and accurate beyond.
+-    # 2. The array API standard leaves integer-dtype __truediv__
+-    #    implementation-defined, and array_api_strict intentionally raises
+-    #    for it.
+-    C = xp.astype(C, _max_precision_float_dtype(xp, device=device), copy=False)
++    C = xp.astype(C, dtype, copy=False)
++    scale = xp.sum(xp.abs(C))
++    if scale == 0:
++        return 0.0
+     t_sum = xp.sum(C, axis=1)
+     p_sum = xp.sum(C, axis=0)
+-    n_correct = xp.linalg.trace(C)
+-    n_samples = xp.sum(p_sum)
+-    cov_ytyp = n_correct * n_samples - xp.sum(t_sum * p_sum)
+-    cov_ypyp = n_samples**2 - xp.sum(p_sum * p_sum)
+-    cov_ytyt = n_samples**2 - xp.sum(t_sum * t_sum)
+-
+-    cov_ypyp_ytyt = cov_ypyp * cov_ytyt
+-    if float(cov_ypyp_ytyt) == 0.0:
++    diagonal = xp.linalg.diagonal(C)
++    errors = xp.where(xp.eye(C.shape[0], dtype=xp.bool, device=device), 0.0, C)
++
++    def other_classes(counts):
++        # Exclude each class directly so a dominant class cannot erase the rest.
++        left = xp.cumulative_sum(counts, include_initial=True)
++        right = xp.flip(xp.cumulative_sum(xp.flip(counts), include_initial=True))
++        return left[:-1] + right[1:]
++
++    def scaled_product(a, b):
++        # Divide the larger factor so the smaller one retains its precision.
++        return (xp.maximum(a, b) / scale) * xp.minimum(a, b)
++
++    t_other = other_classes(t_sum)
++    p_other = other_classes(p_sum)
++    t_var = xp.sum(scaled_product(t_sum, t_other))
++    p_var = xp.sum(scaled_product(p_sum, p_other))
++    if t_var == 0 or p_var == 0:
+         return 0.0
+-    else:
+-        return float(cov_ytyp / xp.sqrt(cov_ypyp_ytyt))
++
++    # For each class, express its covariance using the complement of the
++    # larger marginal and the errors in the smaller marginal.
++    larger = xp.maximum(t_sum, p_sum)
++    t_larger = t_sum >= p_sum
++    other = xp.where(t_larger, t_other, p_other)
++    missed = xp.where(t_larger, xp.sum(errors, axis=0), xp.sum(errors, axis=1))
++    cov = xp.sum(scaled_product(diagonal, other) - scaled_product(larger, missed))
++    # Signed input weights can produce two negative variances.
++    denominator = xp.sqrt(xp.abs(t_var)) * xp.sqrt(xp.sign(t_var) * p_var)
++    return float(cov / denominator)
+ 
+ 
+ @validate_params(
+diff --git a/sklearn/metrics/tests/test_classification.py b/sklearn/metrics/tests/test_classification.py
+index 76726c0..8e8107d 100644
+--- a/sklearn/metrics/tests/test_classification.py
++++ b/sklearn/metrics/tests/test_classification.py
+@@ -999,6 +999,37 @@ def test_zero_division_nan_warning(metric, y_true, y_pred):
+     assert result == 0.0
+ 
+ 
++@pytest.mark.parametrize(
++    "y_true, y_pred, expected",
++    [
++        ([0, 1], [0, 1], 1.0),
++        ([0, 1], [1, 0], -1.0),
++        ([0, 0, 1], [0, 1, 1], 1 / np.sqrt(2)),
++        ([0, 1, 2], [0, 2, 1], 0.5),
++    ],
++)
++def test_matthews_corrcoef_rare_class(y_true, y_pred, expected):
++    # The minority weights disappear if added to the majority before centering.
++    weights = [1.0] + [2.0**-54] * (len(y_true) - 1)
++    assert matthews_corrcoef(y_true, y_pred, sample_weight=weights) == pytest.approx(
++        expected, abs=1e-15
++    )
++
++
++def test_matthews_corrcoef_preserves_small_nonzero_class():
++    y = [0, 1]
++    assert matthews_corrcoef(
++        y, y, sample_weight=[2.0**600, 2.0**-600]
++    ) == pytest.approx(1)
++
++
++def test_matthews_corrcoef_accumulate_scaled_weights():
++    y_true = [0, 0, 0, 1]
++    y_pred = [0, 0, 1, 1]
++    score = matthews_corrcoef(y_true, y_pred, sample_weight=[1e308] * 4)
++    assert score == pytest.approx(1 / np.sqrt(3))
++
++
+ def test_matthews_corrcoef_against_numpy_corrcoef(global_random_seed):
+     rng = np.random.RandomState(global_random_seed)
+     y_true = rng.randint(0, 2, size=20)

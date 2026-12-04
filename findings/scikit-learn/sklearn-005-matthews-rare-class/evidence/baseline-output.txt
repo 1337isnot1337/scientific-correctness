@@ -1,0 +1,23 @@
+.venv-sklearn-dev/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+.venv-sklearn-dev/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:1908: RuntimeWarning: overflow encountered in reduce
+  return asanyarray(a).trace(
+matthews-rare-class/baseline/sklearn/metrics/_classification.py:1334: RuntimeWarning: invalid value encountered in scalar subtract
+  cov_ytyp = n_correct * n_samples - xp.sum(t_sum * p_sum)
+matthews-rare-class/baseline/sklearn/metrics/_classification.py:1335: RuntimeWarning: overflow encountered in multiply
+  cov_ypyp = n_samples**2 - xp.sum(p_sum * p_sum)
+matthews-rare-class/baseline/sklearn/metrics/_classification.py:1335: RuntimeWarning: invalid value encountered in scalar subtract
+  cov_ypyp = n_samples**2 - xp.sum(p_sum * p_sum)
+matthews-rare-class/baseline/sklearn/metrics/_classification.py:1336: RuntimeWarning: overflow encountered in multiply
+  cov_ytyt = n_samples**2 - xp.sum(t_sum * t_sum)
+matthews-rare-class/baseline/sklearn/metrics/_classification.py:1336: RuntimeWarning: invalid value encountered in scalar subtract
+  cov_ytyt = n_samples**2 - xp.sum(t_sum * t_sum)
+scikit-learn 1.10.dev0
+perfect observed 0.0 reference 1.0
+inverted observed 0.0 reference -1.0
+one error observed 0.0 reference 0.7071067811865475
+one error, weight 1e-15 observed 0.75 reference 0.7071067811865471
+two rare labels observed 0.0 reference 0.49999999999999994
+constant prediction observed 0.0 reference 0.0
+large count in one cell observed nan reference 0.5773502691896257
+balanced control observed 1.0 reference 1.0

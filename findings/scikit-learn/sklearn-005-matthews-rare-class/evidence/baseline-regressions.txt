@@ -1,0 +1,206 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+____________ test_matthews_corrcoef_rare_class[y_true0-y_pred0-1.0] ____________
+
+y_true = [0, 1], y_pred = [0, 1], expected = 1.0
+
+    @pytest.mark.parametrize(
+        "y_true, y_pred, expected",
+        [
+            ([0, 1], [0, 1], 1.0),
+            ([0, 1], [1, 0], -1.0),
+            ([0, 0, 1], [0, 1, 1], 1 / np.sqrt(2)),
+            ([0, 1, 2], [0, 2, 1], 0.5),
+        ],
+    )
+    def test_matthews_corrcoef_rare_class(y_true, y_pred, expected):
+        # The minority weights disappear if added to the majority before centering.
+        weights = [1.0] + [2.0**-54] * (len(y_true) - 1)
+>       assert matthews_corrcoef(y_true, y_pred, sample_weight=weights) == pytest.approx(
+            expected, abs=1e-15
+        )
+E       assert 0.0 == 1.0 ± 1.0e-15
+E
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 1.0 ± 1.0e-15
+
+baseline/sklearn/metrics/tests/test_classification.py:1014: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+I: Seeding RNGs with 1419068456
+___________ test_matthews_corrcoef_rare_class[y_true1-y_pred1--1.0] ____________
+
+y_true = [0, 1], y_pred = [1, 0], expected = -1.0
+
+    @pytest.mark.parametrize(
+        "y_true, y_pred, expected",
+        [
+            ([0, 1], [0, 1], 1.0),
+            ([0, 1], [1, 0], -1.0),
+            ([0, 0, 1], [0, 1, 1], 1 / np.sqrt(2)),
+            ([0, 1, 2], [0, 2, 1], 0.5),
+        ],
+    )
+    def test_matthews_corrcoef_rare_class(y_true, y_pred, expected):
+        # The minority weights disappear if added to the majority before centering.
+        weights = [1.0] + [2.0**-54] * (len(y_true) - 1)
+>       assert matthews_corrcoef(y_true, y_pred, sample_weight=weights) == pytest.approx(
+            expected, abs=1e-15
+        )
+E       assert 0.0 == -1.0 ± 1.0e-15
+E
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: -1.0 ± 1.0e-15
+
+baseline/sklearn/metrics/tests/test_classification.py:1014: AssertionError
+____ test_matthews_corrcoef_rare_class[y_true2-y_pred2-0.7071067811865475] _____
+
+y_true = [0, 0, 1], y_pred = [0, 1, 1]
+expected = np.float64(0.7071067811865475)
+
+    @pytest.mark.parametrize(
+        "y_true, y_pred, expected",
+        [
+            ([0, 1], [0, 1], 1.0),
+            ([0, 1], [1, 0], -1.0),
+            ([0, 0, 1], [0, 1, 1], 1 / np.sqrt(2)),
+            ([0, 1, 2], [0, 2, 1], 0.5),
+        ],
+    )
+    def test_matthews_corrcoef_rare_class(y_true, y_pred, expected):
+        # The minority weights disappear if added to the majority before centering.
+        weights = [1.0] + [2.0**-54] * (len(y_true) - 1)
+>       assert matthews_corrcoef(y_true, y_pred, sample_weight=weights) == pytest.approx(
+            expected, abs=1e-15
+        )
+E       assert 0.0 == 0.7071067811865475 ± 1.0e-15
+E
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 0.7071067811865475 ± 1.0e-15
+
+baseline/sklearn/metrics/tests/test_classification.py:1014: AssertionError
+____________ test_matthews_corrcoef_rare_class[y_true3-y_pred3-0.5] ____________
+
+y_true = [0, 1, 2], y_pred = [0, 2, 1], expected = 0.5
+
+    @pytest.mark.parametrize(
+        "y_true, y_pred, expected",
+        [
+            ([0, 1], [0, 1], 1.0),
+            ([0, 1], [1, 0], -1.0),
+            ([0, 0, 1], [0, 1, 1], 1 / np.sqrt(2)),
+            ([0, 1, 2], [0, 2, 1], 0.5),
+        ],
+    )
+    def test_matthews_corrcoef_rare_class(y_true, y_pred, expected):
+        # The minority weights disappear if added to the majority before centering.
+        weights = [1.0] + [2.0**-54] * (len(y_true) - 1)
+>       assert matthews_corrcoef(y_true, y_pred, sample_weight=weights) == pytest.approx(
+            expected, abs=1e-15
+        )
+E       assert 0.0 == 0.5 ± 1.0e-15
+E
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 0.5 ± 1.0e-15
+
+baseline/sklearn/metrics/tests/test_classification.py:1014: AssertionError
+_____________ test_matthews_corrcoef_preserves_small_nonzero_class _____________
+
+    def test_matthews_corrcoef_preserves_small_nonzero_class():
+        y = [0, 1]
+>       assert matthews_corrcoef(
+            y, y, sample_weight=[2.0**600, 2.0**-600]
+        ) == pytest.approx(1)
+E       assert nan == 1 ± 1.0e-06
+E
+E         comparison failed
+E         Obtained: nan
+E         Expected: 1 ± 1.0e-06
+
+baseline/sklearn/metrics/tests/test_classification.py:1021: AssertionError
+_______________ test_matthews_corrcoef_accumulate_scaled_weights _______________
+
+    def test_matthews_corrcoef_accumulate_scaled_weights():
+        y_true = [0, 0, 0, 1]
+        y_pred = [0, 0, 1, 1]
+        score = matthews_corrcoef(y_true, y_pred, sample_weight=[1e308] * 4)
+>       assert score == pytest.approx(1 / np.sqrt(3))
+E       assert nan == 0.5773502691896258 ± 5.8e-07
+E
+E         comparison failed
+E         Obtained: nan
+E         Expected: 0.5773502691896258 ± 5.8e-07
+
+baseline/sklearn/metrics/tests/test_classification.py:1030: AssertionError
+=============================== warnings summary ===============================
+../.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  .venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: baseline/sklearn/metrics/tests/test_classification.py::test_d2_log_loss_score_array_api_precision, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+../.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  .venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: baseline/sklearn/metrics/tests/test_classification.py::test_confusion_matrix_array_api, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+baseline/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef_preserves_small_nonzero_class
+  matthews-rare-class/baseline/sklearn/metrics/_classification.py:1334: RuntimeWarning: overflow encountered in multiply
+    cov_ytyp = n_correct * n_samples - xp.sum(t_sum * p_sum)
+
+baseline/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef_preserves_small_nonzero_class
+baseline/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef_accumulate_scaled_weights
+  matthews-rare-class/baseline/sklearn/metrics/_classification.py:1334: RuntimeWarning: invalid value encountered in scalar subtract
+    cov_ytyp = n_correct * n_samples - xp.sum(t_sum * p_sum)
+
+baseline/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef_preserves_small_nonzero_class
+  matthews-rare-class/baseline/sklearn/metrics/_classification.py:1335: RuntimeWarning: overflow encountered in scalar power
+    cov_ypyp = n_samples**2 - xp.sum(p_sum * p_sum)
+
+baseline/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef_preserves_small_nonzero_class
+baseline/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef_accumulate_scaled_weights
+  matthews-rare-class/baseline/sklearn/metrics/_classification.py:1335: RuntimeWarning: overflow encountered in multiply
+    cov_ypyp = n_samples**2 - xp.sum(p_sum * p_sum)
+
+baseline/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef_preserves_small_nonzero_class
+baseline/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef_accumulate_scaled_weights
+  matthews-rare-class/baseline/sklearn/metrics/_classification.py:1335: RuntimeWarning: invalid value encountered in scalar subtract
+    cov_ypyp = n_samples**2 - xp.sum(p_sum * p_sum)
+
+baseline/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef_preserves_small_nonzero_class
+  matthews-rare-class/baseline/sklearn/metrics/_classification.py:1336: RuntimeWarning: overflow encountered in scalar power
+    cov_ytyt = n_samples**2 - xp.sum(t_sum * t_sum)
+
+baseline/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef_preserves_small_nonzero_class
+baseline/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef_accumulate_scaled_weights
+  matthews-rare-class/baseline/sklearn/metrics/_classification.py:1336: RuntimeWarning: overflow encountered in multiply
+    cov_ytyt = n_samples**2 - xp.sum(t_sum * t_sum)
+
+baseline/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef_preserves_small_nonzero_class
+baseline/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef_accumulate_scaled_weights
+  matthews-rare-class/baseline/sklearn/metrics/_classification.py:1336: RuntimeWarning: invalid value encountered in scalar subtract
+    cov_ytyt = n_samples**2 - xp.sum(t_sum * t_sum)
+
+baseline/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef_accumulate_scaled_weights
+  .venv-sklearn-dev/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+    return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+
+baseline/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef_accumulate_scaled_weights
+  .venv-sklearn-dev/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:1908: RuntimeWarning: overflow encountered in reduce
+    return asanyarray(a).trace(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED baseline/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef_rare_class[y_true0-y_pred0-1.0]
+FAILED baseline/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef_rare_class[y_true1-y_pred1--1.0]
+FAILED baseline/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef_rare_class[y_true2-y_pred2-0.7071067811865475]
+FAILED baseline/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef_rare_class[y_true3-y_pred3-0.5]
+FAILED baseline/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef_preserves_small_nonzero_class
+FAILED baseline/sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef_accumulate_scaled_weights
+6 failed, 284 deselected, 17 warnings in 2.16s

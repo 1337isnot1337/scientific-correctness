@@ -1,0 +1,9 @@
+2026-12-04 UTC
+GitHub default-branch tip and checkout: 5f8d767e4c65cf91f55486738ddbed226d71c7db
+CPython 3.12.15. scikit-learn 1.10.dev0. NumPy 2.5.5. SciPy 1.18.1. Array API Strict 2.6.1. CPU.
+Matching baseline build / upstream Git blobs:
+e7c2fd577a704ca7b5303c156d72b3b131eb0123  sklearn/metrics/_classification.py
+d374e88bbafbc2cf954e69145ee35fc2b138ac9e  sklearn/utils/_array_api.py
+f8336c7a706396a644479d564a4ce051a0805bad  sklearn/utils/validation.py
+663d74a52f1d7bcc7a31a0c09233c36a9117a33e  sklearn/preprocessing/_label.py
+aa7f073bd29c24326163b174f8aeae20a7040b44  sklearn/utils/_encode.py

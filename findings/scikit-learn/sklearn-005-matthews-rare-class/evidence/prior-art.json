@@ -1,0 +1,352 @@
+{
+  "utc": "2026-12-04T18:01:57.154230+00:00",
+  "searches": [
+    {
+      "query": "repo:scikit-learn/scikit-learn \"matthews_corrcoef\" \"precision\" in:title,body,comments",
+      "total": 26,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/33712",
+          "title": "Add replaced_undefined_by in classification metrics"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/12385",
+          "title": "Function to get scorers for task"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/11435",
+          "title": "Metrics which are degenerate with a single sample should raise an error if passed a single sample"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/15531",
+          "title": "Enforce positive sample_weight"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/34423",
+          "title": "FEA Add array API support for matthews_corrcoef"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/26024",
+          "title": "Make more of the \"tools\" of scikit-learn Array API compatible"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/34905",
+          "title": "Release 1.9.1"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/33045",
+          "title": "Mixed string/numeric when input is list for classification metrics"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/28038",
+          "title": "ENH add zero_division in balanced_accuracy_score"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/25639",
+          "title": "FEA Implementation of \"threshold-dependent metric per threshold value\" curve"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/33162",
+          "title": "Fixes #33143 Metric pos_label handling for multiclass (and multilabel) data"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/32549",
+          "title": "FIX classification metrics raise on empty input"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/32143",
+          "title": "FEAT: Add adjusted_r2_score metric"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/32594",
+          "title": "FIX: guard _accept_sample_weight in _MultimetricScorer and add regression test (Fixes #31599)"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/32142",
+          "title": "FEAT: Add adjusted_r2_score metric"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/32141",
+          "title": "Feature adjusted r2"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/23183",
+          "title": "ENH add zero_division=nan for classification metrics"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/4813",
+          "title": "predict ought to have an optional threshold argument"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/16932",
+          "title": "[WIP] BUG Removes warning in matthews_corrcoef when dividing by zero"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/9693",
+          "title": "[MRG+1] avoid integer overflow by using floats for matthews_corrcoef"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/6811",
+          "title": "[MRG] Added cohen kappa score class to API reference"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/5283",
+          "title": "[MRG] Remove some warnings from test suit"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/2278",
+          "title": "[MRG] faster, flatter precision_recall_fscore_support"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/1551",
+          "title": "[MRG] DOC: more consistency in metrics docstrings"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/443",
+          "title": "WIP: Enh/metrics"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/1985",
+          "title": "FIX helper to check multilabel types"
+        }
+      ]
+    },
+    {
+      "query": "repo:scikit-learn/scikit-learn \"matthews_corrcoef\" \"weights\" \"zero\" in:title,body,comments",
+      "total": 4,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/15531",
+          "title": "Enforce positive sample_weight"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/33162",
+          "title": "Fixes #33143 Metric pos_label handling for multiclass (and multilabel) data"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/28982",
+          "title": "Add zero_division for single class prediction in MCC"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/23183",
+          "title": "ENH add zero_division=nan for classification metrics"
+        }
+      ]
+    },
+    {
+      "query": "repo:scikit-learn/scikit-learn \"matthews_corrcoef\" \"cancellation\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "hits": []
+    },
+    {
+      "query": "repo:scikit-learn/scikit-learn \"matthews_corrcoef\" \"imbalance\" in:title,body,comments",
+      "total": 3,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/34423",
+          "title": "FEA Add array API support for matthews_corrcoef"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/25258",
+          "title": "Matthews correlation coefficient gives wrong results for single-class result"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/443",
+          "title": "WIP: Enh/metrics"
+        }
+      ]
+    },
+    {
+      "query": "repo:scikit-learn/scikit-learn \"matthews_corrcoef\" \"underflow\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "hits": []
+    },
+    {
+      "query": "repo:scikit-learn/scikit-learn \"Matthews\" \"small weights\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "hits": []
+    },
+    {
+      "query": "repo:scikit-learn/scikit-learn \"Matthews\" \"rounding\" in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/13036",
+          "title": "[0.20.1] Test failures on non-x86 (Debian) platforms"
+        }
+      ]
+    },
+    {
+      "query": "repo:scikit-learn/scikit-learn \"matthews_corrcoef\" \"overflow\" in:title,body,comments",
+      "total": 5,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/34423",
+          "title": "FEA Add array API support for matthews_corrcoef"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/9622",
+          "title": "Overflow in matthews_corrcoef on a 64-bit mac"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/2806",
+          "title": "Overflow in matthews_corrcoef on 32-bit numpy"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/9693",
+          "title": "[MRG+1] avoid integer overflow by using floats for matthews_corrcoef"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/8094",
+          "title": "[MRG+1] Added support for multiclass Matthews correlation coefficient"
+        }
+      ]
+    },
+    {
+      "query": "\"matthews_corrcoef\" \"cancellation\" in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/keras-team/autokeras/issues/1261",
+          "title": "tuner.get_best_models crash"
+        }
+      ]
+    },
+    {
+      "query": "\"matthews_corrcoef\" \"tiny weights\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "hits": []
+    },
+    {
+      "query": "\"matthews_corrcoef\" \"underflow\" in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/Lightning-AI/torchmetrics/pull/3371",
+          "title": "Add zero_division argument to MatthewsCorrCoef metrics"
+        }
+      ]
+    }
+  ],
+  "review": [
+    {
+      "url": "https://github.com/scikit-learn/scikit-learn/issues/9622",
+      "title": "Overflow in matthews_corrcoef on a 64-bit mac",
+      "state": "closed",
+      "threads": [
+        {
+          "endpoint": "issues/9622/comments",
+          "count": 6,
+          "comments": [
+            "https://github.com/scikit-learn/scikit-learn/issues/9622#issuecomment-327257341"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/9693",
+      "title": "[MRG+1] avoid integer overflow by using floats for matthews_corrcoef",
+      "state": "closed",
+      "threads": [
+        {
+          "endpoint": "issues/9693/comments",
+          "count": 14,
+          "comments": [
+            "https://github.com/scikit-learn/scikit-learn/pull/9693#issuecomment-328056472",
+            "https://github.com/scikit-learn/scikit-learn/pull/9693#issuecomment-328096584",
+            "https://github.com/scikit-learn/scikit-learn/pull/9693#issuecomment-328114706",
+            "https://github.com/scikit-learn/scikit-learn/pull/9693#issuecomment-328137869",
+            "https://github.com/scikit-learn/scikit-learn/pull/9693#issuecomment-328141473",
+            "https://github.com/scikit-learn/scikit-learn/pull/9693#issuecomment-328151730"
+          ]
+        },
+        {
+          "endpoint": "pulls/9693/comments",
+          "count": 19,
+          "comments": [
+            "https://github.com/scikit-learn/scikit-learn/pull/9693#discussion_r137285184",
+            "https://github.com/scikit-learn/scikit-learn/pull/9693#discussion_r137287364",
+            "https://github.com/scikit-learn/scikit-learn/pull/9693#discussion_r137293716",
+            "https://github.com/scikit-learn/scikit-learn/pull/9693#discussion_r137293961",
+            "https://github.com/scikit-learn/scikit-learn/pull/9693#discussion_r137298780",
+            "https://github.com/scikit-learn/scikit-learn/pull/9693#discussion_r137409571",
+            "https://github.com/scikit-learn/scikit-learn/pull/9693#discussion_r137529666",
+            "https://github.com/scikit-learn/scikit-learn/pull/9693#discussion_r137574944"
+          ]
+        },
+        {
+          "endpoint": "pulls/9693/reviews",
+          "count": 14,
+          "comments": []
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/scikit-learn/scikit-learn/issues/2806",
+      "title": "Overflow in matthews_corrcoef on 32-bit numpy",
+      "state": "closed",
+      "threads": [
+        {
+          "endpoint": "issues/2806/comments",
+          "count": 5,
+          "comments": [
+            "https://github.com/scikit-learn/scikit-learn/issues/2806#issuecomment-35331186",
+            "https://github.com/scikit-learn/scikit-learn/issues/2806#issuecomment-41435933",
+            "https://github.com/scikit-learn/scikit-learn/issues/2806#issuecomment-243754537",
+            "https://github.com/scikit-learn/scikit-learn/issues/2806#issuecomment-324645608"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/34423",
+      "title": "FEA Add array API support for matthews_corrcoef",
+      "state": "closed",
+      "threads": [
+        {
+          "endpoint": "issues/34423/comments",
+          "count": 7,
+          "comments": []
+        },
+        {
+          "endpoint": "pulls/34423/comments",
+          "count": 9,
+          "comments": [
+            "https://github.com/scikit-learn/scikit-learn/pull/34423#discussion_r3526242392",
+            "https://github.com/scikit-learn/scikit-learn/pull/34423#discussion_r3527642352",
+            "https://github.com/scikit-learn/scikit-learn/pull/34423#discussion_r3528315230",
+            "https://github.com/scikit-learn/scikit-learn/pull/34423#discussion_r3535531993",
+            "https://github.com/scikit-learn/scikit-learn/pull/34423#discussion_r3571949853"
+          ]
+        },
+        {
+          "endpoint": "pulls/34423/reviews",
+          "count": 10,
+          "comments": []
+        }
+      ]
+    }
+  ],
+  "primary_prior_report": {
+    "author": "Fazel94",
+    "date": "2026-07-07",
+    "url": "https://github.com/scikit-learn/scikit-learn/pull/34423#discussion_r3535531993",
+    "scope": "Cancellation in the same marginal variance subtraction as the minority count becomes small."
+  },
+  "related_sources": [
+    "https://github.com/scikit-learn/scikit-learn/issues/25258",
+    "https://github.com/Lightning-AI/torchmetrics/pull/3371",
+    "https://github.com/Lightning-AI/torchmetrics/pull/1863"
+  ]
+}
