@@ -1,0 +1,130 @@
+FFFFFFFFFFF............................................................. [ 44%]
+........................................................................ [ 88%]
+...................                                                      [100%]
+=================================== FAILURES ===================================
+_ test_empirical_distance_integer_coordinates[wasserstein_distance-1-9007199254740992] _
+baseline/usr/lib/python3.14/site-packages/scipy/stats/tests/test_stats.py:8334: in test_empirical_distance_integer_coordinates
+    assert_allclose(distance([origin], [origin + 1]), expected, rtol=1e-15)
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-15, atol=0
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 1.
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(0.)
+E    DESIRED: array(1)
+_ test_empirical_distance_integer_coordinates[wasserstein_distance-1-1700000000000000000] _
+baseline/usr/lib/python3.14/site-packages/scipy/stats/tests/test_stats.py:8334: in test_empirical_distance_integer_coordinates
+    assert_allclose(distance([origin], [origin + 1]), expected, rtol=1e-15)
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-15, atol=0
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 1.
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(0.)
+E    DESIRED: array(1)
+_ test_empirical_distance_integer_coordinates[wasserstein_distance-1-9223372036854775807] _
+baseline/usr/lib/python3.14/site-packages/scipy/stats/tests/test_stats.py:8334: in test_empirical_distance_integer_coordinates
+    assert_allclose(distance([origin], [origin + 1]), expected, rtol=1e-15)
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-15, atol=0
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 1.
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(0.)
+E    DESIRED: array(1)
+_ test_empirical_distance_integer_coordinates[wasserstein_distance_nd-1-9007199254740992] _
+baseline/usr/lib/python3.14/site-packages/scipy/stats/tests/test_stats.py:8334: in test_empirical_distance_integer_coordinates
+    assert_allclose(distance([origin], [origin + 1]), expected, rtol=1e-15)
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-15, atol=0
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 1.
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(0.)
+E    DESIRED: array(1)
+_ test_empirical_distance_integer_coordinates[wasserstein_distance_nd-1-1700000000000000000] _
+baseline/usr/lib/python3.14/site-packages/scipy/stats/tests/test_stats.py:8334: in test_empirical_distance_integer_coordinates
+    assert_allclose(distance([origin], [origin + 1]), expected, rtol=1e-15)
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-15, atol=0
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 1.
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(0.)
+E    DESIRED: array(1)
+_ test_empirical_distance_integer_coordinates[wasserstein_distance_nd-1-9223372036854775807] _
+baseline/usr/lib/python3.14/site-packages/scipy/stats/tests/test_stats.py:8334: in test_empirical_distance_integer_coordinates
+    assert_allclose(distance([origin], [origin + 1]), expected, rtol=1e-15)
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-15, atol=0
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 1.
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(0.)
+E    DESIRED: array(1)
+_ test_empirical_distance_integer_coordinates[energy_distance-1.4142135623730951-9007199254740992] _
+baseline/usr/lib/python3.14/site-packages/scipy/stats/tests/test_stats.py:8334: in test_empirical_distance_integer_coordinates
+    assert_allclose(distance([origin], [origin + 1]), expected, rtol=1e-15)
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-15, atol=0
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 1.41421356
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(0.)
+E    DESIRED: array(1.414214)
+_ test_empirical_distance_integer_coordinates[energy_distance-1.4142135623730951-1700000000000000000] _
+baseline/usr/lib/python3.14/site-packages/scipy/stats/tests/test_stats.py:8334: in test_empirical_distance_integer_coordinates
+    assert_allclose(distance([origin], [origin + 1]), expected, rtol=1e-15)
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-15, atol=0
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 1.41421356
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(0.)
+E    DESIRED: array(1.414214)
+_ test_empirical_distance_integer_coordinates[energy_distance-1.4142135623730951-9223372036854775807] _
+baseline/usr/lib/python3.14/site-packages/scipy/stats/tests/test_stats.py:8334: in test_empirical_distance_integer_coordinates
+    assert_allclose(distance([origin], [origin + 1]), expected, rtol=1e-15)
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-15, atol=0
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 1.41421356
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(0.)
+E    DESIRED: array(1.414214)
+_______________ test_wasserstein_distance_nd_integer_coordinates _______________
+baseline/usr/lib/python3.14/site-packages/scipy/stats/tests/test_stats.py:8339: in test_wasserstein_distance_nd_integer_coordinates
+    assert_equal(stats.wasserstein_distance_nd([[epoch, 0]], [[epoch + 3, 4]]), 5)
+E   AssertionError:
+E   Items are not equal:
+E    ACTUAL: 4.0
+E    DESIRED: 5
+____________ test_wasserstein_mixed_coordinates_and_shared_outlier _____________
+baseline/usr/lib/python3.14/site-packages/scipy/stats/tests/test_stats.py:8348: in test_wasserstein_mixed_coordinates_and_shared_outlier
+    assert_equal(stats.wasserstein_distance(u, v), 0.5)
+E   AssertionError:
+E   Items are not equal:
+E    ACTUAL: np.float64(0.0)
+E    DESIRED: 0.5
+=========================== short test summary info ============================
+FAILED source::test_empirical_distance_integer_coordinates[wasserstein_distance-1-9007199254740992]
+FAILED source::test_empirical_distance_integer_coordinates[wasserstein_distance-1-1700000000000000000]
+FAILED source::test_empirical_distance_integer_coordinates[wasserstein_distance-1-9223372036854775807]
+FAILED source::test_empirical_distance_integer_coordinates[wasserstein_distance_nd-1-9007199254740992]
+FAILED source::test_empirical_distance_integer_coordinates[wasserstein_distance_nd-1-1700000000000000000]
+FAILED source::test_empirical_distance_integer_coordinates[wasserstein_distance_nd-1-9223372036854775807]
+FAILED source::test_empirical_distance_integer_coordinates[energy_distance-1.4142135623730951-9007199254740992]
+FAILED source::test_empirical_distance_integer_coordinates[energy_distance-1.4142135623730951-1700000000000000000]
+FAILED source::test_empirical_distance_integer_coordinates[energy_distance-1.4142135623730951-9223372036854775807]
+FAILED source::test_wasserstein_distance_nd_integer_coordinates - AssertionEr...
+FAILED source::test_wasserstein_mixed_coordinates_and_shared_outlier - Assert...
+11 failed, 152 passed, 1241 deselected in 3.28s

@@ -1,0 +1,257 @@
+{
+  "date": "2026-12-04",
+  "head": "cbeb90887cc95b6bf76c7f7c9b3aa8cfcbb7afeb",
+  "queries": [
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy wasserstein_distance 2**53 in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy wasserstein_distance int64 in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy wasserstein_distance uint64 in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy wasserstein_distance timestamps in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy wasserstein_distance nanosecond in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy wasserstein_distance \"large integers\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy wasserstein_distance \"coordinate\" precision in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy energy_distance \"integer\" coordinates in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"_validate_distribution\" precision in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy wasserstein_distance \"large offset\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy wasserstein_distance rounding in:title,body,comments",
+      "total": 2,
+      "incomplete": false,
+      "matches": [
+        {
+          "title": "BUG: energy_distance and wasserstein_distance return 0.0 for highly skewed valid weights (cancellation/underflow)",
+          "url": "https://github.com/scipy/scipy/issues/26254"
+        },
+        {
+          "title": "BUG: stats: avoid Wasserstein CDF cancellation",
+          "url": "https://github.com/scipy/scipy/pull/26310"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy wasserstein_distance_nd precision in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy wasserstein_distance weights cancellation in:title,body,comments",
+      "total": 3,
+      "incomplete": false,
+      "matches": [
+        {
+          "title": "BUG: energy_distance and wasserstein_distance return 0.0 for highly skewed valid weights (cancellation/underflow)",
+          "url": "https://github.com/scipy/scipy/issues/26254"
+        },
+        {
+          "title": "BUG: stats: avoid Wasserstein CDF cancellation",
+          "url": "https://github.com/scipy/scipy/pull/26310"
+        },
+        {
+          "title": "BUG: fix energy_distance underflow for highly skewed weights",
+          "url": "https://github.com/scipy/scipy/pull/26255"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "\"wasserstein_distance\" \"nanosecond\" precision",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"wasserstein_distance\" \"large integers\"",
+      "total": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "title": "Security hardening + tool stack verification",
+          "url": "https://github.com/Sharqascc/nnds/pull/49"
+        }
+      ]
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scipy/scipy Wasserstein precision",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scipy/scipy Wasserstein integer coordinates",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    }
+  ],
+  "threads": [
+    {
+      "url": "https://github.com/scipy/scipy/issues/26254",
+      "title": "BUG: energy_distance and wasserstein_distance return 0.0 for highly skewed valid weights (cancellation/underflow)",
+      "date": "2026-09-24T13:11:14Z",
+      "state": "open",
+      "author": "Swapnil-J20",
+      "comment_count": 0
+    },
+    {
+      "url": "https://github.com/scipy/scipy/pull/26310",
+      "title": "BUG: stats: avoid Wasserstein CDF cancellation",
+      "date": "2026-09-29T18:05:04Z",
+      "state": "open",
+      "author": "Swapnil-J20",
+      "comment_count": 1
+    },
+    {
+      "url": "https://github.com/scipy/scipy/pull/26311",
+      "title": "BUG: stats: compute accurately rounded Wasserstein distance",
+      "date": "2026-09-29T18:15:14Z",
+      "state": "open",
+      "author": "Swapnil-J20",
+      "comment_count": 0
+    },
+    {
+      "url": "https://github.com/scipy/scipy/issues/26490",
+      "title": "BUG: stats.wasserstein_distance_nd: returns negative distance (-1.0) and violates symmetry on exact binary-floating-point inputs",
+      "date": "2026-10-24T17:29:29Z",
+      "state": "open",
+      "author": "matthewwagonerresearch-tech",
+      "comment_count": 1
+    },
+    {
+      "url": "https://github.com/scipy/scipy/issues/19712",
+      "title": "BUG: Wasserstein distance with p=infinity or more concretely p=540 returns zero.",
+      "date": "2023-12-19T14:55:06Z",
+      "state": "closed",
+      "author": "B0Gec",
+      "comment_count": 1
+    },
+    {
+      "url": "https://github.com/scipy/scipy/pull/20024",
+      "title": "ENH:stats: Add multivariate Wasserstein distance as a separate function",
+      "date": "2024-02-05T00:39:13Z",
+      "state": "closed",
+      "author": "yagizolmez",
+      "comment_count": 64
+    },
+    {
+      "url": "https://github.com/scipy/scipy/pull/19876",
+      "title": "MAINT: stats: Add tests to ensure consistency between `wasserstein_distance` and different backends of `wasserstein_distance_nd`",
+      "date": "2024-01-13T03:37:02Z",
+      "state": "closed",
+      "author": "yagizolmez",
+      "comment_count": 36
+    },
+    {
+      "url": "https://github.com/scipy/scipy/issues/23801",
+      "title": "BUG: wasserstein_distance raises unexpectedly \"ValueError: object too deep for desired array\"",
+      "date": "2025-10-17T14:06:40Z",
+      "state": "closed",
+      "author": "caph1993",
+      "comment_count": 2
+    },
+    {
+      "url": "https://github.com/scipy/scipy/pull/7563",
+      "title": "ENH: Add the first Wasserstein and the Cram\u00e9r-von Mises statistical distances",
+      "author": "CharlesMasson",
+      "state": "closed",
+      "merged": true,
+      "merge_sha": "5eade1e9cdd0933f0ca5d9aa5b99e30bd438d022",
+      "comment_count": 33
+    },
+    {
+      "url": "https://github.com/scipy/scipy/pull/26255",
+      "title": "BUG: fix energy_distance underflow for highly skewed weights",
+      "author": "Swapnil-J20",
+      "state": "closed",
+      "merged": true,
+      "merge_sha": "880593aa2d306b8f02fb37baf635f1781b50e5f3",
+      "comment_count": 3
+    }
+  ],
+  "weight_PR_heads": {
+    "26310": "8a60ea5072181ec6b8628fc2aa30a2f169d3d4d7",
+    "26311": "48873f04b175fe9b5a4d4a8f3eb67c63ef9cb970"
+  },
+  "release_notes": [
+    "https://docs.scipy.org/doc/scipy/release/1.0.0-notes.html",
+    "https://docs.scipy.org/doc/scipy/release/1.13.0-notes.html",
+    "https://github.com/scipy/scipy/tree/cbeb90887cc95b6bf76c7f7c9b3aa8cfcbb7afeb/doc/source/release"
+  ],
+  "file_history": {
+    "last_statistics_module_commits_reviewed": 100,
+    "related": [
+      "880593aa2d306b8f02fb37baf635f1781b50e5f3",
+      "149ff46b7476c779550b5d71b2bc27d6e6ab27cd"
+    ]
+  },
+  "web_queries": [
+    "SciPy wasserstein_distance large integers adjacent timestamps cast to float precision uint64 returns 0 for distinct integer coordinates",
+    "SciPy Wasserstein distance float64 large timestamps precision position values epoch integers rounding energy distance Python distributions",
+    "SciPy wasserstein distance energy distance weights small tail precision CDF cancellation survival probability"
+  ]
+}

@@ -1,0 +1,2 @@
+PR 26310 validator outputs: [1.7e+18] [1.7e+18] equal: True
+PR 26311 validator outputs: [1.7e+18] [1.7e+18] equal: True

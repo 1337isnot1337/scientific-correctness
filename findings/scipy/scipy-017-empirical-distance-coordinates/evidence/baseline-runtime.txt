@@ -1,0 +1,4 @@
+scipy scipy/__init__.py
+scipy.stats._stats_py scipy/stats/_stats_py.py
+scipy.optimize._highspy._core scipy/optimize/_highspy/_core.cpython-314-x86_64-linux-gnu.so
+2.0.0.dev0+git20261204.cbeb908 cbeb90887cc95b6bf76c7f7c9b3aa8cfcbb7afeb 2.5.5

@@ -1,0 +1,3 @@
+Unrepresentably large Wasserstein distance: infinity
+315 one-dimensional comparisons with exact transport and energy references
+48 multidimensional comparisons with enumerated optimal assignments

@@ -1,0 +1,196 @@
+diff --git a/scipy/stats/_stats_py.py b/scipy/stats/_stats_py.py
+index cede56d..4d095fe 100644
+--- a/scipy/stats/_stats_py.py
++++ b/scipy/stats/_stats_py.py
+@@ -9875,22 +9875,18 @@ def wasserstein_distance_nd(u_values, v_values, u_weights=None, v_weights=None):
+     174.15840245217169
+     """
+     m, n = len(u_values), len(v_values)
+-    u_values = asarray(u_values)
+-    v_values = asarray(v_values)
+-
+-    if u_values.ndim > 2 or v_values.ndim > 2:
++    u_ndim, v_ndim = np.ndim(u_values), np.ndim(v_values)
++    if u_ndim > 2 or v_ndim > 2:
+         raise ValueError('Invalid input values. The inputs must have either '
+                          'one or two dimensions.')
+-    # if dimensions are not equal throw error
+-    if u_values.ndim != v_values.ndim:
++    if u_ndim != v_ndim:
+         raise ValueError('Invalid input values. Dimensions of inputs must be '
+                          'equal.')
+-    # if data is 1D then call the cdf_distance function
+-    if u_values.ndim == 1 and v_values.ndim == 1:
++    if u_ndim == 1:
+         return _cdf_distance(1, u_values, v_values, u_weights, v_weights)
+ 
+-    u_values, u_weights = _validate_distribution(u_values, u_weights)
+-    v_values, v_weights = _validate_distribution(v_values, v_weights)
++    u_values, v_values, u_weights, v_weights = _validate_distributions(
++        u_values, v_values, u_weights, v_weights)
+     # if number of columns is not equal throw error
+     if u_values.shape[1] != v_values.shape[1]:
+         raise ValueError('Invalid input values. If two-dimensional, '
+@@ -9898,9 +9894,11 @@ def wasserstein_distance_nd(u_values, v_values, u_weights=None, v_weights=None):
+                          'number of columns.')
+ 
+     # if data contains np.inf then return inf or nan
+-    if np.any(np.isinf(u_values)) ^ np.any(np.isinf(v_values)):
++    u_inf = np.isinf(u_values.astype(float, copy=False)).any()
++    v_inf = np.isinf(v_values.astype(float, copy=False)).any()
++    if u_inf != v_inf:
+         return np.inf
+-    elif np.any(np.isinf(u_values)) and np.any(np.isinf(v_values)):
++    elif u_inf and v_inf:
+         return np.nan
+ 
+     # create constraints
+@@ -9910,7 +9908,12 @@ def wasserstein_distance_nd(u_values, v_values, u_weights=None, v_weights=None):
+     A = sparse.vstack((A_upper_part, A_lower_part))
+ 
+     # get cost matrix
+-    D = cdist(u_values, v_values)
++    if u_values.dtype.kind in 'iuO':
++        D = np.zeros((m, n))
++        for u, v in zip(u_values.T, v_values.T):
++            np.hypot(D, _coordinate_gaps(u[:, None], v), out=D)
++    else:
++        D = cdist(u_values, v_values)
+     cost = D.ravel()
+ 
+     # create the minimization target
+@@ -10157,8 +10160,8 @@ def _cdf_distance(p, u_values, v_values, u_weights=None, v_weights=None):
+            Gradients" (2017). :arXiv:`1705.10743`.
+ 
+     """
+-    u_values, u_weights = _validate_distribution(u_values, u_weights)
+-    v_values, v_weights = _validate_distribution(v_values, v_weights)
++    u_values, v_values, u_weights, v_weights = _validate_distributions(
++        u_values, v_values, u_weights, v_weights)
+ 
+     u_sorter = np.argsort(u_values)
+     v_sorter = np.argsort(v_values)
+@@ -10167,7 +10170,7 @@ def _cdf_distance(p, u_values, v_values, u_weights=None, v_weights=None):
+     all_values.sort(kind='mergesort')
+ 
+     # Compute the differences between pairs of successive values of u and v.
+-    deltas = np.diff(all_values)
++    deltas = _coordinate_gaps(all_values[1:], all_values[:-1])
+ 
+     # Get the respective positions of the values of u and v among the values of
+     # both distributions.
+@@ -10203,6 +10206,69 @@ def _cdf_distance(p, u_values, v_values, u_weights=None, v_weights=None):
+     return np.power(np.vecdot(np.power(np.abs(u_cdf - v_cdf), p), deltas), 1/p)
+ 
+ 
++def _coordinate_gaps(a, b):
++    if a.dtype.kind in 'iu':
++        # The nonnegative difference fits in uint64 even across the sign bit.
++        high = np.maximum(a, b).astype(np.uint64, copy=False)
++        low = np.minimum(a, b).astype(np.uint64, copy=False)
++        return (high - low).astype(float)
++    gaps = a - b
++    if gaps.dtype != object:
++        return gaps
++    try:
++        return gaps.astype(float)
++    except OverflowError:
++        def to_float(x):
++            try:
++                return float(x)
++            except OverflowError:
++                return -np.inf if x < 0 else np.inf
++
++        return np.vectorize(to_float, otypes=[float])(gaps)
++
++
++
++def _validate_distributions(u_raw, v_raw, u_weights, v_weights):
++    u, u_weights = _validate_distribution(u_raw, u_weights)
++    v, v_weights = _validate_distribution(v_raw, v_weights)
++
++    dtype = np.result_type(u.dtype, v.dtype)
++    if dtype.kind in 'iu':
++        u = u.astype(dtype, copy=False)
++        v = v.astype(dtype, copy=False)
++        return u, v, u_weights, v_weights
++
++    def rounded_integer(raw, converted):
++        if isinstance(raw, np.ndarray) and raw.dtype.kind not in 'iuO':
++            return False
++        large = (converted >= 2**53) | (converted <= -2**53)
++        if not np.any(large):
++            return False
++        return any(isinstance(x, (int, np.integer)) and int(x) != float(x)
++                   for x in np.asarray(raw, dtype=object)[large])
++
++    if rounded_integer(u_raw, u) or rounded_integer(v_raw, v):
++        from fractions import Fraction
++
++        def exact(x):
++            if isinstance(x, (int, np.integer)):
++                return int(x)
++            x = float(x)
++            if x.is_integer():
++                return int(x)
++            return Fraction(x) if math.isfinite(x) else x
++
++        # Preserve ordering and take differences before rounding to binary64.
++        convert = np.frompyfunc(exact, 1, 1)
++        u = convert(np.asarray(u_raw, dtype=object))
++        v = convert(np.asarray(v_raw, dtype=object))
++    else:
++        u = u.astype(float, copy=False)
++        v = v.astype(float, copy=False)
++
++    return u, v, u_weights, v_weights
++
++
+ def _validate_distribution(values, weights):
+     """
+     Validate the values and weights from a distribution input of `cdf_distance`
+@@ -10224,7 +10290,9 @@ def _validate_distribution(values, weights):
+ 
+     """
+     # Validate the value array.
+-    values = np.asarray(values, dtype=float)
++    values = asarray(values)
++    if values.dtype.kind not in 'iu':
++        values = values.astype(float, copy=False)
+     if len(values) == 0:
+         raise ValueError("Distribution can't be empty.")
+ 
+diff --git a/scipy/stats/tests/test_stats.py b/scipy/stats/tests/test_stats.py
+index c760bb9..a5208a8 100644
+--- a/scipy/stats/tests/test_stats.py
++++ b/scipy/stats/tests/test_stats.py
+@@ -8326,6 +8326,29 @@ class TestCdfDistanceValidation:
+                       [1, 2, 1], [1, 1], [1, np.inf, 1], [1, 1])
+ 
+ 
++@pytest.mark.parametrize("origin", [2**53, 1_700_000_000_000_000_000, 2**63 - 1])
++@pytest.mark.parametrize("distance,expected", [(stats.wasserstein_distance, 1),
++                                              (stats.wasserstein_distance_nd, 1),
++                                              (stats.energy_distance, np.sqrt(2))])
++def test_empirical_distance_integer_coordinates(origin, distance, expected):
++    assert_allclose(distance([origin], [origin + 1]), expected, rtol=1e-15)
++
++
++def test_wasserstein_distance_nd_integer_coordinates():
++    epoch = 1_700_000_000_000_000_000
++    assert_equal(stats.wasserstein_distance_nd([[epoch, 0]], [[epoch + 3, 4]]), 5)
++
++
++def test_wasserstein_mixed_coordinates_and_shared_outlier():
++    epoch = 1_700_000_000_000_000_000
++    # The common distant atom prevents a single shift from making all of the
++    # coordinates exactly representable in binary64.
++    u = [-epoch, epoch + 1]
++    v = [-epoch, float(epoch)]
++    assert_equal(stats.wasserstein_distance(u, v), 0.5)
++    assert_equal(stats.wasserstein_distance_nd(v, u), 0.5)
++
++
+ class TestWassersteinDistanceND:
+     """ Tests for wasserstein_distance_nd() output values.
+     """

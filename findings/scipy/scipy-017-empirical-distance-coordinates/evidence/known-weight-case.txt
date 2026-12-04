@@ -1,0 +1,2 @@
+outlier 1.152921504606847e+18 observed 0.0 expected 1.0
+outlier -1.152921504606847e+18 observed 1.0 expected 1.0

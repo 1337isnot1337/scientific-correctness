@@ -1,0 +1,6 @@
+float64      n=  16      9.88 ->      9.94 us   1.01x
+small int64  n=  16     11.00 ->     11.43 us   1.04x
+nanoseconds  n=  16     10.94 ->     11.55 us   1.06x
+float64      n=4096    892.22 ->    893.73 us   1.00x
+small int64  n=4096    864.70 ->    657.65 us   0.76x
+nanoseconds  n=4096    603.40 ->    654.30 us   1.08x

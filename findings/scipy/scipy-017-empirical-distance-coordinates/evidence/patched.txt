@@ -1,0 +1,15 @@
+SciPy 2.0.0.dev0+git20261204.cbeb908 NumPy 2.5.5 Python 3.14.10
+origin 0
+  wasserstein_distance: 1.0  expected 1.0
+  wasserstein_distance_nd: 1.0  expected 1.0
+  energy_distance: 1.4142135623730951  expected 1.4142135623730951
+origin 1700000000000000000
+  wasserstein_distance: 1.0  expected 1.0
+  wasserstein_distance_nd: 1.0  expected 1.0
+  energy_distance: 1.4142135623730951  expected 1.4142135623730951
+origin 9223372036854775807
+  wasserstein_distance: 1.0  expected 1.0
+  wasserstein_distance_nd: 1.0  expected 1.0
+  energy_distance: 1.4142135623730951  expected 1.4142135623730951
+2D displacement (3, 4): 5.0  expected 5.0
+half the mass moves one unit: 0.5  expected 0.5
