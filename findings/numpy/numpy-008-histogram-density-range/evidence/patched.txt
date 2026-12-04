@@ -1,0 +1,8 @@
+NumPy 2.7.0.dev0+git20261204.a595280 (a595280102bbf157cd583a72df75d3ac9bfc7181)
+histogramdd widths=2**(-700, -700, 700, 700): 1, exact 1
+histogramdd widths=2**(700, 700, -700, -700): 1, exact 1
+histogramdd widths=2**(-700, 700, -700, 700): 1, exact 1
+histogram width=2**600, weight=2**0: 2.409919865102884e-181, reference 2.409919865102884e-181
+histogram width=2**600, weight=2**-800: 2.409919865102884e-181, reference 2.409919865102884e-181
+histogram width=2**-600, weight=2**800: 4.149515568880993e+180, reference 4.149515568880993e+180
+histogram2d width exponents=(500,-100), weight=2**-800: 3.872591914849318e-121, reference 3.872591914849318e-121

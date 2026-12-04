@@ -1,0 +1,128 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+______________ TestHistogram.test_density_weight_range[600--800] _______________
+
+self = <numpy.lib.tests.test_histograms.TestHistogram object at 0x7f11a1e39ba0>
+width_exp = 600, weight_exp = -800
+
+    @pytest.mark.parametrize("width_exp, weight_exp", [(600, -800), (-600, 800)])
+    def test_density_weight_range(self, width_exp, weight_exp):
+        bins = [0., 2.**width_exp]
+        with np.errstate(over='ignore', under='ignore'):
+            hist, _ = histogram([0.], bins, density=True, weights=[2.**weight_exp])
+>       assert_array_equal(hist, [2.**-width_exp])
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Mismatch at index:
+E        [0]: 0.0 (ACTUAL), 2.409919865102884e-181 (DESIRED)
+E       Max absolute difference among violations: 2.40991987e-181
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([0.])
+E        DESIRED: array([2.40992e-181])
+
+.numpy-histogram-density-baseline/numpy/lib/tests/test_histograms.py:86: AssertionError
+______________ TestHistogram.test_density_weight_range[-600-800] _______________
+
+self = <numpy.lib.tests.test_histograms.TestHistogram object at 0x7f11a1e5cb90>
+width_exp = -600, weight_exp = 800
+
+    @pytest.mark.parametrize("width_exp, weight_exp", [(600, -800), (-600, 800)])
+    def test_density_weight_range(self, width_exp, weight_exp):
+        bins = [0., 2.**width_exp]
+        with np.errstate(over='ignore', under='ignore'):
+            hist, _ = histogram([0.], bins, density=True, weights=[2.**weight_exp])
+>       assert_array_equal(hist, [2.**-width_exp])
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       inf location mismatch:
+E        ACTUAL: array([inf])
+E        DESIRED: array([4.149516e+180])
+
+.numpy-histogram-density-baseline/numpy/lib/tests/test_histograms.py:86: AssertionError
+_____________ TestHistogramdd.test_density_bin_volume_range[-700] ______________
+
+self = <numpy.lib.tests.test_histograms.TestHistogramdd object at 0x7f11a1b14e20>
+first_width_exp = -700
+
+    @pytest.mark.parametrize("first_width_exp", [-700, 700])
+    def test_density_bin_volume_range(self, first_width_exp):
+        exponents = [first_width_exp] * 2 + [-first_width_exp] * 2
+        bins = np.array([[0., 2.**exp] for exp in exponents])
+        sample = np.zeros((1, 4))
+        # Both axis orders describe a single bin of exact volume one.
+        perm = [0, 2, 1, 3]
+        with np.errstate(over='ignore', under='ignore'):
+            hist, _ = histogramdd(sample, bins, density=True)
+        reference, _ = histogramdd(sample[:, perm], bins[perm], density=True)
+        assert_array_equal(reference, 1.)
+>       assert_array_equal(hist, reference.transpose(perm))
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       inf location mismatch:
+E        ACTUAL: array([[[[inf]]]])
+E        DESIRED: array([[[[1.]]]])
+
+.numpy-histogram-density-baseline/numpy/lib/tests/test_histograms.py:852: AssertionError
+______________ TestHistogramdd.test_density_bin_volume_range[700] ______________
+
+self = <numpy.lib.tests.test_histograms.TestHistogramdd object at 0x7f11a1e24d10>
+first_width_exp = 700
+
+    @pytest.mark.parametrize("first_width_exp", [-700, 700])
+    def test_density_bin_volume_range(self, first_width_exp):
+        exponents = [first_width_exp] * 2 + [-first_width_exp] * 2
+        bins = np.array([[0., 2.**exp] for exp in exponents])
+        sample = np.zeros((1, 4))
+        # Both axis orders describe a single bin of exact volume one.
+        perm = [0, 2, 1, 3]
+        with np.errstate(over='ignore', under='ignore'):
+            hist, _ = histogramdd(sample, bins, density=True)
+        reference, _ = histogramdd(sample[:, perm], bins[perm], density=True)
+        assert_array_equal(reference, 1.)
+>       assert_array_equal(hist, reference.transpose(perm))
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Mismatch at index:
+E        [0, 0, 0, 0]: 0.0 (ACTUAL), 1.0 (DESIRED)
+E       Max absolute difference among violations: 1.
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([[[[0.]]]])
+E        DESIRED: array([[[[1.]]]])
+
+.numpy-histogram-density-baseline/numpy/lib/tests/test_histograms.py:852: AssertionError
+_________________ TestHistogramdd.test_density_weight_range_2d _________________
+
+self = <numpy.lib.tests.test_histograms.TestHistogramdd object at 0x7f11a1e253d0>
+
+    def test_density_weight_range_2d(self):
+        bins = [[0., 2.**500], [0., 2.**-100]]
+        with np.errstate(under='ignore'):
+            hist, _, _ = np.histogram2d(
+                [0.], [0.], bins, density=True, weights=[2.**-800]
+            )
+>       assert_array_equal(hist, 2.**-400)
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Mismatch at index:
+E        [0, 0]: 0.0 (ACTUAL), 3.8725919148493183e-121 (DESIRED)
+E       Max absolute difference among violations: 3.87259191e-121
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([[0.]])
+E        DESIRED: array(3.872592e-121)
+
+.numpy-histogram-density-baseline/numpy/lib/tests/test_histograms.py:860: AssertionError
+=========================== short test summary info ============================
+FAILED .numpy-histogram-density-baseline/numpy/lib/tests/test_histograms.py::TestHistogram::test_density_weight_range[600--800]
+FAILED .numpy-histogram-density-baseline/numpy/lib/tests/test_histograms.py::TestHistogram::test_density_weight_range[-600-800]
+FAILED .numpy-histogram-density-baseline/numpy/lib/tests/test_histograms.py::TestHistogramdd::test_density_bin_volume_range[-700]
+FAILED .numpy-histogram-density-baseline/numpy/lib/tests/test_histograms.py::TestHistogramdd::test_density_bin_volume_range[700]
+FAILED .numpy-histogram-density-baseline/numpy/lib/tests/test_histograms.py::TestHistogramdd::test_density_weight_range_2d
+5 failed, 90 deselected in 0.13s

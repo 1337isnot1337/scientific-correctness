@@ -1,0 +1,4 @@
+112 exact-reference bin comparisons, including axis permutations
+Caller's error policy raises for out-of-range final densities
+float64: density 1.0 in unit-volume bin
+float128: density 1.0 in unit-volume bin
