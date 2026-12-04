@@ -1,0 +1,3 @@
+704 individual bin comparisons against rational densities
+one through four wide axes: passed
+floating-point and object bin edges: passed

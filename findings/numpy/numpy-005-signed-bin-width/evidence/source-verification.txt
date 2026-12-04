@@ -1,0 +1,10 @@
+Verified 2026-12-04 UTC on Linux x86-64, CPython 3.14.10
+Default-branch tip and checkout: a595280102bbf157cd583a72df75d3ac9bfc7181
+NumPy runtime: 2.7.0.dev0+git20261204.a595280
+Wheel: numpy-2.7.0.dev0-cp314-cp314-linux_x86_64.whl
+SHA256: 116b7babe12a71302f82c286e740f7f5d44a2e9556d24fc85a69b0c8726ac366
+Git blobs verified against the original wheel:
+30d7be0b222c1215a3d407a73944223e3c8b6f4d  numpy/lib/_histograms_impl.py
+244efb6deb0ef5374302d8012e6e16b7265bc39c  numpy/lib/_twodim_base_impl.py
+3e9472cca45afbedfc4f4a2d71fcc3f0d8eea0dc  numpy/lib/tests/test_histograms.py
+7e0de7641bbe042169365cbcf3a101d4d0b7bf3a  numpy/lib/tests/test_twodim_base.py

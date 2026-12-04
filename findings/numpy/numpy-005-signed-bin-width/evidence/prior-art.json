@@ -1,0 +1,311 @@
+{
+  "checked_utc": "2026-12-04T18:25:17.564796+00:00",
+  "searches": [
+    {
+      "query": "repo:numpy/numpy histogram \"negative density\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "hits": []
+    },
+    {
+      "query": "repo:numpy/numpy histogram \"negative densities\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "hits": []
+    },
+    {
+      "query": "repo:numpy/numpy histogram density int8 in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/numpy/numpy/pull/32075",
+          "title": "TYP: Generic ``object_`` type"
+        }
+      ]
+    },
+    {
+      "query": "repo:numpy/numpy histogramdd density overflow in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/33499",
+          "title": "BUG: `histogram` and `histogram2d` overflow while building representable equal-width bin edges"
+        }
+      ]
+    },
+    {
+      "query": "repo:numpy/numpy histogram \"bin widths\" \"integer\" in:title,body,comments",
+      "total": 3,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/18319",
+          "title": "np.histogram_bin_edges not returning expected bin width for argument bin = 'fd'"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/6100",
+          "title": "ENH: Faster algorithm for computing histograms with equal-size bins"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/7416",
+          "title": "BUG: Incorrect handling of range in `histogram` with automatic bins."
+        }
+      ]
+    },
+    {
+      "query": "repo:numpy/numpy histogram density \"np.diff\" in:title,body,comments",
+      "total": 3,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/11879",
+          "title": "Calling histogram with auto bins raises MemoryError"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/22854",
+          "title": "BUG: histogram(x, bins='auto') fails for unknown reason on a simple input dataset"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/10186",
+          "title": "MAINT: Move histogram and histogramdd into their own module"
+        }
+      ]
+    },
+    {
+      "query": "repo:numpy/numpy histogram \"signed integer\" density in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "hits": []
+    },
+    {
+      "query": "repo:numpy/numpy histogram \"_unsigned_subtract\" in:title,body,comments",
+      "total": 7,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/numpy/numpy/pull/31447",
+          "title": "BUG: pass DType class (not instance) to ufunc in `_unsigned_subtract`"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/12107",
+          "title": "Histogram's _unsigned_subtract fails on boolean values"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/14278",
+          "title": "ENH: Merge empty hist bins"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/23110",
+          "title": "BUG: IndexError when using np.histogram with small values"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/22238",
+          "title": "BUG: index overflow when calling numpy.histogram on float16 data with a min-max range greater than or equal to 65504"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/15437",
+          "title": "np.histogram does not support np.ndarray subclasses"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/14381",
+          "title": "BUG: lib: Fix histogram problem with signed integer arrays."
+        }
+      ]
+    },
+    {
+      "query": "repo:numpy/numpy histogram \"negative bin width\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "hits": []
+    },
+    {
+      "query": "repo:numpy/numpy histogram \"bin width\" int64 in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/numpy/numpy/pull/23513",
+          "title": "ENH: speed up einsum with optimize using batched matmul"
+        }
+      ]
+    },
+    {
+      "query": "repo:numpy/numpy histogram \"density=True\" \"overflow\" in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/23564",
+          "title": "BUG: Memory Overflow in np.histogram with bins=\"auto\""
+        }
+      ]
+    },
+    {
+      "query": "repo:numpy/numpy histogram \"bin widths\" \"overflow\" in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/18319",
+          "title": "np.histogram_bin_edges not returning expected bin width for argument bin = 'fd'"
+        }
+      ]
+    },
+    {
+      "query": "\"numpy.histogram\" \"negative density\" in:title,body,comments",
+      "total": 2,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/scikit-hep/hist/pull/770",
+          "title": "fix: normalize density() when the weights sum to a negative value"
+        },
+        {
+          "url": "https://github.com/spyking-circus/spyking-circus/issues/81",
+          "title": "error during clustering."
+        }
+      ]
+    },
+    {
+      "query": "\"np.histogram\" \"density=True\" \"int8\" \"overflow\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "hits": []
+    },
+    {
+      "query": "\"np.histogramdd\" \"negative density\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "hits": []
+    }
+  ],
+  "threads": [
+    {
+      "url": "https://github.com/numpy/numpy/issues/14379",
+      "title": "Histgram number of samples is negative with bins=\"auto\"",
+      "state": "closed",
+      "discussions": [
+        {
+          "endpoint": "issues/14379/comments",
+          "count": 4,
+          "relevant": []
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/numpy/numpy/pull/14381",
+      "title": "BUG: lib: Fix histogram problem with signed integer arrays.",
+      "state": "closed",
+      "discussions": [
+        {
+          "endpoint": "issues/14381/comments",
+          "count": 3,
+          "relevant": [
+            "https://github.com/numpy/numpy/pull/14381#issuecomment-542423165"
+          ]
+        },
+        {
+          "endpoint": "pulls/14381/comments",
+          "count": 12,
+          "relevant": [
+            "https://github.com/numpy/numpy/pull/14381#discussion_r318402163",
+            "https://github.com/numpy/numpy/pull/14381#discussion_r318407804",
+            "https://github.com/numpy/numpy/pull/14381#discussion_r318413951",
+            "https://github.com/numpy/numpy/pull/14381#discussion_r318414283",
+            "https://github.com/numpy/numpy/pull/14381#discussion_r318416183",
+            "https://github.com/numpy/numpy/pull/14381#discussion_r318583047",
+            "https://github.com/numpy/numpy/pull/14381#discussion_r318689201",
+            "https://github.com/numpy/numpy/pull/14381#discussion_r323563666"
+          ]
+        },
+        {
+          "endpoint": "pulls/14381/reviews",
+          "count": 13,
+          "relevant": []
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/numpy/numpy/issues/6040",
+      "title": "numpy histogram precision bug",
+      "state": "closed",
+      "discussions": [
+        {
+          "endpoint": "issues/6040/comments",
+          "count": 8,
+          "relevant": []
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/numpy/numpy/issues/8123",
+      "title": "histogram failure due to loss of precision",
+      "state": "closed",
+      "discussions": [
+        {
+          "endpoint": "issues/8123/comments",
+          "count": 2,
+          "relevant": []
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/numpy/numpy/issues/11586",
+      "title": "BUG: error in np.histogram with 32-bit values",
+      "state": "closed",
+      "discussions": [
+        {
+          "endpoint": "issues/11586/comments",
+          "count": 12,
+          "relevant": [
+            "https://github.com/numpy/numpy/issues/11586#issuecomment-413992361",
+            "https://github.com/numpy/numpy/issues/11586#issuecomment-414032493",
+            "https://github.com/numpy/numpy/issues/11586#issuecomment-414862390"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/numpy/numpy/issues/33499",
+      "title": "BUG: `histogram` and `histogram2d` overflow while building representable equal-width bin edges",
+      "state": "open",
+      "discussions": [
+        {
+          "endpoint": "issues/33499/comments",
+          "count": 6,
+          "relevant": [
+            "https://github.com/numpy/numpy/issues/33499#issuecomment-7252913599",
+            "https://github.com/numpy/numpy/issues/33499#issuecomment-7312447514"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/numpy/numpy/issues/28472",
+      "title": "BUG: np.historgram doesn't have data overflow warning.",
+      "state": "open",
+      "discussions": [
+        {
+          "endpoint": "issues/28472/comments",
+          "count": 13,
+          "relevant": [
+            "https://github.com/numpy/numpy/issues/28472#issuecomment-2731136873",
+            "https://github.com/numpy/numpy/issues/28472#issuecomment-2733143811",
+            "https://github.com/numpy/numpy/issues/28472#issuecomment-2734514782",
+            "https://github.com/numpy/numpy/issues/28472#issuecomment-2735633122",
+            "https://github.com/numpy/numpy/issues/28472#issuecomment-2752410191"
+          ]
+        }
+      ]
+    }
+  ],
+  "additional_sources": [
+    "https://github.com/numpy/numpy/pull/14381#issuecomment-542423165",
+    "https://github.com/numpy/numpy/issues/9222",
+    "https://github.com/numpy/numpy/pull/9294",
+    "https://github.com/numpy/numpy/pull/11023",
+    "https://github.com/numpy/numpy/blob/a595280102bbf157cd583a72df75d3ac9bfc7181/doc/changelog/1.18.0-changelog.rst#L319"
+  ]
+}

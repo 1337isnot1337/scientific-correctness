@@ -1,0 +1,6 @@
+NumPy 2.7.0.dev0+git20261204.a595280 a595280102bbf157cd583a72df75d3ac9bfc7181
+masked input [1, 2]
+unmasked observations [1, 1]
+two generated bins [1.8014398509481984e+16, 1.0]
+same explicit edges [1.8014398509481984e+16, 0.0]
+exact bin weights [1.8014398509481984e+16, 1.0]

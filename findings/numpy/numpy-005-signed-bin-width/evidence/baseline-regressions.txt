@@ -1,0 +1,158 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+______________ TestHistogram.test_density_signed_bin_widths[int8] ______________
+
+self = <numpy.lib.tests.test_histograms.TestHistogram object at 0x7f82ae2ec8a0>
+dtype = <class 'numpy.int8'>
+
+    @pytest.mark.parametrize("dtype", [np.int8, np.int16, np.int32, np.int64])
+    def test_density_signed_bin_widths(self, dtype):
+        lo, hi = np.iinfo(dtype).min, np.iinfo(dtype).max
+        edges = np.array([lo, hi - 1, hi], dtype=dtype)
+        density, _ = histogram(edges, bins=edges, density=True)
+        # The wide bin contains one point. The final unit-width bin contains two.
+        expected = [1 / (3 * (hi - 1 - lo)), 2 / 3]
+>       assert_allclose(density, expected, rtol=1e-15, atol=0)
+E       AssertionError:
+E       Not equal to tolerance rtol=1e-15, atol=0
+E
+E       Mismatched elements: 1 / 2 (50%)
+E       Mismatch at index:
+E        [0]: -0.16666666666666666 (ACTUAL), 0.0013123359580052493 (DESIRED)
+E       Max absolute difference among violations: 0.167979
+E       Max relative difference among violations: 128.
+E        ACTUAL: array([-0.166667,  0.666667])
+E        DESIRED: array([0.001312, 0.666667])
+
+baseline/numpy/lib/tests/test_histograms.py:88: AssertionError
+_____________ TestHistogram.test_density_signed_bin_widths[int16] ______________
+
+self = <numpy.lib.tests.test_histograms.TestHistogram object at 0x7f82ae291130>
+dtype = <class 'numpy.int16'>
+
+    @pytest.mark.parametrize("dtype", [np.int8, np.int16, np.int32, np.int64])
+    def test_density_signed_bin_widths(self, dtype):
+        lo, hi = np.iinfo(dtype).min, np.iinfo(dtype).max
+        edges = np.array([lo, hi - 1, hi], dtype=dtype)
+        density, _ = histogram(edges, bins=edges, density=True)
+        # The wide bin contains one point. The final unit-width bin contains two.
+        expected = [1 / (3 * (hi - 1 - lo)), 2 / 3]
+>       assert_allclose(density, expected, rtol=1e-15, atol=0)
+E       AssertionError:
+E       Not equal to tolerance rtol=1e-15, atol=0
+E
+E       Mismatched elements: 1 / 2 (50%)
+E       Mismatch at index:
+E        [0]: -0.16666666666666666 (ACTUAL), 5.086418245999532e-06 (DESIRED)
+E       Max absolute difference among violations: 0.16667175
+E       Max relative difference among violations: 32768.
+E        ACTUAL: array([-0.166667,  0.666667])
+E        DESIRED: array([5.086418e-06, 6.666667e-01])
+
+baseline/numpy/lib/tests/test_histograms.py:88: AssertionError
+_____________ TestHistogram.test_density_signed_bin_widths[int32] ______________
+
+self = <numpy.lib.tests.test_histograms.TestHistogram object at 0x7f82ae2a8d10>
+dtype = <class 'numpy.int32'>
+
+    @pytest.mark.parametrize("dtype", [np.int8, np.int16, np.int32, np.int64])
+    def test_density_signed_bin_widths(self, dtype):
+        lo, hi = np.iinfo(dtype).min, np.iinfo(dtype).max
+        edges = np.array([lo, hi - 1, hi], dtype=dtype)
+        density, _ = histogram(edges, bins=edges, density=True)
+        # The wide bin contains one point. The final unit-width bin contains two.
+        expected = [1 / (3 * (hi - 1 - lo)), 2 / 3]
+>       assert_allclose(density, expected, rtol=1e-15, atol=0)
+E       AssertionError:
+E       Not equal to tolerance rtol=1e-15, atol=0
+E
+E       Mismatched elements: 1 / 2 (50%)
+E       Mismatch at index:
+E        [0]: -0.16666666666666666 (ACTUAL), 7.761021458742995e-11 (DESIRED)
+E       Max absolute difference among violations: 0.16666667
+E       Max relative difference among violations: 2.14748365e+09
+E        ACTUAL: array([-0.166667,  0.666667])
+E        DESIRED: array([7.761021e-11, 6.666667e-01])
+
+baseline/numpy/lib/tests/test_histograms.py:88: AssertionError
+_____________ TestHistogram.test_density_signed_bin_widths[int64] ______________
+
+self = <numpy.lib.tests.test_histograms.TestHistogram object at 0x7f82ae2a8e20>
+dtype = <class 'numpy.int64'>
+
+    @pytest.mark.parametrize("dtype", [np.int8, np.int16, np.int32, np.int64])
+    def test_density_signed_bin_widths(self, dtype):
+        lo, hi = np.iinfo(dtype).min, np.iinfo(dtype).max
+        edges = np.array([lo, hi - 1, hi], dtype=dtype)
+        density, _ = histogram(edges, bins=edges, density=True)
+        # The wide bin contains one point. The final unit-width bin contains two.
+        expected = [1 / (3 * (hi - 1 - lo)), 2 / 3]
+>       assert_allclose(density, expected, rtol=1e-15, atol=0)
+E       AssertionError:
+E       Not equal to tolerance rtol=1e-15, atol=0
+E
+E       Mismatched elements: 1 / 2 (50%)
+E       Mismatch at index:
+E        [0]: -0.16666666666666666 (ACTUAL), 1.807003620809174e-20 (DESIRED)
+E       Max absolute difference among violations: 0.16666667
+E       Max relative difference among violations: 9.22337204e+18
+E        ACTUAL: array([-0.166667,  0.666667])
+E        DESIRED: array([1.807004e-20, 6.666667e-01])
+
+baseline/numpy/lib/tests/test_histograms.py:88: AssertionError
+____________ TestHistogramdd.test_density_signed_bin_area[y_edges0] ____________
+
+self = <numpy.lib.tests.test_histograms.TestHistogramdd object at 0x7f82ae4a2d50>
+y_edges = [-1, 1]
+
+    @pytest.mark.parametrize("y_edges", [[-1, 1], [-100, 100]])
+    def test_density_signed_bin_area(self, y_edges):
+        x = np.array([-100, 100], dtype=np.int8)
+        y = np.array(y_edges, dtype=np.int8)
+        hist, _ = histogramdd((x, y), bins=(x, y), density=True)
+        area = 200 * (y_edges[1] - y_edges[0])
+>       assert_allclose(hist, [[1 / area]], rtol=1e-15, atol=0)
+E       AssertionError:
+E       Not equal to tolerance rtol=1e-15, atol=0
+E
+E       Mismatched elements: 1 / 1 (100%)
+E       Mismatch at index:
+E        [0, 0]: -0.008928571428571428 (ACTUAL), 0.0025 (DESIRED)
+E       Max absolute difference among violations: 0.01142857
+E       Max relative difference among violations: 4.57142857
+E        ACTUAL: array([[-0.008929]])
+E        DESIRED: array([[0.0025]])
+
+baseline/numpy/lib/tests/test_histograms.py:876: AssertionError
+____________ TestHistogramdd.test_density_signed_bin_area[y_edges1] ____________
+
+self = <numpy.lib.tests.test_histograms.TestHistogramdd object at 0x7f82ae4a2e10>
+y_edges = [-100, 100]
+
+    @pytest.mark.parametrize("y_edges", [[-1, 1], [-100, 100]])
+    def test_density_signed_bin_area(self, y_edges):
+        x = np.array([-100, 100], dtype=np.int8)
+        y = np.array(y_edges, dtype=np.int8)
+        hist, _ = histogramdd((x, y), bins=(x, y), density=True)
+        area = 200 * (y_edges[1] - y_edges[0])
+>       assert_allclose(hist, [[1 / area]], rtol=1e-15, atol=0)
+E       AssertionError:
+E       Not equal to tolerance rtol=1e-15, atol=0
+E
+E       Mismatched elements: 1 / 1 (100%)
+E       Mismatch at index:
+E        [0, 0]: 0.00031887755102040814 (ACTUAL), 2.5e-05 (DESIRED)
+E       Max absolute difference among violations: 0.00029388
+E       Max relative difference among violations: 11.75510204
+E        ACTUAL: array([[0.000319]])
+E        DESIRED: array([[2.5e-05]])
+
+baseline/numpy/lib/tests/test_histograms.py:876: AssertionError
+=========================== short test summary info ============================
+FAILED baseline/numpy/lib/tests/test_histograms.py::TestHistogram::test_density_signed_bin_widths[int8]
+FAILED baseline/numpy/lib/tests/test_histograms.py::TestHistogram::test_density_signed_bin_widths[int16]
+FAILED baseline/numpy/lib/tests/test_histograms.py::TestHistogram::test_density_signed_bin_widths[int32]
+FAILED baseline/numpy/lib/tests/test_histograms.py::TestHistogram::test_density_signed_bin_widths[int64]
+FAILED baseline/numpy/lib/tests/test_histograms.py::TestHistogramdd::test_density_signed_bin_area[y_edges0]
+FAILED baseline/numpy/lib/tests/test_histograms.py::TestHistogramdd::test_density_signed_bin_area[y_edges1]
+6 failed, 90 deselected in 0.43s
