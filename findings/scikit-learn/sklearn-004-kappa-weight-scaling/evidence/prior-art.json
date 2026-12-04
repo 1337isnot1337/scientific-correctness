@@ -1,0 +1,292 @@
+{
+  "checked_utc": "2026-12-04",
+  "searches": [
+    {
+      "query": "repo:scikit-learn/scikit-learn \"cohen_kappa_score\" \"overflow\" in:title,body,comments",
+      "count": 4,
+      "incomplete": false,
+      "hits": [
+        [
+          "https://github.com/scikit-learn/scikit-learn/pull/34423",
+          "FEA Add array API support for matthews_corrcoef"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/issues/8354",
+          "cohen_kappa_score overflows integers"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/issues/7929",
+          "Why am I getting 32 bit response for confusion_matrix when all the inputs are 64 bit?"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/pull/8606",
+          "update fork (#1)"
+        ]
+      ]
+    },
+    {
+      "query": "repo:scikit-learn/scikit-learn \"kappa\" \"underflow\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "hits": []
+    },
+    {
+      "query": "repo:scikit-learn/scikit-learn \"kappa\" \"outer product\" in:title,body,comments",
+      "count": 2,
+      "incomplete": false,
+      "hits": [
+        [
+          "https://github.com/scikit-learn/scikit-learn/issues/8354",
+          "cohen_kappa_score overflows integers"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/issues/7929",
+          "Why am I getting 32 bit response for confusion_matrix when all the inputs are 64 bit?"
+        ]
+      ]
+    },
+    {
+      "query": "repo:scikit-learn/scikit-learn \"kappa\" \"large weights\" in:title,body,comments",
+      "count": 1,
+      "incomplete": false,
+      "hits": [
+        [
+          "https://github.com/scikit-learn/scikit-learn/issues/15531",
+          "Enforce positive sample_weight"
+        ]
+      ]
+    },
+    {
+      "query": "repo:scikit-learn/scikit-learn \"kappa\" \"small weights\" in:title,body,comments",
+      "count": 1,
+      "incomplete": false,
+      "hits": [
+        [
+          "https://github.com/scikit-learn/scikit-learn/pull/31675",
+          "Fix sample weight handling in SAG(A)"
+        ]
+      ]
+    },
+    {
+      "query": "repo:scikit-learn/scikit-learn \"cohen_kappa_score\" \"rescaling\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "hits": []
+    },
+    {
+      "query": "repo:scikit-learn/scikit-learn \"cohen_kappa_score\" \"precision\" in:title,body,comments",
+      "count": 24,
+      "incomplete": false,
+      "hits": [
+        [
+          "https://github.com/scikit-learn/scikit-learn/issues/21313",
+          "Improve make_scorer for multiclass classification, or add new metrics to \"common cases\" predefined values"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/issues/33373",
+          "RFC When to use `_max_precision_float_dtype` in metrics?"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/pull/34244",
+          "ENH Add replaced_undefined_by parameter to ndcg_score"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/issues/11435",
+          "Metrics which are degenerate with a single sample should raise an error if passed a single sample"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/issues/25766",
+          "1.2.1: cannot build documentation without installing module"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/issues/15531",
+          "Enforce positive sample_weight"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/pull/34423",
+          "FEA Add array API support for matthews_corrcoef"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/issues/26024",
+          "Make more of the \"tools\" of scikit-learn Array API compatible"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/pull/29382",
+          "Release 1.5.1"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/issues/33045",
+          "Mixed string/numeric when input is list for classification metrics"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/issues/29048",
+          "Make `zero_division` parameter consistent in the different metric"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/pull/28038",
+          "ENH add zero_division in balanced_accuracy_score"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/pull/25639",
+          "FEA Implementation of \"threshold-dependent metric per threshold value\" curve"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/pull/32755",
+          "TST Add common test for mixed array API inputs for metrics"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/pull/32143",
+          "FEAT: Add adjusted_r2_score metric"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/pull/32549",
+          "FIX classification metrics raise on empty input"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/pull/32142",
+          "FEAT: Add adjusted_r2_score metric"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/pull/32141",
+          "Feature adjusted r2"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/issues/14256",
+          "Kappa score cannot return 1"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/pull/30322",
+          "DOC add LaTeX to various linear models"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/pull/29210",
+          "ENH Add zero_division param to `cohen_kappa_score`"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/pull/23183",
+          "ENH add zero_division=nan for classification metrics"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/pull/9585",
+          "Add pass classes argument to scorers and allow_subset_labels in metrics"
+        ],
+        [
+          "https://github.com/scikit-learn/scikit-learn/pull/8606",
+          "update fork (#1)"
+        ]
+      ]
+    },
+    {
+      "query": "repo:scikit-learn/scikit-learn \"kappa\" \"weight scaling\" in:title,body,comments",
+      "count": 1,
+      "incomplete": false,
+      "hits": [
+        [
+          "https://github.com/scikit-learn/scikit-learn/pull/31675",
+          "Fix sample weight handling in SAG(A)"
+        ]
+      ]
+    },
+    {
+      "query": "\"cohen_kappa_score\" \"underflow\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "hits": []
+    },
+    {
+      "query": "\"cohen_kappa_score\" \"large weights\" in:title,body,comments",
+      "count": 2,
+      "incomplete": false,
+      "hits": [
+        [
+          "https://github.com/scikit-learn/scikit-learn/issues/15531",
+          "Enforce positive sample_weight"
+        ],
+        [
+          "https://github.com/CyrilB1531/lodestar/issues/890",
+          "Classification metrics accept all-zero, non-finite and zero-sum sample weights"
+        ]
+      ]
+    }
+  ],
+  "discussions": [
+    {
+      "url": "https://github.com/scikit-learn/scikit-learn/issues/8354",
+      "title": "cohen_kappa_score overflows integers",
+      "state": "closed",
+      "review": [
+        {
+          "endpoint": "issues/8354/comments",
+          "count": 4,
+          "relevant": []
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/scikit-learn/scikit-learn/issues/7929",
+      "title": "Why am I getting 32 bit response for confusion_matrix when all the inputs are 64 bit?",
+      "state": "closed",
+      "review": [
+        {
+          "endpoint": "issues/7929/comments",
+          "count": 6,
+          "relevant": [
+            "https://github.com/scikit-learn/scikit-learn/issues/7929#issuecomment-262659982",
+            "https://github.com/scikit-learn/scikit-learn/issues/7929#issuecomment-262756885",
+            "https://github.com/scikit-learn/scikit-learn/issues/7929#issuecomment-262847362"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/32619",
+      "title": "FEA Add array API support for `cohen_kappa_score`",
+      "state": "closed",
+      "review": [
+        {
+          "endpoint": "issues/32619/comments",
+          "count": 1,
+          "relevant": []
+        },
+        {
+          "endpoint": "pulls/32619/comments",
+          "count": 0,
+          "relevant": []
+        },
+        {
+          "endpoint": "pulls/32619/reviews",
+          "count": 1,
+          "relevant": []
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/34442",
+      "title": "TST Automatically yield array api metric checks in `test_common.py`",
+      "state": "closed",
+      "review": [
+        {
+          "endpoint": "issues/34442/comments",
+          "count": 7,
+          "relevant": []
+        },
+        {
+          "endpoint": "pulls/34442/comments",
+          "count": 20,
+          "relevant": [
+            "https://github.com/scikit-learn/scikit-learn/pull/34442#discussion_r3620567832",
+            "https://github.com/scikit-learn/scikit-learn/pull/34442#discussion_r3620582896",
+            "https://github.com/scikit-learn/scikit-learn/pull/34442#discussion_r3627934297",
+            "https://github.com/scikit-learn/scikit-learn/pull/34442#discussion_r3627983564",
+            "https://github.com/scikit-learn/scikit-learn/pull/34442#discussion_r3629761673"
+          ]
+        },
+        {
+          "endpoint": "pulls/34442/reviews",
+          "count": 14,
+          "relevant": []
+        }
+      ]
+    }
+  ]
+}

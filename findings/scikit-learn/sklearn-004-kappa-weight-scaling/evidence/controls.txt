@@ -1,0 +1,2 @@
+numpy 213 rational comparisons; maximum absolute error 3.3306690738754696e-16
+array_api_strict 73 rational comparisons; maximum absolute error 3.885780586188048e-16

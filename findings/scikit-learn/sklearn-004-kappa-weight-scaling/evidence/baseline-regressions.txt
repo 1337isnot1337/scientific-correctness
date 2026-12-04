@@ -1,0 +1,250 @@
+FFFFFFFFF.                                                               [100%]
+=================================== FAILURES ===================================
+________ test_cohen_kappa_weight_scale[None-0.23255813953488372--1074] _________
+
+exponent = -1074, weighting = None, expected = 0.23255813953488372
+
+    @pytest.mark.parametrize("exponent", [-1074, -600, 600])
+    @pytest.mark.parametrize(
+        "weighting, expected",
+        [(None, 10 / 43), ("linear", 2 / 57), ("quadratic", -14 / 85)],
+    )
+    def test_cohen_kappa_weight_scale(exponent, weighting, expected):
+        y1 = [0, 0, 1, 2, 2]
+        y2 = [0, 1, 1, 0, 2]
+        sample_weight = np.ldexp([1.0, 2.0, 3.0, 4.0, 1.0], exponent)
+        score = cohen_kappa_score(y1, y2, weights=weighting, sample_weight=sample_weight)
+>       assert score == pytest.approx(expected)
+E       assert nan == 0.23255813953488372 ± 2.3e-07
+E
+E         comparison failed
+E         Obtained: nan
+E         Expected: 0.23255813953488372 ± 2.3e-07
+
+baseline-module/sklearn/metrics/tests/test_classification.py:864: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+I: Seeding RNGs with 653835699
+_________ test_cohen_kappa_weight_scale[None-0.23255813953488372--600] _________
+
+exponent = -600, weighting = None, expected = 0.23255813953488372
+
+    @pytest.mark.parametrize("exponent", [-1074, -600, 600])
+    @pytest.mark.parametrize(
+        "weighting, expected",
+        [(None, 10 / 43), ("linear", 2 / 57), ("quadratic", -14 / 85)],
+    )
+    def test_cohen_kappa_weight_scale(exponent, weighting, expected):
+        y1 = [0, 0, 1, 2, 2]
+        y2 = [0, 1, 1, 0, 2]
+        sample_weight = np.ldexp([1.0, 2.0, 3.0, 4.0, 1.0], exponent)
+        score = cohen_kappa_score(y1, y2, weights=weighting, sample_weight=sample_weight)
+>       assert score == pytest.approx(expected)
+E       assert nan == 0.23255813953488372 ± 2.3e-07
+E
+E         comparison failed
+E         Obtained: nan
+E         Expected: 0.23255813953488372 ± 2.3e-07
+
+baseline-module/sklearn/metrics/tests/test_classification.py:864: AssertionError
+_________ test_cohen_kappa_weight_scale[None-0.23255813953488372-600] __________
+
+exponent = 600, weighting = None, expected = 0.23255813953488372
+
+    @pytest.mark.parametrize("exponent", [-1074, -600, 600])
+    @pytest.mark.parametrize(
+        "weighting, expected",
+        [(None, 10 / 43), ("linear", 2 / 57), ("quadratic", -14 / 85)],
+    )
+    def test_cohen_kappa_weight_scale(exponent, weighting, expected):
+        y1 = [0, 0, 1, 2, 2]
+        y2 = [0, 1, 1, 0, 2]
+        sample_weight = np.ldexp([1.0, 2.0, 3.0, 4.0, 1.0], exponent)
+        score = cohen_kappa_score(y1, y2, weights=weighting, sample_weight=sample_weight)
+>       assert score == pytest.approx(expected)
+E       assert nan == 0.23255813953488372 ± 2.3e-07
+E
+E         comparison failed
+E         Obtained: nan
+E         Expected: 0.23255813953488372 ± 2.3e-07
+
+baseline-module/sklearn/metrics/tests/test_classification.py:864: AssertionError
+_______ test_cohen_kappa_weight_scale[linear-0.03508771929824561--1074] ________
+
+exponent = -1074, weighting = 'linear', expected = 0.03508771929824561
+
+    @pytest.mark.parametrize("exponent", [-1074, -600, 600])
+    @pytest.mark.parametrize(
+        "weighting, expected",
+        [(None, 10 / 43), ("linear", 2 / 57), ("quadratic", -14 / 85)],
+    )
+    def test_cohen_kappa_weight_scale(exponent, weighting, expected):
+        y1 = [0, 0, 1, 2, 2]
+        y2 = [0, 1, 1, 0, 2]
+        sample_weight = np.ldexp([1.0, 2.0, 3.0, 4.0, 1.0], exponent)
+        score = cohen_kappa_score(y1, y2, weights=weighting, sample_weight=sample_weight)
+>       assert score == pytest.approx(expected)
+E       assert nan == 0.03508771929824561 ± 3.5e-08
+E
+E         comparison failed
+E         Obtained: nan
+E         Expected: 0.03508771929824561 ± 3.5e-08
+
+baseline-module/sklearn/metrics/tests/test_classification.py:864: AssertionError
+________ test_cohen_kappa_weight_scale[linear-0.03508771929824561--600] ________
+
+exponent = -600, weighting = 'linear', expected = 0.03508771929824561
+
+    @pytest.mark.parametrize("exponent", [-1074, -600, 600])
+    @pytest.mark.parametrize(
+        "weighting, expected",
+        [(None, 10 / 43), ("linear", 2 / 57), ("quadratic", -14 / 85)],
+    )
+    def test_cohen_kappa_weight_scale(exponent, weighting, expected):
+        y1 = [0, 0, 1, 2, 2]
+        y2 = [0, 1, 1, 0, 2]
+        sample_weight = np.ldexp([1.0, 2.0, 3.0, 4.0, 1.0], exponent)
+        score = cohen_kappa_score(y1, y2, weights=weighting, sample_weight=sample_weight)
+>       assert score == pytest.approx(expected)
+E       assert nan == 0.03508771929824561 ± 3.5e-08
+E
+E         comparison failed
+E         Obtained: nan
+E         Expected: 0.03508771929824561 ± 3.5e-08
+
+baseline-module/sklearn/metrics/tests/test_classification.py:864: AssertionError
+________ test_cohen_kappa_weight_scale[linear-0.03508771929824561-600] _________
+
+exponent = 600, weighting = 'linear', expected = 0.03508771929824561
+
+    @pytest.mark.parametrize("exponent", [-1074, -600, 600])
+    @pytest.mark.parametrize(
+        "weighting, expected",
+        [(None, 10 / 43), ("linear", 2 / 57), ("quadratic", -14 / 85)],
+    )
+    def test_cohen_kappa_weight_scale(exponent, weighting, expected):
+        y1 = [0, 0, 1, 2, 2]
+        y2 = [0, 1, 1, 0, 2]
+        sample_weight = np.ldexp([1.0, 2.0, 3.0, 4.0, 1.0], exponent)
+        score = cohen_kappa_score(y1, y2, weights=weighting, sample_weight=sample_weight)
+>       assert score == pytest.approx(expected)
+E       assert nan == 0.03508771929824561 ± 3.5e-08
+E
+E         comparison failed
+E         Obtained: nan
+E         Expected: 0.03508771929824561 ± 3.5e-08
+
+baseline-module/sklearn/metrics/tests/test_classification.py:864: AssertionError
+_____ test_cohen_kappa_weight_scale[quadratic--0.16470588235294117--1074] ______
+
+exponent = -1074, weighting = 'quadratic', expected = -0.16470588235294117
+
+    @pytest.mark.parametrize("exponent", [-1074, -600, 600])
+    @pytest.mark.parametrize(
+        "weighting, expected",
+        [(None, 10 / 43), ("linear", 2 / 57), ("quadratic", -14 / 85)],
+    )
+    def test_cohen_kappa_weight_scale(exponent, weighting, expected):
+        y1 = [0, 0, 1, 2, 2]
+        y2 = [0, 1, 1, 0, 2]
+        sample_weight = np.ldexp([1.0, 2.0, 3.0, 4.0, 1.0], exponent)
+        score = cohen_kappa_score(y1, y2, weights=weighting, sample_weight=sample_weight)
+>       assert score == pytest.approx(expected)
+E       assert nan == -0.16470588235294117 ± 1.6e-07
+E
+E         comparison failed
+E         Obtained: nan
+E         Expected: -0.16470588235294117 ± 1.6e-07
+
+baseline-module/sklearn/metrics/tests/test_classification.py:864: AssertionError
+______ test_cohen_kappa_weight_scale[quadratic--0.16470588235294117--600] ______
+
+exponent = -600, weighting = 'quadratic', expected = -0.16470588235294117
+
+    @pytest.mark.parametrize("exponent", [-1074, -600, 600])
+    @pytest.mark.parametrize(
+        "weighting, expected",
+        [(None, 10 / 43), ("linear", 2 / 57), ("quadratic", -14 / 85)],
+    )
+    def test_cohen_kappa_weight_scale(exponent, weighting, expected):
+        y1 = [0, 0, 1, 2, 2]
+        y2 = [0, 1, 1, 0, 2]
+        sample_weight = np.ldexp([1.0, 2.0, 3.0, 4.0, 1.0], exponent)
+        score = cohen_kappa_score(y1, y2, weights=weighting, sample_weight=sample_weight)
+>       assert score == pytest.approx(expected)
+E       assert nan == -0.16470588235294117 ± 1.6e-07
+E
+E         comparison failed
+E         Obtained: nan
+E         Expected: -0.16470588235294117 ± 1.6e-07
+
+baseline-module/sklearn/metrics/tests/test_classification.py:864: AssertionError
+______ test_cohen_kappa_weight_scale[quadratic--0.16470588235294117-600] _______
+
+exponent = 600, weighting = 'quadratic', expected = -0.16470588235294117
+
+    @pytest.mark.parametrize("exponent", [-1074, -600, 600])
+    @pytest.mark.parametrize(
+        "weighting, expected",
+        [(None, 10 / 43), ("linear", 2 / 57), ("quadratic", -14 / 85)],
+    )
+    def test_cohen_kappa_weight_scale(exponent, weighting, expected):
+        y1 = [0, 0, 1, 2, 2]
+        y2 = [0, 1, 1, 0, 2]
+        sample_weight = np.ldexp([1.0, 2.0, 3.0, 4.0, 1.0], exponent)
+        score = cohen_kappa_score(y1, y2, weights=weighting, sample_weight=sample_weight)
+>       assert score == pytest.approx(expected)
+E       assert nan == -0.16470588235294117 ± 1.6e-07
+E
+E         comparison failed
+E         Obtained: nan
+E         Expected: -0.16470588235294117 ± 1.6e-07
+
+baseline-module/sklearn/metrics/tests/test_classification.py:864: AssertionError
+=============================== warnings summary ===============================
+../.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  .venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: baseline-module/sklearn/metrics/tests/test_classification.py::test_d2_log_loss_score_array_api_precision, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+../.venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  .venv-sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: baseline-module/sklearn/metrics/tests/test_classification.py::test_confusion_matrix_array_api, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+baseline-module/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_weight_scale[None-0.23255813953488372--1074]
+baseline-module/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_weight_scale[None-0.23255813953488372--600]
+baseline-module/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_weight_scale[linear-0.03508771929824561--1074]
+baseline-module/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_weight_scale[linear-0.03508771929824561--600]
+baseline-module/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_weight_scale[quadratic--0.16470588235294117--1074]
+baseline-module/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_weight_scale[quadratic--0.16470588235294117--600]
+  kappa-weight-scale/baseline-module/sklearn/utils/_param_validation.py:218: UndefinedMetricWarning: `y1`, `y2` and `labels` have only one label in common. `cohen_kappa_score` is undefined and set to the value defined by the the `replace_undefined_by` param, which is set to nan.
+    return func(*args, **kwargs)
+
+baseline-module/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_weight_scale[None-0.23255813953488372-600]
+baseline-module/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_weight_scale[linear-0.03508771929824561-600]
+baseline-module/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_weight_scale[quadratic--0.16470588235294117-600]
+  .venv-sklearn-dev/lib/python3.12/site-packages/numpy/_core/numeric.py:990: RuntimeWarning: overflow encountered in multiply
+    return multiply(a.ravel()[:, newaxis], b.ravel()[newaxis, :], out)
+
+baseline-module/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_weight_scale[None-0.23255813953488372-600]
+baseline-module/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_weight_scale[linear-0.03508771929824561-600]
+baseline-module/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_weight_scale[quadratic--0.16470588235294117-600]
+  kappa-weight-scale/baseline-module/sklearn/metrics/_classification.py:1021: RuntimeWarning: invalid value encountered in multiply
+    denominator = xp.sum(w_mat * expected)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED baseline-module/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_weight_scale[None-0.23255813953488372--1074]
+FAILED baseline-module/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_weight_scale[None-0.23255813953488372--600]
+FAILED baseline-module/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_weight_scale[None-0.23255813953488372-600]
+FAILED baseline-module/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_weight_scale[linear-0.03508771929824561--1074]
+FAILED baseline-module/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_weight_scale[linear-0.03508771929824561--600]
+FAILED baseline-module/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_weight_scale[linear-0.03508771929824561-600]
+FAILED baseline-module/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_weight_scale[quadratic--0.16470588235294117--1074]
+FAILED baseline-module/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_weight_scale[quadratic--0.16470588235294117--600]
+FAILED baseline-module/sklearn/metrics/tests/test_classification.py::test_cohen_kappa_weight_scale[quadratic--0.16470588235294117-600]
+9 failed, 1 passed, 284 deselected, 14 warnings in 2.19s

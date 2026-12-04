@@ -2,7 +2,7 @@
 
 A public review registry for numerical and statistical results in scientific software. Each finding links a small example, its expected result, the upstream revision examined, and the evidence gathered so far. The original investigations used AI assistance. The issues track independent review.
 
-**38 records across 12 projects.** Thirty-six have draft fixes and regression tests. The pandas `corrwith` record has a regression test and earlier implementation proposals. The PyTorch interpolation record has a reproducer and an earlier report. Two investigations of xarray weighted quantiles share one record.
+**39 records across 12 projects.** 37 have draft fixes and regression tests. The pandas `corrwith` record has a regression test and earlier implementation proposals. The PyTorch interpolation record has a reproducer and an earlier report. Two investigations of xarray weighted quantiles share one record.
 
 [Open review queue](https://github.com/1337isnot1337/scientific-correctness/issues) · [Pilot reviews](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+label%3Apilot) · [Reviewer guide](REVIEWING.md) · [Screening and known cases](screening/README.md) · [Default-branch comparison](prior-art/default-branches.md) · [Fresh-clone verification](archive/clone-verification/README.md)
 
@@ -46,6 +46,7 @@ The patch column describes the material in this repository. Review issues carry 
 | SKLEARN-001 | [scikit-learn F-beta overflows when it squares beta](findings/scikit-learn/sklearn-001-fbeta-narrow-scalar/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/31) |
 | SKLEARN-002 | [Scikit-learn max_error wraps integer residuals](findings/scikit-learn/sklearn-002-max-error-integers/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/32) |
 | SKLEARN-003 | [scikit-learn likelihood ratios can reverse direction after rescaling integer weights](findings/scikit-learn/sklearn-003-likelihood-ratio-overflow/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/33) |
+| SKLEARN-004 | [Rescaling observation weights makes Cohen’s kappa undefined](findings/scikit-learn/sklearn-004-kappa-weight-scaling/README.md) | Draft fix · related prior work | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/40) |
 | STATSMODELS-001 | [statsmodels Kaplan–Meier survival can rise after reaching zero](findings/statsmodels/statsmodels-001-kaplan-meier-zero/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/34) |
 | STATSMODELS-002 | [statsmodels reuses stale study confidence intervals](findings/statsmodels/statsmodels-002-study-intervals/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/35) |
 | XARRAY-001 | [Xarray weighted quantiles overflow while squaring weights](findings/xarray/xarray-001-weighted-quantile-overflow/README.md) | Draft fix · prior work | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/36) |

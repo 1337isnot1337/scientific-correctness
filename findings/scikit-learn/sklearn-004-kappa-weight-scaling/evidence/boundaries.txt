@@ -1,0 +1,6 @@
+baseline
+kappa with weight 4.9406564584124654e-324: nan, reference 0.4
+kappa with weight 1e+308: nan, reference 0.4
+patched
+kappa with weight 4.9406564584124654e-324: 0.39999999999999991, reference 0.4
+kappa with weight 1e+308: nan, reference 0.4

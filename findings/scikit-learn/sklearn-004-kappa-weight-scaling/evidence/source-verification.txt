@@ -1,0 +1,9 @@
+Checked 2026-12-04 UTC
+Development checkout and GitHub default-branch tip: 5f8d767e4c65cf91f55486738ddbed226d71c7db
+scikit-learn 1.10.dev0, CPython 3.12.15, NumPy 2.5.5, SciPy 1.18.1, Array API Strict 2.6.1
+Git blob IDs matching the baseline build and upstream checkout:
+e7c2fd577a704ca7b5303c156d72b3b131eb0123  sklearn/metrics/_classification.py
+d374e88bbafbc2cf954e69145ee35fc2b138ac9e  sklearn/utils/_array_api.py
+f8336c7a706396a644479d564a4ce051a0805bad  sklearn/utils/validation.py
+73e0e0b83c360beb6939a21ecf5d5ae9a250f964  sklearn/utils/multiclass.py
+b4b3f8d3cb0ed888344f254f216f58dde5cc8fc3  sklearn/_config.py

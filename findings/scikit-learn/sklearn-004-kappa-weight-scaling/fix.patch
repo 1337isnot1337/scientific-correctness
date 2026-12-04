@@ -1,0 +1,66 @@
+diff --git a/sklearn/metrics/_classification.py b/sklearn/metrics/_classification.py
+index e7c2fd5..1f3664b 100644
+--- a/sklearn/metrics/_classification.py
++++ b/sklearn/metrics/_classification.py
+@@ -989,10 +989,14 @@ def cohen_kappa_score(
+     # to avoid running into this problem.
+     max_float_dtype = _max_precision_float_dtype(xp, device=device)
+     confusion = xp.astype(confusion, max_float_dtype, copy=False)
++    if n_classes:
++        # Lift small counts before forming expected counts in the subnormal range.
++        max_count = xp.max(xp.abs(confusion))
++        if 0 < max_count < 1:
++            confusion = confusion / max_count
+     sum0 = xp.sum(confusion, axis=0)
+     sum1 = xp.sum(confusion, axis=1)
+ 
+-    numerator = xp.linalg.outer(sum0, sum1)
+     denominator = xp.sum(sum0)
+     msg_zero_division = (
+         "`y2` contains no labels that are present in both `y1` and `labels`."
+@@ -1004,7 +1008,13 @@ def cohen_kappa_score(
+         warnings.warn(msg_zero_division, UndefinedMetricWarning, stacklevel=2)
+         return replace_undefined_by
+ 
+-    expected = numerator / denominator
++    if xp.any((sum0 < 0) | (sum1 < 0)):
++        expected = xp.linalg.outer(sum0, sum1) / denominator
++    else:
++        # Divide the larger marginal first: its ratio is at most one and
++        # dividing a rare class count first can round its contribution to zero.
++        rows, cols = sum1[:, None], sum0[None, :]
++        expected = (xp.maximum(rows, cols) / denominator) * xp.minimum(rows, cols)
+ 
+     if weights is None:
+         w_mat = xp.ones([n_classes, n_classes], dtype=max_float_dtype, device=device)
+diff --git a/sklearn/metrics/tests/test_classification.py b/sklearn/metrics/tests/test_classification.py
+index 76726c0..9207da9 100644
+--- a/sklearn/metrics/tests/test_classification.py
++++ b/sklearn/metrics/tests/test_classification.py
+@@ -851,6 +851,26 @@ def test_likelihood_ratios_replace_undefined_by_0_tn(replace_undefined_by, expec
+         assert negative_likelihood_ratio == pytest.approx(expected)
+ 
+ 
++@pytest.mark.parametrize("exponent", [-1074, -600, 600])
++@pytest.mark.parametrize(
++    "weighting, expected",
++    [(None, 10 / 43), ("linear", 2 / 57), ("quadratic", -14 / 85)],
++)
++def test_cohen_kappa_weight_scale(exponent, weighting, expected):
++    y1 = [0, 0, 1, 2, 2]
++    y2 = [0, 1, 1, 0, 2]
++    sample_weight = np.ldexp([1.0, 2.0, 3.0, 4.0, 1.0], exponent)
++    score = cohen_kappa_score(y1, y2, weights=weighting, sample_weight=sample_weight)
++    assert score == pytest.approx(expected)
++
++
++def test_cohen_kappa_rare_class():
++    # Normalizing either entire marginal loses one of the rare disagreements.
++    sample_weight = [2.0**480, 2.0**-700, 2.0**-700]
++    score = cohen_kappa_score([0, 0, 1], [0, 1, 1], sample_weight=sample_weight)
++    assert score == pytest.approx(2 / 3)
++
++
+ def test_cohen_kappa():
+     # These label vectors reproduce the contingency matrix from Artstein and
+     # Poesio (2008), Table 1: np.array([[20, 20], [10, 50]]).

@@ -1,0 +1,18 @@
+scikit-learn 1.10.dev0
+binary 0 None score 0.3999999999999999 reference 0.4 warnings 0
+binary -1074 None score 0.3999999999999999 reference 0.4 warnings 0
+binary -600 None score 0.3999999999999999 reference 0.4 warnings 0
+binary 600 None score 0.3999999999999999 reference 0.4 warnings 0
+ordinal 0 None score 0.2325581395348837 reference 0.23255813953488372 warnings 0
+ordinal 0 linear score 0.03508771929824561 reference 0.03508771929824561 warnings 0
+ordinal 0 quadratic score -0.16470588235294126 reference -0.16470588235294117 warnings 0
+ordinal -1074 None score 0.2325581395348837 reference 0.23255813953488372 warnings 0
+ordinal -1074 linear score 0.03508771929824561 reference 0.03508771929824561 warnings 0
+ordinal -1074 quadratic score -0.16470588235294126 reference -0.16470588235294117 warnings 0
+ordinal -600 None score 0.2325581395348837 reference 0.23255813953488372 warnings 0
+ordinal -600 linear score 0.03508771929824561 reference 0.03508771929824561 warnings 0
+ordinal -600 quadratic score -0.16470588235294126 reference -0.16470588235294117 warnings 0
+ordinal 600 None score 0.2325581395348837 reference 0.23255813953488372 warnings 0
+ordinal 600 linear score 0.03508771929824561 reference 0.03508771929824561 warnings 0
+ordinal 600 quadratic score -0.16470588235294126 reference -0.16470588235294117 warnings 0
+rare class 0 None score 0.6666666666666667 reference 0.6666666666666666 warnings 0
