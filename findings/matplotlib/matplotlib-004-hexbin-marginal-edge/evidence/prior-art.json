@@ -1,0 +1,152 @@
+{
+  "date_utc": "2026-12-04",
+  "repository": "matplotlib/matplotlib",
+  "revision": "8737c377dd8dd665a3ef08c5712cd1889a99b831",
+  "github_issue_and_pr_searches": [
+    {
+      "query": "hexbin marginals in:title",
+      "total": 7,
+      "items": [
+        [
+          18875,
+          "Improvements and bugfixes for hexbin marginals"
+        ],
+        [
+          21339,
+          "Added linear scaling test to Hexbin marginals"
+        ],
+        [
+          21165,
+          "Hexbin marginals need a test for linear scaling"
+        ],
+        [
+          21353,
+          "[MNT]: Deprecate hexbin marginals?"
+        ],
+        [
+          21039,
+          "Fix `hexbin` marginals and log scaling"
+        ],
+        [
+          21164,
+          "Backport PR #21039 on branch v3.5.x (Fix `hexbin` marginals and log scaling)"
+        ],
+        [
+          9171,
+          "BUG: Fix implementation of marginals in pyplot.hexbin"
+        ]
+      ]
+    },
+    {
+      "query": "hexbin marginal \"lower\" in:title,body,comments",
+      "total": 2,
+      "items": [
+        [
+          28633,
+          "[Bug]: Hexbin hbar and vbar not updating correctly on changed"
+        ],
+        [
+          31239,
+          "[MNT]: hexbin upper-case `C` as keyword-argument"
+        ]
+      ]
+    },
+    {
+      "query": "hexbin marginal \"minimum\" in:title,body,comments",
+      "total": 0,
+      "items": []
+    },
+    {
+      "query": "hexbin \"searchsorted\" in:title,body,comments",
+      "total": 0,
+      "items": []
+    },
+    {
+      "query": "hexbin marginal \"first bin\" in:title,body,comments",
+      "total": 0,
+      "items": []
+    },
+    {
+      "query": "hexbin marginal \"endpoint\" in:title,body,comments",
+      "total": 0,
+      "items": []
+    },
+    {
+      "query": "\"hexbin\" \"vbar\" \"missing\" in:title,body,comments",
+      "total": 0,
+      "items": []
+    }
+  ],
+  "github_commit_searches": [
+    {
+      "query": "repo:matplotlib/matplotlib hexbin marginals",
+      "total": 7,
+      "items": [
+        [
+          "0d89bf6cf4f2a8f4999b3998b54c6ed8caaca8c5",
+          "Merge pull request #21039 from dstansby/hexbin-marginal"
+        ],
+        [
+          "8e177ba4c448b9b839eb2cbefc116d7ec66d3f5a",
+          "Merge pull request #21339 from j-bowhay/test-hexbin-linear"
+        ],
+        [
+          "7c800f96d49404d366faee502208d697e00e6c96",
+          "Fix hexbin marginals"
+        ],
+        [
+          "71a1deaf3faa9d3b4173a223b3f34b72e49f4ae8",
+          "Backport PR #21039: Fix `hexbin` marginals and log scaling"
+        ],
+        [
+          "9558bc4c12fbf94c84e9c90f4e2e5d441222d7ea",
+          "Added TJ's hexbin mincnt patch; made marginals False by default"
+        ],
+        [
+          "58e39b43e71479bd8c57c6fba035a24cf4a88d18",
+          "added marginal density option to hexbin"
+        ],
+        [
+          "ee206a16bdba024c3ead4f171e2bfff1f25cfa33",
+          "Refactor hexbin()."
+        ]
+      ]
+    },
+    {
+      "query": "repo:matplotlib/matplotlib hexbin endpoint",
+      "total": 0,
+      "items": []
+    },
+    {
+      "query": "repo:matplotlib/matplotlib hexbin boundary marginal",
+      "total": 0,
+      "items": []
+    }
+  ],
+  "issue_and_pr_discussions": [
+    9171,
+    18875,
+    21039,
+    21165,
+    21339,
+    21349,
+    21353
+  ],
+  "code_reviews": [
+    9171,
+    18875,
+    21039,
+    21339
+  ],
+  "other_related_issues": [
+    27607,
+    28633,
+    31239
+  ],
+  "release_note_search": "hexbin.{0,40}marginal|marginal.{0,40}hexbin|21039|21339",
+  "web_searches": [
+    "matplotlib hexbin marginal density missing smallest value \"marginals\" vertical bin lower edge counts",
+    "matplotlib hexbin vbar first point searchsorted marginals boundary missing points github",
+    "github matplotlib #21039 #18875 hexbin marginals lower edge minimum"
+  ]
+}

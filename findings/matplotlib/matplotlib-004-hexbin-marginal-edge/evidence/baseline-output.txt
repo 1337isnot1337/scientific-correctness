@@ -1,0 +1,4 @@
+sum, y=[0.0, 0.25]: hexagons=[10.0], horizontal=[10.0], vertical=[7.0], expected=[10.0]
+mean, y=[0.0, 0.25]: hexagons=[5.0], horizontal=[5.0], vertical=[7.0], expected=[5.0]
+sum, y=[0.125, 0.25]: hexagons=[10.0], horizontal=[10.0], vertical=[10.0], expected=[10.0]
+log counts: hexagon total=3, vertical=[], expected=[2, 1]

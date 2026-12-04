@@ -2,7 +2,7 @@
 
 A public review registry for numerical and statistical results in scientific software. Each finding links a small example, its expected result, the upstream revision examined, and the evidence gathered so far. The original investigations used AI assistance. The issues track independent review.
 
-**42 records across 12 projects.** 40 have draft fixes and regression tests. The pandas `corrwith` record has a regression test and earlier implementation proposals. The PyTorch interpolation record has a reproducer and an earlier report. Two investigations of xarray weighted quantiles share one record.
+**43 records across 12 projects.** 41 have draft fixes and regression tests. The pandas `corrwith` record has a regression test and earlier implementation proposals. The PyTorch interpolation record has a reproducer and an earlier report. Two investigations of xarray weighted quantiles share one record.
 
 [Open review queue](https://github.com/1337isnot1337/scientific-correctness/issues) · [Pilot reviews](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+label%3Apilot) · [Reviewer guide](REVIEWING.md) · [Screening and known cases](screening/README.md) · [Default-branch comparison](prior-art/default-branches.md) · [Fresh-clone verification](archive/clone-verification/README.md)
 
@@ -19,6 +19,7 @@ The patch column describes the material in this repository. Review issues carry 
 | MATPLOTLIB-001 | [Matplotlib BoundaryNorm wraps indices for large colormaps](findings/matplotlib/matplotlib-001-boundarynorm-large-palette/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/8) |
 | MATPLOTLIB-002 | [Matplotlib BoundaryNorm rounds exact color indices down by one](findings/matplotlib/matplotlib-002-boundarynorm-rounding/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/9) |
 | MATPLOTLIB-003 | [Matplotlib drops small weighted complementary ECDF probabilities](findings/matplotlib/matplotlib-003-ecdf-tail-precision/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/10) |
+| MATPLOTLIB-004 | [Matplotlib drops boundary observations from hexbin marginals](findings/matplotlib/matplotlib-004-hexbin-marginal-edge/README.md) | Draft fix · related prior work | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/44) |
 | MATRIXSTATS-001 | [matrixStats weighted median mishandles infinite weights](findings/matrixstats/matrixstats-001-negative-infinite-weight/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/11) |
 | NETWORKX-001 | [NetworkX average neighbor degree undercounts parallel edges](findings/networkx/networkx-001-average-neighbor-degree-multigraph/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/12) |
 | NUMPY-001 | [NumPy MaskedArray.std ignores the supplied mean](findings/numpy/numpy-001-masked-std-mean/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/13) |

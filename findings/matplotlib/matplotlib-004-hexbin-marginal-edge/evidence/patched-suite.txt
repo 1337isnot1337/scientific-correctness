@@ -1,0 +1,3 @@
+Matplotlib is not built with the correct FreeType version to run tests.  Rebuild without setting system-freetype=true in Meson setup options.  Expect many image comparison failures below.  Expected freetype version 2.14.3.  Found freetype version 2.15.0.  Freetype build type is not local.
+..............                                                           [100%]
+14 passed, 930 deselected in 2.43s

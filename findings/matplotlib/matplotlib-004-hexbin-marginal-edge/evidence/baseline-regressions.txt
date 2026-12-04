@@ -1,0 +1,39 @@
+Matplotlib is not built with the correct FreeType version to run tests.  Rebuild without setting system-freetype=true in Meson setup options.  Expect many image comparison failures below.  Expected freetype version 2.14.3.  Found freetype version 2.15.0.  Freetype build type is not local.
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+____________________ test_hexbin_marginal_extent_boundaries ____________________
+../baseline/matplotlib/tests/test_axes.py:1123: in test_hexbin_marginal_extent_boundaries
+    np.testing.assert_array_equal(h.vbar.get_array(), [21, 13])
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 1 / 2 (50%)
+E   Mismatch at index:
+E    [0]: 18.0 (ACTUAL), 21 (DESIRED)
+E   Max absolute difference among violations: 3.
+E   Max relative difference among violations: 0.14285714
+E    ACTUAL: MaskedArray([18., 13.])
+E    DESIRED: array([21, 13])
+_______________ test_hexbin_marginal_inferred_extent[linear-y0] ________________
+../baseline/matplotlib/tests/test_axes.py:1134: in test_hexbin_marginal_inferred_extent
+    np.testing.assert_array_equal(h.vbar.get_array(), [2, 1])
+E   AssertionError:
+E   Arrays are not equal
+E
+E   (shapes (1,), (2,) mismatch)
+E    ACTUAL: MaskedArray([1.])
+E    DESIRED: array([2, 1])
+_________________ test_hexbin_marginal_inferred_extent[log-y1] _________________
+../baseline/matplotlib/tests/test_axes.py:1134: in test_hexbin_marginal_inferred_extent
+    np.testing.assert_array_equal(h.vbar.get_array(), [2, 1])
+E   AssertionError:
+E   Arrays are not equal
+E
+E   (shapes (0,), (2,) mismatch)
+E    ACTUAL: MaskedArray([], dtype=float64)
+E    DESIRED: array([2, 1])
+=========================== short test summary info ============================
+FAILED ../baseline/matplotlib/tests/test_axes.py::test_hexbin_marginal_extent_boundaries
+FAILED ../baseline/matplotlib/tests/test_axes.py::test_hexbin_marginal_inferred_extent[linear-y0]
+FAILED ../baseline/matplotlib/tests/test_axes.py::test_hexbin_marginal_inferred_extent[log-y1]
+3 failed, 941 deselected in 3.20s
