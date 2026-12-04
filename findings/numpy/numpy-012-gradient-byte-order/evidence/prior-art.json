@@ -1,0 +1,313 @@
+{
+  "date": "2026-12-04",
+  "revision": "a595280102bbf157cd583a72df75d3ac9bfc7181",
+  "searches": [
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy gradient \"byte order\" in:title,body,comments",
+      "count": 2,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/15545",
+          "title": "many functions slow for bigger-than-cache arrays on linux from numpy>=1.16.5"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/6349",
+          "title": "WIP: preparing for numpy 1.9.4 release"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy gradient endian in:title,body,comments",
+      "count": 2,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/24306",
+          "title": "ENH: Overhaul of NumPy main namespace [NEP 52]"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/15545",
+          "title": "many functions slow for bigger-than-cache arrays on linux from numpy>=1.16.5"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy gradient byteswap in:title,body,comments",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/21561",
+          "title": "BUG 1.22.4: sphinx warnings `reference target not found`"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy gradient byteorder in:title,body,comments",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/21561",
+          "title": "BUG 1.22.4: sphinx warnings `reference target not found`"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"np.gradient\" \"big-endian\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"np.gradient\" \"non-native\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy gradient \"newbyteorder\" in:title,body,comments",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/21561",
+          "title": "BUG 1.22.4: sphinx warnings `reference target not found`"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"integer coordinates\" gradient in:title",
+      "count": 2,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/numpy/numpy/pull/33174",
+          "title": "BUG: fix gradient precision for integer coordinates"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/33255",
+          "title": "BUG: preserve precision for integer gradient coordinates"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"integer timestamps\" gradient in:title",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/33173",
+          "title": "BUG: np.gradient loses precision with integer timestamps"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"gradient\" \"unsigned int\" in:title",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/15207",
+          "title": "Wrong gradient values for unsigned int data"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "\"np.gradient\" \"byteswapped\" \"int64\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"distances.view\" \"endian\" \"gradient\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:numpy/numpy gradient integer coordinates",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/numpy/numpy/commit/8b8b80dfec7a487c6c16dbaaf097802fdea25405",
+          "title": "BUG: fix gradient precision for integer coordinates (#33174)"
+        }
+      ]
+    },
+    {
+      "kind": "commits",
+      "query": "repo:numpy/numpy gradient endianness",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:numpy/numpy gradient byte order",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:numpy/numpy gradient byteswap",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    }
+  ],
+  "threads": [
+    {
+      "title": "BUG: np.gradient loses precision with integer timestamps",
+      "number": 33173,
+      "url": "https://github.com/numpy/numpy/issues/33173",
+      "author": "sauravsingla",
+      "state": "closed",
+      "discussion_entries": 1
+    },
+    {
+      "title": "BUG: fix gradient precision for integer coordinates",
+      "number": 33174,
+      "url": "https://github.com/numpy/numpy/pull/33174",
+      "author": "dave123981",
+      "state": "closed",
+      "discussion_entries": 20
+    },
+    {
+      "title": "BUG: preserve precision for integer gradient coordinates",
+      "number": 33255,
+      "url": "https://github.com/numpy/numpy/pull/33255",
+      "author": "2Zest",
+      "state": "closed",
+      "discussion_entries": 1
+    },
+    {
+      "title": "Wrong gradient values for unsigned int data",
+      "number": 15207,
+      "url": "https://github.com/numpy/numpy/issues/15207",
+      "author": "arares",
+      "state": "closed",
+      "discussion_entries": 2
+    },
+    {
+      "title": "BUG: lib: Fix handling of integer arrays by gradient.",
+      "number": 15212,
+      "url": "https://github.com/numpy/numpy/pull/15212",
+      "author": "WarrenWeckesser",
+      "state": "closed",
+      "discussion_entries": 28
+    },
+    {
+      "title": "BUG: lib: Fix handling of integer arrays by gradient.",
+      "number": 15246,
+      "url": "https://github.com/numpy/numpy/pull/15246",
+      "author": "charris",
+      "state": "closed",
+      "discussion_entries": 0
+    },
+    {
+      "title": "BUG 1.22.4: sphinx warnings `reference target not found`",
+      "number": 21561,
+      "url": "https://github.com/numpy/numpy/issues/21561",
+      "author": "kloczek",
+      "state": "closed",
+      "discussion_entries": 4
+    },
+    {
+      "title": "ENH: Overhaul of NumPy main namespace [NEP 52]",
+      "number": 24306,
+      "url": "https://github.com/numpy/numpy/issues/24306",
+      "author": "mtsokol",
+      "state": "closed",
+      "discussion_entries": 38
+    },
+    {
+      "title": "many functions slow for bigger-than-cache arrays on linux from numpy>=1.16.5",
+      "number": 15545,
+      "url": "https://github.com/numpy/numpy/issues/15545",
+      "author": "victor-shepardson",
+      "state": "closed",
+      "discussion_entries": 37
+    },
+    {
+      "title": "WIP: preparing for numpy 1.9.4 release",
+      "number": 6349,
+      "url": "https://github.com/numpy/numpy/pull/6349",
+      "author": "matthew-brett",
+      "state": "closed",
+      "discussion_entries": 2
+    }
+  ],
+  "web_queries": [
+    "numpy.gradient non-native big endian integer coordinates gradient wrong unsigned int64 grid spacing numpy github byteorder distances.view(np.uint64)",
+    "numpy gradient large integer coordinates precision gradients differences unsigned 64-bit integer NumPy GitHub nonnative byte order"
+  ],
+  "implementation_history": [
+    {
+      "sha": "8b8b80dfec7a487c6c16dbaaf097802fdea25405",
+      "title": "BUG: fix gradient precision for integer coordinates (#33174)",
+      "url": "https://github.com/numpy/numpy/commit/8b8b80dfec7a487c6c16dbaaf097802fdea25405"
+    },
+    {
+      "sha": "bdc0af2e7be18b51db7bd35a30755256f7c391e5",
+      "title": "Fix formatting and punctuation in docstrings ",
+      "url": "https://github.com/numpy/numpy/commit/bdc0af2e7be18b51db7bd35a30755256f7c391e5"
+    },
+    {
+      "sha": "ea424d14335fe1b6818d4e7a2ad0552b1d481a74",
+      "title": "DOC: clarify np.gradient varargs requirement for axis parameter",
+      "url": "https://github.com/numpy/numpy/commit/ea424d14335fe1b6818d4e7a2ad0552b1d481a74"
+    },
+    {
+      "sha": "c79a5fb895aba1311a82493649c0daf43be4ad1c",
+      "title": "DOC: move gradient see examples text",
+      "url": "https://github.com/numpy/numpy/commit/c79a5fb895aba1311a82493649c0daf43be4ad1c"
+    },
+    {
+      "sha": "acf9e427f7c325d96d2490fecb4f16316ffcb7b9",
+      "title": "DOC: gradient remove blank line",
+      "url": "https://github.com/numpy/numpy/commit/acf9e427f7c325d96d2490fecb4f16316ffcb7b9"
+    },
+    {
+      "sha": "5421d2c67287ea2fe446fe9d306442370112dc61",
+      "title": "DOC: change gradient unevenly spaced example",
+      "url": "https://github.com/numpy/numpy/commit/5421d2c67287ea2fe446fe9d306442370112dc61"
+    },
+    {
+      "sha": "fcf488a27605db53dd3cd19431b36d15ea649df9",
+      "title": "DOC: fix gradient return value",
+      "url": "https://github.com/numpy/numpy/commit/fcf488a27605db53dd3cd19431b36d15ea649df9"
+    },
+    {
+      "sha": "00039295bc68e9cd2f947377162421173ab204a4",
+      "title": "DOC: update np.gradient examples",
+      "url": "https://github.com/numpy/numpy/commit/00039295bc68e9cd2f947377162421173ab204a4"
+    },
+    {
+      "sha": "93916d6d1f1d9524265361a2719d53c84ac0f505",
+      "title": "DOC: improve np.gradient examples",
+      "url": "https://github.com/numpy/numpy/commit/93916d6d1f1d9524265361a2719d53c84ac0f505"
+    }
+  ],
+  "release_notes": "Searched doc/release, doc/source/release and doc/changelog for gradient, coordinate, integer, endian, #33173 and #33174. The 1.18.1 notes list #15246, a backport of #15212. The 1.19.0 changelog lists #15212.",
+  "tested_earlier_revisions": {
+    "parent_of_integer_spacing_fix": "ed92509cee7efca7279b86f9749a3870d535ca8f",
+    "related_unmerged_pr_33255": "81aafe066eb70830e31d3d26a5fc988e19eb601b"
+  }
+}

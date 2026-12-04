@@ -1,0 +1,69 @@
+........................................................................ [  4%]
+......................................FF................................ [  8%]
+........................................................................ [ 13%]
+........................................................................ [ 17%]
+..........s............................................................. [ 22%]
+........................................................................ [ 26%]
+........................................................................ [ 31%]
+........................................................................ [ 35%]
+........................................................................ [ 40%]
+........................................................................ [ 44%]
+........................................................................ [ 49%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+........................................................................ [ 62%]
+........................................................................ [ 67%]
+........................................................................ [ 71%]
+........................................................................ [ 76%]
+........................................................................ [ 80%]
+..................................................s.s.s.s.s.s.s.s.s.s.s. [ 85%]
+s...s.s.s.s.s.s.s.s.s.s.s.s...s.s.s.s.s.s.s.s.s.s.s.s...s.s.s.s.s.s.s.s. [ 89%]
+s.s.s.s...s.s.s.s.s.s.s.s.s.s.s.s...s.s.s.s.s.s.s.s.s.s.s.s............. [ 94%]
+........................................................................ [ 98%]
+....................                                                     [100%]
+=================================== FAILURES ===================================
+_____________ TestGradient.test_integer_spacing_non_native[int64] ______________
+baseline/numpy/lib/tests/test_function_base.py:1410: in test_integer_spacing_non_native
+    assert_array_equal(gradient([0., 1., 2., 3.], x), np.ones(4))
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 4 / 4 (100%)
+E   Mismatch at indices:
+E    [0]: 1.3877787807814457e-17 (ACTUAL), 1.0 (DESIRED)
+E    [1]: 1.3877787807814457e-17 (ACTUAL), 1.0 (DESIRED)
+E    [2]: 1.3877787807814457e-17 (ACTUAL), 1.0 (DESIRED)
+E    [3]: 1.3877787807814457e-17 (ACTUAL), 1.0 (DESIRED)
+E   Max absolute difference among violations: 1.
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([1.387779e-17, 1.387779e-17, 1.387779e-17, 1.387779e-17])
+E    DESIRED: array([1., 1., 1., 1.])
+        dtype      = <class 'numpy.int64'>
+        self       = <numpy.lib.tests.test_function_base.TestGradient object at 0x7f267a175f40>
+        x          = array([0, 1, 2, 3], dtype='>i8')
+_____________ TestGradient.test_integer_spacing_non_native[uint64] _____________
+baseline/numpy/lib/tests/test_function_base.py:1410: in test_integer_spacing_non_native
+    assert_array_equal(gradient([0., 1., 2., 3.], x), np.ones(4))
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 4 / 4 (100%)
+E   Mismatch at indices:
+E    [0]: 1.3877787807814457e-17 (ACTUAL), 1.0 (DESIRED)
+E    [1]: 1.3877787807814457e-17 (ACTUAL), 1.0 (DESIRED)
+E    [2]: 1.3877787807814457e-17 (ACTUAL), 1.0 (DESIRED)
+E    [3]: 1.3877787807814457e-17 (ACTUAL), 1.0 (DESIRED)
+E   Max absolute difference among violations: 1.
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([1.387779e-17, 1.387779e-17, 1.387779e-17, 1.387779e-17])
+E    DESIRED: array([1., 1., 1., 1.])
+        dtype      = <class 'numpy.uint64'>
+        self       = <numpy.lib.tests.test_function_base.TestGradient object at 0x7f267a175fe0>
+        x          = array([0, 1, 2, 3], dtype='>u8')
+=========================== short test summary info ============================
+SKIPPED [1] baseline/numpy/lib/tests/test_function_base.py:2511: numpy_quaddtype not installed
+SKIPPED [36] baseline/numpy/lib/tests/test_function_base.py:4528: Weights not supported by method.
+SKIPPED [36] baseline/numpy/lib/tests/test_function_base.py:4565: Weights not supported by method.
+FAILED source::TestGradient::test_integer_spacing_non_native[int64] - Asserti...
+FAILED source::TestGradient::test_integer_spacing_non_native[uint64] - Assert...
+2 failed, 1529 passed, 73 skipped in 16.80s

@@ -1,0 +1,6 @@
+NumPy 2.5.5 afcbc6d21a88a7b59c5bfe115198e24ed51b3dae host little
+<i8 [0, 1, 2, 3] observed [1.0, 1.0, 1.0, 1.0]
+>i8 [0, 1, 2, 3] observed [1.0, 1.0, 1.0, 1.0]
+<u8 [0, 1, 2, 3] observed [1.0, 1.0, 1.0, 1.0]
+>u8 [0, 1, 2, 3] observed [1.0, 1.0, 1.0, 1.0]
+Expected for every encoding [1.0, 1.0, 1.0, 1.0]

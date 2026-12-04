@@ -1,0 +1,6 @@
+NumPy 2.7.0.dev0+git20261204.a595280 a595280102bbf157cd583a72df75d3ac9bfc7181 host little
+<i8 [0, 1, 2, 3] observed [1.0, 1.0, 1.0, 1.0]
+>i8 [0, 1, 2, 3] observed [1.0, 1.0, 1.0, 1.0]
+<u8 [0, 1, 2, 3] observed [1.0, 1.0, 1.0, 1.0]
+>u8 [0, 1, 2, 3] observed [1.0, 1.0, 1.0, 1.0]
+Expected for every encoding [1.0, 1.0, 1.0, 1.0]
