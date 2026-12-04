@@ -1,0 +1,351 @@
+{
+  "date": "2026-12-04",
+  "revision": "9ab5b97f7ac7fa68a509d511010999a590abf2ef",
+  "searches": [
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy dlaplace in:title",
+      "count": 2,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/11069",
+          "title": "ENH: stats.dlaplace.rvs improvements"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/2562",
+          "title": "stats: fix explicit formulas for the dlaplace stats"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"dlaplace\" \"overflow\" in:title,body,comments",
+      "count": 2,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/issues/5202",
+          "title": "BUG: stats: Spurious warnings from the pdf method of several distributions"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/3180",
+          "title": "Suppress warnings when running stats.test()"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"dlaplace\" \"variance\" in:title,body,comments",
+      "count": 2,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/issues/7311",
+          "title": "Make distribution infrastructure support non-real parameters"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/1272",
+          "title": "scipy.stats.distribution - tests and bugfixes (Trac #745)"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"dlaplace\" \"kurtosis\" in:title,body,comments",
+      "count": 4,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/issues/15666",
+          "title": "CI: CircleCI build_docs failure on main"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/13204",
+          "title": "ENH: stats: add Zipfian (different from Zipf/zeta) distribution"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/2562",
+          "title": "stats: fix explicit formulas for the dlaplace stats"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/3802",
+          "title": "0.14.0 API breakage:  _gen generators are missing from scipy.stats.distributions API"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"dlaplace\" \"underflow\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"dlaplace\" \"expm1\" in:title,body,comments",
+      "count": 3,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/11069",
+          "title": "ENH: stats.dlaplace.rvs improvements"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/3802",
+          "title": "0.14.0 API breakage:  _gen generators are missing from scipy.stats.distributions API"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/1272",
+          "title": "scipy.stats.distribution - tests and bugfixes (Trac #745)"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"dlaplace\" \"cosh\" in:title,body,comments",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/issues/3802",
+          "title": "0.14.0 API breakage:  _gen generators are missing from scipy.stats.distributions API"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"dlaplace\" \"large shape\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"dlaplace\" \"small shape\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"discrete Laplace\" \"precision\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"discrete Laplacian\" \"polylogarithm\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"dlaplace\" \"normalization\" in:title,body,comments",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/2562",
+          "title": "stats: fix explicit formulas for the dlaplace stats"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"discrete_dlaplace\" \"moment\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"scipy.stats.dlaplace\" \"kurtosis\" \"overflow\" in:title,body,comments",
+      "count": 552,
+      "incomplete": false,
+      "returned": 100,
+      "note": "The broad cross-project search returned release-note and dependency noise. Only the first 100 matches were retrieved. The project-scoped searches and selected discussions support the prior-art assessment.",
+      "examples": [
+        {
+          "url": "https://github.com/scipy/scipy-articles/issues/279",
+          "title": "Updates to the stats module"
+        },
+        {
+          "url": "https://github.com/modep-ai/automlbenchmark/pull/17",
+          "title": "Update scipy to 1.7.1"
+        },
+        {
+          "url": "https://github.com/jimgoo/zipline/pull/5",
+          "title": "Update scipy to 1.7.1"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "\"stats.dlaplace\" \"variance\" \"expm1\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scipy/scipy dlaplace stats",
+      "count": 9,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/commit/e782138aabf0ada711be711613408cb073ac6791",
+          "title": "Merge pull request #2562 from bburlo/dlaplace"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/908a24fb5340b3903326e03a83af80361708f811",
+          "title": "Merge pull request #11069 from andrewreed/dlaplace-rvs"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/b18eaa9c7ab2ec2cff7b5bee8f04b2d9c0547b9e",
+          "title": "corrections in discrete distributions randint, and dlaplace, skip partially broken dlaplace._stats"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/47e56f36184ef072b86e1a7bbaaaf1b725e18458",
+          "title": "stats: fix explicit formulas for the dlaplace stats"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/33cccf69a54df2690617403debf70491f0b647b1",
+          "title": "BUG: stats: Fix typo in dlaplace extradoc."
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/3b6b8679e27397c5c3f61e6d150f331621990287",
+          "title": "ENH: stats.dlaplace.rvs improvements"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/89dc88d8575730e0a2234365b4982bdec2b153a1",
+          "title": "MAINT: silence warnings in stats.dlaplace."
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/2d3491a739b058e8a3c9970b50aadc04b158246a",
+          "title": "ENH: stats.dlaplace.rvs improvements"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/1c4ebaa6ce55c2e5efbaee2df6eb8ae9bcb43799",
+          "title": "TST: filter all test noise from scipy.stats"
+        }
+      ]
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scipy/scipy dlaplace overflow",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scipy/scipy dlaplace kurtosis",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scipy/scipy discrete_dlaplace moment",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    }
+  ],
+  "threads": [
+    {
+      "title": "scipy.stats.distribution - tests and bugfixes (Trac #745)",
+      "number": 1272,
+      "url": "https://github.com/scipy/scipy/issues/1272",
+      "author": "scipy-gitbot",
+      "state": "closed",
+      "discussion_entries": 23
+    },
+    {
+      "title": "stats: fix explicit formulas for the dlaplace stats",
+      "number": 2562,
+      "url": "https://github.com/scipy/scipy/pull/2562",
+      "author": "ev-br",
+      "state": "closed",
+      "discussion_entries": 22
+    },
+    {
+      "title": "Suppress warnings when running stats.test()",
+      "number": 3180,
+      "url": "https://github.com/scipy/scipy/pull/3180",
+      "author": "rgommers",
+      "state": "closed",
+      "discussion_entries": 18
+    },
+    {
+      "title": "BUG: stats: Spurious warnings from the pdf method of several distributions",
+      "number": 5202,
+      "url": "https://github.com/scipy/scipy/issues/5202",
+      "author": "WarrenWeckesser",
+      "state": "closed",
+      "discussion_entries": 4
+    },
+    {
+      "title": "ENH: stats.dlaplace.rvs improvements",
+      "number": 11069,
+      "url": "https://github.com/scipy/scipy/pull/11069",
+      "author": "andrewreed",
+      "state": "closed",
+      "discussion_entries": 28
+    },
+    {
+      "title": "Make distribution infrastructure support non-real parameters",
+      "number": 7311,
+      "url": "https://github.com/scipy/scipy/issues/7311",
+      "author": "NeilGirdhar",
+      "state": "open",
+      "discussion_entries": 3
+    },
+    {
+      "title": "ENH: stats: add Zipfian (different from Zipf/zeta) distribution",
+      "number": 13204,
+      "url": "https://github.com/scipy/scipy/pull/13204",
+      "author": "mdhaber",
+      "state": "closed",
+      "discussion_entries": 95
+    }
+  ],
+  "web_queries": [
+    "scipy stats dlaplace variance kurtosis PPF returns infinity overflow for large parameter discrete Laplace SciPy GitHub",
+    "discrete Laplace distribution variance excess kurtosis cosh(a) discrete Laplace distribution Kozubowski Inusah variance kurtosis scipy dlaplace formula"
+  ],
+  "release_notes": "Searched doc/source/release and doc/source/release.rst where available for dlaplace and discrete Laplace. The 1.5.0 notes describe an improvement to random sampling (#11069).",
+  "relevant_history": [
+    {
+      "issue": 1272,
+      "scope": "Early sample-variance and kurtosis comparisons failed. Also reported quantile problems."
+    },
+    {
+      "pull": 2562,
+      "merge": "027838579edc5879ac9aa869e3c44481b9195308",
+      "scope": "Introduced analytically normalized moments and tested unit-scale shapes. A review comment explicitly identified the old missing normalization."
+    },
+    {
+      "pull": 11069,
+      "scope": "Sampling with geometric random variates."
+    }
+  ],
+  "tutorial_history": [
+    {
+      "sha": "5f6706ee0cd6e93cb92800ffc7e59459441fdcb3",
+      "title": "DOC: fix invalid math:: markup in stats tutorial"
+    },
+    {
+      "sha": "15c24797f6721916e079550cfcd2c77b0f43972a",
+      "title": "DOC: stats: Fix whitespace in the LaTeX formulas of some distributions."
+    },
+    {
+      "sha": "6cc1a4989e4544217197b563e98ad7bacebc9cbe",
+      "title": "DOC: stats: Maintenance work on the distribution docs in the stats tutorial."
+    }
+  ],
+  "scoped_search_coverage": "All results returned for each SciPy-scoped query were recorded. Search results are date-specific."
+}

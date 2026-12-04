@@ -1,0 +1,3 @@
+470 shape values matched the 520-digit central-moment reference.
+340 shapes also matched direct 100-digit probability sums.
+Vector, frozen, location, dtype and floating-point range checks passed.

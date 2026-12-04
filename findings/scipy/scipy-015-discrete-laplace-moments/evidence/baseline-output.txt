@@ -1,0 +1,8 @@
+SciPy 2.0.0.dev0+git20261204.9ab5b97 9ab5b97f7ac7fa68a509d511010999a590abf2ef NumPy 2.7.0.dev0+git20261204.f14ff1a
+a 1e-17 actual (inf, nan) reference (1.9999999999999997e+34, 3.0) warnings ['divide by zero encountered in divide', 'invalid value encountered in divide']
+a 1.0 actual (1.8413471884155848, 3.5430806348152446) reference (1.8413471884155845, 3.5430806348152437) warnings []
+a 180.0 actual (1.3428368576423187e-78, -3.0) reference (1.3428368576423187e-78, 7.446921003909191e+77) warnings ['overflow encountered in power']
+a 400.0 actual (0.0, nan) reference (3.8303391934280114e-174, 2.610734844882072e+173) warnings ['invalid value encountered in divide', 'overflow encountered in power', 'overflow encountered in square']
+a 710.0 actual (nan, nan) reference (8.95257245135026e-309, 1.1169973830808555e+308) warnings ['invalid value encountered in divide', 'overflow encountered in exp']
+a 720.0 actual (nan, nan) reference (4.06446160484e-313, inf) warnings ['invalid value encountered in divide', 'overflow encountered in exp']
+a 745.5 actual (nan, nan) reference (5e-324, inf) warnings ['invalid value encountered in divide', 'overflow encountered in exp']

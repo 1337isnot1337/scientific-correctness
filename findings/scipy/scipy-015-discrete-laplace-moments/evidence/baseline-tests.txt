@@ -1,0 +1,96 @@
+.FFFFF.................................................................. [ 14%]
+........................................................................ [ 28%]
+........................................................................ [ 42%]
+........................................................................ [ 56%]
+........................................................................ [ 71%]
+........................................................................ [ 85%]
+........................................................................ [ 99%]
+..                                                                       [100%]
+=================================== FAILURES ===================================
+___ TestDLaplace.test_stats_extreme_shape[1e-17-1.9999999999999997e+34-3.0] ____
+baseline/scipy/stats/tests/test_distributions.py:3379: in test_stats_extreme_shape
+    assert_allclose(v, var, rtol=2e-14, atol=0)
+E   AssertionError:
+E   Not equal to tolerance rtol=2e-14, atol=0
+E
+E   inf location mismatch:
+E    ACTUAL: array(inf)
+E    DESIRED: array(2.e+34)
+_ TestDLaplace.test_stats_extreme_shape[a1-1.3428368576423187e-78-7.446921003909191e+77] _
+baseline/scipy/stats/tests/test_distributions.py:3379: in test_stats_extreme_shape
+    assert_allclose(v, var, rtol=2e-14, atol=0)
+E   AssertionError:
+E   Not equal to tolerance rtol=2e-14, atol=0
+E
+E   nan location mismatch:
+E    ACTUAL: array(nan)
+E    DESIRED: array(1.342837e-78)
+_ TestDLaplace.test_stats_extreme_shape[a2-3.8303391934280114e-174-2.610734844882072e+173] _
+baseline/scipy/stats/tests/test_distributions.py:3379: in test_stats_extreme_shape
+    assert_allclose(v, var, rtol=2e-14, atol=0)
+E   AssertionError:
+E   Not equal to tolerance rtol=2e-14, atol=0
+E
+E   nan location mismatch:
+E    ACTUAL: array(nan)
+E    DESIRED: array(3.830339e-174)
+_ TestDLaplace.test_stats_extreme_shape[710.0-8.95257245135026e-309-1.1169973830808555e+308] _
+baseline/scipy/stats/tests/test_distributions.py:3379: in test_stats_extreme_shape
+    assert_allclose(v, var, rtol=2e-14, atol=0)
+E   AssertionError:
+E   Not equal to tolerance rtol=2e-14, atol=0
+E
+E   nan location mismatch:
+E    ACTUAL: array(nan)
+E    DESIRED: array(8.952572e-309)
+___________ TestDLaplace.test_stats_extreme_shape[745.5-5e-324-inf] ____________
+baseline/scipy/stats/tests/test_distributions.py:3379: in test_stats_extreme_shape
+    assert_allclose(v, var, rtol=2e-14, atol=0)
+E   AssertionError:
+E   Not equal to tolerance rtol=2e-14, atol=0
+E
+E   nan location mismatch:
+E    ACTUAL: array(nan)
+E    DESIRED: array(5.e-324)
+=============================== warnings summary ===============================
+::TestDLaplace::test_stats_extreme_shape[1e-17-1.9999999999999997e+34-3.0]
+  /home/cinna/bugs/scipy-discrete-laplace-moments/baseline/scipy/stats/_discrete_distns.py:1539: RuntimeWarning: divide by zero encountered in divide
+    mu2 = 2.*ea/(ea-1.)**2
+
+::TestDLaplace::test_stats_extreme_shape[1e-17-1.9999999999999997e+34-3.0]
+  /home/cinna/bugs/scipy-discrete-laplace-moments/baseline/scipy/stats/_discrete_distns.py:1540: RuntimeWarning: divide by zero encountered in divide
+    mu4 = 2.*ea*(ea**2+10.*ea+1.) / (ea-1.)**4
+
+::TestDLaplace::test_stats_extreme_shape[1e-17-1.9999999999999997e+34-3.0]
+  /home/cinna/bugs/scipy-discrete-laplace-moments/baseline/scipy/stats/_discrete_distns.py:1541: RuntimeWarning: invalid value encountered in divide
+    return 0., mu2, 0., mu4/mu2**2 - 3.
+
+::TestDLaplace::test_stats_extreme_shape[a1-1.3428368576423187e-78-7.446921003909191e+77]
+::TestDLaplace::test_stats_extreme_shape[a2-3.8303391934280114e-174-2.610734844882072e+173]
+::TestDLaplace::test_stats_extreme_shape[710.0-8.95257245135026e-309-1.1169973830808555e+308]
+::TestDLaplace::test_stats_extreme_shape[745.5-5e-324-inf]
+  /home/cinna/bugs/scipy-discrete-laplace-moments/baseline/scipy/stats/_discrete_distns.py:1538: RuntimeWarning: overflow encountered in exp
+    ea = exp(a)
+
+::TestDLaplace::test_stats_extreme_shape[a1-1.3428368576423187e-78-7.446921003909191e+77]
+::TestDLaplace::test_stats_extreme_shape[a2-3.8303391934280114e-174-2.610734844882072e+173]
+::TestDLaplace::test_stats_extreme_shape[710.0-8.95257245135026e-309-1.1169973830808555e+308]
+::TestDLaplace::test_stats_extreme_shape[745.5-5e-324-inf]
+  /home/cinna/bugs/scipy-discrete-laplace-moments/baseline/scipy/stats/_discrete_distns.py:1539: RuntimeWarning: invalid value encountered in divide
+    mu2 = 2.*ea/(ea-1.)**2
+
+::TestDLaplace::test_stats_extreme_shape[a1-1.3428368576423187e-78-7.446921003909191e+77]
+::TestDLaplace::test_stats_extreme_shape[a2-3.8303391934280114e-174-2.610734844882072e+173]
+::TestDLaplace::test_stats_extreme_shape[710.0-8.95257245135026e-309-1.1169973830808555e+308]
+::TestDLaplace::test_stats_extreme_shape[745.5-5e-324-inf]
+  /home/cinna/bugs/scipy-discrete-laplace-moments/baseline/scipy/stats/_discrete_distns.py:1540: RuntimeWarning: invalid value encountered in divide
+    mu4 = 2.*ea*(ea**2+10.*ea+1.) / (ea-1.)**4
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED source::TestDLaplace::test_stats_extreme_shape[1e-17-1.9999999999999997e+34-3.0]
+FAILED source::TestDLaplace::test_stats_extreme_shape[a1-1.3428368576423187e-78-7.446921003909191e+77]
+FAILED source::TestDLaplace::test_stats_extreme_shape[a2-3.8303391934280114e-174-2.610734844882072e+173]
+FAILED source::TestDLaplace::test_stats_extreme_shape[710.0-8.95257245135026e-309-1.1169973830808555e+308]
+FAILED source::TestDLaplace::test_stats_extreme_shape[745.5-5e-324-inf] - Ass...
+5 failed, 501 passed, 15 warnings in 10.08s

@@ -1,0 +1,64 @@
+diff --git a/doc/source/tutorial/stats/discrete_dlaplace.rst b/doc/source/tutorial/stats/discrete_dlaplace.rst
+index a5ab73e..90a1e5e 100644
+--- a/doc/source/tutorial/stats/discrete_dlaplace.rst
++++ b/doc/source/tutorial/stats/discrete_dlaplace.rst
+@@ -16,11 +16,11 @@ Defined over all integers for :math:`a>0`
+ 
+     \begin{eqnarray*} M\left(t\right) & = & \tanh\left(\frac{a}{2}\right)\sum_{k=-\infty}^{\infty}e^{tk}e^{-a\left|k\right|}\\  & = & C\left(1+\sum_{k=1}^{\infty}e^{-\left(t+a\right)k}+\sum_{1}^{\infty}e^{\left(t-a\right)k}\right)\\  & = & \tanh\left(\frac{a}{2}\right)\left(1+\frac{e^{-\left(t+a\right)}}{1-e^{-\left(t+a\right)}}+\frac{e^{t-a}}{1-e^{t-a}}\right)\\  & = & \frac{\tanh\left(\frac{a}{2}\right)\sinh a}{\cosh a-\cosh t}.\end{eqnarray*}
+ 
+-Thus,
++Thus, for integers :math:`n \geq 1`,
+ 
+ .. math::
+ 
+-    \mu_{n}^{\prime}=M^{\left(n\right)}\left(0\right)=\left[1+\left(-1\right)^{n}\right]\textrm{Li}_{-n}\left(e^{-a}\right)
++    \mu_{n}^{\prime}=M^{\left(n\right)}\left(0\right)=\tanh\left(\frac{a}{2}\right)\left[1+\left(-1\right)^{n}\right]\textrm{Li}_{-n}\left(e^{-a}\right)
+ 
+ where :math:`\textrm{Li}_{-n}\left(z\right)` is the polylogarithm function of order :math:`-n` evaluated at :math:`z.`
+ 
+diff --git a/scipy/stats/_discrete_distns.py b/scipy/stats/_discrete_distns.py
+index 32f01e3..334a853 100644
+--- a/scipy/stats/_discrete_distns.py
++++ b/scipy/stats/_discrete_distns.py
+@@ -1535,10 +1535,13 @@ class dlaplace_gen(rv_discrete):
+         return np.where(self._cdf(vals1, a) >= q, vals1, vals)
+ 
+     def _stats(self, a):
+-        ea = exp(a)
+-        mu2 = 2.*ea/(ea-1.)**2
+-        mu4 = 2.*ea*(ea**2+10.*ea+1.) / (ea-1.)**4
+-        return 0., mu2, 0., mu4/mu2**2 - 3.
++        a = np.asarray(a, dtype=np.result_type(a, np.float64))
++        with np.errstate(over='ignore'):
++            # Write the variance as 2*t*t to retain subnormal results.
++            t = exp(-0.5*a) / -expm1(-a)
++            var = (2*t)*t
++            kurt = 2 + cosh(a)
++        return 0., var, 0., kurt
+ 
+     def _entropy(self, a):
+         return a / sinh(a) - log(tanh(a/2.0))
+diff --git a/scipy/stats/tests/test_distributions.py b/scipy/stats/tests/test_distributions.py
+index ce58209..c8a4105 100644
+--- a/scipy/stats/tests/test_distributions.py
++++ b/scipy/stats/tests/test_distributions.py
+@@ -3366,6 +3366,19 @@ class TestDLaplace:
+         assert val.dtype.char in typecodes['AllInteger']
+         assert stats.dlaplace.rvs(0.8, random_state=self.rng) is not None
+ 
++    @pytest.mark.parametrize('a, var, kurt', [
++        (1e-17, 1.9999999999999997e34, 3.0),
++        (np.float32(180), 1.3428368576423187e-78, 7.446921003909191e77),
++        (np.uint16(400), 3.8303391934280114e-174, 2.610734844882072e173),
++        (710., 8.95257245135026e-309, 1.1169973830808555e308),
++        (745.5, np.nextafter(0., 1.), np.inf),
++    ])
++    def test_stats_extreme_shape(self, a, var, kurt):
++        # High-precision central moments of the two-sided geometric PMF.
++        v, k = stats.dlaplace.stats(a, moments='vk')
++        assert_allclose(v, var, rtol=2e-14, atol=0)
++        assert_allclose(k, kurt, rtol=2e-14, atol=0)
++
+     def test_stats(self):
+         # compare the explicit formulas w/ direct summation using pmf
+         a = 1.
