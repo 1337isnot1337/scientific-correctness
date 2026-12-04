@@ -1,0 +1,13 @@
+NumPy 2.7.0.dev0+git20261204.a595280 a595280102bbf157cd583a72df75d3ac9bfc7181
+float64 base 1000000000
+parameters [1.0, 1.0] exact [1.0, 1.0]
+mapped endpoints [1000000001.0, 1000000002.0] exact [1000000001.0, 1000000002.0]
+polynomial [1.0, 1.5, 2.0] exact [1.0, 1.5, 2.0]
+float32 base 16384
+parameters [1.0, 1.0] exact [1.0, 1.0]
+mapped endpoints [16385.0, 16386.0] exact [16385.0, 16386.0]
+polynomial [1.0, 1.5, 2.0] exact [1.0, 1.5, 2.0]
+float64 base 0
+parameters [1.0, 1.0] exact [1.0, 1.0]
+mapped endpoints [1.0, 2.0] exact [1.0, 2.0]
+polynomial [1.0, 1.5, 2.0] exact [1.0, 1.5, 2.0]

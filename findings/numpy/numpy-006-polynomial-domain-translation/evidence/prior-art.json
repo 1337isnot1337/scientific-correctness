@@ -1,0 +1,243 @@
+{
+  "date": "2026-12-04",
+  "revision": "a595280102bbf157cd583a72df75d3ac9bfc7181",
+  "searches": [
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy mapparms in:title,body,comments",
+      "count": 11,
+      "matches": [
+        {
+          "title": "BUG: Polynomial cannot be evaluated with `Decimal` datatype",
+          "url": "https://github.com/numpy/numpy/issues/20860"
+        },
+        {
+          "title": "ENH: Show warning when polynomial.polynomial.fit can behave inconsistently",
+          "url": "https://github.com/numpy/numpy/pull/30330"
+        },
+        {
+          "title": "BUG: Ensure non-degenerate domain in Polynomial.fromroots with domain=None (gh-33437)",
+          "url": "https://github.com/numpy/numpy/pull/33468"
+        },
+        {
+          "title": "BUG: ``np.polyval`` returns float64 for float32 coefficients",
+          "url": "https://github.com/numpy/numpy/issues/26484"
+        },
+        {
+          "title": "BUG: widen zero-width domain in `fromroots` with a single root",
+          "url": "https://github.com/numpy/numpy/pull/33443"
+        },
+        {
+          "title": "BUG: Polynomial.fit with a list of degrees behaves inconsistently",
+          "url": "https://github.com/numpy/numpy/issues/28378"
+        },
+        {
+          "title": "ENH: add support for array-likes in polynomial evaluation",
+          "url": "https://github.com/numpy/numpy/pull/18662"
+        },
+        {
+          "title": "Polynomial can't be evaluated on list of numbers only ndarray of numbers",
+          "url": "https://github.com/numpy/numpy/issues/17949"
+        },
+        {
+          "title": "BUG 1.22.4: sphinx warnings `reference target not found`",
+          "url": "https://github.com/numpy/numpy/issues/21561"
+        },
+        {
+          "title": "BUG: np.polynomial.Polynomial.fit produces wrong results",
+          "url": "https://github.com/numpy/numpy/issues/22104"
+        },
+        {
+          "title": "ENH: Formatting Polynomials",
+          "url": "https://github.com/numpy/numpy/issues/8893"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy mapdomain precision in:title,body,comments",
+      "count": 1,
+      "matches": [
+        {
+          "title": "Polynomial.roots() with Fraction coefficients raises TypeError",
+          "url": "https://github.com/numpy/numpy/issues/16565"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy mapdomain cancellation in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy polynomial \"domain\" \"catastrophic cancellation\" in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy polynomial \"window\" \"roundoff\" in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy polynomial \"window\" \"coordinate translation\" in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"endpoint products\" polynomial in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"mapparms\" overflow in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"mapparms\" \"precision\" in:title,body,comments",
+      "count": 2,
+      "matches": [
+        {
+          "title": "BUG: ``np.polyval`` returns float64 for float32 coefficients",
+          "url": "https://github.com/numpy/numpy/issues/26484"
+        },
+        {
+          "title": "ENH: Formatting Polynomials",
+          "url": "https://github.com/numpy/numpy/issues/8893"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "\"mapparms\" \"catastrophic cancellation\" in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"mapdomain\" \"large offset\" numpy in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:numpy/numpy mapparms",
+      "count": 2,
+      "matches": [
+        {
+          "title": "BUG: Ensure non-degenerate domain in Polynomial.fromroots with domain=None (gh-33437)",
+          "url": "https://github.com/numpy/numpy/commit/9df4573a198d5d3c63ae42397cfe7c827725defd"
+        },
+        {
+          "title": "ENH: Add the polynomial module to the documentation.",
+          "url": "https://github.com/numpy/numpy/commit/008c9318789050ee53b3bd420b3610cf4c4f338e"
+        }
+      ]
+    },
+    {
+      "kind": "commits",
+      "query": "repo:numpy/numpy mapdomain precision",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:numpy/numpy polynomial domain cancellation",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:numpy/numpy polynomial translation offset",
+      "count": 0,
+      "matches": []
+    }
+  ],
+  "inspected_threads": [
+    {
+      "number": 9533,
+      "url": "https://github.com/numpy/numpy/issues/9533",
+      "title": "The representation of polynomials with Polynomial class using \"domain\" and \"window\" is not clearly explained in the class documentation",
+      "state": "open",
+      "user": "alexeymuranov",
+      "discussion_entries": 18
+    },
+    {
+      "number": 9536,
+      "url": "https://github.com/numpy/numpy/pull/9536",
+      "title": "ENH: Show domain and window as kwargs in repr",
+      "state": "closed",
+      "user": "eric-wieser",
+      "discussion_entries": 9
+    },
+    {
+      "number": 22104,
+      "url": "https://github.com/numpy/numpy/issues/22104",
+      "title": "BUG: np.polynomial.Polynomial.fit produces wrong results",
+      "state": "closed",
+      "user": "sam-s",
+      "discussion_entries": 6
+    },
+    {
+      "number": 28378,
+      "url": "https://github.com/numpy/numpy/issues/28378",
+      "title": "BUG: Polynomial.fit with a list of degrees behaves inconsistently",
+      "state": "open",
+      "user": "stparkides",
+      "discussion_entries": 6
+    },
+    {
+      "number": 30330,
+      "url": "https://github.com/numpy/numpy/pull/30330",
+      "title": "ENH: Show warning when polynomial.polynomial.fit can behave inconsistently",
+      "state": "open",
+      "user": "antareepsarkar",
+      "discussion_entries": 29
+    },
+    {
+      "number": 33437,
+      "url": "https://github.com/numpy/numpy/issues/33437",
+      "title": "BUG: Polynomial.fromroots produces NaN for a single root with domain=None",
+      "state": "closed",
+      "user": "lesshaste",
+      "discussion_entries": 0
+    },
+    {
+      "number": 33468,
+      "url": "https://github.com/numpy/numpy/pull/33468",
+      "title": "BUG: Ensure non-degenerate domain in Polynomial.fromroots with domain=None (gh-33437)",
+      "state": "closed",
+      "user": "prashik24",
+      "discussion_entries": 6
+    },
+    {
+      "number": 26843,
+      "url": "https://github.com/numpy/numpy/issues/26843",
+      "title": "BUG: performance regression of polynomial evaluation",
+      "state": "closed",
+      "user": "PeterWurmsdobler",
+      "discussion_entries": 12
+    },
+    {
+      "number": 18662,
+      "url": "https://github.com/numpy/numpy/pull/18662",
+      "title": "ENH: add support for array-likes in polynomial evaluation",
+      "state": "closed",
+      "user": "cval26",
+      "discussion_entries": 4
+    }
+  ],
+  "release_search": "Searched doc/changelog, doc/release and doc/source/release for mapdomain, mapparms and polynomial near domain or window.",
+  "web_queries": [
+    "NumPy polynomial mapparms catastrophic cancellation domain window numerical precision shifted large timestamps endpoints mapdomain affine transform wrong",
+    "site:github.com/numpy/numpy/issues polynomial mapdomain cancellation precision offset mapparms overflow endpoints NumPy polynomial large domain window"
+  ]
+}

@@ -1,0 +1,3 @@
+648 exactly representable affine maps passed for coefficients, endpoints and polynomial evaluations.
+4000 seeded finite maps checked for absolute intercept error. 3678 improved, 322 tied.
+Integer, rational, decimal, complex, extended-precision and large Python integer controls passed.

@@ -1,0 +1,72 @@
+........................................................................ [ 11%]
+........................................................................ [ 22%]
+........................................................................ [ 34%]
+........................................................................ [ 45%]
+........................................................................ [ 56%]
+........................................................................ [ 68%]
+.................................................................FFFFFF. [ 79%]
+........................................................................ [ 90%]
+..........................................................               [100%]
+=================================== FAILURES ===================================
+________ TestDomain.test_mapparms_translated_window[1--1-float32-16384] ________
+baseline/numpy/polynomial/tests/test_polyutils.py:121: in test_mapparms_translated_window
+    assert_equal(pu.mapparms(old, new), (shift, scale))
+E   AssertionError:
+E   Items are not equal:
+E   item=0
+E
+E    ACTUAL: np.float32(0.0)
+E    DESIRED: -1
+_____ TestDomain.test_mapparms_translated_window[1--1-float64-1000000000] ______
+baseline/numpy/polynomial/tests/test_polyutils.py:121: in test_mapparms_translated_window
+    assert_equal(pu.mapparms(old, new), (shift, scale))
+E   AssertionError:
+E   Items are not equal:
+E   item=0
+E
+E    ACTUAL: np.float64(0.0)
+E    DESIRED: -1
+________ TestDomain.test_mapparms_translated_window[1-1-float32-16384] _________
+baseline/numpy/polynomial/tests/test_polyutils.py:121: in test_mapparms_translated_window
+    assert_equal(pu.mapparms(old, new), (shift, scale))
+E   AssertionError:
+E   Items are not equal:
+E   item=0
+E
+E    ACTUAL: np.float32(0.0)
+E    DESIRED: 1
+______ TestDomain.test_mapparms_translated_window[1-1-float64-1000000000] ______
+baseline/numpy/polynomial/tests/test_polyutils.py:121: in test_mapparms_translated_window
+    assert_equal(pu.mapparms(old, new), (shift, scale))
+E   AssertionError:
+E   Items are not equal:
+E   item=0
+E
+E    ACTUAL: np.float64(0.0)
+E    DESIRED: 1
+________ TestDomain.test_mapparms_translated_window[2-1-float32-16384] _________
+baseline/numpy/polynomial/tests/test_polyutils.py:121: in test_mapparms_translated_window
+    assert_equal(pu.mapparms(old, new), (shift, scale))
+E   AssertionError:
+E   Items are not equal:
+E   item=0
+E
+E    ACTUAL: np.float32(0.0)
+E    DESIRED: 1
+______ TestDomain.test_mapparms_translated_window[2-1-float64-1000000000] ______
+baseline/numpy/polynomial/tests/test_polyutils.py:121: in test_mapparms_translated_window
+    assert_equal(pu.mapparms(old, new), (shift, scale))
+E   AssertionError:
+E   Items are not equal:
+E   item=0
+E
+E    ACTUAL: np.float64(0.0)
+E    DESIRED: 1
+=========================== short test summary info ============================
+FAILED source/test_polyutils.py::TestDomain::test_mapparms_translated_window[1--1-float32-16384]
+FAILED source/test_polyutils.py::TestDomain::test_mapparms_translated_window[1--1-float64-1000000000]
+FAILED source/test_polyutils.py::TestDomain::test_mapparms_translated_window[1-1-float32-16384]
+FAILED source/test_polyutils.py::TestDomain::test_mapparms_translated_window[1-1-float64-1000000000]
+FAILED source/test_polyutils.py::TestDomain::test_mapparms_translated_window[2-1-float32-16384]
+FAILED source/test_polyutils.py::TestDomain::test_mapparms_translated_window[2-1-float64-1000000000]
+6 failed, 628 passed in 1.17s

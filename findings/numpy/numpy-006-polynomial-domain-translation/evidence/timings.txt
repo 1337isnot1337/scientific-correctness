@@ -1,0 +1,5 @@
+Microseconds per scalar call to a degree-one Polynomial; median of 5 paired rounds, 100000 calls per sample.
+default baseline median 1.488 samples [1.488, 1.424, 1.492, 1.488, 1.429]
+default patched median 1.253 samples [1.267, 1.244, 1.253, 1.246, 1.256]
+translated baseline median 1.382 samples [1.382, 1.308, 1.336, 1.423, 1.388]
+translated patched median 1.643 samples [1.87, 1.634, 1.636, 1.643, 1.706]

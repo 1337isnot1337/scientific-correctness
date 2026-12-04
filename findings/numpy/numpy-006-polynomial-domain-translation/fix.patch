@@ -1,0 +1,76 @@
+diff --git a/numpy/polynomial/polyutils.py b/numpy/polynomial/polyutils.py
+index db53303..2d42f3d 100644
+--- a/numpy/polynomial/polyutils.py
++++ b/numpy/polynomial/polyutils.py
+@@ -19,6 +19,7 @@
+ 
+ """
+ import functools
++import math
+ import operator
+ import warnings
+ 
+@@ -279,10 +280,24 @@ def mapparms(old, new):
+     ((1+1j), (1-0j))
+ 
+     """
+-    oldlen = old[1] - old[0]
+-    newlen = new[1] - new[0]
+-    off = (old[1] * new[0] - old[0] * new[1]) / oldlen
+-    scl = newlen / oldlen
++    x0, x1 = old[0], old[1]
++    y0, y1 = new[0], new[1]
++    oldlen = x1 - x0
++    scl = (y1 - y0) / oldlen
++    if (type(x0) is type(y0) and type(x1) is type(y1)
++            and x0 == y0 and x1 == y1):
++        return (y0 - x0) / oldlen, scl
++
++    left, right = x1 * y0, x0 * y1
++    det = left - right
++    binary_floats = (float, np.float16, np.float32, np.float64)
++    if (type(left) in binary_floats and type(right) in binary_floats
++            and abs(det) < abs(left)):
++        # Recover the rounding error in right, and round the other product
++        # only after subtracting right (Kahan's difference of products).
++        residual = math.fma(-float(x0), y1, float(right))
++        det = type(det)(math.fma(x1, y0, -float(right)) + residual)
++    off = det / oldlen
+     return off, scl
+ 
+ def mapdomain(x, old, new):
+diff --git a/numpy/polynomial/tests/test_polyutils.py b/numpy/polynomial/tests/test_polyutils.py
+index a6f5e39..d4329fd 100644
+--- a/numpy/polynomial/tests/test_polyutils.py
++++ b/numpy/polynomial/tests/test_polyutils.py
+@@ -1,6 +1,8 @@
+ """Tests for polyutils module.
+ 
+ """
++import pytest
++
+ import numpy as np
+ import numpy.polynomial.polyutils as pu
+ from numpy.testing import assert_, assert_almost_equal, assert_equal, assert_raises
+@@ -107,6 +109,21 @@ class MyNDArray(np.ndarray):
+         res = pu.mapdomain(x, dom1, dom2)
+         assert_(isinstance(res, MyNDArray))
+ 
++    @pytest.mark.parametrize(
++        "dtype, origin", [(np.float32, 2**14), (np.float64, 10**9)]
++    )
++    @pytest.mark.parametrize("scale, shift", [(1, -1), (1, 1), (2, 1)])
++    def test_mapparms_translated_window(self, dtype, origin, scale, shift):
++        domain = np.array([origin, origin + 1], dtype=dtype)
++        window = scale * domain + shift
++        for step in (1, -1):
++            old, new = domain[::step], window[::step]
++            assert_equal(pu.mapparms(old, new), (shift, scale))
++            assert_equal(pu.mapdomain(old, old, new), new)
++            p = np.polynomial.Polynomial([-scale * origin, 1],
++                                         domain=old, window=new)
++            assert_equal(p(domain), np.array([0, scale]) + shift)
++
+     def test_mapparms(self):
+         # test for real values
+         dom1 = [0, 4]
