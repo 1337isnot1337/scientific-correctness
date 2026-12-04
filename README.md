@@ -1,6 +1,6 @@
 # Scientific correctness
 
-A private review registry for numerical and statistical results in scientific software. Each finding links a small example, its expected result, the upstream revision examined, and the evidence gathered so far. The original investigations used AI assistance. The issues track independent review.
+A public review registry for numerical and statistical results in scientific software. Each finding links a small example, its expected result, the upstream revision examined, and the evidence gathered so far. The original investigations used AI assistance. The issues track independent review.
 
 **37 records across 12 projects.** Thirty-five have draft fixes and regression tests. The pandas `corrwith` record has a regression test and earlier implementation proposals. The PyTorch interpolation record has a reproducer and an earlier report. Two investigations of xarray weighted quantiles share one record.
 
@@ -53,3 +53,10 @@ The patch column describes the material in this repository. Review issues carry 
 ## Original audit records
 
 The first index includes numerical comparisons for each of its 19 findings. The second preserves the parallel investigation and its screening decisions. Their report links point into this registry. [First index](archive/first-index.md) · [Second index](archive/second-index.md) · [Initial SciPy and NumPy prior-art investigation](prior-art/scipy-numpy/README.md)
+
+<details>
+<summary>Citing a finding</summary>
+
+If a finding informs your work, please cite the specific report or commit you used and credit the original authors of any earlier report or fix it identifies. For the collection, cite Cinna Davis and link to both the [author’s website](https://itsdavis.com/) and the [registry](https://github.com/1337isnot1337/scientific-correctness). [Citation metadata](CITATION.cff)
+
+</details>

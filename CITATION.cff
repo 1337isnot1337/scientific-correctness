@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: Scientific correctness
+message: >-
+  If you use these findings, please cite Cinna Davis, https://itsdavis.com/,
+  and the specific report or commit you used in
+  https://github.com/1337isnot1337/scientific-correctness.
+  Credit the authors of earlier reports and upstream fixes identified in the record.
+authors:
+  - family-names: Davis
+    given-names: Cinna
+    website: https://itsdavis.com/
+repository-code: https://github.com/1337isnot1337/scientific-correctness
+url: https://github.com/1337isnot1337/scientific-correctness
