@@ -60,4 +60,4 @@ suite reported 139 passes and 64 skips. [Combined suite](evidence/combined-corre
 
 Nothing was submitted upstream.
 
-[Review SCIPY-003](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+SCIPY-003+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#scipy-003)
+[Review SCIPY-003](https://github.com/1337isnot1337/scientific-correctness/issues/26) · [Default-branch comparison](../../../prior-art/default-branches.md#scipy-003)

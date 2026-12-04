@@ -65,4 +65,4 @@ or fix. [scirust PR #1644](https://github.com/Memorithm/scirust/pull/1644) · [P
 
 The patch is a local draft. Nothing was submitted upstream.
 
-[Review SCIPY-001](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+SCIPY-001+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#scipy-001)
+[Review SCIPY-001](https://github.com/1337isnot1337/scientific-correctness/issues/24) · [Default-branch comparison](../../../prior-art/default-branches.md#scipy-001)

@@ -12,4 +12,4 @@ All six combinations of row or column axis and correlation method failed in a lo
 
 Closed, unmerged PRs #15573 and #22622 both proposed a `corrwith` implementation that passed `min_periods` for both container types. Merged PR #58231 added the public parameter and passed it only in the Series branch. The vectorized Pearson and rank calculations for two DataFrames still omit it. The December 3, 2026 tracker and changelog searches found these prior attempts and no subsequent merged fix for the DataFrame branch. [2017 proposal #15573](https://github.com/pandas-dev/pandas/pull/15573/files) · [2018 proposal #22622](https://github.com/pandas-dev/pandas/pull/22622/files) · [Merged feature #58231](https://github.com/pandas-dev/pandas/pull/58231/files)
 
-[Review PANDAS-002](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+PANDAS-002+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#pandas-002)
+[Review PANDAS-002](https://github.com/1337isnot1337/scientific-correctness/issues/17) · [Default-branch comparison](../../../prior-art/default-branches.md#pandas-002)

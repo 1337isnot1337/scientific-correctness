@@ -65,4 +65,4 @@ to the verified main commit.
 
 The draft is local and has received no human review.
 
-[Review JAX-001](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+JAX-001+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#jax-001)
+[Review JAX-001](https://github.com/1337isnot1337/scientific-correctness/issues/5) · [Default-branch comparison](../../../prior-art/default-branches.md#jax-001)

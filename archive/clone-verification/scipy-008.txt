@@ -1,0 +1,7 @@
+SciPy 2.0.0.dev0+git20261203.80a1a3e
+source revision 80a1a3efe377e0f0e68d247353b0cb80f49e3c0f
+p=0, weight=0: statistic=nan, pvalue=nan
+RuntimeWarning: invalid value encountered in multiply
+p=1, weight=0: statistic=nan, pvalue=nan
+RuntimeWarning: invalid value encountered in multiply
+expected: statistic=1.6448536269514715, pvalue=0.05

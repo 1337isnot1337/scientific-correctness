@@ -63,4 +63,4 @@ the recorded commit. [Failing tests](evidence/regression-before.txt) · [Patched
 
 The draft is local and has received no human review.
 
-[Review MATPLOTLIB-001](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+MATPLOTLIB-001+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#matplotlib-001)
+[Review MATPLOTLIB-001](https://github.com/1337isnot1337/scientific-correctness/issues/8) · [Default-branch comparison](../../../prior-art/default-branches.md#matplotlib-001)

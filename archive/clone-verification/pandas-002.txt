@@ -1,0 +1,5 @@
+pandas 0+untagged.1.g4e25e60 4e25e60b8bf6b16f6c871a757c8b6d55f54f8629
+complete pairs: {'a': 2, 'b': 3}
+pearson: actual={'a': 0.9999999999999998, 'b': 1.0}, expected={'a': nan, 'b': 1.0}
+spearman: actual={'a': 0.9999999999999999, 'b': 1.0}, expected={'a': nan, 'b': 1.0}
+kendall: actual={'a': 1.0, 'b': 1.0}, expected={'a': nan, 'b': 1.0}

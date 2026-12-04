@@ -65,4 +65,4 @@ or web searches. The JAX special-functions meta-issue discusses extreme inputs
 generally. The patch and report are local drafts.
 [Search results](evidence/prior-art.txt) · [JAX meta-issue #38651](https://github.com/jax-ml/jax/issues/38651)
 
-[Review JAX-002](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+JAX-002+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#jax-002)
+[Review JAX-002](https://github.com/1337isnot1337/scientific-correctness/issues/6) · [Default-branch comparison](../../../prior-art/default-branches.md#jax-002)

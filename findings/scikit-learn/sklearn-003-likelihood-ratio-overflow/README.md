@@ -25,4 +25,4 @@ The December 3, 2026 search covered issues, pull requests, comments, and reviews
 
 This local patch includes code written with AI assistance. A human has not yet reviewed it.
 
-[Review SKLEARN-003](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+SKLEARN-003+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#sklearn-003)
+[Review SKLEARN-003](https://github.com/1337isnot1337/scientific-correctness/issues/33) · [Default-branch comparison](../../../prior-art/default-branches.md#sklearn-003)

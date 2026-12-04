@@ -1,0 +1,8 @@
+NumPy 2.7.0.dev0+git20261204.f14ff1a
+MaskedArray.std source = /home/cinna/bugs/prior-art/.numpy-main/numpy/ma/core.py
+Precomputed float64 mean = 100000004
+Exact population standard deviation = 4
+numpy.std on unmasked values = 4
+sqrt of MaskedArray.var(mean=mean) = 4
+numpy.std(a, mean=mean) = 5.656854249492381
+MaskedArray.std(mean=mean) = 5.656854249492381

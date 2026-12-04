@@ -58,4 +58,4 @@ near zero surfaced in repository or global issues and PRs, the linked
 discussion, release notes, or web searches. The patch remains local.
 [PyTorch PR #34619](https://github.com/pytorch/pytorch/pull/34619) · [PyTorch PR #141518](https://github.com/pytorch/pytorch/pull/141518) · [PyTorch issue #193690](https://github.com/pytorch/pytorch/issues/193690) · [NumPyro fork proposal](https://github.com/smellslikeml/numpyro/pull/2) · [Search results](evidence/prior-art.txt)
 
-[Review PYTORCH-004](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+PYTORCH-004+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#pytorch-004)
+[Review PYTORCH-004](https://github.com/1337isnot1337/scientific-correctness/issues/20) · [Default-branch comparison](../../../prior-art/default-branches.md#pytorch-004)

@@ -56,4 +56,4 @@ that call. [Prior art and search evidence](../../../prior-art/scipy-numpy/README
 
 The patch is a local draft. Nothing was submitted upstream.
 
-[Review NUMPY-001](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+NUMPY-001+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#numpy-001)
+[Review NUMPY-001](https://github.com/1337isnot1337/scientific-correctness/issues/13) · [Default-branch comparison](../../../prior-art/default-branches.md#numpy-001)

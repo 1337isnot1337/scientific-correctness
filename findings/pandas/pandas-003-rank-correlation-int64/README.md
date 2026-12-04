@@ -25,4 +25,4 @@ Reproduced on a native editable build of current `main` under Python 3.14.10. Th
 
 PR #49032 fixed `corrwith` rank assignment for true ties. Issue #59652 reported inaccurate Pearson correlation after arithmetic on nearly constant floating-point values. The development changelog also lists the recent Kendall performance work. Tracker searches for Spearman or Kendall with large integers, int64, precision, coercion, and the `2**53` boundary found no matching report or fix for distinct integer values becoming ties. [Tie-handling PR #49032](https://github.com/pandas-dev/pandas/pull/49032) · [Pearson issue #59652](https://github.com/pandas-dev/pandas/issues/59652) · [Kendall performance issue #28329](https://github.com/pandas-dev/pandas/issues/28329)
 
-[Review PANDAS-003](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+PANDAS-003+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#pandas-003)
+[Review PANDAS-003](https://github.com/1337isnot1337/scientific-correctness/issues/18) · [Default-branch comparison](../../../prior-art/default-branches.md#pandas-003)

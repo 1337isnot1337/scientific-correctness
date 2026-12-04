@@ -65,4 +65,4 @@ suite. It reported 334 passes and one skip. [Combined suite](evidence/combined-c
 
 The draft is local and has received no human review.
 
-[Review MATPLOTLIB-002](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+MATPLOTLIB-002+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#matplotlib-002)
+[Review MATPLOTLIB-002](https://github.com/1337isnot1337/scientific-correctness/issues/9) · [Default-branch comparison](../../../prior-art/default-branches.md#matplotlib-002)

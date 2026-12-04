@@ -76,4 +76,4 @@ commit and passes the project's pinned Ruff checks.
 The local draft includes AI-assisted code and has received no
 human review.
 
-[Review SKLEARN-002](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+SKLEARN-002+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#sklearn-002)
+[Review SKLEARN-002](https://github.com/1337isnot1337/scientific-correctness/issues/32) · [Default-branch comparison](../../../prior-art/default-branches.md#sklearn-002)

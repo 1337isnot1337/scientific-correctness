@@ -17,4 +17,4 @@ The quantile example is another way to reach the same known failure. It
 was set aside because of that prior art.
 [Quantile source](https://github.com/pytorch/pytorch/blob/baa569be7876aa4196432e180a24a6d5edcde271/aten/src/ATen/native/Sorting.cpp#L480-L505) · [Interpolation source](https://github.com/pytorch/pytorch/blob/baa569be7876aa4196432e180a24a6d5edcde271/aten/src/ATen/native/Lerp.h#L23-L36) · [Existing discussion](https://github.com/pytorch/pytorch/pull/202046) · [Search records](evidence/quantile-prior-art.txt)
 
-[Review PYTORCH-002](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+PYTORCH-002+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#pytorch-002)
+[Review PYTORCH-002](https://github.com/1337isnot1337/scientific-correctness/issues/3) · [Default-branch comparison](../../../prior-art/default-branches.md#pytorch-002)

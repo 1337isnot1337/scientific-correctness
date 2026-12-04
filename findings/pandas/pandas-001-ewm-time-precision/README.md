@@ -77,4 +77,4 @@ lint and format checks, and it applies to the recorded main commit.
 
 The draft is local and has received no human review.
 
-[Review PANDAS-001](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+PANDAS-001+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#pandas-001)
+[Review PANDAS-001](https://github.com/1337isnot1337/scientific-correctness/issues/16) · [Default-branch comparison](../../../prior-art/default-branches.md#pandas-001)

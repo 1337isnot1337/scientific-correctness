@@ -1,0 +1,7 @@
+NumPy 2.7.0.dev0+git20261204.f14ff1a
+source revision f14ff1a5b61f361633abe7e708e28dd055837b70
+tile mean=0.5, returned count=inf, count dtype=float16
+expected tile mean=0.5, count=65536
+RuntimeWarning: overflow encountered in cast
+ValueError: operands could not be broadcast together with remapped shapes [original->remapped]: (2,)  and requested shape (2,1)
+expected row means=[[2.0], [5.0]], counts=[[3.0], [2.0]]

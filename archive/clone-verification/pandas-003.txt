@@ -1,0 +1,6 @@
+pandas 0+untagged.1.g4e25e60
+Series spearman: actual=nan, expected=1.0
+DataFrame spearman: actual=-0.8660254037844387, expected=-1.0
+  ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+Series kendall: actual=nan, expected=1.0
+DataFrame kendall: actual=-0.8164965809277261, expected=-1.0

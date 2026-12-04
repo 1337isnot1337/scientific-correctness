@@ -58,4 +58,4 @@ PRs, relevant discussions, public release notes, or web results. The
 report and patch remain local.
 [PyTorch PR #22742](https://github.com/pytorch/pytorch/pull/22742) · [PyTorch issue #207514](https://github.com/pytorch/pytorch/issues/207514) · [NumPyro PR #2250](https://github.com/pyro-ppl/numpyro/pull/2250) · [Search results](evidence/prior-art.txt)
 
-[Review PYTORCH-003](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+PYTORCH-003+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#pytorch-003)
+[Review PYTORCH-003](https://github.com/1337isnot1337/scientific-correctness/issues/2) · [Default-branch comparison](../../../prior-art/default-branches.md#pytorch-003)

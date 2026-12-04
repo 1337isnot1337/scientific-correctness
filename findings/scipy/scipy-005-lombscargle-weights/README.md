@@ -57,4 +57,4 @@ for this function. The same general scaling principle applies to the
 separately verified NumPy covariance bug. Everything here remains local.
 [PR #21277](https://github.com/scipy/scipy/pull/21277) · [PR #21729](https://github.com/scipy/scipy/pull/21729) · [SciPy 1.15 release notes](https://docs.scipy.org/doc/scipy-1.15.0/release/1.15.0-notes.html) · [Search results](evidence/prior-art.txt) · [NumPy covariance report](../../numpy/numpy-002-cov-weight-scaling/README.md)
 
-[Review SCIPY-005](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+SCIPY-005+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#scipy-005)
+[Review SCIPY-005](https://github.com/1337isnot1337/scientific-correctness/issues/1) · [Default-branch comparison](../../../prior-art/default-branches.md#scipy-005)

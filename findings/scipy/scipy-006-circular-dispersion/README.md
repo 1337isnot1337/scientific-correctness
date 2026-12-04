@@ -59,4 +59,4 @@ matching report for loss of dispersion when the resultant rounds to
 one from below. All artifacts remain local.
 [PR #20766](https://github.com/scipy/scipy/pull/20766) · [Issue #12740](https://github.com/scipy/scipy/issues/12740) · [Search results](evidence/prior-art.txt)
 
-[Review SCIPY-006](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+SCIPY-006+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#scipy-006)
+[Review SCIPY-006](https://github.com/1337isnot1337/scientific-correctness/issues/28) · [Default-branch comparison](../../../prior-art/default-branches.md#scipy-006)

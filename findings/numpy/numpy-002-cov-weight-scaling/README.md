@@ -80,4 +80,4 @@ pass. The patch applies to the verified main commit.
 
 The draft is local and has received no human review.
 
-[Review NUMPY-002](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+NUMPY-002+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#numpy-002)
+[Review NUMPY-002](https://github.com/1337isnot1337/scientific-correctness/issues/14) · [Default-branch comparison](../../../prior-art/default-branches.md#numpy-002)

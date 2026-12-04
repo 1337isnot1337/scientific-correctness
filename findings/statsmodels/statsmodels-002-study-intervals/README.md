@@ -32,4 +32,4 @@ The implementer documented the call-order workaround in April 2020. They advised
 
 The December 3, 2026 search included issue and PR bodies and comments, relevant inline reviews, path-specific commit history, release notes, and upcoming fragments. An exact `conf_int_samples` search returned PR #6632 and issue #6873. Exact `cache_ci` and `ci_sample_distr` searches returned zero records. The broader meta-analysis and summary searches surfaced development discussions and forest plot options. [Tracker results](../../../prior-art/tracker-queries.json)
 
-[Review STATSMODELS-002](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+STATSMODELS-002+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#statsmodels-002)
+[Review STATSMODELS-002](https://github.com/1337isnot1337/scientific-correctness/issues/35) · [Default-branch comparison](../../../prior-art/default-branches.md#statsmodels-002)

@@ -23,4 +23,4 @@ The PyTorch distribution source and its Python dependencies matched current `mai
 
 PyTorch issue #18254 and Jittor PR #18484 concern numerical samples at the endpoints of the sigmoid transform. AiDotNet.Tensors PR #261 uses a stable softplus in its own RelaxedBernoulli implementation. Searches of PyTorch issue and pull request titles, bodies, and comments and public release notes found no report or patch for PyTorch's overflowing interior log-density or the loss of supplied log-odds during sampling. [PyTorch issue #18254](https://github.com/pytorch/pytorch/issues/18254) · [Jittor PR #18484](https://github.com/Jittor/jittor/pull/18484) · [AiDotNet.Tensors PR #261](https://github.com/ooples/AiDotNet.Tensors/pull/261/files)
 
-[Review PYTORCH-007](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+PYTORCH-007+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#pytorch-007)
+[Review PYTORCH-007](https://github.com/1337isnot1337/scientific-correctness/issues/23) · [Default-branch comparison](../../../prior-art/default-branches.md#pytorch-007)

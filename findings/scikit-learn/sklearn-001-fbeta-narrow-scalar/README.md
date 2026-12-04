@@ -88,4 +88,4 @@ the repository's pinned Ruff checks.
 The draft is local. It includes AI-assisted code and has received
 no human review.
 
-[Review SKLEARN-001](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+SKLEARN-001+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#sklearn-001)
+[Review SKLEARN-001](https://github.com/1337isnot1337/scientific-correctness/issues/31) · [Default-branch comparison](../../../prior-art/default-branches.md#sklearn-001)

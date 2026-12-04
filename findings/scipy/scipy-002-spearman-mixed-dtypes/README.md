@@ -56,4 +56,4 @@ or patch for false ties from mixed-dtype promotion in
 The patch applies at the pinned commit. The local edits are in
 `.scipy-spearman-worktree`. Nothing was submitted upstream.
 
-[Review SCIPY-002](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+SCIPY-002+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#scipy-002)
+[Review SCIPY-002](https://github.com/1337isnot1337/scientific-correctness/issues/25) · [Default-branch comparison](../../../prior-art/default-branches.md#scipy-002)

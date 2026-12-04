@@ -78,4 +78,4 @@ The draft is local and has received no human review.
 
 A second example records the same failure at different quantiles. [Independent reproduction](independent-reproduction/README.md)
 
-[Review XARRAY-001](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+XARRAY-001+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#xarray-001)
+[Review XARRAY-001](https://github.com/1337isnot1337/scientific-correctness/issues/36) · [Default-branch comparison](../../../prior-art/default-branches.md#xarray-001)

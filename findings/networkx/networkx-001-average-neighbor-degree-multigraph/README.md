@@ -23,4 +23,4 @@ Reproduced in an isolated editable install of NetworkX `3.7.1rc0.dev0` at the cu
 
 Issue #5383 and PR #5404 fixed predecessor and successor selection for a directed simple graph. Earlier PR #4948 also addressed directed simple graphs. The current test suite and changelog document those changes. Exact tracker searches in issue and pull request titles, bodies, and comments for `average_neighbor_degree` with multigraph, parallel edge, and self-loop terms found no earlier report or fix for the parallel-edge failure. [Issue #5383](https://github.com/networkx/networkx/issues/5383) · [PR #5404](https://github.com/networkx/networkx/pull/5404) · [PR #4948](https://github.com/networkx/networkx/pull/4948) · [Tracker search](https://github.com/networkx/networkx/issues?q=average_neighbor_degree)
 
-[Review NETWORKX-001](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+NETWORKX-001+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#networkx-001)
+[Review NETWORKX-001](https://github.com/1337isnot1337/scientific-correctness/issues/12) · [Default-branch comparison](../../../prior-art/default-branches.md#networkx-001)

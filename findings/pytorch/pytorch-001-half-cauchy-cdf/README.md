@@ -54,4 +54,4 @@ the targeted issue and PR searches, linked discussions, or published release
 notes. The report and patch are local drafts.
 [Search results](evidence/prior-art.txt) · [PyTorch release notes](https://github.com/pytorch/pytorch/releases)
 
-[Review PYTORCH-001](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+PYTORCH-001+in%3Atitle) · [Default-branch comparison](../../../prior-art/default-branches.md#pytorch-001)
+[Review PYTORCH-001](https://github.com/1337isnot1337/scientific-correctness/issues/19) · [Default-branch comparison](../../../prior-art/default-branches.md#pytorch-001)
