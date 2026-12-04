@@ -1,0 +1,14 @@
+scikit-learn 1.9.1 NumPy 2.5.5
+float32 observed target 1e-30 prediction 1e+20
+mean_poisson_deviance returned -inf expected 2.0000000400817547e+20 warnings []
+mean_gamma_deviance returned inf expected 228.25851440429688 warnings ['overflow encountered in divide']
+float32 observed target 1e+20 prediction 1e-30
+mean_poisson_deviance returned inf expected 2.2825850696580645e+22 warnings ['overflow encountered in divide']
+mean_gamma_deviance returned nan expected inf warnings ['divide by zero encountered in log', 'invalid value encountered in add', 'overflow encountered in divide']
+float64 observed target 1e-300 prediction 1e+300
+mean_poisson_deviance returned -inf expected 2e+300 warnings []
+mean_gamma_deviance returned inf expected 2761.1021115928547 warnings ['overflow encountered in divide']
+float64 observed target 1e+300 prediction 1e-300
+mean_poisson_deviance returned inf expected 2.761102111592855e+303 warnings ['overflow encountered in divide']
+mean_gamma_deviance returned nan expected inf warnings ['divide by zero encountered in log', 'invalid value encountered in add', 'overflow encountered in divide']
+Poisson D2 returned inf expected -1.4426950408889635e+300

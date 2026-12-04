@@ -31,6 +31,10 @@ Searches covered open and closed issues, PRs, indexed comments, public web resul
 
 The local draft includes AI-assisted code. Human review is pending.
 
+## Follow-up on widely separated inputs
+
+The same metrics also lose finite logarithms when a target-to-prediction ratio overflows or rounds to zero. This can give positive infinity for Poisson D² on a poor fit. The follow-up reproduces the error on the latest release and main, tests the original draft, and includes a combined patch and its measured CPU cost. [Ratio-range report](ratio-range/README.md)
+
 ## Registry review
 
 Independent review is pending. [Review #54](https://github.com/1337isnot1337/scientific-correctness/issues/54)

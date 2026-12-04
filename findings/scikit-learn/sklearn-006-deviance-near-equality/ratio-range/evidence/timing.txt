@@ -1,0 +1,9 @@
+baseline 100,000 float64 pairs; best milliseconds per call over five repeats of ten calls
+mean_poisson_deviance 3.21
+mean_gamma_deviance 2.3
+original 100,000 float64 pairs; best milliseconds per call over five repeats of ten calls
+mean_poisson_deviance 9.79
+mean_gamma_deviance 8.57
+patched 100,000 float64 pairs; best milliseconds per call over five repeats of ten calls
+mean_poisson_deviance 19.87
+mean_gamma_deviance 16.39

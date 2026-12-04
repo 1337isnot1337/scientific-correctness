@@ -1,0 +1,149 @@
+diff --git a/sklearn/metrics/_regression.py b/sklearn/metrics/_regression.py
+index 19cece0..3de313c 100644
+--- a/sklearn/metrics/_regression.py
++++ b/sklearn/metrics/_regression.py
+@@ -24,9 +24,8 @@ from sklearn.utils._array_api import (
+     get_namespace_and_device,
+     move_to,
+     size,
+ )
+-from sklearn.utils._array_api import _xlogy as xlogy
+ from sklearn.utils._param_validation import Interval, StrOptions, validate_params
+ from sklearn.utils.stats import _weighted_percentile
+ from sklearn.utils.validation import (
+     _check_sample_weight,
+@@ -1392,14 +1391,52 @@ def _mean_tweedie_deviance(y_true, y_pred, sample_weight, power):
+         )
+     elif p == 0:
+         # Normal distribution, y and y_pred any real number
+         dev = (y_true - y_pred) ** 2
+-    elif p == 1:
+-        # Poisson distribution
+-        dev = 2 * (xlogy(y_true, y_true / y_pred) - y_true + y_pred)
+-    elif p == 2:
+-        # Gamma distribution
+-        dev = 2 * (xp.log(y_pred / y_true) + y_true / y_pred - 1)
++    elif p in (1, 2):
++        difference = y_true - y_pred
++        close = xp.abs(difference) <= y_pred / 8
++        relative_difference = xp.where(close, difference, 0.0) / y_pred
++        v = relative_difference / (2 + relative_difference)
++        v_squared = v * v
++        # With v = (y_true - y_pred) / (y_true + y_pred), the log ratio
++        # is 2*v plus a rapidly convergent odd-power tail. Separating
++        # the linear term avoids cancellation when the targets are close.
++        log_tail = 0.0
++        for denominator in (13, 11, 9, 7, 5, 3):
++            log_tail = 1 / denominator + v_squared * log_tail
++        log_tail = 2 * v * v_squared * log_tail
++        # Form only the smaller-to-larger ratio. If even this ratio is
++        # subnormal, take logs before dividing to retain its magnitude.
++        # A zero Poisson target contributes no logarithmic term.
++        positive_y = xp.where(y_true == 0, y_pred, y_true)
++        smaller = xp.minimum(positive_y, y_pred)
++        larger = xp.maximum(positive_y, y_pred)
++        ratio = smaller / larger
++        tiny = xp.finfo(y_pred.dtype).smallest_normal
++        log_magnitude = xp.where(
++            ratio < tiny,
++            xp.log(larger) - xp.log(smaller),
++            -xp.log(xp.maximum(ratio, tiny)),
++        )
++        log_ratio = xp.where(positive_y < y_pred, -log_magnitude, log_magnitude)
++        if p == 1:
++            # Subtract y before multiplication when log(y / y_pred) > 1,
++            # so that the product cannot overflow before the subtraction.
++            large_log = log_ratio > 1
++            log_factor = xp.where(large_log, log_ratio - 1, log_ratio)
++            offset = xp.where(large_log, y_pred, -difference)
++            dev = 2 * xp.where(
++                close,
++                difference * v + y_true * log_tail,
++                y_true * log_factor + offset,
++            )
++        else:
++            dev = 2 * xp.where(
++                close,
++                relative_difference * v - log_tail,
++                difference / y_pred - log_ratio,
++            )
+     else:
+         dev = 2 * (
+             xp.pow(y_true, 2 - p) / ((1 - p) * (2 - p))
+             - y_true * xp.pow(y_pred, 1 - p) / (1 - p)
+diff --git a/sklearn/metrics/tests/test_regression.py b/sklearn/metrics/tests/test_regression.py
+index 8a67ff3..715bc7b 100644
+--- a/sklearn/metrics/tests/test_regression.py
++++ b/sklearn/metrics/tests/test_regression.py
+@@ -16,9 +16,11 @@ from sklearn.metrics import (
+     make_scorer,
+     max_error,
+     mean_absolute_error,
+     mean_absolute_percentage_error,
++    mean_gamma_deviance,
+     mean_pinball_loss,
++    mean_poisson_deviance,
+     mean_squared_error,
+     mean_squared_log_error,
+     mean_tweedie_deviance,
+     median_absolute_error,
+@@ -503,8 +505,59 @@ def test_regression_single_sample(metric):
+         score = metric(y_true, y_pred)
+         assert np.isnan(score)
+ 
+ 
++@pytest.mark.parametrize("metric", [mean_poisson_deviance, mean_gamma_deviance])
++@pytest.mark.parametrize(
++    "dtype, step", [(np.float32, 2.0**-18), (np.float64, 2.0**-30)]
++)
++def test_deviance_for_close_predictions(metric, dtype, step):
++    observed = np.array([1 - step, 1 + step], dtype=dtype)
++    predicted = np.ones(2, dtype=dtype)
++    # For a unit prediction, both deviances are step**2 + O(step**3).
++    assert_allclose(metric(observed, predicted), step**2, rtol=1e-6, atol=0)
++
++
++@pytest.mark.parametrize("power", [1, 2])
++def test_d2_tweedie_for_nearly_constant_targets(power):
++    step = 2.0**-30
++    observed = [1 - step, 1 + step]
++    # The prediction errors are twice as large as those of the constant
++    # predictor. The deviance ratio is 4 + O(step**2).
++    assert_allclose(d2_tweedie_score(observed, observed[::-1], power=power), -3)
++
++
++@pytest.mark.parametrize("dtype, exponent", [(np.float32, 100), (np.float64, 800)])
++def test_deviance_extreme_ratios(dtype, exponent):
++    small = np.array([2.0**-exponent], dtype=dtype)
++    large = np.array([2.0**exponent], dtype=dtype)
++    # The log of the ratio is +/-2*exponent*log(2). The omitted terms
++    # in these expectations are smaller than one ulp of the results.
++    log_ratio = 2 * exponent * np.log(2.0)
++    assert_allclose(mean_poisson_deviance(small, large), 2 * large[0])
++    assert_allclose(
++        mean_poisson_deviance(large, small), 2 * float(large[0]) * (log_ratio - 1)
++    )
++    assert_allclose(mean_gamma_deviance(small, large), 2 * (log_ratio - 1))
++
++
++@pytest.mark.parametrize("dtype", [np.float32, np.float64])
++def test_poisson_deviance_large_finite_product(dtype):
++    scale = np.finfo(dtype).max
++    observed = np.array([0.9 * scale], dtype=dtype)
++    predicted = np.array([0.28 * scale], dtype=dtype)
++    # The individual loss is homogeneous of degree one.
++    expected = 2 * (0.9 * np.log(0.9 / 0.28) - 0.9 + 0.28)
++    result = mean_poisson_deviance(observed, predicted) / float(scale)
++    assert_allclose(result, expected, rtol=1e-6)
++
++
++def test_d2_poisson_extreme_ratio():
++    # The null deviance rounds to log(2), the model deviance to 1e300.
++    score = d2_tweedie_score([1e-300, 1.0], [1e300, 1.0], power=1)
++    assert_allclose(score, -1e300 / np.log(2))
++
++
+ def test_tweedie_deviance_continuity(global_random_seed):
+     n_samples = 100
+ 
+     rng = np.random.RandomState(global_random_seed)

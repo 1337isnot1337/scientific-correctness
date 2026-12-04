@@ -1,0 +1,355 @@
+{
+  "date": "2026-12-04",
+  "revision": "5f8d767e4c65cf91f55486738ddbed226d71c7db",
+  "searches": [
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"mean_poisson_deviance\" \"underflow\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"mean_gamma_deviance\" \"overflow\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"mean_poisson_deviance\" \"overflow\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"mean_tweedie_deviance\" \"underflow\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"poisson deviance\" \"negative infinity\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"gamma deviance\" \"range\" in:title,body,comments",
+      "count": 13,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/15531",
+          "title": "Enforce positive sample_weight"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/35010",
+          "title": "ENH Expose min_cat_support parameter in HistGradientBoosting"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/35009",
+          "title": "ENH Expose min_cat_support parameter in HistGradientBoosting"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/25777",
+          "title": "Release 1.2.2"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/20567",
+          "title": "[MRG] Common Private Loss Module with tempita"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/9405",
+          "title": "[MRG] META Add Generalized Linear Models"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/29258",
+          "title": "extreme_stable case for mean_tweedie_deviance"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/24862",
+          "title": "Make automatic validation for all scikit-learn public functions"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/1701",
+          "title": "Please Support Customize Loss Function in SGDClassifier/Regressor"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/15007",
+          "title": "Added mean_absolute_percentage_error in metrics fixes #10708"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/19088",
+          "title": "[MRG] Common Private Loss Module"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/15761",
+          "title": "Fix documentation of default values in all classes"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/14263",
+          "title": "ENH Add Poisson, Gamma and Tweedie deviances to regression metrics"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"deviance\" \"ratio overflow\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"Tweedie\" \"extreme ratio\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"mean_poisson_deviance\" \"xlogy\" in:title,body,comments",
+      "count": 4,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/29227",
+          "title": "array API support for mean_poisson_deviance"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/17386",
+          "title": "[MRG] ENH add Poisson splitting criterion for single trees"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/16692",
+          "title": "ENH Poisson loss for HistGradientBoostingRegressor"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/14300",
+          "title": "Minimal Generalized linear models implementation (L2 + lbfgs)"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"deviance\" \"cancellation\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"tweedie\" \"overflow\" in:title",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"deviance\" \"overflow\" in:title",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"mean_poisson_deviance\" \"negative infinity\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"mean_gamma_deviance\" \"ratio overflow\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scikit-learn/scikit-learn Poisson deviance overflow",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scikit-learn/scikit-learn Gamma deviance ratio",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scikit-learn/scikit-learn Tweedie deviance precision",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scikit-learn/scikit-learn mean_tweedie_deviance array API",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/commit/e12f192c581ff78b25a6cac723a99782c9ee480d",
+          "title": "ENH Use Array API in mean_tweedie_deviance (#28106)"
+        }
+      ]
+    }
+  ],
+  "threads": [
+    {
+      "title": "Follow-up after mean_poisson_deviance array API PR",
+      "number": 29549,
+      "url": "https://github.com/scikit-learn/scikit-learn/issues/29549",
+      "author": "lesteve",
+      "state": "closed",
+      "discussion_entries": 9
+    },
+    {
+      "title": "ENH Use Array API in mean_tweedie_deviance",
+      "number": 28106,
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/28106",
+      "author": "lithomas1",
+      "state": "closed",
+      "discussion_entries": 25
+    },
+    {
+      "title": "array API support for mean_poisson_deviance",
+      "number": 29227,
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/29227",
+      "author": "EmilyXinyi",
+      "state": "closed",
+      "discussion_entries": 55
+    },
+    {
+      "title": "FIX numerical rounding issue causing test_poisson_zero_nodes to fail at random",
+      "number": 18737,
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/18737",
+      "author": "ogrisel",
+      "state": "closed",
+      "discussion_entries": 52
+    },
+    {
+      "title": "`d2_tweedie_score` raises `ZeroDivisionError` when y_true is constant",
+      "number": 35402,
+      "url": "https://github.com/scikit-learn/scikit-learn/issues/35402",
+      "author": "Charly21r",
+      "state": "open",
+      "discussion_entries": 5
+    },
+    {
+      "title": "ENH migrate GLMs / TweedieRegressor to linear loss",
+      "number": 22548,
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/22548",
+      "author": "lorentzenchr",
+      "state": "closed",
+      "discussion_entries": 105
+    },
+    {
+      "title": "Minimal Generalized linear models implementation (L2 + lbfgs)",
+      "number": 14300,
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/14300",
+      "author": "rth",
+      "state": "closed",
+      "discussion_entries": 640
+    },
+    {
+      "title": "[MRG] ENH add Poisson splitting criterion for single trees",
+      "number": 17386,
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/17386",
+      "author": "lorentzenchr",
+      "state": "closed",
+      "discussion_entries": 137
+    },
+    {
+      "title": "ENH Poisson loss for HistGradientBoostingRegressor",
+      "number": 16692,
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/16692",
+      "author": "lorentzenchr",
+      "state": "closed",
+      "discussion_entries": 50
+    },
+    {
+      "title": "extreme_stable case for mean_tweedie_deviance",
+      "number": 29258,
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/29258",
+      "author": "EmilyXinyi",
+      "state": "closed",
+      "discussion_entries": 22
+    },
+    {
+      "title": "Add mixed input support to more metrics `mean_tweedie_deviance`, `d2_tweedie_score`, `d2_pinball_score`",
+      "number": 33552,
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/33552",
+      "author": "betatim",
+      "state": "closed",
+      "discussion_entries": 3
+    }
+  ],
+  "web_queries": [
+    "sklearn mean_poisson_deviance returns \"-inf\" y_true / y_pred underflow very small mean_gamma_deviance overflow scikit-learn deviance negative infinity bug",
+    "stable Poisson deviance overflow underflow ratio numerical algorithms log target prediction gamma deviance extreme ratio R bd0 ebd0 underflow"
+  ],
+  "file_history": [
+    {
+      "sha": "139323a85b28de70f8b1876670f89b7ae56da3cd",
+      "title": "Add mixed input support to more metrics `mean_tweedie_deviance`, `d2_tweedie_score`, `d2_pinball_score` (#33552)",
+      "url": "https://github.com/scikit-learn/scikit-learn/commit/139323a85b28de70f8b1876670f89b7ae56da3cd"
+    },
+    {
+      "sha": "c28588866c75e27c1ebe0c99370e3363c3fd1e23",
+      "title": "DOC Fix return type for `d2_tweedie_score` (#31285)",
+      "url": "https://github.com/scikit-learn/scikit-learn/commit/c28588866c75e27c1ebe0c99370e3363c3fd1e23"
+    },
+    {
+      "sha": "56dbfd0a7cc8dd6efd273ceacf8f5f359669273e",
+      "title": "extreme_stable case for mean_tweedie_deviance (#29258)",
+      "url": "https://github.com/scikit-learn/scikit-learn/commit/56dbfd0a7cc8dd6efd273ceacf8f5f359669273e"
+    },
+    {
+      "sha": "e4362e5f65ff8b057f8bf235d084de2d8df63912",
+      "title": "add array API support for d2_tweedie_score (#29207)",
+      "url": "https://github.com/scikit-learn/scikit-learn/commit/e4362e5f65ff8b057f8bf235d084de2d8df63912"
+    },
+    {
+      "sha": "e12f192c581ff78b25a6cac723a99782c9ee480d",
+      "title": "ENH Use Array API in mean_tweedie_deviance (#28106)",
+      "url": "https://github.com/scikit-learn/scikit-learn/commit/e12f192c581ff78b25a6cac723a99782c9ee480d"
+    },
+    {
+      "sha": "830a6a577fce4d0527198f279e01061ea5e9ee91",
+      "title": "DOC use latex notation for d2_tweedie_score docstring (#27681)",
+      "url": "https://github.com/scikit-learn/scikit-learn/commit/830a6a577fce4d0527198f279e01061ea5e9ee91"
+    },
+    {
+      "sha": "52af1d5b743da1a3fd10b6d3ea6b68c37e20e429",
+      "title": "MAINT Parameters validation for sklearn.metrics.d2_tweedie_score (#25975)",
+      "url": "https://github.com/scikit-learn/scikit-learn/commit/52af1d5b743da1a3fd10b6d3ea6b68c37e20e429"
+    },
+    {
+      "sha": "15327787c1ef9850b0e472911c79d3808998a209",
+      "title": "MAINT Parameters validation for `sklearn.metrics.mean_tweedie_deviance` (#25234)",
+      "url": "https://github.com/scikit-learn/scikit-learn/commit/15327787c1ef9850b0e472911c79d3808998a209"
+    },
+    {
+      "sha": "75a94f518f7bd7d0bf581ffb67d9f961e3c4efbc",
+      "title": "ENH migrate GLMs / TweedieRegressor to linear loss (#22548)",
+      "url": "https://github.com/scikit-learn/scikit-learn/commit/75a94f518f7bd7d0bf581ffb67d9f961e3c4efbc"
+    },
+    {
+      "sha": "9061ff9e58425789338f68563df1bcfd386d93fc",
+      "title": "FEA add d2_tweedie_score (#17036)",
+      "url": "https://github.com/scikit-learn/scikit-learn/commit/9061ff9e58425789338f68563df1bcfd386d93fc"
+    }
+  ],
+  "changelog": "Searched doc/whats_new for Tweedie, Gamma deviance, Poisson deviance, overflow, numerical stability and underflow. Version 1.6 records array API support for these metrics.",
+  "algorithm_reference": "https://github.com/wch/r-source/blob/trunk/src/nmath/bd0.c"
+}

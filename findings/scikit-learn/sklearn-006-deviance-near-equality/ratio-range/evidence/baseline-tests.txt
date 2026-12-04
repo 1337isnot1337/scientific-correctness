@@ -1,0 +1,129 @@
+............FFFFFFFFFFF................................................. [ 30%]
+.....................ssssssssssss...ssssssssssss...ssssssssssss...ssssss [ 61%]
+ssssss...ssssssssssss...ssssssssssssssssssssssssssssssssssssssssssssssss [ 92%]
+ssssss.sss.s......                                                       [100%]
+=================================== FAILURES ===================================
+_ test_deviance_for_close_predictions[float32-3.814697265625e-06-mean_poisson_deviance] _
+baseline/sklearn/metrics/tests/test_regression.py:517: in test_deviance_for_close_predictions
+    assert_allclose(metric(observed, predicted), step**2, rtol=1e-6, atol=0)
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-06, atol=0
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 1.45519152e-11
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(0.)
+E    DESIRED: array(1.455192e-11)
+_ test_deviance_for_close_predictions[float32-3.814697265625e-06-mean_gamma_deviance] _
+baseline/sklearn/metrics/tests/test_regression.py:517: in test_deviance_for_close_predictions
+    assert_allclose(metric(observed, predicted), step**2, rtol=1e-6, atol=0)
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-06, atol=0
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 1.45519152e-11
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(0.)
+E    DESIRED: array(1.455192e-11)
+_ test_deviance_for_close_predictions[float64-9.313225746154785e-10-mean_poisson_deviance] _
+baseline/sklearn/metrics/tests/test_regression.py:517: in test_deviance_for_close_predictions
+    assert_allclose(metric(observed, predicted), step**2, rtol=1e-6, atol=0)
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-06, atol=0
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 8.67361738e-19
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(0.)
+E    DESIRED: array(8.673617e-19)
+_ test_deviance_for_close_predictions[float64-9.313225746154785e-10-mean_gamma_deviance] _
+baseline/sklearn/metrics/tests/test_regression.py:517: in test_deviance_for_close_predictions
+    assert_allclose(metric(observed, predicted), step**2, rtol=1e-6, atol=0)
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-06, atol=0
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 8.67361738e-19
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(0.)
+E    DESIRED: array(8.673617e-19)
+________________ test_d2_tweedie_for_nearly_constant_targets[1] ________________
+baseline/sklearn/metrics/tests/test_regression.py:526: in test_d2_tweedie_for_nearly_constant_targets
+    assert_allclose(d2_tweedie_score(observed, observed[::-1], power=power), -3)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+baseline/sklearn/utils/_param_validation.py:218: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+baseline/sklearn/metrics/_regression.py:1705: in d2_tweedie_score
+    return 1 - numerator / denominator
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E   ZeroDivisionError: float division by zero
+________________ test_d2_tweedie_for_nearly_constant_targets[2] ________________
+baseline/sklearn/metrics/tests/test_regression.py:526: in test_d2_tweedie_for_nearly_constant_targets
+    assert_allclose(d2_tweedie_score(observed, observed[::-1], power=power), -3)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+baseline/sklearn/utils/_param_validation.py:218: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+baseline/sklearn/metrics/_regression.py:1705: in d2_tweedie_score
+    return 1 - numerator / denominator
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E   ZeroDivisionError: float division by zero
+__________________ test_deviance_extreme_ratios[float32-100] ___________________
+baseline/sklearn/metrics/tests/test_regression.py:536: in test_deviance_extreme_ratios
+    assert_allclose(mean_poisson_deviance(small, large), 2 * large[0])
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-07, atol=0
+E
+E   inf location mismatch:
+E    ACTUAL: array(-inf)
+E    DESIRED: array(2.535301e+30, dtype=float32)
+__________________ test_deviance_extreme_ratios[float64-800] ___________________
+baseline/sklearn/metrics/tests/test_regression.py:536: in test_deviance_extreme_ratios
+    assert_allclose(mean_poisson_deviance(small, large), 2 * large[0])
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-07, atol=0
+E
+E   inf location mismatch:
+E    ACTUAL: array(-inf)
+E    DESIRED: array(1.333603e+241)
+_____________ test_poisson_deviance_large_finite_product[float32] ______________
+baseline/sklearn/metrics/tests/test_regression.py:551: in test_poisson_deviance_large_finite_product
+    assert_allclose(result, expected, rtol=1e-6)
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-06, atol=0
+E
+E   inf location mismatch:
+E    ACTUAL: array(inf)
+E    DESIRED: array(0.861689)
+_____________ test_poisson_deviance_large_finite_product[float64] ______________
+baseline/sklearn/metrics/tests/test_regression.py:551: in test_poisson_deviance_large_finite_product
+    assert_allclose(result, expected, rtol=1e-6)
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-06, atol=0
+E
+E   inf location mismatch:
+E    ACTUAL: array(inf)
+E    DESIRED: array(0.861689)
+________________________ test_d2_poisson_extreme_ratio _________________________
+baseline/sklearn/metrics/tests/test_regression.py:557: in test_d2_poisson_extreme_ratio
+    assert_allclose(score, -1e300 / np.log(2))
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-07, atol=0
+E
+E   inf location mismatch:
+E    ACTUAL: array(inf)
+E    DESIRED: array(-1.442695e+300)
+=========================== short test summary info ============================
+FAILED source::test_deviance_for_close_predictions[float32-3.814697265625e-06-mean_poisson_deviance]
+FAILED source::test_deviance_for_close_predictions[float32-3.814697265625e-06-mean_gamma_deviance]
+FAILED source::test_deviance_for_close_predictions[float64-9.313225746154785e-10-mean_poisson_deviance]
+FAILED source::test_deviance_for_close_predictions[float64-9.313225746154785e-10-mean_gamma_deviance]
+FAILED source::test_d2_tweedie_for_nearly_constant_targets[1] - ZeroDivisionE...
+FAILED source::test_d2_tweedie_for_nearly_constant_targets[2] - ZeroDivisionE...
+FAILED source::test_deviance_extreme_ratios[float32-100] - AssertionError:
+FAILED source::test_deviance_extreme_ratios[float64-800] - AssertionError:
+FAILED source::test_poisson_deviance_large_finite_product[float32] - Assertio...
+FAILED source::test_poisson_deviance_large_finite_product[float64] - Assertio...
+FAILED source::test_d2_poisson_extreme_ratio - AssertionError:
+11 failed, 105 passed, 118 skipped, 5939 deselected, 20 warnings in 5.74s

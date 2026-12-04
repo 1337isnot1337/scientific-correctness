@@ -1,0 +1,57 @@
+..................FFFFF................................................. [ 30%]
+.....................ssssssssssss...ssssssssssss...ssssssssssss...ssssss [ 61%]
+ssssss...ssssssssssss...ssssssssssssssssssssssssssssssssssssssssssssssss [ 92%]
+ssssss.sss.s......                                                       [100%]
+=================================== FAILURES ===================================
+__________________ test_deviance_extreme_ratios[float32-100] ___________________
+original/sklearn/metrics/tests/test_regression.py:536: in test_deviance_extreme_ratios
+    assert_allclose(mean_poisson_deviance(small, large), 2 * large[0])
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-07, atol=0
+E
+E   inf location mismatch:
+E    ACTUAL: array(-inf)
+E    DESIRED: array(2.535301e+30, dtype=float32)
+__________________ test_deviance_extreme_ratios[float64-800] ___________________
+original/sklearn/metrics/tests/test_regression.py:536: in test_deviance_extreme_ratios
+    assert_allclose(mean_poisson_deviance(small, large), 2 * large[0])
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-07, atol=0
+E
+E   inf location mismatch:
+E    ACTUAL: array(-inf)
+E    DESIRED: array(1.333603e+241)
+_____________ test_poisson_deviance_large_finite_product[float32] ______________
+original/sklearn/metrics/tests/test_regression.py:551: in test_poisson_deviance_large_finite_product
+    assert_allclose(result, expected, rtol=1e-6)
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-06, atol=0
+E
+E   inf location mismatch:
+E    ACTUAL: array(inf)
+E    DESIRED: array(0.861689)
+_____________ test_poisson_deviance_large_finite_product[float64] ______________
+original/sklearn/metrics/tests/test_regression.py:551: in test_poisson_deviance_large_finite_product
+    assert_allclose(result, expected, rtol=1e-6)
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-06, atol=0
+E
+E   inf location mismatch:
+E    ACTUAL: array(inf)
+E    DESIRED: array(0.861689)
+________________________ test_d2_poisson_extreme_ratio _________________________
+original/sklearn/metrics/tests/test_regression.py:557: in test_d2_poisson_extreme_ratio
+    assert_allclose(score, -1e300 / np.log(2))
+E   AssertionError:
+E   Not equal to tolerance rtol=1e-07, atol=0
+E
+E   inf location mismatch:
+E    ACTUAL: array(inf)
+E    DESIRED: array(-1.442695e+300)
+=========================== short test summary info ============================
+FAILED source::test_deviance_extreme_ratios[float32-100] - AssertionError:
+FAILED source::test_deviance_extreme_ratios[float64-800] - AssertionError:
+FAILED source::test_poisson_deviance_large_finite_product[float32] - Assertio...
+FAILED source::test_poisson_deviance_large_finite_product[float64] - Assertio...
+FAILED source::test_d2_poisson_extreme_ratio - AssertionError:
+5 failed, 111 passed, 118 skipped, 5939 deselected, 20 warnings in 5.34s
