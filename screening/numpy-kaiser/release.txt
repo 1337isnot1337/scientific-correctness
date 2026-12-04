@@ -1,0 +1,9 @@
+NumPy 2.5.5 afcbc6d21a88a7b59c5bfe115198e24ed51b3dae
+length 9 NaN count 3
+center, neighbor observed nan nan
+center, neighbor reference 1 9.429377846856834e-12
+warnings ['invalid value encountered in divide', 'overflow encountered in exp']
+length 4097 NaN count 1889
+center, neighbor observed nan nan
+center, neighbor reference 1 0.9999046967276222
+warnings ['invalid value encountered in divide', 'overflow encountered in exp']

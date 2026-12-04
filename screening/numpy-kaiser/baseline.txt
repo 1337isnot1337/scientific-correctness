@@ -1,0 +1,9 @@
+NumPy 2.7.0.dev0+git20261204.a595280 a595280102bbf157cd583a72df75d3ac9bfc7181
+length 9 NaN count 3
+center, neighbor observed nan nan
+center, neighbor reference 1 9.429377846856834e-12
+warnings ['invalid value encountered in divide', 'overflow encountered in multiply']
+length 4097 NaN count 1847
+center, neighbor observed nan nan
+center, neighbor reference 1 0.9999046967276222
+warnings ['invalid value encountered in divide', 'overflow encountered in multiply']
