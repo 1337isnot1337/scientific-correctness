@@ -1,0 +1,11 @@
+scikit-learn 1.10.dev0; NumPy 2.5.5
+float32 squared distances
+  excluded=0, observed=2, reference=2
+  excluded=10000, observed=0, reference=2
+  excluded=1e+20, observed=nan, reference=2
+float64 squared distances
+  excluded=0, observed=2, reference=2
+  excluded=1e+08, observed=0, reference=2
+  excluded=1e+155, observed=nan, reference=2
+KNN excluded=0, reference distances=[3.4641016151377544, 1.7320508075688772], observed=20, reference=20
+KNN excluded=1e+10, reference distances=[3.4641016151377544, 1.7320508075688772], observed=10, reference=20

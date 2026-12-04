@@ -1,0 +1,10 @@
+s.ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss........ [ 11%]
+.................................sssssssssssssssssssssssssssssssssssssss [ 22%]
+ssssssssssssssssssssssssssssssssssss...............sssssssssssssssssssss [ 33%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 44%]
+ssssssssssss..............s.ssss....s.s........ssssss......sss...sss.... [ 56%]
+s..........sss......sssssssss.........sss............................... [ 67%]
+.....................x.x................................................ [ 78%]
+...............................ssssssssssssssssssssssss................. [ 89%]
+.................................................................        [100%]
+337 passed, 302 skipped, 2 xfailed, 3716 warnings in 19.23s

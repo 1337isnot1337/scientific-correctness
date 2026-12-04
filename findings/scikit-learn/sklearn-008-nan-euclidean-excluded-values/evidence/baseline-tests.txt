@@ -1,0 +1,680 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+___ test_nan_euclidean_distances_excluded_values[True-float32-10000.0-1e+20] ___
+
+dtype = <class 'numpy.float32'>, large = 10000.0, extreme = 1e+20
+squared = True
+
+    @pytest.mark.parametrize(
+        "dtype, large, extreme", [(np.float32, 1e4, 1e20), (np.float64, 1e8, 1e155)]
+    )
+    @pytest.mark.parametrize("squared", [True, False])
+    def test_nan_euclidean_distances_excluded_values(dtype, large, extreme, squared):
+        # Only the first feature is shared, so changing the second cannot change
+        # the distance, even if its square would overflow.
+        X = np.array([[1, 0], [1, large], [1, extreme]], dtype=dtype)
+        Y = np.array([[2, np.nan]], dtype=dtype)
+        expected = np.full((3, 1), 2 if squared else np.sqrt(2), dtype=dtype)
+        with np.errstate(over="ignore", invalid="ignore"):
+            result = nan_euclidean_distances(X, Y, squared=squared)
+            reverse = nan_euclidean_distances(Y, X, squared=squared)
+        assert result.dtype == reverse.dtype == dtype
+>       assert_allclose(result, expected)
+
+.sklearn-nan-euclidean-baseline/sklearn/metrics/tests/test_pairwise.py:1210: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = array([[ 2.],
+       [ 0.],
+       [nan]], dtype=float32)
+desired = array([[2.],
+       [2.],
+       [2.]], dtype=float32), rtol = 0.0001
+atol = 0.0, equal_nan = True, err_msg = '', verbose = True
+
+    def assert_allclose(
+        actual, desired, rtol=None, atol=0.0, equal_nan=True, err_msg="", verbose=True
+    ):
+        """dtype-aware variant of numpy.testing.assert_allclose
+    
+        This variant introspects the least precise floating point dtype
+        in the input argument and automatically sets the relative tolerance
+        parameter to 1e-4 float32 and use 1e-7 otherwise (typically float64
+        in scikit-learn).
+    
+        `atol` is always left to 0. by default. It should be adjusted manually
+        to an assertion-specific value in case there are null values expected
+        in `desired`.
+    
+        The aggregate tolerance is `atol + rtol * abs(desired)`.
+    
+        Parameters
+        ----------
+        actual : array_like
+            Array obtained.
+        desired : array_like
+            Array desired.
+        rtol : float, optional, default=None
+            Relative tolerance.
+            If None, it is set based on the provided arrays' dtypes.
+        atol : float, optional, default=0.
+            Absolute tolerance.
+        equal_nan : bool, optional, default=True
+            If True, NaNs will compare equal.
+        err_msg : str, optional, default=''
+            The error message to be printed in case of failure.
+        verbose : bool, optional, default=True
+            If True, the conflicting values are appended to the error message.
+    
+        Raises
+        ------
+        AssertionError
+            If actual and desired are not equal up to specified precision.
+    
+        See Also
+        --------
+        numpy.testing.assert_allclose
+    
+        Examples
+        --------
+        >>> import numpy as np
+        >>> from sklearn.utils._testing import assert_allclose
+        >>> x = [1e-5, 1e-3, 1e-1]
+        >>> y = np.arccos(np.cos(x))
+        >>> assert_allclose(x, y, rtol=1e-5, atol=0)
+        >>> a = np.full(shape=10, fill_value=1e-5, dtype=np.float32)
+        >>> assert_allclose(a, 1e-5)
+        """
+        dtypes = []
+    
+        actual, desired = np.asanyarray(actual), np.asanyarray(desired)
+        dtypes = [actual.dtype, desired.dtype]
+    
+        if rtol is None:
+            rtols = [1e-4 if dtype == np.float32 else 1e-7 for dtype in dtypes]
+            rtol = max(rtols)
+    
+>       np_assert_allclose(
+            actual,
+            desired,
+            rtol=rtol,
+            atol=atol,
+            equal_nan=equal_nan,
+            err_msg=err_msg,
+            verbose=verbose,
+        )
+E       AssertionError: 
+E       Not equal to tolerance rtol=0.0001, atol=0
+E       
+E       nan location mismatch:
+E        ACTUAL: array([[ 2.],
+E              [ 0.],
+E              [nan]], dtype=float32)
+E        DESIRED: array([[2.],
+E              [2.],
+E              [2.]], dtype=float32)
+
+.sklearn-nan-euclidean-baseline/sklearn/utils/_testing.py:237: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+I: Seeding RNGs with 348968775
+_ test_nan_euclidean_distances_excluded_values[True-float64-100000000.0-1e+155] _
+
+dtype = <class 'numpy.float64'>, large = 100000000.0, extreme = 1e+155
+squared = True
+
+    @pytest.mark.parametrize(
+        "dtype, large, extreme", [(np.float32, 1e4, 1e20), (np.float64, 1e8, 1e155)]
+    )
+    @pytest.mark.parametrize("squared", [True, False])
+    def test_nan_euclidean_distances_excluded_values(dtype, large, extreme, squared):
+        # Only the first feature is shared, so changing the second cannot change
+        # the distance, even if its square would overflow.
+        X = np.array([[1, 0], [1, large], [1, extreme]], dtype=dtype)
+        Y = np.array([[2, np.nan]], dtype=dtype)
+        expected = np.full((3, 1), 2 if squared else np.sqrt(2), dtype=dtype)
+        with np.errstate(over="ignore", invalid="ignore"):
+            result = nan_euclidean_distances(X, Y, squared=squared)
+            reverse = nan_euclidean_distances(Y, X, squared=squared)
+        assert result.dtype == reverse.dtype == dtype
+>       assert_allclose(result, expected)
+
+.sklearn-nan-euclidean-baseline/sklearn/metrics/tests/test_pairwise.py:1210: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = array([[ 2.],
+       [ 0.],
+       [nan]])
+desired = array([[2.],
+       [2.],
+       [2.]]), rtol = 1e-07, atol = 0.0
+equal_nan = True, err_msg = '', verbose = True
+
+    def assert_allclose(
+        actual, desired, rtol=None, atol=0.0, equal_nan=True, err_msg="", verbose=True
+    ):
+        """dtype-aware variant of numpy.testing.assert_allclose
+    
+        This variant introspects the least precise floating point dtype
+        in the input argument and automatically sets the relative tolerance
+        parameter to 1e-4 float32 and use 1e-7 otherwise (typically float64
+        in scikit-learn).
+    
+        `atol` is always left to 0. by default. It should be adjusted manually
+        to an assertion-specific value in case there are null values expected
+        in `desired`.
+    
+        The aggregate tolerance is `atol + rtol * abs(desired)`.
+    
+        Parameters
+        ----------
+        actual : array_like
+            Array obtained.
+        desired : array_like
+            Array desired.
+        rtol : float, optional, default=None
+            Relative tolerance.
+            If None, it is set based on the provided arrays' dtypes.
+        atol : float, optional, default=0.
+            Absolute tolerance.
+        equal_nan : bool, optional, default=True
+            If True, NaNs will compare equal.
+        err_msg : str, optional, default=''
+            The error message to be printed in case of failure.
+        verbose : bool, optional, default=True
+            If True, the conflicting values are appended to the error message.
+    
+        Raises
+        ------
+        AssertionError
+            If actual and desired are not equal up to specified precision.
+    
+        See Also
+        --------
+        numpy.testing.assert_allclose
+    
+        Examples
+        --------
+        >>> import numpy as np
+        >>> from sklearn.utils._testing import assert_allclose
+        >>> x = [1e-5, 1e-3, 1e-1]
+        >>> y = np.arccos(np.cos(x))
+        >>> assert_allclose(x, y, rtol=1e-5, atol=0)
+        >>> a = np.full(shape=10, fill_value=1e-5, dtype=np.float32)
+        >>> assert_allclose(a, 1e-5)
+        """
+        dtypes = []
+    
+        actual, desired = np.asanyarray(actual), np.asanyarray(desired)
+        dtypes = [actual.dtype, desired.dtype]
+    
+        if rtol is None:
+            rtols = [1e-4 if dtype == np.float32 else 1e-7 for dtype in dtypes]
+            rtol = max(rtols)
+    
+>       np_assert_allclose(
+            actual,
+            desired,
+            rtol=rtol,
+            atol=atol,
+            equal_nan=equal_nan,
+            err_msg=err_msg,
+            verbose=verbose,
+        )
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-07, atol=0
+E       
+E       nan location mismatch:
+E        ACTUAL: array([[ 2.],
+E              [ 0.],
+E              [nan]])
+E        DESIRED: array([[2.],
+E              [2.],
+E              [2.]])
+
+.sklearn-nan-euclidean-baseline/sklearn/utils/_testing.py:237: AssertionError
+__ test_nan_euclidean_distances_excluded_values[False-float32-10000.0-1e+20] ___
+
+dtype = <class 'numpy.float32'>, large = 10000.0, extreme = 1e+20
+squared = False
+
+    @pytest.mark.parametrize(
+        "dtype, large, extreme", [(np.float32, 1e4, 1e20), (np.float64, 1e8, 1e155)]
+    )
+    @pytest.mark.parametrize("squared", [True, False])
+    def test_nan_euclidean_distances_excluded_values(dtype, large, extreme, squared):
+        # Only the first feature is shared, so changing the second cannot change
+        # the distance, even if its square would overflow.
+        X = np.array([[1, 0], [1, large], [1, extreme]], dtype=dtype)
+        Y = np.array([[2, np.nan]], dtype=dtype)
+        expected = np.full((3, 1), 2 if squared else np.sqrt(2), dtype=dtype)
+        with np.errstate(over="ignore", invalid="ignore"):
+            result = nan_euclidean_distances(X, Y, squared=squared)
+            reverse = nan_euclidean_distances(Y, X, squared=squared)
+        assert result.dtype == reverse.dtype == dtype
+>       assert_allclose(result, expected)
+
+.sklearn-nan-euclidean-baseline/sklearn/metrics/tests/test_pairwise.py:1210: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = array([[1.4142135],
+       [0.       ],
+       [      nan]], dtype=float32)
+desired = array([[1.4142135],
+       [1.4142135],
+       [1.4142135]], dtype=float32)
+rtol = 0.0001, atol = 0.0, equal_nan = True, err_msg = '', verbose = True
+
+    def assert_allclose(
+        actual, desired, rtol=None, atol=0.0, equal_nan=True, err_msg="", verbose=True
+    ):
+        """dtype-aware variant of numpy.testing.assert_allclose
+    
+        This variant introspects the least precise floating point dtype
+        in the input argument and automatically sets the relative tolerance
+        parameter to 1e-4 float32 and use 1e-7 otherwise (typically float64
+        in scikit-learn).
+    
+        `atol` is always left to 0. by default. It should be adjusted manually
+        to an assertion-specific value in case there are null values expected
+        in `desired`.
+    
+        The aggregate tolerance is `atol + rtol * abs(desired)`.
+    
+        Parameters
+        ----------
+        actual : array_like
+            Array obtained.
+        desired : array_like
+            Array desired.
+        rtol : float, optional, default=None
+            Relative tolerance.
+            If None, it is set based on the provided arrays' dtypes.
+        atol : float, optional, default=0.
+            Absolute tolerance.
+        equal_nan : bool, optional, default=True
+            If True, NaNs will compare equal.
+        err_msg : str, optional, default=''
+            The error message to be printed in case of failure.
+        verbose : bool, optional, default=True
+            If True, the conflicting values are appended to the error message.
+    
+        Raises
+        ------
+        AssertionError
+            If actual and desired are not equal up to specified precision.
+    
+        See Also
+        --------
+        numpy.testing.assert_allclose
+    
+        Examples
+        --------
+        >>> import numpy as np
+        >>> from sklearn.utils._testing import assert_allclose
+        >>> x = [1e-5, 1e-3, 1e-1]
+        >>> y = np.arccos(np.cos(x))
+        >>> assert_allclose(x, y, rtol=1e-5, atol=0)
+        >>> a = np.full(shape=10, fill_value=1e-5, dtype=np.float32)
+        >>> assert_allclose(a, 1e-5)
+        """
+        dtypes = []
+    
+        actual, desired = np.asanyarray(actual), np.asanyarray(desired)
+        dtypes = [actual.dtype, desired.dtype]
+    
+        if rtol is None:
+            rtols = [1e-4 if dtype == np.float32 else 1e-7 for dtype in dtypes]
+            rtol = max(rtols)
+    
+>       np_assert_allclose(
+            actual,
+            desired,
+            rtol=rtol,
+            atol=atol,
+            equal_nan=equal_nan,
+            err_msg=err_msg,
+            verbose=verbose,
+        )
+E       AssertionError: 
+E       Not equal to tolerance rtol=0.0001, atol=0
+E       
+E       nan location mismatch:
+E        ACTUAL: array([[1.414214],
+E              [0.      ],
+E              [     nan]], dtype=float32)
+E        DESIRED: array([[1.414214],
+E              [1.414214],
+E              [1.414214]], dtype=float32)
+
+.sklearn-nan-euclidean-baseline/sklearn/utils/_testing.py:237: AssertionError
+_ test_nan_euclidean_distances_excluded_values[False-float64-100000000.0-1e+155] _
+
+dtype = <class 'numpy.float64'>, large = 100000000.0, extreme = 1e+155
+squared = False
+
+    @pytest.mark.parametrize(
+        "dtype, large, extreme", [(np.float32, 1e4, 1e20), (np.float64, 1e8, 1e155)]
+    )
+    @pytest.mark.parametrize("squared", [True, False])
+    def test_nan_euclidean_distances_excluded_values(dtype, large, extreme, squared):
+        # Only the first feature is shared, so changing the second cannot change
+        # the distance, even if its square would overflow.
+        X = np.array([[1, 0], [1, large], [1, extreme]], dtype=dtype)
+        Y = np.array([[2, np.nan]], dtype=dtype)
+        expected = np.full((3, 1), 2 if squared else np.sqrt(2), dtype=dtype)
+        with np.errstate(over="ignore", invalid="ignore"):
+            result = nan_euclidean_distances(X, Y, squared=squared)
+            reverse = nan_euclidean_distances(Y, X, squared=squared)
+        assert result.dtype == reverse.dtype == dtype
+>       assert_allclose(result, expected)
+
+.sklearn-nan-euclidean-baseline/sklearn/metrics/tests/test_pairwise.py:1210: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = array([[1.41421356],
+       [0.        ],
+       [       nan]])
+desired = array([[1.41421356],
+       [1.41421356],
+       [1.41421356]])
+rtol = 1e-07, atol = 0.0, equal_nan = True, err_msg = '', verbose = True
+
+    def assert_allclose(
+        actual, desired, rtol=None, atol=0.0, equal_nan=True, err_msg="", verbose=True
+    ):
+        """dtype-aware variant of numpy.testing.assert_allclose
+    
+        This variant introspects the least precise floating point dtype
+        in the input argument and automatically sets the relative tolerance
+        parameter to 1e-4 float32 and use 1e-7 otherwise (typically float64
+        in scikit-learn).
+    
+        `atol` is always left to 0. by default. It should be adjusted manually
+        to an assertion-specific value in case there are null values expected
+        in `desired`.
+    
+        The aggregate tolerance is `atol + rtol * abs(desired)`.
+    
+        Parameters
+        ----------
+        actual : array_like
+            Array obtained.
+        desired : array_like
+            Array desired.
+        rtol : float, optional, default=None
+            Relative tolerance.
+            If None, it is set based on the provided arrays' dtypes.
+        atol : float, optional, default=0.
+            Absolute tolerance.
+        equal_nan : bool, optional, default=True
+            If True, NaNs will compare equal.
+        err_msg : str, optional, default=''
+            The error message to be printed in case of failure.
+        verbose : bool, optional, default=True
+            If True, the conflicting values are appended to the error message.
+    
+        Raises
+        ------
+        AssertionError
+            If actual and desired are not equal up to specified precision.
+    
+        See Also
+        --------
+        numpy.testing.assert_allclose
+    
+        Examples
+        --------
+        >>> import numpy as np
+        >>> from sklearn.utils._testing import assert_allclose
+        >>> x = [1e-5, 1e-3, 1e-1]
+        >>> y = np.arccos(np.cos(x))
+        >>> assert_allclose(x, y, rtol=1e-5, atol=0)
+        >>> a = np.full(shape=10, fill_value=1e-5, dtype=np.float32)
+        >>> assert_allclose(a, 1e-5)
+        """
+        dtypes = []
+    
+        actual, desired = np.asanyarray(actual), np.asanyarray(desired)
+        dtypes = [actual.dtype, desired.dtype]
+    
+        if rtol is None:
+            rtols = [1e-4 if dtype == np.float32 else 1e-7 for dtype in dtypes]
+            rtol = max(rtols)
+    
+>       np_assert_allclose(
+            actual,
+            desired,
+            rtol=rtol,
+            atol=atol,
+            equal_nan=equal_nan,
+            err_msg=err_msg,
+            verbose=verbose,
+        )
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-07, atol=0
+E       
+E       nan location mismatch:
+E        ACTUAL: array([[1.414214],
+E              [0.      ],
+E              [     nan]])
+E        DESIRED: array([[1.414214],
+E              [1.414214],
+E              [1.414214]])
+
+.sklearn-nan-euclidean-baseline/sklearn/utils/_testing.py:237: AssertionError
+____ test_knn_imputer_excluded_values_do_not_change_donor[float32-100000.0] ____
+
+dtype = <class 'numpy.float32'>, large = 100000.0
+
+    @pytest.mark.parametrize("dtype, large", [(np.float32, 1e5), (np.float64, 1e10)])
+    def test_knn_imputer_excluded_values_do_not_change_donor(dtype, large):
+        X = np.array([[4, large, 10], [1, np.nan, 20]], dtype=dtype)
+        query = np.array([[2, np.nan, np.nan]], dtype=dtype)
+    
+        # Feature 0 is the only shared feature. Its closest donor for feature 2
+        # is the second row, for any value in feature 1 of the first row.
+        result = KNNImputer(n_neighbors=1).fit(X).transform(query)
+>       assert_allclose(result, [[2, large, 20]])
+
+.sklearn-nan-euclidean-baseline/sklearn/impute/tests/test_knn.py:235: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = array([[2.e+00, 1.e+05, 1.e+01]], dtype=float32)
+desired = array([[2.e+00, 1.e+05, 2.e+01]]), rtol = 0.0001, atol = 0.0
+equal_nan = True, err_msg = '', verbose = True
+
+    def assert_allclose(
+        actual, desired, rtol=None, atol=0.0, equal_nan=True, err_msg="", verbose=True
+    ):
+        """dtype-aware variant of numpy.testing.assert_allclose
+    
+        This variant introspects the least precise floating point dtype
+        in the input argument and automatically sets the relative tolerance
+        parameter to 1e-4 float32 and use 1e-7 otherwise (typically float64
+        in scikit-learn).
+    
+        `atol` is always left to 0. by default. It should be adjusted manually
+        to an assertion-specific value in case there are null values expected
+        in `desired`.
+    
+        The aggregate tolerance is `atol + rtol * abs(desired)`.
+    
+        Parameters
+        ----------
+        actual : array_like
+            Array obtained.
+        desired : array_like
+            Array desired.
+        rtol : float, optional, default=None
+            Relative tolerance.
+            If None, it is set based on the provided arrays' dtypes.
+        atol : float, optional, default=0.
+            Absolute tolerance.
+        equal_nan : bool, optional, default=True
+            If True, NaNs will compare equal.
+        err_msg : str, optional, default=''
+            The error message to be printed in case of failure.
+        verbose : bool, optional, default=True
+            If True, the conflicting values are appended to the error message.
+    
+        Raises
+        ------
+        AssertionError
+            If actual and desired are not equal up to specified precision.
+    
+        See Also
+        --------
+        numpy.testing.assert_allclose
+    
+        Examples
+        --------
+        >>> import numpy as np
+        >>> from sklearn.utils._testing import assert_allclose
+        >>> x = [1e-5, 1e-3, 1e-1]
+        >>> y = np.arccos(np.cos(x))
+        >>> assert_allclose(x, y, rtol=1e-5, atol=0)
+        >>> a = np.full(shape=10, fill_value=1e-5, dtype=np.float32)
+        >>> assert_allclose(a, 1e-5)
+        """
+        dtypes = []
+    
+        actual, desired = np.asanyarray(actual), np.asanyarray(desired)
+        dtypes = [actual.dtype, desired.dtype]
+    
+        if rtol is None:
+            rtols = [1e-4 if dtype == np.float32 else 1e-7 for dtype in dtypes]
+            rtol = max(rtols)
+    
+>       np_assert_allclose(
+            actual,
+            desired,
+            rtol=rtol,
+            atol=atol,
+            equal_nan=equal_nan,
+            err_msg=err_msg,
+            verbose=verbose,
+        )
+E       AssertionError: 
+E       Not equal to tolerance rtol=0.0001, atol=0
+E       
+E       Mismatched elements: 1 / 3 (33.3%)
+E       Mismatch at index:
+E        [0, 2]: 10.0 (ACTUAL), 20.0 (DESIRED)
+E       Max absolute difference among violations: 10.
+E       Max relative difference among violations: 0.5
+E        ACTUAL: array([[2.e+00, 1.e+05, 1.e+01]], dtype=float32)
+E        DESIRED: array([[2.e+00, 1.e+05, 2.e+01]])
+
+.sklearn-nan-euclidean-baseline/sklearn/utils/_testing.py:237: AssertionError
+_ test_knn_imputer_excluded_values_do_not_change_donor[float64-10000000000.0] __
+
+dtype = <class 'numpy.float64'>, large = 10000000000.0
+
+    @pytest.mark.parametrize("dtype, large", [(np.float32, 1e5), (np.float64, 1e10)])
+    def test_knn_imputer_excluded_values_do_not_change_donor(dtype, large):
+        X = np.array([[4, large, 10], [1, np.nan, 20]], dtype=dtype)
+        query = np.array([[2, np.nan, np.nan]], dtype=dtype)
+    
+        # Feature 0 is the only shared feature. Its closest donor for feature 2
+        # is the second row, for any value in feature 1 of the first row.
+        result = KNNImputer(n_neighbors=1).fit(X).transform(query)
+>       assert_allclose(result, [[2, large, 20]])
+
+.sklearn-nan-euclidean-baseline/sklearn/impute/tests/test_knn.py:235: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = array([[2.e+00, 1.e+10, 1.e+01]])
+desired = array([[2.e+00, 1.e+10, 2.e+01]]), rtol = 1e-07, atol = 0.0
+equal_nan = True, err_msg = '', verbose = True
+
+    def assert_allclose(
+        actual, desired, rtol=None, atol=0.0, equal_nan=True, err_msg="", verbose=True
+    ):
+        """dtype-aware variant of numpy.testing.assert_allclose
+    
+        This variant introspects the least precise floating point dtype
+        in the input argument and automatically sets the relative tolerance
+        parameter to 1e-4 float32 and use 1e-7 otherwise (typically float64
+        in scikit-learn).
+    
+        `atol` is always left to 0. by default. It should be adjusted manually
+        to an assertion-specific value in case there are null values expected
+        in `desired`.
+    
+        The aggregate tolerance is `atol + rtol * abs(desired)`.
+    
+        Parameters
+        ----------
+        actual : array_like
+            Array obtained.
+        desired : array_like
+            Array desired.
+        rtol : float, optional, default=None
+            Relative tolerance.
+            If None, it is set based on the provided arrays' dtypes.
+        atol : float, optional, default=0.
+            Absolute tolerance.
+        equal_nan : bool, optional, default=True
+            If True, NaNs will compare equal.
+        err_msg : str, optional, default=''
+            The error message to be printed in case of failure.
+        verbose : bool, optional, default=True
+            If True, the conflicting values are appended to the error message.
+    
+        Raises
+        ------
+        AssertionError
+            If actual and desired are not equal up to specified precision.
+    
+        See Also
+        --------
+        numpy.testing.assert_allclose
+    
+        Examples
+        --------
+        >>> import numpy as np
+        >>> from sklearn.utils._testing import assert_allclose
+        >>> x = [1e-5, 1e-3, 1e-1]
+        >>> y = np.arccos(np.cos(x))
+        >>> assert_allclose(x, y, rtol=1e-5, atol=0)
+        >>> a = np.full(shape=10, fill_value=1e-5, dtype=np.float32)
+        >>> assert_allclose(a, 1e-5)
+        """
+        dtypes = []
+    
+        actual, desired = np.asanyarray(actual), np.asanyarray(desired)
+        dtypes = [actual.dtype, desired.dtype]
+    
+        if rtol is None:
+            rtols = [1e-4 if dtype == np.float32 else 1e-7 for dtype in dtypes]
+            rtol = max(rtols)
+    
+>       np_assert_allclose(
+            actual,
+            desired,
+            rtol=rtol,
+            atol=atol,
+            equal_nan=equal_nan,
+            err_msg=err_msg,
+            verbose=verbose,
+        )
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-07, atol=0
+E       
+E       Mismatched elements: 1 / 3 (33.3%)
+E       Mismatch at index:
+E        [0, 2]: 10.0 (ACTUAL), 20.0 (DESIRED)
+E       Max absolute difference among violations: 10.
+E       Max relative difference among violations: 0.5
+E        ACTUAL: array([[2.e+00, 1.e+10, 1.e+01]])
+E        DESIRED: array([[2.e+00, 1.e+10, 2.e+01]])
+
+.sklearn-nan-euclidean-baseline/sklearn/utils/_testing.py:237: AssertionError
+=========================== short test summary info ============================
+FAILED .sklearn-nan-euclidean-baseline/sklearn/metrics/tests/test_pairwise.py::test_nan_euclidean_distances_excluded_values[True-float32-10000.0-1e+20]
+FAILED .sklearn-nan-euclidean-baseline/sklearn/metrics/tests/test_pairwise.py::test_nan_euclidean_distances_excluded_values[True-float64-100000000.0-1e+155]
+FAILED .sklearn-nan-euclidean-baseline/sklearn/metrics/tests/test_pairwise.py::test_nan_euclidean_distances_excluded_values[False-float32-10000.0-1e+20]
+FAILED .sklearn-nan-euclidean-baseline/sklearn/metrics/tests/test_pairwise.py::test_nan_euclidean_distances_excluded_values[False-float64-100000000.0-1e+155]
+FAILED .sklearn-nan-euclidean-baseline/sklearn/impute/tests/test_knn.py::test_knn_imputer_excluded_values_do_not_change_donor[float32-100000.0]
+FAILED .sklearn-nan-euclidean-baseline/sklearn/impute/tests/test_knn.py::test_knn_imputer_excluded_values_do_not_change_donor[float64-10000000000.0]
+6 failed, 635 deselected, 3 warnings in 2.34s

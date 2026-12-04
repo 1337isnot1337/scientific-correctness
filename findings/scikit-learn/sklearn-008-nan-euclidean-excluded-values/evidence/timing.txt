@@ -1,0 +1,8 @@
+baseline float32 rows=(2000,1500) features=20: wall 0.110552s, CPU 0.109044s
+patch float32 rows=(2000,1500) features=20: wall 0.126261s, CPU 0.124176s
+baseline float32 rows=(2000,1500) features=200: wall 0.298346s, CPU 0.295127s
+patch float32 rows=(2000,1500) features=200: wall 0.316836s, CPU 0.311878s
+baseline float64 rows=(2000,1500) features=20: wall 0.181206s, CPU 0.177146s
+patch float64 rows=(2000,1500) features=20: wall 0.256059s, CPU 0.245890s
+baseline float64 rows=(2000,1500) features=200: wall 0.425722s, CPU 0.420270s
+patch float64 rows=(2000,1500) features=200: wall 0.432568s, CPU 0.427275s

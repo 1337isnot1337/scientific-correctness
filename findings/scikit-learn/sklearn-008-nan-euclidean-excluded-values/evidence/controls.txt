@@ -1,0 +1,2 @@
+1728 distance comparisons against direct integer differences
+Unsquared distance with out-of-range square: 1.414213562373095e+200
