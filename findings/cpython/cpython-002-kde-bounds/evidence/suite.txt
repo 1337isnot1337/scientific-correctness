@@ -1,0 +1,10 @@
+test_kde (test.test_statistics.TestKDE.test_kde) ... ok
+test_kde_kernel_specs (test.test_statistics.TestKDE.test_kde_kernel_specs) ... ok
+test_kde_nanosecond_coordinates (test.test_statistics.TestKDE.test_kde_nanosecond_coordinates) ... ok
+test_kde_random (test.test_statistics.TestKDE.test_kde_random) ... ok
+test_kde_rounded_support (test.test_statistics.TestKDE.test_kde_rounded_support) ... ok
+Ran 407 tests in 22.952s
+OK
+Total tests: run=407
+Total test files: run=1/1
+Result: SUCCESS

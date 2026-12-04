@@ -1,0 +1,139 @@
+======================================================================
+FAIL: test_kde_rounded_support (test.test_statistics.TestKDE.test_kde_rounded_support) (kernel='uniform', x=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "patched/Lib/test/test_statistics.py", line 2437, in test_kde_rounded_support
+    self.assertEqual(statistics.kde(data, h, kernel)(x), 0.0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3002399751580330.5 != 0.0
+
+======================================================================
+FAIL: test_kde_rounded_support (test.test_statistics.TestKDE.test_kde_rounded_support) (kernel='uniform', x=1.0000000000000002)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "patched/Lib/test/test_statistics.py", line 2437, in test_kde_rounded_support
+    self.assertEqual(statistics.kde(data, h, kernel)(x), 0.0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3002399751580330.5 != 0.0
+
+======================================================================
+FAIL: test_kde_rounded_support (test.test_statistics.TestKDE.test_kde_rounded_support) (kernel='triangular', x=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "patched/Lib/test/test_statistics.py", line 2437, in test_kde_rounded_support
+    self.assertEqual(statistics.kde(data, h, kernel)(x), 0.0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: -2001599834386886.8 != 0.0
+
+======================================================================
+FAIL: test_kde_rounded_support (test.test_statistics.TestKDE.test_kde_rounded_support) (kernel='triangular', x=1.0000000000000002)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "patched/Lib/test/test_statistics.py", line 2437, in test_kde_rounded_support
+    self.assertEqual(statistics.kde(data, h, kernel)(x), 0.0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: -2001599834386886.8 != 0.0
+
+======================================================================
+FAIL: test_kde_rounded_support (test.test_statistics.TestKDE.test_kde_rounded_support) (kernel='parabolic', x=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "patched/Lib/test/test_statistics.py", line 2437, in test_kde_rounded_support
+    self.assertEqual(statistics.kde(data, h, kernel)(x), 0.0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: -3502799710177052.0 != 0.0
+
+======================================================================
+FAIL: test_kde_rounded_support (test.test_statistics.TestKDE.test_kde_rounded_support) (kernel='parabolic', x=1.0000000000000002)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "patched/Lib/test/test_statistics.py", line 2437, in test_kde_rounded_support
+    self.assertEqual(statistics.kde(data, h, kernel)(x), 0.0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: -3502799710177052.0 != 0.0
+
+======================================================================
+FAIL: test_kde_rounded_support (test.test_statistics.TestKDE.test_kde_rounded_support) (kernel='quartic', x=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "patched/Lib/test/test_statistics.py", line 2437, in test_kde_rounded_support
+    self.assertEqual(statistics.kde(data, h, kernel)(x), 0.0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3405499718227688.5 != 0.0
+
+======================================================================
+FAIL: test_kde_rounded_support (test.test_statistics.TestKDE.test_kde_rounded_support) (kernel='quartic', x=1.0000000000000002)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "patched/Lib/test/test_statistics.py", line 2437, in test_kde_rounded_support
+    self.assertEqual(statistics.kde(data, h, kernel)(x), 0.0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3405499718227688.5 != 0.0
+
+======================================================================
+FAIL: test_kde_rounded_support (test.test_statistics.TestKDE.test_kde_rounded_support) (kernel='triweight', x=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "patched/Lib/test/test_statistics.py", line 2437, in test_kde_rounded_support
+    self.assertEqual(statistics.kde(data, h, kernel)(x), 0.0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: -3090175670243643.5 != 0.0
+
+======================================================================
+FAIL: test_kde_rounded_support (test.test_statistics.TestKDE.test_kde_rounded_support) (kernel='triweight', x=1.0000000000000002)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "patched/Lib/test/test_statistics.py", line 2437, in test_kde_rounded_support
+    self.assertEqual(statistics.kde(data, h, kernel)(x), 0.0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: -3090175670243643.5 != 0.0
+
+======================================================================
+FAIL: test_kde_rounded_support (test.test_statistics.TestKDE.test_kde_rounded_support) (kernel='cosine', x=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "patched/Lib/test/test_statistics.py", line 2437, in test_kde_rounded_support
+    self.assertEqual(statistics.kde(data, h, kernel)(x), 0.0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: -2358079250676146.0 != 0.0
+
+======================================================================
+FAIL: test_kde_rounded_support (test.test_statistics.TestKDE.test_kde_rounded_support) (kernel='cosine', x=1.0000000000000002)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "patched/Lib/test/test_statistics.py", line 2437, in test_kde_rounded_support
+    self.assertEqual(statistics.kde(data, h, kernel)(x), 0.0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: -2358079250676146.0 != 0.0
+
+======================================================================
+FAIL: test_kde_nanosecond_coordinates (test.test_statistics.TestKDE.test_kde_nanosecond_coordinates) (sample=1700000000000000001, x=1700000000000000000)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "patched/Lib/test/test_statistics.py", line 2447, in test_kde_nanosecond_coordinates
+    self.assertEqual(statistics.kde([sample], 2, 'uniform')(x), 0.25)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0 != 0.25
+
+======================================================================
+FAIL: test_kde_nanosecond_coordinates (test.test_statistics.TestKDE.test_kde_nanosecond_coordinates) (sample=1700000000000000001, x=1.7e+18)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "patched/Lib/test/test_statistics.py", line 2447, in test_kde_nanosecond_coordinates
+    self.assertEqual(statistics.kde([sample], 2, 'uniform')(x), 0.25)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0 != 0.25
+
+======================================================================
+FAIL: test_kde_nanosecond_coordinates (test.test_statistics.TestKDE.test_kde_nanosecond_coordinates) (sample=1.7e+18, x=1700000000000000001)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "patched/Lib/test/test_statistics.py", line 2449, in test_kde_nanosecond_coordinates
+    self.assertEqual(cdf(x), probability)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.5 != 0.75
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.008s
+
+FAILED (failures=15)

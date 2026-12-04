@@ -1,0 +1,2 @@
+Exact uniform PDF and CDF comparisons: 295
+Translation comparisons across six kernels: 156

@@ -1,0 +1,4 @@
+continuous, wide     baseline 9.715 us   draft 9.743 us   ratio 1.00
+continuous, narrow   baseline 1.251 us   draft 1.504 us   ratio 1.20
+integer grid         baseline 1.794 us   draft 2.435 us   ratio 1.36
+nanosecond grid      baseline 2.174 us   draft 2.772 us   ratio 1.28

@@ -1,0 +1,342 @@
+{
+  "date": "2026-12-04",
+  "revision": "47a261dafc5b84bc1e639d017286e51c1a503183",
+  "queries": [
+    {
+      "kind": "issues",
+      "query": "repo:python/cpython kde in:title",
+      "count": 27,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/python/cpython/issues/158631",
+          "title": "statistics.kde: logistic and sigmoid kernels raise OverflowError for points far from the data"
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/158632",
+          "title": "gh-158631: Avoid overflow in logistic and sigmoid KDE kernels"
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/157725",
+          "title": "gh-154942: Document the kde() data cache logic."
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/157885",
+          "title": "[3.13] gh-154942: Document the kde() data cache logic. (gh-157725)"
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/157884",
+          "title": "[3.14] gh-154942: Document the kde() data cache logic. (gh-157725)"
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/157883",
+          "title": "[3.15] gh-154942: Document the kde() data cache logic. (gh-157725)"
+        },
+        {
+          "url": "https://github.com/python/cpython/issues/154942",
+          "title": "statistics.kde has inconsistent and counterintuitive caching behaviour"
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/155034",
+          "title": "gh-154942: Refresh statistics.kde cache after same-length data changes"
+        },
+        {
+          "url": "https://github.com/python/cpython/issues/149949",
+          "title": "kde and kde_random functions in statistics.py accept invalid arguments"
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/149950",
+          "title": "gh-149949 :Validate invalid inputs in kde,kde_random functions in statistics.py"
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/113968",
+          "title": "[3.12] Improve kde graph with better caption and number formatting (gh-113967)"
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/113959",
+          "title": "[3.12] Update KDE recipe to match the standard use of the h parameter (gh-GH-113958)"
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/124637",
+          "title": "Improve accuracy of kde() invcdf estimates"
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/119910",
+          "title": "Minor speed/accuracy improvement for kde()"
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/117897",
+          "title": "gh-115532: Minor tweaks to kde()"
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/117033",
+          "title": "Add cumulative option for the new statistics.kde() function."
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/116876",
+          "title": "Minor kde() docstring nit: make presentation order match the function signature"
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/113958",
+          "title": "Update KDE recipe to match the standard use of the h parameter"
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/113967",
+          "title": "Improve kde graph with better caption and number formatting"
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/114098",
+          "title": "[3.12] Update KDE recipe to match the standard use of the h parameter (gh-113958)"
+        }
+      ],
+      "unrelated_titles_omitted": 7
+    },
+    {
+      "kind": "issues",
+      "query": "repo:python/cpython kde bisect in:title,body,comments",
+      "count": 3,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/python/cpython/pull/124637",
+          "title": "Improve accuracy of kde() invcdf estimates"
+        },
+        {
+          "url": "https://github.com/python/cpython/issues/115532",
+          "title": "Add kernel density estimation to the statistics module"
+        }
+      ],
+      "unrelated_titles_omitted": 1
+    },
+    {
+      "kind": "issues",
+      "query": "repo:python/cpython kde bandwidth rounding in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:python/cpython kde support boundary in:title,body,comments",
+      "count": 1,
+      "incomplete": false,
+      "matches": [],
+      "unrelated_titles_omitted": 1
+    },
+    {
+      "kind": "issues",
+      "query": "repo:python/cpython kde negative density in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:python/cpython kde cumulative negative in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:python/cpython kde outside support in:title,body,comments",
+      "count": 4,
+      "incomplete": false,
+      "matches": [],
+      "unrelated_titles_omitted": 4
+    },
+    {
+      "kind": "issues",
+      "query": "repo:python/cpython kde integer timestamps in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:python/cpython kde triangular density in:title,body,comments",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/python/cpython/issues/115532",
+          "title": "Add kernel density estimation to the statistics module"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:python/cpython \"kernel density\" \"floating point\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:python/cpython statistics kde bandwidth",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:python/cpython kde statistics",
+      "count": 2,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/python/cpython/commit/a1e948edba9ec6ba61365429857f7a087c5edf51",
+          "title": "Add cumulative option for the new statistics.kde() function. (#117033)"
+        }
+      ],
+      "unrelated_titles_omitted": 1
+    },
+    {
+      "kind": "commits",
+      "query": "repo:python/cpython kde boundary",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:python/cpython kde rounding",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"statistics.kde\" \"negative density\"",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"statistics.kde\" \"rounded\" \"bandwidth\"",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/1337isnot1337/scientific-correctness/issues/72",
+          "title": "[CPYTHON-002] Rounded KDE support boundaries can give negative probabilities or omit timestamp samples"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "\"statistics.kde\" \"outside support\"",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    }
+  ],
+  "threads": [
+    {
+      "title": "Add kernel density estimation to the statistics module",
+      "number": 115532,
+      "url": "https://github.com/python/cpython/issues/115532",
+      "author": "rhettinger",
+      "state": "closed",
+      "discussion_entries": 2
+    },
+    {
+      "title": "Add cumulative option for the new statistics.kde() function.",
+      "number": 117033,
+      "url": "https://github.com/python/cpython/pull/117033",
+      "author": "rhettinger",
+      "state": "closed",
+      "discussion_entries": 2
+    },
+    {
+      "title": "gh-115532: Minor tweaks to kde()",
+      "number": 117897,
+      "url": "https://github.com/python/cpython/pull/117897",
+      "author": "rhettinger",
+      "state": "closed",
+      "discussion_entries": 0
+    },
+    {
+      "title": "Minor speed/accuracy improvement for kde()",
+      "number": 119910,
+      "url": "https://github.com/python/cpython/pull/119910",
+      "author": "rhettinger",
+      "state": "closed",
+      "discussion_entries": 0
+    },
+    {
+      "title": "Improve accuracy of kde() invcdf estimates",
+      "number": 124637,
+      "url": "https://github.com/python/cpython/pull/124637",
+      "author": "rhettinger",
+      "state": "closed",
+      "discussion_entries": 9
+    },
+    {
+      "title": "kde and kde_random functions in statistics.py accept invalid arguments",
+      "number": 149949,
+      "url": "https://github.com/python/cpython/issues/149949",
+      "author": "ghost",
+      "state": "closed",
+      "discussion_entries": 2
+    },
+    {
+      "title": "statistics.kde has inconsistent and counterintuitive caching behaviour",
+      "number": 154942,
+      "url": "https://github.com/python/cpython/issues/154942",
+      "author": "lbaumbauer",
+      "state": "closed",
+      "discussion_entries": 2
+    },
+    {
+      "title": "statistics.kde: logistic and sigmoid kernels raise OverflowError for points far from the data",
+      "number": 158631,
+      "url": "https://github.com/python/cpython/issues/158631",
+      "author": "augusto-rehfeldt",
+      "state": "open",
+      "discussion_entries": 5
+    },
+    {
+      "title": "gh-115532: Add kernel density estimation to the statistics module",
+      "number": 115863,
+      "url": "https://github.com/python/cpython/pull/115863",
+      "author": "rhettinger",
+      "state": "closed",
+      "discussion_entries": 0
+    }
+  ],
+  "kde_commits_in_last_100_file_changes": [
+    {
+      "sha": "4b89c5ebfc7d5d4f008eee0ae6da765dfc28e3a9",
+      "title": "Improve accuracy of kde() invcdf estimates (gh-124637)"
+    },
+    {
+      "sha": "ce2ea7d629788fd051cbec099b5947ecbe50e819",
+      "title": "Minor speed/accuracy improvement for kde() (gh-119910)"
+    },
+    {
+      "sha": "42dc5b4ace39a3983cd9853719527f4724693adc",
+      "title": "gh-115532 Add kde_random() to the statistic module (#118210)"
+    },
+    {
+      "sha": "0823f4361850145152a94e9086bede6a000d8a4a",
+      "title": "gh-115532: Minor tweaks to kde() (gh-117897)"
+    },
+    {
+      "sha": "a1e948edba9ec6ba61365429857f7a087c5edf51",
+      "title": "Add cumulative option for the new statistics.kde() function. (#117033)"
+    },
+    {
+      "sha": "0c7dc494f2a32494f8971a236ba59c0c35f48d94",
+      "title": "Minor kde() docstring nit: make presentation order match the function signature (#116876)"
+    },
+    {
+      "sha": "6d34eb0e36d3a7edd9e7629f21da39b6a74b8f68",
+      "title": "gh-115532: Add kernel density estimation to the statistics module (gh-115863)"
+    }
+  ],
+  "changelog_matches": [
+    "gh-115532: Add kernel density estimation to the statistics module."
+  ]
+}

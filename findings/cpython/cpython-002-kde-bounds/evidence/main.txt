@@ -1,0 +1,8 @@
+3.16.0a2+dev (heads/main:47a261d, Dec  4 2026, 15:33:37) [GCC 16.2.1 20260810]
+one float step below sample: actual (3002399751580330.5, -0.16666666666666663); expected (0.0, 0.0)
+one float step above sample: actual (3002399751580330.5, 1.1666666666666665); expected (0.0, 1.0)
+nanosecond coordinates: actual (0.0, 0.0); expected (0.25, 0.25)
+same observations relative to epoch: actual (0.25, 0.25); expected (0.25, 0.25)
+exact left endpoint: actual (2.0, 0.0); expected (2.0, 0.0)
+exact right endpoint: actual (2.0, 1.0); expected (2.0, 1.0)
+triangular density outside support: -2001599834386886.8 ; expected 0.0
