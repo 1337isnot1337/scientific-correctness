@@ -1,0 +1,4 @@
+float32 largest error beyond one output ULP and a subnormal step, as a fraction of sample width: 6.8119594029017855e-09
+float64 largest error beyond one output ULP and a subnormal step, as a fraction of sample width: 2.2204460492503132e-17
+952 weighted, batched results matched piecewise rational references within the stated bounds.
+NaN handling and integer-weight replication controls passed.

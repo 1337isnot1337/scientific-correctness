@@ -1,0 +1,69 @@
+diff --git a/scipy/stats/_stats_py.py b/scipy/stats/_stats_py.py
+index cede56d..7c55b09 100644
+--- a/scipy/stats/_stats_py.py
++++ b/scipy/stats/_stats_py.py
+@@ -10612,6 +10612,23 @@ def expectile(a, alpha=0.5, *, weights=None, axis=None):
+     a = xp.reshape(a, (math.prod(shape[:-1]), shape[-1]))
+     weights = weights if weights is None else xp.reshape(weights, (-1, shape[-1]))
+ 
++    # Center one-sided samples at the end closest to zero. Subtraction cannot
++    # overflow and the solver's relative tolerance now depends on the spread.
++    lo, hi = xp.min(a, axis=-1), xp.max(a, axis=-1)
++    finite = xp.isfinite(lo) & xp.isfinite(hi)
++    origin = xp.where(finite, xp.clip(xp.zeros_like(lo), lo, hi), 0.)
++    x0, x1 = lo - origin, hi - origin
++    magnitude = xp.where(finite, xp.maximum(-x0, x1), 1.)
++
++    # Lift narrow brackets above the solver's absolute tolerances. At the
++    # upper extreme, reserve exponent range for differences and reductions.
++    limit = xp.asarray(1 / xp.finfo(a.dtype).smallest_normal**0.5,
++                       dtype=a.dtype, device=xp_device(a))
++    scale = xp.where((magnitude > 0) & (magnitude < 1), magnitude,
++                     xp.maximum(magnitude, limit) / limit)
++    a = (a - origin[:, None]) / scale[:, None]
++    x0, x1 = x0 / scale, x1 / scale
++
+     # This is the empirical equivalent of Eq. (13) with identification
+     # function from Table 9 (omitting a factor of 2) in [2] (their y is our
+     # data a, their x is our t)
+@@ -10621,15 +10638,12 @@ def expectile(a, alpha=0.5, *, weights=None, axis=None):
+         return _xp_mean(xp.abs(xp.astype(ai <= t, ai.dtype) - alpha) * (t - ai),
+                         weights=wi, axis=0)
+ 
+-    # axis is -1 per the decorator. Use mean to produce NaNs of the correct shape/type.
+-    x0 = xp.min(a, axis=-1)
+-    x1 = xp.max(a, axis=-1)
+-
+     # Note that the expectile is the unique solution, so no worries about
+     # finding a wrong root.
+     i = xp.arange(a.shape[0], device=xp_device(a))
+     res = find_root(first_order, (x0, x1), args=(i,))
+-    res = xp.reshape(res.x, shape[:-1])
++    root = xp.where(res.x == x0, lo, xp.where(res.x == x1, hi, origin + scale*res.x))
++    res = xp.reshape(root, shape[:-1])
+     return res[()] if res.ndim == 0 else res
+ 
+ 
+diff --git a/scipy/stats/tests/test_stats.py b/scipy/stats/tests/test_stats.py
+index c760bb9..bb95bd3 100644
+--- a/scipy/stats/tests/test_stats.py
++++ b/scipy/stats/tests/test_stats.py
+@@ -9368,6 +9368,18 @@ class TestExpectile:
+         w = xp.asarray(rng.random(size=20).tolist(), dtype=dtype)
+         xp_assert_close(stats.expectile(x, 0.5, weights=w), _xp_mean(x, weights=w))
+ 
++    @pytest.mark.parametrize('alpha', [0.25, 0.5, 0.75])
++    @pytest.mark.parametrize('dtype, low, high', [
++        ('float32', 1_000_000_000, 1_000_000_256),
++        ('float64', 0., 2.**-1020),
++        ('float64', -2.**1023, 2.**1023),
++    ])
++    def test_affine_scale(self, alpha, dtype, low, high, xp):
++        # For two equally weighted observations, the balance equation is linear.
++        data = xp.asarray([low, high], dtype=getattr(xp, dtype))
++        expected = xp.asarray((1 - alpha)*low + alpha*high, dtype=data.dtype)
++        xp_assert_equal(stats.expectile(data, alpha), expected)
++
+     def test_minimum(self, xp):
+         rng = np.random.default_rng(42)
+         x = xp.asarray(rng.random(size=20))

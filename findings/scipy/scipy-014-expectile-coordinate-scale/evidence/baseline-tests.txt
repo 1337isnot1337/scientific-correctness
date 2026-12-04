@@ -1,0 +1,209 @@
+...sss...FFFFFFFFFsssssssssFFFFFFFFF.s..s..s...........ssssssssss....... [ 69%]
+.....ss.........................                                         [100%]
+=================================== FAILURES ===================================
+__ TestExpectile.test_affine_scale[numpy-float32-1000000000-1000000256-0.25] ___
+baseline/scipy/stats/tests/test_stats.py:9381: in test_affine_scale
+    xp_assert_equal(stats.expectile(data, alpha), expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 64.
+E   Max relative difference among violations: 6.4e-08
+E    ACTUAL: array(1.e+09, dtype=float32)
+E    DESIRED: array(1.e+09, dtype=float32)
+___ TestExpectile.test_affine_scale[numpy-float32-1000000000-1000000256-0.5] ___
+baseline/scipy/stats/tests/test_stats.py:9381: in test_affine_scale
+    xp_assert_equal(stats.expectile(data, alpha), expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 128.
+E   Max relative difference among violations: 1.2799998e-07
+E    ACTUAL: array(1.e+09, dtype=float32)
+E    DESIRED: array(1.e+09, dtype=float32)
+__ TestExpectile.test_affine_scale[numpy-float32-1000000000-1000000256-0.75] ___
+baseline/scipy/stats/tests/test_stats.py:9381: in test_affine_scale
+    xp_assert_equal(stats.expectile(data, alpha), expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 64.
+E   Max relative difference among violations: 6.399999e-08
+E    ACTUAL: array(1.e+09, dtype=float32)
+E    DESIRED: array(1.e+09, dtype=float32)
+_ TestExpectile.test_affine_scale[numpy-float64-0.0-8.900295434028806e-308-0.25] _
+baseline/scipy/stats/tests/test_stats.py:9381: in test_affine_scale
+    xp_assert_equal(stats.expectile(data, alpha), expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 2.22507386e-308
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(0.)
+E    DESIRED: array(2.225074e-308)
+_ TestExpectile.test_affine_scale[numpy-float64-0.0-8.900295434028806e-308-0.5] _
+baseline/scipy/stats/tests/test_stats.py:9381: in test_affine_scale
+    xp_assert_equal(stats.expectile(data, alpha), expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 4.45014772e-308
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(8.900295e-308)
+E    DESIRED: array(4.450148e-308)
+_ TestExpectile.test_affine_scale[numpy-float64-0.0-8.900295434028806e-308-0.75] _
+baseline/scipy/stats/tests/test_stats.py:9381: in test_affine_scale
+    xp_assert_equal(stats.expectile(data, alpha), expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 2.22507386e-308
+E   Max relative difference among violations: 0.33333333
+E    ACTUAL: array(8.900295e-308)
+E    DESIRED: array(6.675222e-308)
+_ TestExpectile.test_affine_scale[numpy-float64--8.98846567431158e+307-8.98846567431158e+307-0.25] _
+baseline/scipy/stats/tests/test_stats.py:9381: in test_affine_scale
+    xp_assert_equal(stats.expectile(data, alpha), expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   nan location mismatch:
+E    ACTUAL: array(nan)
+E    DESIRED: array(-4.494233e+307)
+_ TestExpectile.test_affine_scale[numpy-float64--8.98846567431158e+307-8.98846567431158e+307-0.5] _
+baseline/scipy/stats/tests/test_stats.py:9381: in test_affine_scale
+    xp_assert_equal(stats.expectile(data, alpha), expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   nan location mismatch:
+E    ACTUAL: array(nan)
+E    DESIRED: array(0.)
+_ TestExpectile.test_affine_scale[numpy-float64--8.98846567431158e+307-8.98846567431158e+307-0.75] _
+baseline/scipy/stats/tests/test_stats.py:9381: in test_affine_scale
+    xp_assert_equal(stats.expectile(data, alpha), expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   nan location mismatch:
+E    ACTUAL: array(nan)
+E    DESIRED: array(4.494233e+307)
+__ TestExpectile.test_affine_scale[torch-float32-1000000000-1000000256-0.25] ___
+baseline/scipy/stats/tests/test_stats.py:9381: in test_affine_scale
+    xp_assert_equal(stats.expectile(data, alpha), expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 64.
+E   Max relative difference among violations: 6.4e-08
+E    ACTUAL: array(1.e+09, dtype=float32)
+E    DESIRED: array(1.e+09, dtype=float32)
+___ TestExpectile.test_affine_scale[torch-float32-1000000000-1000000256-0.5] ___
+baseline/scipy/stats/tests/test_stats.py:9381: in test_affine_scale
+    xp_assert_equal(stats.expectile(data, alpha), expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 128.
+E   Max relative difference among violations: 1.2799998e-07
+E    ACTUAL: array(1.e+09, dtype=float32)
+E    DESIRED: array(1.e+09, dtype=float32)
+__ TestExpectile.test_affine_scale[torch-float32-1000000000-1000000256-0.75] ___
+baseline/scipy/stats/tests/test_stats.py:9381: in test_affine_scale
+    xp_assert_equal(stats.expectile(data, alpha), expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 64.
+E   Max relative difference among violations: 6.399999e-08
+E    ACTUAL: array(1.e+09, dtype=float32)
+E    DESIRED: array(1.e+09, dtype=float32)
+_ TestExpectile.test_affine_scale[torch-float64-0.0-8.900295434028806e-308-0.25] _
+baseline/scipy/stats/tests/test_stats.py:9381: in test_affine_scale
+    xp_assert_equal(stats.expectile(data, alpha), expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 2.22507386e-308
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(0.)
+E    DESIRED: array(2.225074e-308)
+_ TestExpectile.test_affine_scale[torch-float64-0.0-8.900295434028806e-308-0.5] _
+baseline/scipy/stats/tests/test_stats.py:9381: in test_affine_scale
+    xp_assert_equal(stats.expectile(data, alpha), expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 4.45014772e-308
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(8.900295e-308)
+E    DESIRED: array(4.450148e-308)
+_ TestExpectile.test_affine_scale[torch-float64-0.0-8.900295434028806e-308-0.75] _
+baseline/scipy/stats/tests/test_stats.py:9381: in test_affine_scale
+    xp_assert_equal(stats.expectile(data, alpha), expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 2.22507386e-308
+E   Max relative difference among violations: 0.33333333
+E    ACTUAL: array(8.900295e-308)
+E    DESIRED: array(6.675222e-308)
+_ TestExpectile.test_affine_scale[torch-float64--8.98846567431158e+307-8.98846567431158e+307-0.25] _
+baseline/scipy/stats/tests/test_stats.py:9381: in test_affine_scale
+    xp_assert_equal(stats.expectile(data, alpha), expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   nan location mismatch:
+E    ACTUAL: array(nan)
+E    DESIRED: array(-4.494233e+307)
+_ TestExpectile.test_affine_scale[torch-float64--8.98846567431158e+307-8.98846567431158e+307-0.5] _
+baseline/scipy/stats/tests/test_stats.py:9381: in test_affine_scale
+    xp_assert_equal(stats.expectile(data, alpha), expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   nan location mismatch:
+E    ACTUAL: array(nan)
+E    DESIRED: array(0.)
+_ TestExpectile.test_affine_scale[torch-float64--8.98846567431158e+307-8.98846567431158e+307-0.75] _
+baseline/scipy/stats/tests/test_stats.py:9381: in test_affine_scale
+    xp_assert_equal(stats.expectile(data, alpha), expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   nan location mismatch:
+E    ACTUAL: array(nan)
+E    DESIRED: array(4.494233e+307)
+=========================== short test summary info ============================
+FAILED source::TestExpectile::test_affine_scale[numpy-float32-1000000000-1000000256-0.25]
+FAILED source::TestExpectile::test_affine_scale[numpy-float32-1000000000-1000000256-0.5]
+FAILED source::TestExpectile::test_affine_scale[numpy-float32-1000000000-1000000256-0.75]
+FAILED source::TestExpectile::test_affine_scale[numpy-float64-0.0-8.900295434028806e-308-0.25]
+FAILED source::TestExpectile::test_affine_scale[numpy-float64-0.0-8.900295434028806e-308-0.5]
+FAILED source::TestExpectile::test_affine_scale[numpy-float64-0.0-8.900295434028806e-308-0.75]
+FAILED source::TestExpectile::test_affine_scale[numpy-float64--8.98846567431158e+307-8.98846567431158e+307-0.25]
+FAILED source::TestExpectile::test_affine_scale[numpy-float64--8.98846567431158e+307-8.98846567431158e+307-0.5]
+FAILED source::TestExpectile::test_affine_scale[numpy-float64--8.98846567431158e+307-8.98846567431158e+307-0.75]
+FAILED source::TestExpectile::test_affine_scale[torch-float32-1000000000-1000000256-0.25]
+FAILED source::TestExpectile::test_affine_scale[torch-float32-1000000000-1000000256-0.5]
+FAILED source::TestExpectile::test_affine_scale[torch-float32-1000000000-1000000256-0.75]
+FAILED source::TestExpectile::test_affine_scale[torch-float64-0.0-8.900295434028806e-308-0.25]
+FAILED source::TestExpectile::test_affine_scale[torch-float64-0.0-8.900295434028806e-308-0.5]
+FAILED source::TestExpectile::test_affine_scale[torch-float64-0.0-8.900295434028806e-308-0.75]
+FAILED source::TestExpectile::test_affine_scale[torch-float64--8.98846567431158e+307-8.98846567431158e+307-0.25]
+FAILED source::TestExpectile::test_affine_scale[torch-float64--8.98846567431158e+307-8.98846567431158e+307-0.5]
+FAILED source::TestExpectile::test_affine_scale[torch-float64--8.98846567431158e+307-8.98846567431158e+307-0.75]
+18 failed, 59 passed, 27 skipped, 2326 deselected, 12 warnings in 31.73s

@@ -1,0 +1,319 @@
+{
+  "date": "2026-12-04",
+  "revision": "9ab5b97f7ac7fa68a509d511010999a590abf2ef",
+  "threads": [
+    {
+      "number": 16985,
+      "title": "ENH: Empirical Expectiles",
+      "url": "https://github.com/scipy/scipy/issues/16985",
+      "discussion_entries": 2,
+      "author": "lorentzenchr"
+    },
+    {
+      "number": 17039,
+      "title": "ENH: add a `stats.expectile` function",
+      "url": "https://github.com/scipy/scipy/pull/17039",
+      "discussion_entries": 159,
+      "author": "lorentzenchr"
+    },
+    {
+      "number": 17983,
+      "title": "ENH: stats.expectile: add axis, nan_policy, keepdims, MA support",
+      "url": "https://github.com/scipy/scipy/pull/17983",
+      "discussion_entries": 1,
+      "author": "mdhaber"
+    },
+    {
+      "number": 18053,
+      "title": "DOC fix expectile docstring - empirical CDF",
+      "url": "https://github.com/scipy/scipy/pull/18053",
+      "discussion_entries": 1,
+      "author": "lorentzenchr"
+    },
+    {
+      "number": 22698,
+      "title": "MAINT/DOC: Update incomplete examples of `expectile()`",
+      "url": "https://github.com/scipy/scipy/pull/22698",
+      "discussion_entries": 1,
+      "author": "ZhiqingXiao"
+    },
+    {
+      "number": 24181,
+      "title": "ENH: stats.expectile: vectorize implementation and add array API support",
+      "url": "https://github.com/scipy/scipy/pull/24181",
+      "discussion_entries": 13,
+      "author": "mdhaber"
+    },
+    {
+      "number": 24869,
+      "title": "DOC: `elementwise.find_root`: transforming a callable to be strictly elementwise",
+      "url": "https://github.com/scipy/scipy/issues/24869",
+      "discussion_entries": 23,
+      "author": "cwhanse"
+    }
+  ],
+  "searches": [
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy expectile in:title",
+      "count": 6,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/24181",
+          "title": "ENH: stats.expectile: vectorize implementation and add array API support"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/22698",
+          "title": "MAINT/DOC: Update incomplete examples of `expectile()`"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/18053",
+          "title": "DOC fix expectile docstring - empirical CDF"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/17983",
+          "title": "ENH: stats.expectile: add axis, nan_policy, keepdims, MA support"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/16985",
+          "title": "ENH: Empirical Expectiles"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/17039",
+          "title": "ENH: add a `stats.expectile` function"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy expectile underflow in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy expectile overflow in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"expectile\" \"smallest_normal\" in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"expectile\" \"relative tolerance\" in:title,body,comments",
+      "count": 1,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/17039",
+          "title": "ENH: add a `stats.expectile` function"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"expectile\" \"large offset\" in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"expectile\" \"translation invariance\" in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"expectile\" \"small values\" in:title,body,comments",
+      "count": 1,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/17534",
+          "title": "DOC: 1.10.0 release notes"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"expectile\" \"scaling\" in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"scipy.stats.expectile\" \"underflow\" in:title,body,comments",
+      "count": 1,
+      "matches": [
+        {
+          "url": "https://github.com/ha-homelab/ha-echomuse/pull/33",
+          "title": "Update Application dependencies"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "\"scipy.stats.expectile\" \"translation\" \"precision\" in:title,body,comments",
+      "count": 28,
+      "matches": [
+        {
+          "url": "https://github.com/EricKolibacz/Oeffikator/pull/148",
+          "title": "Update all dependencies"
+        },
+        {
+          "url": "https://github.com/EricKolibacz/Oeffikator/pull/143",
+          "title": "Update all dependencies"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/3207",
+          "title": "Scheduled weekly dependency update for week 29"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/3186",
+          "title": "Scheduled weekly dependency update for week 26"
+        },
+        {
+          "url": "https://github.com/prophyle/prophyle/pull/385",
+          "title": "Scheduled monthly dependency update for March"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/3161",
+          "title": "Scheduled weekly dependency update for week 24"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/3067",
+          "title": "Scheduled weekly dependency update for week 13"
+        },
+        {
+          "url": "https://github.com/prophyle/prophyle/pull/386",
+          "title": "Scheduled monthly dependency update for April"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/3153",
+          "title": "Scheduled weekly dependency update for week 23"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/3050",
+          "title": "Scheduled weekly dependency update for week 12"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/3077",
+          "title": "Scheduled weekly dependency update for week 15"
+        },
+        {
+          "url": "https://github.com/EricKolibacz/Oeffikator/pull/137",
+          "title": "Update all dependencies"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/3134",
+          "title": "Scheduled weekly dependency update for week 22"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/3035",
+          "title": "Scheduled weekly dependency update for week 11"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/3117",
+          "title": "Scheduled weekly dependency update for week 21"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/3022",
+          "title": "Scheduled weekly dependency update for week 10"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/3098",
+          "title": "Scheduled weekly dependency update for week 18"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/3009",
+          "title": "Scheduled weekly dependency update for week 09"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/2998",
+          "title": "Scheduled weekly dependency update for week 08"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/2992",
+          "title": "Scheduled weekly dependency update for week 07"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/2985",
+          "title": "Scheduled weekly dependency update for week 06"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/3089",
+          "title": "Scheduled weekly dependency update for week 17"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/2975",
+          "title": "Scheduled weekly dependency update for week 05"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/3082",
+          "title": "Scheduled weekly dependency update for week 16"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/2964",
+          "title": "Scheduled weekly dependency update for week 04"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/2956",
+          "title": "Scheduled weekly dependency update for week 03"
+        },
+        {
+          "url": "https://github.com/pyinstaller/pyinstaller/pull/7369",
+          "title": "Tests: Requirements: Scheduled weekly dependency update for week 02"
+        },
+        {
+          "url": "https://github.com/fonttools/fonttools/pull/2948",
+          "title": "Scheduled weekly dependency update for week 02"
+        }
+      ]
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scipy/scipy expectile tolerance",
+      "count": 1,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/commit/0f7f9b2a3121102394c36e8d97bcd3ea7d5da1a1",
+          "title": "ENH: improve device handling more, add pytorch meta device testing (#25578)"
+        }
+      ]
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scipy/scipy expectile overflow",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scipy/scipy expectile scale",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scipy/scipy expectile vectorize",
+      "count": 2,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/commit/a4756d53490bb13c59fb8d0684e60ec02458d61d",
+          "title": "ENH: stats.expectile: vectorize implementation and add array API support (#24181)"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/0f7f9b2a3121102394c36e8d97bcd3ea7d5da1a1",
+          "title": "ENH: improve device handling more, add pytorch meta device testing (#25578)"
+        }
+      ]
+    }
+  ],
+  "notes_search": "Reviewed SciPy release notes mentioning expectile and the pinned elementwise root finder tolerance documentation.",
+  "web_queries": [
+    "scipy stats expectile inaccurate small values large offset NaN overflow tolerance find_root tiny magnitude numerical issue github expectile SciPy Chandrupatla scale",
+    "site:github.com/scipy/scipy expectile precision scaling root find_root absolute tolerance expectile underflow"
+  ]
+}
