@@ -1,0 +1,32 @@
+........................................................................ [ 23%]
+.........................FF....FF............s.......................... [ 47%]
+........................................................................ [ 70%]
+........................................................................ [ 94%]
+.................                                                        [100%]
+=================================== FAILURES ===================================
+______ TestGeometricSlerp.test_unit_sphere_enforcement[numpy-start3-end3] ______
+baseline/scipy/spatial/tests/test_slerp.py:256: in test_unit_sphere_enforcement
+    with pytest.raises(ValueError, match='unit n-sphere'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+______ TestGeometricSlerp.test_unit_sphere_enforcement[numpy-start4-end4] ______
+baseline/scipy/spatial/tests/test_slerp.py:256: in test_unit_sphere_enforcement
+    with pytest.raises(ValueError, match='unit n-sphere'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+_ TestGeometricSlerp.test_unit_sphere_enforcement[array_api_strict-start3-end3] _
+baseline/scipy/spatial/tests/test_slerp.py:256: in test_unit_sphere_enforcement
+    with pytest.raises(ValueError, match='unit n-sphere'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+_ TestGeometricSlerp.test_unit_sphere_enforcement[array_api_strict-start4-end4] _
+baseline/scipy/spatial/tests/test_slerp.py:256: in test_unit_sphere_enforcement
+    with pytest.raises(ValueError, match='unit n-sphere'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+=========================== short test summary info ============================
+FAILED source::TestGeometricSlerp::test_unit_sphere_enforcement[numpy-start3-end3]
+FAILED source::TestGeometricSlerp::test_unit_sphere_enforcement[numpy-start4-end4]
+FAILED source::TestGeometricSlerp::test_unit_sphere_enforcement[array_api_strict-start3-end3]
+FAILED source::TestGeometricSlerp::test_unit_sphere_enforcement[array_api_strict-start4-end4]
+4 failed, 300 passed, 1 skipped in 1.18s

@@ -1,0 +1,39 @@
+diff --git a/scipy/spatial/_geometric_slerp.py b/scipy/spatial/_geometric_slerp.py
+index ef1f3c2..1da43a8 100644
+--- a/scipy/spatial/_geometric_slerp.py
++++ b/scipy/spatial/_geometric_slerp.py
+@@ -219,16 +219,16 @@ def geometric_slerp(
+                          "both be in at least two-dimensional "
+                          "space")
+ 
+-    t_size = xp_size(t)
+-    if xp.all(start == end):
+-        return xp.tile(start, (t_size, 1))
+-
+     # for points that violate equation for n-sphere
+     for coord in [start, end]:
+         if not xp.abs(xp_vector_norm(coord) - 1.0) <= 1e-9:
+             raise ValueError("start and end are not"
+                              " on a unit n-sphere")
+ 
++    t_size = xp_size(t)
++    if xp.all(start == end):
++        return xp.tile(start, (t_size, 1))
++
+     if not isinstance(tol, float):
+         raise ValueError("tol must be a float")
+     else:
+diff --git a/scipy/spatial/tests/test_slerp.py b/scipy/spatial/tests/test_slerp.py
+index 1733e1f..fe51b00 100644
+--- a/scipy/spatial/tests/test_slerp.py
++++ b/scipy/spatial/tests/test_slerp.py
+@@ -244,6 +244,9 @@ class TestGeometricSlerp:
+         # same thing in 4-D
+         (np.array([1 + 1e-6, 0, 0, 0]),
+          np.array([0, 1 - 1e-6, 0, 0])),
++        # Coincident endpoints must also lie on the sphere.
++        (np.array([0, 0]), np.array([0, 0])),
++        (np.array([2, 0]), np.array([2, 0])),
+         # NaN coordinates are not on the n-sphere
+         (np.array([np.nan, 0]), np.array([0, 1])),
+         ])

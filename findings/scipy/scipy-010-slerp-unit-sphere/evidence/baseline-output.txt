@@ -1,0 +1,6 @@
+SciPy 2.0.0.dev0+git20261204.5d9605d
+(2, 0) to (2, 0): expected ValueError; observed path=[[2.0, 0.0], [2.0, 0.0], [2.0, 0.0]], radii=[2.0, 2.0, 2.0]
+(0, 0) to (0, 0): expected ValueError; observed path=[[0.0, 0.0], [0.0, 0.0], [0.0, 0.0]], radii=[0.0, 0.0, 0.0]
+(2, 0) to (1, 0): expected ValueError; observed ValueError(start and end are not on a unit n-sphere)
+(0.6, 0.8) to (0.6, 0.8): expected unit-radius samples; observed path=[[0.6, 0.8], [0.6, 0.8], [0.6, 0.8]], radii=[1.0, 1.0, 1.0]
+(1, 0) to (0, 1): expected unit-radius samples; observed path=[[1.0, 0.0], [0.7071067811865476, 0.7071067811865475], [6.123233995736766e-17, 1.0]], radii=[1.0, 1.0, 1.0]

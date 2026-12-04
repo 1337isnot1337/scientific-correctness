@@ -1,0 +1,301 @@
+{
+  "utc_date": "2026-12-04",
+  "upstream": "scipy/scipy",
+  "revision": "5d9605d01d086dbaa1f41f48636f39adabca85af",
+  "github_searches": [
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy geometric_slerp in:title",
+      "hits": 6,
+      "results": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/26973",
+          "title": "ENH: `xp` support for `geometric_slerp()`"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/18283",
+          "title": "BUG: geometric_slerp mutates the input (start and end) in some situations"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/14478",
+          "title": "BUG: geometric_slerp t ndim guard"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/14465",
+          "title": "BUG: n-d interpolation parameter provided to geometric_slerp"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/14173",
+          "title": "BUG: Fixed an issue wherein `geometric_slerp` would return an incorrect shape/type for degenerate inputs"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/10380",
+          "title": "ENH: add geometric_slerp"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy geometric_slerp \"unit sphere\" in:title,body,comments",
+      "hits": 2,
+      "results": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/10380",
+          "title": "ENH: add geometric_slerp"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/10494",
+          "title": "ENH: faster circumcenter calculation in spatial.SphericalVoronoi"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy geometric_slerp \"non-unit\" in:title,body,comments",
+      "hits": 0,
+      "results": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy geometric_slerp \"same\" \"shape\" in:title,body,comments",
+      "hits": 3,
+      "results": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/14173",
+          "title": "BUG: Fixed an issue wherein `geometric_slerp` would return an incorrect shape/type for degenerate inputs"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/10380",
+          "title": "ENH: add geometric_slerp"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/10759",
+          "title": "ENH: calculation of region areas in spatial.SphericalVoronoi"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy geometric_slerp \"coincident\" in:title,body,comments",
+      "hits": 0,
+      "results": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy geometric_slerp \"identical\" in:title,body,comments",
+      "hits": 2,
+      "results": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/12107",
+          "title": "ENH: Area calculation for 2D inputs in SphericalVoronoi"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/10494",
+          "title": "ENH: faster circumcenter calculation in spatial.SphericalVoronoi"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy geometric_slerp \"both zero\" in:title,body,comments",
+      "hits": 0,
+      "results": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy geometric_slerp \"validation\" in:title,body,comments",
+      "hits": 3,
+      "results": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/26973",
+          "title": "ENH: `xp` support for `geometric_slerp()`"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/13861",
+          "title": "BUG `cdist` with `mahalanobis` fails when used on mem-mapped array"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/10380",
+          "title": "ENH: add geometric_slerp"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy geometric_slerp \"zero vector\" in:title,body,comments",
+      "hits": 0,
+      "results": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"geometric_slerp\" \"off-sphere\" in:title,body",
+      "hits": 0,
+      "results": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"geometric_slerp\" \"coincident\" \"unit\" in:title,body",
+      "hits": 0,
+      "results": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"geometric_slerp\" \"non-unit\" in:title,body",
+      "hits": 0,
+      "results": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scipy/scipy geometric_slerp",
+      "hits": 11,
+      "results": [
+        {
+          "url": "https://github.com/scipy/scipy/commit/fcf6e75c2f0e5ca45b2729184587a55bf355c9a4",
+          "title": "ENH: `xp` support for `geometric_slerp()` (#26973)"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/1e1058b79fef9877a031cf9c81243110bd6110d2",
+          "title": "ENH: spatial: `geometric_slerp` extrapolation (#23426)"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/837df49f6fa3e940210dce456f7a86ddf515f00c",
+          "title": "ENH: add geometric_slerp (#10380)"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/da9c3b2fa55bc1f84053916db80f13880d9cc1d0",
+          "title": "Merge pull request #14174 from BvB93/geometric_slerp"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/1f3ceabb48964d8cec4eca6f7f277f5181e4cdf7",
+          "title": "BUG: geometric_slerp t ndim guard"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/d23321ce17bd1bb2b44d667a0c65ea98237b5075",
+          "title": "Merge pull request #14173 from BvB93/geometric_slerp_bug"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/20dc0665cd69c9997a0e2090349e5437afef64d6",
+          "title": "DOC: Slerp the SphericalVoronoi docstring"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/e1712586da2c119fa252ddcd5669543ddd2a5d43",
+          "title": "Merge pull request #14478 from tylerjereddy/treddy_issue_14465"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/81e3c9c205b496219a61327da2a68631b3a53a82",
+          "title": "BUG: Fixed an issue wherein `geometric_slerp` would return an incorrect shape/type for degenerate inputs"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/d4e07c9f4e37b1751b4df0276fcd3763f443e6ca",
+          "title": "ENH: Add annotations for `scipy.spatial.geometric_slerp`"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/dc151f764acd040399be43c0bb646428307f7bb2",
+          "title": "DOC: spatial: Fix some docstrings."
+        }
+      ]
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scipy/scipy geometric_slerp degenerate",
+      "hits": 2,
+      "results": [
+        {
+          "url": "https://github.com/scipy/scipy/commit/d23321ce17bd1bb2b44d667a0c65ea98237b5075",
+          "title": "Merge pull request #14173 from BvB93/geometric_slerp_bug"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/81e3c9c205b496219a61327da2a68631b3a53a82",
+          "title": "BUG: Fixed an issue wherein `geometric_slerp` would return an incorrect shape/type for degenerate inputs"
+        }
+      ]
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scipy/scipy geometric_slerp coincident",
+      "hits": 0,
+      "results": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scipy/scipy geometric_slerp validation",
+      "hits": 1,
+      "results": [
+        {
+          "url": "https://github.com/scipy/scipy/commit/fcf6e75c2f0e5ca45b2729184587a55bf355c9a4",
+          "title": "ENH: `xp` support for `geometric_slerp()` (#26973)"
+        }
+      ]
+    }
+  ],
+  "upstream_threads": [
+    {
+      "number": 10380,
+      "url": "https://github.com/scipy/scipy/pull/10380",
+      "title": "ENH: add geometric_slerp",
+      "comments_and_reviews_retrieved": 154
+    },
+    {
+      "number": 14173,
+      "url": "https://github.com/scipy/scipy/pull/14173",
+      "title": "BUG: Fixed an issue wherein `geometric_slerp` would return an incorrect shape/type for degenerate inputs",
+      "comments_and_reviews_retrieved": 18
+    },
+    {
+      "number": 14465,
+      "url": "https://github.com/scipy/scipy/issues/14465",
+      "title": "BUG: n-d interpolation parameter provided to geometric_slerp",
+      "comments_and_reviews_retrieved": 0
+    },
+    {
+      "number": 14478,
+      "url": "https://github.com/scipy/scipy/pull/14478",
+      "title": "BUG: geometric_slerp t ndim guard",
+      "comments_and_reviews_retrieved": 3
+    },
+    {
+      "number": 23400,
+      "url": "https://github.com/scipy/scipy/issues/23400",
+      "title": "ENH: spatial.geometric_slerp: allow for extrapolation",
+      "comments_and_reviews_retrieved": 7
+    },
+    {
+      "number": 23426,
+      "url": "https://github.com/scipy/scipy/pull/23426",
+      "title": "ENH: spatial.geometric_slerp: allow for extrapolation",
+      "comments_and_reviews_retrieved": 16
+    },
+    {
+      "number": 26973,
+      "url": "https://github.com/scipy/scipy/pull/26973",
+      "title": "ENH: `xp` support for `geometric_slerp()`",
+      "comments_and_reviews_retrieved": 7
+    },
+    {
+      "number": 10494,
+      "url": "https://github.com/scipy/scipy/pull/10494",
+      "title": "ENH: faster circumcenter calculation in spatial.SphericalVoronoi",
+      "comments_and_reviews_retrieved": 39
+    },
+    {
+      "number": 12107,
+      "url": "https://github.com/scipy/scipy/pull/12107",
+      "title": "ENH: Area calculation for 2D inputs in SphericalVoronoi",
+      "comments_and_reviews_retrieved": 24
+    }
+  ],
+  "file_history": "https://github.com/scipy/scipy/commits/5d9605d01d086dbaa1f41f48636f39adabca85af/scipy/spatial/_geometric_slerp.py",
+  "release_notes_terms": [
+    "geometric_slerp",
+    "10380",
+    "14173",
+    "14465",
+    "14478",
+    "23426"
+  ],
+  "web_queries": [
+    "SciPy \"geometric_slerp\" same identical endpoints not on unit sphere radius off-sphere bug",
+    "github scipy geometric_slerp equal start end bypass validation norm return invalid sphere points",
+    "geometric_slerp scipy unit n-sphere raise identical points origin normalization"
+  ]
+}
