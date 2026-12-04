@@ -1,0 +1,10 @@
+SciPy 2.0.0.dev0+git20261204.5d9605d; NumPy 2.5.5
+4096 unit weights (float16): exact=1/4096 (0.000244140625)
+  scalar=0  pdist=0.000244140625  cdist=0.000244140625
+  same Boolean data with weights omitted=0.000244140625
+two features (float32): exact=1/33554433 (2.9802321499516919e-08)
+  scalar=0  pdist=2.9802321499516919e-08  cdist=2.9802321499516919e-08
+two features (float64): exact=1/18014398509481985 (5.5511151231257827e-17)
+  scalar=0  pdist=0  cdist=0
+equal-weight control: exact=1/2 (0.5)
+  scalar=0.5  pdist=0.5  cdist=0.5

@@ -1,0 +1,12 @@
+SciPy main 5d9605d01d086dbaa1f41f48636f39adabca85af (2026-12-04)
+CPython 3.14.10, NumPy 2.5.5, Array API Strict 2.6.1, pytest 9.2.0
+Linux x86_64, GCC 16.2.1, scipy-openblas32 0.3.34.481.6
+Independent installation directories; values below are SHA-256.
+vanilla
+a41e29c4f9bf2f10279e4e00c544823e5d6f68a9ef92a6e8f0aa874dbb55e6b5  scipy/version.py
+dc97099aa5ebbe75660c5c09d8f568b1a8f7e3b27fcda42efc48467ac9b2a9e2  scipy/spatial/distance/_distance.py
+2a6d32a6d208887dbb0ef595532ef7a7e2c4f9639e565a1d6bef3295a67ba525  scipy/spatial/distance/_distance_pybind.cpython-314-x86_64-linux-gnu.so
+patched
+a41e29c4f9bf2f10279e4e00c544823e5d6f68a9ef92a6e8f0aa874dbb55e6b5  scipy/version.py
+c7ab95a0c4727a48878143c0ede1391b1dc18ba3add9734c9f6edf75bb36897d  scipy/spatial/distance/_distance.py
+f19ca0222e6d6edeec780d3165d890e199e4035dd497beeaf0c426a1ea12d456  scipy/spatial/distance/_distance_pybind.cpython-314-x86_64-linux-gnu.so

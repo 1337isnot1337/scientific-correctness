@@ -1,0 +1,422 @@
+{
+  "checked_utc": "2026-12-04",
+  "package": "scipy/scipy",
+  "revision": "5d9605d01d086dbaa1f41f48636f39adabca85af",
+  "searches": [
+    {
+      "type": "issues",
+      "query": "repo:scipy/scipy russellrao precision in:title,body,comments",
+      "total": 2,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/issues/23021",
+          "title": "DEV: can we 'scrape' package-wide `make_xp_test_case` info?"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/6931",
+          "title": "ENH: add weight-awareness to many functions in scipy.stats and scipy.\u2026"
+        }
+      ]
+    },
+    {
+      "type": "issues",
+      "query": "repo:scipy/scipy russellrao weights in:title,body,comments",
+      "total": 4,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/21601",
+          "title": "MAINT: spatial.distance: handle degenerate input consistently for Boolean metrics"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/25676",
+          "title": "MAINT/DOC: check shapes in distance metrics, fix dblquad variables and `fmin_tnc` docstring"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/6931",
+          "title": "ENH: add weight-awareness to many functions in scipy.stats and scipy.\u2026"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/13786",
+          "title": "MAINT: Prepare cdist/pdist for C++ rework"
+        }
+      ]
+    },
+    {
+      "type": "issues",
+      "query": "repo:scipy/scipy russellrao cancellation in:title,body,comments",
+      "total": 0,
+      "matches": []
+    },
+    {
+      "type": "issues",
+      "query": "repo:scipy/scipy russellrao underflow in:title,body,comments",
+      "total": 0,
+      "matches": []
+    },
+    {
+      "type": "issues",
+      "query": "repo:scipy/scipy \"Russell-Rao\" rounding in:title,body,comments",
+      "total": 0,
+      "matches": []
+    },
+    {
+      "type": "issues",
+      "query": "repo:scipy/scipy russellrao \"zero distance\" in:title,body,comments",
+      "total": 1,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/21601",
+          "title": "MAINT: spatial.distance: handle degenerate input consistently for Boolean metrics"
+        }
+      ]
+    },
+    {
+      "type": "issues",
+      "query": "repo:scipy/scipy russellrao inaccuracy in:title,body,comments",
+      "total": 0,
+      "matches": []
+    },
+    {
+      "type": "issues",
+      "query": "repo:scipy/scipy \"russellrao\" in:title in:title,body,comments",
+      "total": 25,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/21601",
+          "title": "MAINT: spatial.distance: handle degenerate input consistently for Boolean metrics"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/11512",
+          "title": "Russell Rao metric does not accurately capture distance for non-boolean/dummy values"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/26767",
+          "title": "ENH: spatial.distance.russellrao: add xp support"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/21580",
+          "title": "DOC: spatial.distance: improve documentation of Boolean metrics"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/14077",
+          "title": "Implement all `scipy.spatial.distance` metrics in `_distance_pybind`"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/25734",
+          "title": "ENH: spatial.distance: array API standard support tracker"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/26835",
+          "title": "BUG: spatial.distance: require real inputs"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/26920",
+          "title": "ENH: spatial.distance: add xp support for sokalsneath"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/21135",
+          "title": "ENH: spatial.distance: systematic handling of degenerate input for Boolean metrics"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/26421",
+          "title": "ENH: spatial.distance.russellrao: add batch support"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/21134",
+          "title": "MAINT: spatial.distance: consistent handling of non-0/1 input for Boolean metrics"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/21569",
+          "title": "META: spatial.distance: a roadmap for Boolean distance metrics"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/25676",
+          "title": "MAINT/DOC: check shapes in distance metrics, fix dblquad variables and `fmin_tnc` docstring"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/21572",
+          "title": "DEP: spatial.distance: deprecate `kulczynski1` and `sokalmichener` metrics"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/23021",
+          "title": "DEV: can we 'scrape' package-wide `make_xp_test_case` info?"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/14611",
+          "title": "ENH: spatial: Rewriting distance metrics to `_distance_pybind`"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/19790",
+          "title": "BENCH: Added benchmarks for individual distance metrics"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/17538",
+          "title": "ENH: Extending _distance_pybind with additional distance metrics (continued)"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/14640",
+          "title": "ENH: Extending _distance_pybind with additional distance metrics"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/17522",
+          "title": "ENH: Extending `_distance_pybind` with additional distance metrics (follow-up)"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/6931",
+          "title": "ENH: add weight-awareness to many functions in scipy.stats and scipy.\u2026"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/13786",
+          "title": "MAINT: Prepare cdist/pdist for C++ rework"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/4047",
+          "title": "edit-distance"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/6702",
+          "title": "TST: Added airspeed velocity benchmarks for scipy.spatial.distance.cdist"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/3746",
+          "title": "DOC: Fix formatting for Raises section"
+        }
+      ]
+    },
+    {
+      "type": "issues",
+      "query": "\"russellrao\" \"cancellation\" \"weights\" in:title,body",
+      "total": 0,
+      "matches": []
+    },
+    {
+      "type": "issues",
+      "query": "\"Russell-Rao\" \"small weights\" in:title,body",
+      "total": 0,
+      "matches": []
+    },
+    {
+      "type": "commits",
+      "query": "repo:scipy/scipy russellrao",
+      "total": 7,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/commit/23c62b952e710e15cedffa4221aaafc49deca0e9",
+          "title": "Merge pull request #26767 from amacati/xp-russellrao"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/063ed572009f5817e431e920b67258e4c281148c",
+          "title": "ENH: distance.russellrao: add batch support (#26421)"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/a85c3bb933f33ff2ec97420ec91794efbdbca6a1",
+          "title": "Merge branch 'main' into xp-russellrao"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/9de874136dd19abc659b75c0294a8f1923f675bf",
+          "title": "Merge branch 'main' into xp-russellrao"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/762caad2e881821e4e20a7e61a661b989670add0",
+          "title": "ENH: spatial.distance.russellrao: add xp support"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/12344e1bf5d62047586d02ca4e6a4d2a11330530",
+          "title": "TST/ENH: spatial.distance.russellrao/jaccard: fix NaN propagation"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/b23c958d40f0433ba13a3c1151efae657f72c7ab",
+          "title": "Merge pull request #26835 from amacati/xp-fix-russellrao-jaccard"
+        }
+      ]
+    },
+    {
+      "type": "commits",
+      "query": "repo:scipy/scipy \"boolean dissimilarities\"",
+      "total": 0,
+      "matches": []
+    },
+    {
+      "type": "commits",
+      "query": "repo:scipy/scipy \"Russell-Rao\" weights",
+      "total": 0,
+      "matches": []
+    },
+    {
+      "type": "issues",
+      "query": "repo:scipy/scipy russellrao in:title",
+      "total": 2,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/26767",
+          "title": "ENH: spatial.distance.russellrao: add xp support"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/26421",
+          "title": "ENH: spatial.distance.russellrao: add batch support"
+        }
+      ]
+    },
+    {
+      "type": "issues",
+      "query": "repo:scipy/scipy \"weighted\" \"distance\" in:title created:2016-01-01..2019-12-31",
+      "total": 3,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/9794",
+          "title": "WIP: weighted hamming distance in C"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/8628",
+          "title": "DOC: update THANKS.txt for weighted distance metrics work (see gh-7630)."
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/5718",
+          "title": "Wrong computation of weighted minkowski distance in cdist"
+        }
+      ]
+    }
+  ],
+  "related_threads": [
+    {
+      "number": 11512,
+      "url": "https://github.com/scipy/scipy/issues/11512",
+      "title": "Russell Rao metric does not accurately capture distance for non-boolean/dummy values",
+      "state": "open",
+      "merged": null,
+      "discussion_and_review_comments_read": 0,
+      "keyword_matches": []
+    },
+    {
+      "number": 21135,
+      "url": "https://github.com/scipy/scipy/issues/21135",
+      "title": "ENH: spatial.distance: systematic handling of degenerate input for Boolean metrics",
+      "state": "open",
+      "merged": null,
+      "discussion_and_review_comments_read": 1,
+      "keyword_matches": []
+    },
+    {
+      "number": 21601,
+      "url": "https://github.com/scipy/scipy/pull/21601",
+      "title": "MAINT: spatial.distance: handle degenerate input consistently for Boolean metrics",
+      "state": "open",
+      "merged": null,
+      "discussion_and_review_comments_read": 12,
+      "keyword_matches": []
+    },
+    {
+      "number": 21569,
+      "url": "https://github.com/scipy/scipy/issues/21569",
+      "title": "META: spatial.distance: a roadmap for Boolean distance metrics",
+      "state": "open",
+      "merged": null,
+      "discussion_and_review_comments_read": 1,
+      "keyword_matches": []
+    },
+    {
+      "number": 6931,
+      "url": "https://github.com/scipy/scipy/pull/6931",
+      "title": "ENH: add weight-awareness to many functions in scipy.stats and scipy.\u2026",
+      "state": "closed",
+      "merged": null,
+      "discussion_and_review_comments_read": 97,
+      "keyword_matches": []
+    },
+    {
+      "number": 13786,
+      "url": "https://github.com/scipy/scipy/pull/13786",
+      "title": "MAINT: Prepare cdist/pdist for C++ rework",
+      "state": "closed",
+      "merged": "2021-04-16T23:40:28Z",
+      "discussion_and_review_comments_read": 8,
+      "keyword_matches": []
+    },
+    {
+      "number": 14077,
+      "url": "https://github.com/scipy/scipy/issues/14077",
+      "title": "Implement all `scipy.spatial.distance` metrics in `_distance_pybind`",
+      "state": "open",
+      "merged": null,
+      "discussion_and_review_comments_read": 4,
+      "keyword_matches": []
+    },
+    {
+      "number": 14640,
+      "url": "https://github.com/scipy/scipy/pull/14640",
+      "title": "ENH: Extending _distance_pybind with additional distance metrics",
+      "state": "closed",
+      "merged": null,
+      "discussion_and_review_comments_read": 11,
+      "keyword_matches": []
+    },
+    {
+      "number": 17522,
+      "url": "https://github.com/scipy/scipy/pull/17522",
+      "title": "ENH: Extending `_distance_pybind` with additional distance metrics (follow-up)",
+      "state": "closed",
+      "merged": null,
+      "discussion_and_review_comments_read": 4,
+      "keyword_matches": []
+    },
+    {
+      "number": 17538,
+      "url": "https://github.com/scipy/scipy/pull/17538",
+      "title": "ENH: Extending _distance_pybind with additional distance metrics (continued)",
+      "state": "closed",
+      "merged": "2023-05-25T18:41:09Z",
+      "discussion_and_review_comments_read": 17,
+      "keyword_matches": []
+    },
+    {
+      "number": 26421,
+      "url": "https://github.com/scipy/scipy/pull/26421",
+      "title": "ENH: spatial.distance.russellrao: add batch support",
+      "state": "closed",
+      "merged": "2026-10-18T18:21:37Z",
+      "discussion_and_review_comments_read": 4,
+      "keyword_matches": []
+    },
+    {
+      "number": 26767,
+      "url": "https://github.com/scipy/scipy/pull/26767",
+      "title": "ENH: spatial.distance.russellrao: add xp support",
+      "state": "closed",
+      "merged": "2026-11-25T22:28:54Z",
+      "discussion_and_review_comments_read": 13,
+      "keyword_matches": []
+    },
+    {
+      "number": 26835,
+      "url": "https://github.com/scipy/scipy/pull/26835",
+      "title": "BUG: spatial.distance: require real inputs",
+      "state": "closed",
+      "merged": "2026-11-30T22:23:41Z",
+      "discussion_and_review_comments_read": 5,
+      "keyword_matches": []
+    },
+    {
+      "number": 7630,
+      "url": "https://github.com/scipy/scipy/pull/7630",
+      "title": "ENH: weighted metrics",
+      "state": "closed",
+      "merged": "2017-09-14T09:21:07Z",
+      "discussion_and_review_comments_read": 19
+    }
+  ],
+  "release_note_terms": [
+    "russell.?rao",
+    "Boolean metrics",
+    "17538",
+    "26767",
+    "26421",
+    "26835",
+    "21601"
+  ],
+  "web_queries": [
+    "\"Russell-Rao\" \"scipy\" precision cancellation small feature weights dissimilarity",
+    "\"russellrao\" weights tiny distance zero precision scipy pdist round-off",
+    "site:github.com/scipy/scipy russellrao weights boolean NaN joint true distance previously",
+    "Russell Rao dissimilarity d b c a b c d formula presence absence R distance package Russell Rao b+c+d"
+  ]
+}

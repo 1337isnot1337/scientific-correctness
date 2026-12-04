@@ -1,0 +1,74 @@
+FFF.FF                                                                   [100%]
+=================================== FAILURES ===================================
+___________________ TestRussellrao.test_unit_weights_float16 ___________________
+vanilla/usr/lib/python3.14/site-packages/scipy/spatial/distance/tests/test_distance.py:2205: in test_unit_weights_float16
+    assert russellrao(x, y, w=w) == 1 / x.size
+E   assert np.float16(0.0) == (1 / 4096)
+E    +  where np.float16(0.0) = russellrao(array([ True,  True,  True, ...,  True,  True,  True], shape=(4096,)), array([ True,  True,  True, ...,  True,  True, False], shape=(4096,)), w=array([1., 1., 1., ..., 1., 1., 1.], shape=(4096,), dtype=float16))
+E    +  and   4096 = array([ True,  True,  True, ...,  True,  True,  True], shape=(4096,)).size
+_ TestRussellrao.test_small_positive_weight[numpy-float32-2.9802322387695312e-08] _
+vanilla/usr/lib/python3.14/site-packages/scipy/spatial/distance/tests/test_distance.py:2218: in test_small_positive_weight
+    xp_assert_equal(actual, xp.asarray([expected] * 3, dtype=actual.dtype))
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 3 / 3 (100%)
+E   Mismatch at indices:
+E    [0]: 0.0 (ACTUAL), 2.9802322387695312e-08 (DESIRED)
+E    [1]: 0.0 (ACTUAL), 2.9802322387695312e-08 (DESIRED)
+E    [2]: 0.0 (ACTUAL), 2.9802322387695312e-08 (DESIRED)
+E   Max absolute difference among violations: 2.9802322e-08
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([0., 0., 0.], dtype=float32)
+E    DESIRED: array([2.980232e-08, 2.980232e-08, 2.980232e-08], dtype=float32)
+_ TestRussellrao.test_small_positive_weight[numpy-float64-5.551115123125783e-17] _
+vanilla/usr/lib/python3.14/site-packages/scipy/spatial/distance/tests/test_distance.py:2218: in test_small_positive_weight
+    xp_assert_equal(actual, xp.asarray([expected] * 3, dtype=actual.dtype))
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 3 / 3 (100%)
+E   Mismatch at indices:
+E    [0]: 0.0 (ACTUAL), 5.551115123125783e-17 (DESIRED)
+E    [1]: 0.0 (ACTUAL), 5.551115123125783e-17 (DESIRED)
+E    [2]: 0.0 (ACTUAL), 5.551115123125783e-17 (DESIRED)
+E   Max absolute difference among violations: 5.55111512e-17
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([0., 0., 0.])
+E    DESIRED: array([5.551115e-17, 5.551115e-17, 5.551115e-17])
+_ TestRussellrao.test_small_positive_weight[array_api_strict-float64-5.551115123125783e-17] _
+vanilla/usr/lib/python3.14/site-packages/scipy/spatial/distance/tests/test_distance.py:2218: in test_small_positive_weight
+    xp_assert_equal(actual, xp.asarray([expected] * 3, dtype=actual.dtype))
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 3 / 3 (100%)
+E   Mismatch at indices:
+E    [0]: 0.0 (ACTUAL), 5.551115123125783e-17 (DESIRED)
+E    [1]: 0.0 (ACTUAL), 5.551115123125783e-17 (DESIRED)
+E    [2]: 0.0 (ACTUAL), 5.551115123125783e-17 (DESIRED)
+E   Max absolute difference among violations: 5.55111512e-17
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([0., 0., 0.])
+E    DESIRED: array([5.551115e-17, 5.551115e-17, 5.551115e-17])
+______________ TestRussellrao.test_small_positive_weight_pairwise ______________
+vanilla/usr/lib/python3.14/site-packages/scipy/spatial/distance/tests/test_distance.py:2225: in test_small_positive_weight_pairwise
+    np.testing.assert_array_equal([within, between], [w[1], w[1]])
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 2 / 2 (100%)
+E   Mismatch at indices:
+E    [0]: 0.0 (ACTUAL), 5.551115123125783e-17 (DESIRED)
+E    [1]: 0.0 (ACTUAL), 5.551115123125783e-17 (DESIRED)
+E   Max absolute difference among violations: 5.55111512e-17
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([0., 0.])
+E    DESIRED: array([5.551115e-17, 5.551115e-17])
+=========================== short test summary info ============================
+FAILED source::TestRussellrao::test_unit_weights_float16 - assert np.float16(...
+FAILED source::TestRussellrao::test_small_positive_weight[numpy-float32-2.9802322387695312e-08]
+FAILED source::TestRussellrao::test_small_positive_weight[numpy-float64-5.551115123125783e-17]
+FAILED source::TestRussellrao::test_small_positive_weight[array_api_strict-float64-5.551115123125783e-17]
+FAILED source::TestRussellrao::test_small_positive_weight_pairwise - Assertio...
+5 failed, 1 passed, 1161 deselected in 0.80s
