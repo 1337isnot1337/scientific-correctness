@@ -1,0 +1,420 @@
+{
+  "date": "2026-12-04",
+  "revision": "5f8d767e4c65cf91f55486738ddbed226d71c7db",
+  "searches": [
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"dcg_score\" unsigned in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"ndcg_score\" uint8 in:title,body,comments",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/26024",
+          "title": "Make more of the \"tools\" of scikit-learn Array API compatible"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"ndcg_score\" uint64 in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"dcg\" unsigned in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"_tie_averaged_dcg\" overflow in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"dcg_score\" negation in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"ndcg_score\" integer overflow in:title,body,comments",
+      "count": 2,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/27475",
+          "title": "MAINT Parameters validation for sklearn.metrics.pairwise.check_paired_arrays"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/27155",
+          "title": "Updated versions of pre-commit hooks and modified files accordingly."
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"label_ranking_average_precision_score\" unsigned in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"label_ranking_average_precision_score\" int8 in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"LRAP\" unsigned in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"label_ranking_average_precision_score\" negation in:title,body,comments",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/3971",
+          "title": "[MRG+2] add ranking_loss multilabel ranking metric"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"uint\" \"ranking metrics\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"negative\" \"unsigned\" \"y_score\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"ranking\" \"integer\" \"negation\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"discounted cumulative gain\" in:title",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/9951",
+          "title": "[MRG+1] Add Normalized Discounted Cumulative Gain"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"label ranking average precision\" in:title",
+      "count": 11,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/22575",
+          "title": "label_ranking_average_precision_score does not allow csr_matrix for y_true input"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/25800",
+          "title": "MAINT Parameters validation for metrics.label_ranking_average_precision_score"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/23442",
+          "title": "FIX Enables label_ranking_average_precision_score to support sparse y_true"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/23504",
+          "title": "DOC Ensure that label_ranking_average_precision_score passes numpydoc validation"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/13412",
+          "title": "label_ranking_average_precision_score: sample_weighting isn't applied to items with zero true labels"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/13447",
+          "title": "[MRG] Fix label_ranking_average_precision_score: sample_weighting isn't applied to items with zero true labels #13412"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/10840",
+          "title": "label_ranking_average_precision_score averages over samples, not labels"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/10845",
+          "title": "Support sample_weight in label_ranking_average_precision_score"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/10860",
+          "title": "[MRG+2] Fix Support sample_weight in label_ranking_average_precision_score"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/8487",
+          "title": "label_ranking_average_precision_score fails with sublists that are different sizes"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/2804",
+          "title": "[MRG+1] Label ranking average precision"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"ndcg_score\" in:title",
+      "count": 19,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/33360",
+          "title": "DOC Add explicit math formulas to dcg_score and ndcg_score"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/34244",
+          "title": "ENH Add replaced_undefined_by parameter to ndcg_score"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/17626",
+          "title": "PERF Consider using argpartition in ndcg_score"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/34520",
+          "title": "ENH Add Array API support to ndcg_score and dcg_score"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/32049",
+          "title": "The dcg_score and ndcg_score documentation are hard to understand"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/34410",
+          "title": "ENH Add replaced_undefined_by parameter to ndcg_score (#29521)"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/33816",
+          "title": "Add replace_undefined_by parameter to ndcg_score"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/33991",
+          "title": "DOC dcg_score/ndcg_score: add explicit formulas and clarify gain variant"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/30156",
+          "title": "ENH: add the parameter 'zero_division' to 'ndcg_score'"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/33374",
+          "title": "ENH: add zero_division parameter to ndcg_score"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/17639",
+          "title": "ndcg_score fails for negative scores"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/23175",
+          "title": "ndcg_score"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/23461",
+          "title": "ENH Added warning for `ndcg_score` when used w/ negative `y_true` values"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/22400",
+          "title": "DOC Ensure that ndcg_score passes numpydoc validation"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/17637",
+          "title": "DOC added links to ndcg_score in UG"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/14659",
+          "title": "add dcg_score and ndcg_score to api reference"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/9929",
+          "title": "ndcg_score and dcg_score are not present in common tests"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/9932",
+          "title": "[MRG] FIX Revert the addition of ndcg_score and dcg_score"
+        },
+        {
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/9930",
+          "title": "ndcg_score should have a lablels parameter or similar to specify class-column mapping"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"unsigned\" \"ranking\" in:title",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"sklearn.metrics.dcg_score\" \"unsigned\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"label_ranking_average_precision_score\" \"uint64\" \"overflow\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scikit-learn/scikit-learn dcg unsigned",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scikit-learn/scikit-learn ranking integer negation",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scikit-learn/scikit-learn lrap overflow",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scikit-learn/scikit-learn dcg tie averaged",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    }
+  ],
+  "threads": [
+    {
+      "number": 2804,
+      "title": "[MRG+1] Label ranking average precision",
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/2804",
+      "author": "arjoly",
+      "state": "closed",
+      "discussion_entries": 58
+    },
+    {
+      "number": 3971,
+      "title": "[MRG+2] add ranking_loss multilabel ranking metric",
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/3971",
+      "author": "arjoly",
+      "state": "closed",
+      "discussion_entries": 51
+    },
+    {
+      "number": 9951,
+      "title": "[MRG+1] Add Normalized Discounted Cumulative Gain",
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/9951",
+      "author": "jeromedockes",
+      "state": "closed",
+      "discussion_entries": 81
+    },
+    {
+      "number": 17626,
+      "title": "PERF Consider using argpartition in ndcg_score",
+      "url": "https://github.com/scikit-learn/scikit-learn/issues/17626",
+      "author": "rth",
+      "state": "open",
+      "discussion_entries": 10
+    },
+    {
+      "number": 17639,
+      "title": "ndcg_score fails for negative scores",
+      "url": "https://github.com/scikit-learn/scikit-learn/issues/17639",
+      "author": "dmelis",
+      "state": "closed",
+      "discussion_entries": 15
+    },
+    {
+      "number": 22575,
+      "title": "label_ranking_average_precision_score does not allow csr_matrix for y_true input",
+      "url": "https://github.com/scikit-learn/scikit-learn/issues/22575",
+      "author": "dre-hh",
+      "state": "closed",
+      "discussion_entries": 1
+    },
+    {
+      "number": 23442,
+      "title": "FIX Enables label_ranking_average_precision_score to support sparse y_true",
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/23442",
+      "author": "ShehanAT",
+      "state": "closed",
+      "discussion_entries": 48
+    },
+    {
+      "number": 31152,
+      "title": "ENH: Add Array API support to NDCG/DCG score",
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/31152",
+      "author": "lithomas1",
+      "state": "open",
+      "discussion_entries": 25
+    },
+    {
+      "number": 34520,
+      "title": "ENH Add Array API support to ndcg_score and dcg_score",
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/34520",
+      "author": "Amine-Chakhchoukh",
+      "state": "open",
+      "discussion_entries": 1
+    }
+  ],
+  "release_notes": [
+    "doc/whats_new/v0.16.rst",
+    "doc/whats_new/v0.19.rst",
+    "doc/whats_new/v0.21.rst",
+    "doc/whats_new/v0.22.rst",
+    "doc/whats_new/v1.2.rst",
+    "doc/whats_new/v1.3.rst",
+    "doc/whats_new/upcoming_changes"
+  ],
+  "web_queries": [
+    "scikit-learn dcg_score ndcg_score unsigned integer scores uint8 perfect ranking returns zero negation label_ranking_average_precision_score integers wrong Github"
+  ],
+  "related_proposals": [
+    {
+      "number": 34520,
+      "revision": "c9766460ed15375ed8972b7431df3c462c901e0c",
+      "ranking_blob": "d061e26a540c2b5e881bf12ae9684d573d597156",
+      "check": "Ran the complete PR ranking module on the pinned development environment; see related-pr-output.txt."
+    },
+    {
+      "number": 31152,
+      "revision": "cf7b3c74193912a162e9a6393aecd81babca8bb8",
+      "ranking_blob": "0caa176bd378579062e862b2357344028f70813d",
+      "check": "Inspected the superseded PR module. It also negates integer scores."
+    }
+  ]
+}

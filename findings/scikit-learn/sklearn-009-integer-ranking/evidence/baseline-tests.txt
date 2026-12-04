@@ -1,0 +1,80 @@
+..........................ssssssssssssssssssssssssssssssssssss.......... [ 24%]
+........................................................................ [ 48%]
+...................................................................FFFFF [ 72%]
+FFFFFFF................................................................. [ 96%]
+............                                                             [100%]
+=================================== FAILURES ===================================
+_____________________ test_lrap_integer_score_order[int8] ______________________
+baseline/sklearn/metrics/tests/test_ranking.py:2086: in test_lrap_integer_score_order
+    assert label_ranking_average_precision_score([[0, 0, 1, 0]], scores) == 0.5
+E   assert 0.3333333333333333 == 0.5
+E    +  where 0.3333333333333333 = label_ranking_average_precision_score([[0, 0, 1, 0]], array([[-128,  126,  127,  127]], dtype=int8))
+_____________________ test_lrap_integer_score_order[uint8] _____________________
+baseline/sklearn/metrics/tests/test_ranking.py:2086: in test_lrap_integer_score_order
+    assert label_ranking_average_precision_score([[0, 0, 1, 0]], scores) == 0.5
+E   assert 0.3333333333333333 == 0.5
+E    +  where 0.3333333333333333 = label_ranking_average_precision_score([[0, 0, 1, 0]], array([[  0, 254, 255, 255]], dtype=uint8))
+_____________________ test_lrap_integer_score_order[int64] _____________________
+baseline/sklearn/metrics/tests/test_ranking.py:2086: in test_lrap_integer_score_order
+    assert label_ranking_average_precision_score([[0, 0, 1, 0]], scores) == 0.5
+E   assert 0.3333333333333333 == 0.5
+E    +  where 0.3333333333333333 = label_ranking_average_precision_score([[0, 0, 1, 0]], array([[-9223372036854775808,  9223372036854775806,  9223372036854775807,\n         9223372036854775807]]))
+____________________ test_lrap_integer_score_order[uint64] _____________________
+baseline/sklearn/metrics/tests/test_ranking.py:2086: in test_lrap_integer_score_order
+    assert label_ranking_average_precision_score([[0, 0, 1, 0]], scores) == 0.5
+E   assert 0.3333333333333333 == 0.5
+E    +  where 0.3333333333333333 = label_ranking_average_precision_score([[0, 0, 1, 0]], array([[                   0, 18446744073709551614, 18446744073709551615,\n        18446744073709551615]], dtype=uint64))
+_______________ test_dcg_integer_score_order[dcg_score-3.0-int8] _______________
+baseline/sklearn/metrics/tests/test_ranking.py:2095: in test_dcg_integer_score_order
+    assert metric([[0, 1, 2, 4]], scores, k=1) == expected
+E   assert 0.0 == 3.0
+E    +  where 0.0 = <function dcg_score at 0x7f79ca142340>([[0, 1, 2, 4]], array([[-128,  126,  127,  127]], dtype=int8), k=1)
+______________ test_dcg_integer_score_order[dcg_score-3.0-uint8] _______________
+baseline/sklearn/metrics/tests/test_ranking.py:2095: in test_dcg_integer_score_order
+    assert metric([[0, 1, 2, 4]], scores, k=1) == expected
+E   assert 0.0 == 3.0
+E    +  where 0.0 = <function dcg_score at 0x7f79ca142340>([[0, 1, 2, 4]], array([[  0, 254, 255, 255]], dtype=uint8), k=1)
+______________ test_dcg_integer_score_order[dcg_score-3.0-int64] _______________
+baseline/sklearn/metrics/tests/test_ranking.py:2095: in test_dcg_integer_score_order
+    assert metric([[0, 1, 2, 4]], scores, k=1) == expected
+E   assert 0.0 == 3.0
+E    +  where 0.0 = <function dcg_score at 0x7f79ca142340>([[0, 1, 2, 4]], array([[-9223372036854775808,  9223372036854775806,  9223372036854775807,\n         9223372036854775807]]), k=1)
+______________ test_dcg_integer_score_order[dcg_score-3.0-uint64] ______________
+baseline/sklearn/metrics/tests/test_ranking.py:2095: in test_dcg_integer_score_order
+    assert metric([[0, 1, 2, 4]], scores, k=1) == expected
+E   assert 0.0 == 3.0
+E    +  where 0.0 = <function dcg_score at 0x7f79ca142340>([[0, 1, 2, 4]], array([[                   0, 18446744073709551614, 18446744073709551615,\n        18446744073709551615]], dtype=uint64), k=1)
+______________ test_dcg_integer_score_order[ndcg_score-0.75-int8] ______________
+baseline/sklearn/metrics/tests/test_ranking.py:2095: in test_dcg_integer_score_order
+    assert metric([[0, 1, 2, 4]], scores, k=1) == expected
+E   assert 0.0 == 0.75
+E    +  where 0.0 = <function ndcg_score at 0x7f79ca142520>([[0, 1, 2, 4]], array([[-128,  126,  127,  127]], dtype=int8), k=1)
+_____________ test_dcg_integer_score_order[ndcg_score-0.75-uint8] ______________
+baseline/sklearn/metrics/tests/test_ranking.py:2095: in test_dcg_integer_score_order
+    assert metric([[0, 1, 2, 4]], scores, k=1) == expected
+E   assert 0.0 == 0.75
+E    +  where 0.0 = <function ndcg_score at 0x7f79ca142520>([[0, 1, 2, 4]], array([[  0, 254, 255, 255]], dtype=uint8), k=1)
+_____________ test_dcg_integer_score_order[ndcg_score-0.75-int64] ______________
+baseline/sklearn/metrics/tests/test_ranking.py:2095: in test_dcg_integer_score_order
+    assert metric([[0, 1, 2, 4]], scores, k=1) == expected
+E   assert 0.0 == 0.75
+E    +  where 0.0 = <function ndcg_score at 0x7f79ca142520>([[0, 1, 2, 4]], array([[-9223372036854775808,  9223372036854775806,  9223372036854775807,\n         9223372036854775807]]), k=1)
+_____________ test_dcg_integer_score_order[ndcg_score-0.75-uint64] _____________
+baseline/sklearn/metrics/tests/test_ranking.py:2095: in test_dcg_integer_score_order
+    assert metric([[0, 1, 2, 4]], scores, k=1) == expected
+E   assert 0.0 == 0.75
+E    +  where 0.0 = <function ndcg_score at 0x7f79ca142520>([[0, 1, 2, 4]], array([[                   0, 18446744073709551614, 18446744073709551615,\n        18446744073709551615]], dtype=uint64), k=1)
+=========================== short test summary info ============================
+FAILED source::test_lrap_integer_score_order[int8] - assert 0.333333333333333...
+FAILED source::test_lrap_integer_score_order[uint8] - assert 0.33333333333333...
+FAILED source::test_lrap_integer_score_order[int64] - assert 0.33333333333333...
+FAILED source::test_lrap_integer_score_order[uint64] - assert 0.3333333333333...
+FAILED source::test_dcg_integer_score_order[dcg_score-3.0-int8] - assert 0.0 ...
+FAILED source::test_dcg_integer_score_order[dcg_score-3.0-uint8] - assert 0.0...
+FAILED source::test_dcg_integer_score_order[dcg_score-3.0-int64] - assert 0.0...
+FAILED source::test_dcg_integer_score_order[dcg_score-3.0-uint64] - assert 0....
+FAILED source::test_dcg_integer_score_order[ndcg_score-0.75-int8] - assert 0....
+FAILED source::test_dcg_integer_score_order[ndcg_score-0.75-uint8] - assert 0...
+FAILED source::test_dcg_integer_score_order[ndcg_score-0.75-int64] - assert 0...
+FAILED source::test_dcg_integer_score_order[ndcg_score-0.75-uint64] - assert ...
+12 failed, 252 passed, 36 skipped, 46 warnings in 73.83s (0:01:13)

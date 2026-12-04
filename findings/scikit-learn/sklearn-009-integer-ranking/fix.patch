@@ -1,0 +1,67 @@
+diff --git a/sklearn/metrics/_ranking.py b/sklearn/metrics/_ranking.py
+index 42c290e..aa8400c 100644
+--- a/sklearn/metrics/_ranking.py
++++ b/sklearn/metrics/_ranking.py
+@@ -1410,6 +1410,14 @@ def roc_curve(
+     return fpr, tpr, thresholds
+ 
+ 
++def _descending_score_key(y_score):
++    """Return keys whose ascending order ranks the highest scores first."""
++    if y_score.dtype.kind in "biu":
++        # Complement reverses integer order, including zero and the signed minimum.
++        return ~y_score
++    return -y_score
++
++
+ @validate_params(
+     {
+         "y_true": ["array-like", "sparse matrix"],
+@@ -1479,7 +1487,7 @@ def label_ranking_average_precision_score(y_true, y_score, *, sample_weight=None
+     if not issparse(y_true):
+         y_true = csr_array(y_true)
+ 
+-    y_score = -y_score
++    y_score = _descending_score_key(y_score)
+ 
+     n_samples, n_labels = y_true.shape
+ 
+@@ -1784,7 +1792,9 @@ def _tie_averaged_dcg(y_true, y_score, discount_cumsum):
+     European conference on information retrieval (pp. 414-421). Springer,
+     Berlin, Heidelberg.
+     """
+-    _, inv, counts = np.unique(-y_score, return_inverse=True, return_counts=True)
++    _, inv, counts = np.unique(
++        _descending_score_key(y_score), return_inverse=True, return_counts=True
++    )
+     ranked = np.zeros(len(counts))
+     np.add.at(ranked, inv, y_true)
+     ranked /= counts
+diff --git a/sklearn/metrics/tests/test_ranking.py b/sklearn/metrics/tests/test_ranking.py
+index 46d4006..f4a196c 100644
+--- a/sklearn/metrics/tests/test_ranking.py
++++ b/sklearn/metrics/tests/test_ranking.py
+@@ -2078,6 +2078,23 @@ def test_ranking_loss_ties_handling():
+     assert_almost_equal(label_ranking_loss([[1, 1, 0]], [[0.25, 0.5, 0.5]]), 1)
+ 
+ 
++@pytest.mark.parametrize("dtype", [np.int8, np.uint8, np.int64, np.uint64])
++def test_lrap_integer_score_order(dtype):
++    limits = np.iinfo(dtype)
++    scores = np.array([[limits.min, limits.max - 1, limits.max, limits.max]], dtype)
++    # One of the two labels tied for first is relevant.
++    assert label_ranking_average_precision_score([[0, 0, 1, 0]], scores) == 0.5
++
++
++@pytest.mark.parametrize("dtype", [np.int8, np.uint8, np.int64, np.uint64])
++@pytest.mark.parametrize("metric, expected", [(dcg_score, 3.0), (ndcg_score, 0.75)])
++def test_dcg_integer_score_order(dtype, metric, expected):
++    limits = np.iinfo(dtype)
++    scores = np.array([[limits.min, limits.max - 1, limits.max, limits.max]], dtype)
++    # The average gain of the two top-ranked labels is (2 + 4) / 2.
++    assert metric([[0, 1, 2, 4]], scores, k=1) == expected
++
++
+ def test_dcg_score():
+     _, y_true = make_multilabel_classification(random_state=0, n_classes=10)
+     y_score = -y_true + 1

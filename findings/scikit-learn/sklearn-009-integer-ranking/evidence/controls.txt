@@ -1,0 +1,2 @@
+7228 public metric results matched permutation averages or direct counts.
+Weighted multi-query aggregation and sparse LRAP labels passed.

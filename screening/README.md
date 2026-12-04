@@ -22,3 +22,5 @@ These records preserve earlier reports, known behavior, and leads with outstandi
 Four records in the main catalog have particularly direct prior work. [SciPy log-rank](../findings/scipy/scipy-001-logrank-ties/README.md) · [xarray weighted quantiles](../findings/xarray/xarray-001-weighted-quantile-overflow/README.md) · [pandas correlation thresholds](../findings/pandas/pandas-002-corrwith-min-periods/README.md) · [PyTorch interpolation](../findings/pytorch/pytorch-002-quantile-interpolation/README.md)
 
 Additional December 3–4 screening covers Astropy, pandas, scikit-learn, statsmodels, SymPy and xarray. [Screening notes](thread-audit-2026-12-04/README.md)
+
+The December 4 screening also reproduced location sensitivity in SciPy k-statistics and L-moments, and integer overflow in scikit-learn mutual information. [Examples and earlier upstream discussions](numerical-prior-art-2026-12-04/README.md)

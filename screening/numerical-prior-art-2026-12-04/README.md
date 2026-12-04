@@ -1,0 +1,11 @@
+# Three calculations with related upstream reports
+
+Screened on December 4, 2026, at SciPy main `9ab5b97` and scikit-learn main `5f8d767`. These examples document where the current code still gives an incorrect result and what earlier contributors already identified. [SciPy revision](https://github.com/scipy/scipy/commit/9ab5b97f7ac7fa68a509d511010999a590abf2ef) · [scikit-learn revision](https://github.com/scikit-learn/scikit-learn/commit/5f8d767e4c65cf91f55486738ddbed226d71c7db)
+
+| Calculation | Measured result | Reference and prior work |
+| --- | --- | --- |
+| `scipy.stats.kstat(1e9 + np.array([0., 1., 1., 4.]), 2)` | 0.0 | The sample variance is exactly 3. The second k-statistic uses differences of raw power sums. PR #26084 already discusses cancellation in that expression. A separate issue specifically reports integer wraparound. [Power-sum discussion](https://github.com/scipy/scipy/pull/26084) · [Integer-input issue](https://github.com/scipy/scipy/issues/27002) |
+| `scipy.stats.lmoment(2.**52 + np.array([0., 1., 1., 4.]), order=[2,3,4], standardize=False)` | [2, −2, 12] | The unshifted result is [1, ½, 1]. A common location shift leaves sample L-moments of order two and higher invariant, and all four translated observations are representable. The original implementation review proposed testing location invariance and discussed precision when observations nearly coincide. [Review on invariance](https://github.com/scipy/scipy/pull/19475#discussion_r1727191872) · [Review on precision](https://github.com/scipy/scipy/pull/19475#discussion_r1727407321) |
+| `sklearn.metrics.mutual_info_score(None, None, contingency=np.full((2, 2), 2**31, dtype=np.int64))` | Positive infinity, with a divide-by-zero warning | Equal cells give independent row and column labels, so mutual information is exactly zero. The integer product of marginal counts exceeds int64. Earlier work promoted the product to int64, and a subsequent report explicitly suggested multiplying in float64. [Integer promotion PR](https://github.com/scikit-learn/scikit-learn/pull/10414) · [Float64 proposal](https://github.com/scikit-learn/scikit-learn/issues/11892#issuecomment-415061453) |
+
+Each expression uses `import numpy as np` and the named package. The three examples are screening results. The registry's count of draft fixes excludes them.
