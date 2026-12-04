@@ -1,0 +1,7 @@
+0+untagged.16.g92363de 92363de4d8c16b5c0edd5736ef2ea5e1728de423
+1970-01-01, timestamps as index, index: 1.0; expected 1.0
+1970-01-01, timestamps as index, time: 1.0; expected 1.0
+1970-01-01, timestamps as values: 1 nanoseconds; expected 1 nanosecond
+2025-01-01, timestamps as index, index: 1.0; expected 1.0
+2025-01-01, timestamps as index, time: 1.0; expected 1.0
+2025-01-01, timestamps as values: 0 nanoseconds; expected 1 nanosecond

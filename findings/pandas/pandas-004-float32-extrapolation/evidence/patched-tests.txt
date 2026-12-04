@@ -1,0 +1,8 @@
+x.........................................................................................................................................................................................................x.x.........ssssssssssss................................................................................................ssssssssss...
+============================= slowest 30 durations =============================
+0.38s call     ::TestSeriesInterpolateData::test_interpolate_cubicspline
+0.01s call     ::TestSeriesInterpolateData::test_interp_large_limit
+0.01s call     ::TestSeriesInterpolateData::test_interp_datetime64['dateutil/US/Pacific'-nearest]
+
+(27 durations < 0.005s hidden.  Use -vv to show these durations.)
+310 passed, 22 skipped, 3 xfailed in 1.35s

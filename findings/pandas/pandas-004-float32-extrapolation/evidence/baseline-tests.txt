@@ -1,0 +1,79 @@
+x.........................................................................................................................................................................................................x.x.........ssssssssssss..............FFF...............................................................................ssssssssss...
+=================================== FAILURES ===================================
+_ TestSeriesInterpolateData.test_interpolate_extrapolate_float32_index[index0-values0-expected0] _
+baseline2/pandas/tests/series/methods/test_interpolate.py:1019: in test_interpolate_extrapolate_float32_index
+    tm.assert_series_equal(result, expected, check_exact=True)
+baseline2/pandas/_testing/asserters.py:864: in _raise
+    raise_assert_detail(obj, msg, left, right, index_values=index_values)
+E   AssertionError: Series are different
+E
+E   Series values are different (33.33333 %)
+E   [index]: [-1.0, 5.9604645e-08, 1.0]
+E   [left]:  [-2.0, -0.9999999403953552, 5.9604641222676946e-08]
+E   [right]: [-2.0, -0.9999999403953552, 0.0]
+_ TestSeriesInterpolateData.test_interpolate_extrapolate_float32_index[index1-values1-expected1] _
+baseline2/pandas/tests/series/methods/test_interpolate.py:1015: in test_interpolate_extrapolate_float32_index
+    result = ser.interpolate(
+baseline2/pandas/core/generic.py:8493: in interpolate
+    new_data = obj._mgr.interpolate(
+baseline2/pandas/core/internals/managers.py:564: in interpolate
+    return self.apply("interpolate", inplace=inplace, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+baseline2/pandas/core/internals/managers.py:468: in apply
+    applied = getattr(b, f)(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+baseline2/pandas/core/internals/blocks.py:1567: in interpolate
+    new_values = self.array_values.interpolate(
+baseline2/pandas/core/arrays/numpy_.py:419: in interpolate
+    missing.interpolate_2d_inplace(
+baseline2/pandas/core/missing.py:439: in interpolate_2d_inplace
+    np.apply_along_axis(func, axis, data)
+../.venv-pandas-dev/lib/python3.12/site-packages/numpy/lib/_shape_base_impl.py:388: in apply_along_axis
+    res = asanyarray(func1d(inarr_view[ind0], *args, **kwargs))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+baseline2/pandas/core/missing.py:426: in func
+    _interpolate_1d(
+baseline2/pandas/core/missing.py:601: in _interpolate_1d
+    _extrapolate_linear(new_x, new_y, xvalid, yvalid, fill[invalid])
+baseline2/pandas/core/missing.py:671: in _extrapolate_linear
+    span, dist = x_edge - x_inner, new_x[outside] - x_edge
+                 ^^^^^^^^^^^^^^^^
+E   RuntimeWarning: overflow encountered in subtract
+_ TestSeriesInterpolateData.test_interpolate_extrapolate_float32_index[index2-values2-expected2] _
+baseline2/pandas/tests/series/methods/test_interpolate.py:1015: in test_interpolate_extrapolate_float32_index
+    result = ser.interpolate(
+baseline2/pandas/core/generic.py:8493: in interpolate
+    new_data = obj._mgr.interpolate(
+baseline2/pandas/core/internals/managers.py:564: in interpolate
+    return self.apply("interpolate", inplace=inplace, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+baseline2/pandas/core/internals/managers.py:468: in apply
+    applied = getattr(b, f)(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+baseline2/pandas/core/internals/blocks.py:1567: in interpolate
+    new_values = self.array_values.interpolate(
+baseline2/pandas/core/arrays/numpy_.py:419: in interpolate
+    missing.interpolate_2d_inplace(
+baseline2/pandas/core/missing.py:439: in interpolate_2d_inplace
+    np.apply_along_axis(func, axis, data)
+../.venv-pandas-dev/lib/python3.12/site-packages/numpy/lib/_shape_base_impl.py:388: in apply_along_axis
+    res = asanyarray(func1d(inarr_view[ind0], *args, **kwargs))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+baseline2/pandas/core/missing.py:426: in func
+    _interpolate_1d(
+baseline2/pandas/core/missing.py:601: in _interpolate_1d
+    _extrapolate_linear(new_x, new_y, xvalid, yvalid, fill[invalid])
+baseline2/pandas/core/missing.py:669: in _extrapolate_linear
+    span, dist = x_inner - x_edge, x_edge - new_x[outside]
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeWarning: overflow encountered in subtract
+============================= slowest 30 durations =============================
+0.30s call     ::TestSeriesInterpolateData::test_interpolate_cubicspline
+0.01s call     ::TestSeriesInterpolateData::test_interp_large_limit
+
+(28 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED source::TestSeriesInterpolateData::test_interpolate_extrapolate_float32_index[index0-values0-expected0]
+FAILED source::TestSeriesInterpolateData::test_interpolate_extrapolate_float32_index[index1-values1-expected1]
+FAILED source::TestSeriesInterpolateData::test_interpolate_extrapolate_float32_index[index2-values2-expected2]
+3 failed, 307 passed, 22 skipped, 3 xfailed in 1.61s

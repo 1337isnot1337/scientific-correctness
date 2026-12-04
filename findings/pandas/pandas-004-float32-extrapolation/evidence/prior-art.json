@@ -1,0 +1,228 @@
+{
+  "as_of_utc": "2026-12-04",
+  "upstream": "pandas-dev/pandas",
+  "revision": "92363de4d8c16b5c0edd5736ef2ea5e1728de423",
+  "initial_revision_tested": "7ded2eb61478334f54df605c341f376648e457a0",
+  "searches": [
+    {
+      "kind": "issues",
+      "query": "repo:pandas-dev/pandas extrapolate float32 in:title,body,comments",
+      "count": 1,
+      "matches": [
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/8704",
+          "title": "BUG: reshape of categorical via unstack/to_panel"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:pandas-dev/pandas \"extrapolate\" \"overflow\" in:title,body,comments",
+      "count": 1,
+      "matches": [
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/70981",
+          "title": "BUG: interpolate ignored fill_value=\"extrapolate\" for linear methods (GH#31949)"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:pandas-dev/pandas \"extrapolate\" \"infinite\" float32 in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:pandas-dev/pandas interpolate \"float32 index\" in:title,body,comments",
+      "count": 10,
+      "matches": [
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/66965",
+          "title": "PERF: DataFrame.interpolate for neighbor-based methods (GH#48236)"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/9220",
+          "title": "np.float16 support"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/53829",
+          "title": "CLN: Make internal numpy `sort` and `argsort` use `kind=\"stable\"`"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/39146",
+          "title": "Refactor - ArrayManager overview issue"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/18532",
+          "title": "PERF: Regressions since v0.21"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/19484",
+          "title": "Use cythonize for build"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/9136",
+          "title": "Remove codepath asymmetry in dataframe count()"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/6570",
+          "title": "FIX use selected_obj rather the obj throughout groupby"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/6968",
+          "title": "ENH: Support dateutil timezones. GH4688."
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/6759",
+          "title": "PRF: Optimize 2d take operations."
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:pandas-dev/pandas interpolate \"index differences\" in:title,body,comments",
+      "count": 1,
+      "matches": [
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/70981",
+          "title": "BUG: interpolate ignored fill_value=\"extrapolate\" for linear methods (GH#31949)"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:pandas-dev/pandas \"extrapolate\" \"slope\" \"precision\" in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:pandas-dev/pandas \"interpolate\" \"overflow encountered in subtract\" in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"pandas\" \"extrapolate\" \"float32 index\" in:title,body",
+      "count": 3,
+      "matches": [
+        {
+          "url": "https://github.com/1337isnot1337/scientific-correctness/issues/47",
+          "title": "[PANDAS-004] Linear extrapolation loses precision in float32 coordinate differences"
+        },
+        {
+          "url": "https://github.com/pnnl/deimos/pull/65",
+          "title": "Find isotope candidate pairs without an n x n matrix"
+        },
+        {
+          "url": "https://github.com/ZhengyaoJiang/PGPortfolio/issues/50",
+          "title": "Different asset classes and time index"
+        }
+      ]
+    },
+    {
+      "kind": "commits",
+      "query": "repo:pandas-dev/pandas interpolate extrapolate",
+      "count": 1,
+      "matches": [
+        {
+          "url": "https://github.com/pandas-dev/pandas/commit/ab75b464b23122e4f2d7b3da6c2ac8422f38a5d0",
+          "title": "BUG: interpolate ignored fill_value=\"extrapolate\" for linear methods (GH#31949) (#70981)"
+        }
+      ]
+    },
+    {
+      "kind": "commits",
+      "query": "repo:pandas-dev/pandas extrapolate float32",
+      "count": 0,
+      "matches": []
+    }
+  ],
+  "related_threads": [
+    {
+      "number": 31949,
+      "title": "pandas.Dataframe.interpolate() does not extrapolate even if it is asked to, depending on interpolation method",
+      "url": "https://github.com/pandas-dev/pandas/issues/31949",
+      "state": "closed",
+      "author": "typorian",
+      "merged": null,
+      "discussion_and_review_entries": 16
+    },
+    {
+      "number": 70981,
+      "title": "BUG: interpolate ignored fill_value=\"extrapolate\" for linear methods (GH#31949)",
+      "url": "https://github.com/pandas-dev/pandas/pull/70981",
+      "state": "closed",
+      "author": "jbrockmendel",
+      "merged": "2026-11-01T15:48:48Z",
+      "discussion_and_review_entries": 0
+    },
+    {
+      "number": 34601,
+      "title": "BUG: Interpolating over DatetimeIndex is inconsistent (and wrong in some cases)",
+      "url": "https://github.com/pandas-dev/pandas/issues/34601",
+      "state": "closed",
+      "author": "jluttine",
+      "merged": null,
+      "discussion_and_review_entries": 4
+    },
+    {
+      "number": 64800,
+      "title": "BUG: fix float64 precision loss in Series.interpolate for datetime/timedelta indexes",
+      "url": "https://github.com/pandas-dev/pandas/pull/64800",
+      "state": "closed",
+      "author": "jbrockmendel",
+      "merged": null,
+      "discussion_and_review_entries": 0
+    },
+    {
+      "number": 70989,
+      "title": "BUG: interpolate precision loss on nanosecond DatetimeIndex (GH#34601)",
+      "url": "https://github.com/pandas-dev/pandas/pull/70989",
+      "state": "closed",
+      "author": "jbrockmendel",
+      "merged": "2026-10-17T20:17:45Z",
+      "discussion_and_review_entries": 2
+    },
+    {
+      "number": 11701,
+      "title": "Interpolate NaT",
+      "url": "https://github.com/pandas-dev/pandas/issues/11701",
+      "state": "closed",
+      "author": "s-celles",
+      "merged": null,
+      "discussion_and_review_entries": 7
+    },
+    {
+      "number": 11825,
+      "title": "ENH: Interpolate NaT (GH-11701)",
+      "url": "https://github.com/pandas-dev/pandas/pull/11825",
+      "state": "closed",
+      "author": "rinoc",
+      "merged": null,
+      "discussion_and_review_entries": 0
+    },
+    {
+      "number": 11312,
+      "title": "ENH: interpolation of datetime values (NaT)",
+      "url": "https://github.com/pandas-dev/pandas/issues/11312",
+      "state": "closed",
+      "author": "jorisvandenbossche",
+      "merged": null,
+      "discussion_and_review_entries": 4
+    }
+  ],
+  "release_notes_search": [
+    "31949",
+    "34601",
+    "70981",
+    "70989",
+    "extrapolate"
+  ],
+  "web_queries": [
+    "pandas interpolate fill_value extrapolate float32 index overflow coordinate subtraction finite result issue pandas-dev 70981",
+    "pandas Series.interpolate extrapolate float32 index yields inf slope wrong coordinate differences",
+    "pandas interpolate datetime values precision loss NaT ordinate 11825 34601 dates nanosecond datetime64 data"
+  ]
+}
