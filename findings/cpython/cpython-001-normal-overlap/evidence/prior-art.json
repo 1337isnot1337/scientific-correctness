@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-04",
+  "revision": "47a261dafc5b84bc1e639d017286e51c1a503183",
+  "searches": [
+    {
+      "kind": "issues",
+      "query": "repo:python/cpython \"NormalDist\" \"overlap\" in:title",
+      "count": 5,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/python/cpython/issues/158758",
+          "title": "statistics.NormalDist.overlap returns incorrect coefficient for large finite standard deviations"
+        },
+        {
+          "url": "https://github.com/python/cpython/issues/140941",
+          "title": "`NormalDist.overlap()` returns incorrect values when one distribution has an extremely large mean, violating both its doc and mathematical correctness."
+        },
+        {
+          "url": "https://github.com/python/cpython/issues/80350",
+          "title": "Add overlap() method to statistics.NormalDist()"
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/12218",
+          "title": "NormalDist.overlap() only needs one example"
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/12149",
+          "title": "bpo-36169 : Add overlap() method to statistics.NormalDist"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:python/cpython \"NormalDist.overlap\" \"precision\" in:title,body,comments",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/python/cpython/issues/82086",
+          "title": "Improve docs for NormalDist"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:python/cpython \"NormalDist.overlap\" \"overflow\" in:title,body,comments",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/python/cpython/issues/140941",
+          "title": "`NormalDist.overlap()` returns incorrect values when one distribution has an extremely large mean, violating both its doc and mathematical correctness."
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:python/cpython \"NormalDist\" \"overlap\" \"similar\" in:title,body,comments",
+      "count": 2,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/python/cpython/issues/140941",
+          "title": "`NormalDist.overlap()` returns incorrect values when one distribution has an extremely large mean, violating both its doc and mathematical correctness."
+        },
+        {
+          "url": "https://github.com/python/cpython/issues/82086",
+          "title": "Improve docs for NormalDist"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:python/cpython \"overlap\" \"normal\" \"nearly equal\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:python/cpython \"NormalDist\" \"overlap\" \"cancellation\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:python/cpython \"NormalDist\" \"overlap\" \"nextafter\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:python/cpython \"NormalDist\" \"overlap\" \"translation\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:python/cpython \"NormalDist\" \"overlap\" \"intersection\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:python/cpython \"overlap\" \"standard deviations\" in:title",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/python/cpython/issues/158758",
+          "title": "statistics.NormalDist.overlap returns incorrect coefficient for large finite standard deviations"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "\"NormalDist.overlap\" \"close\" \"variance\" in:title,body,comments",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/python/cpython/issues/82086",
+          "title": "Improve docs for NormalDist"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "\"NormalDist.overlap\" \"almost equal\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"NormalDist.overlap\" \"cancellation\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:python/cpython NormalDist overlap",
+      "count": 2,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/python/cpython/commit/14bab7abeea195c97f4166740ee1d15471964244",
+          "title": "NormalDist.overlap() only needs one example (GH-12218)"
+        },
+        {
+          "url": "https://github.com/python/cpython/commit/318d537daabf2bd5f781255c7e25bfce260cf227",
+          "title": "bpo-36169 : Add overlap() method to statistics.NormalDist (GH-12149)"
+        }
+      ]
+    },
+    {
+      "kind": "commits",
+      "query": "repo:python/cpython statistics overlap precision",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:python/cpython NormalDist numerical stability",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:python/cpython overlap standard deviations",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    }
+  ],
+  "threads": [
+    {
+      "title": "statistics.NormalDist.overlap returns incorrect coefficient for large finite standard deviations",
+      "number": 158758,
+      "url": "https://github.com/python/cpython/issues/158758",
+      "author": "augusto-rehfeldt",
+      "state": "closed",
+      "discussion_entries": 1
+    },
+    {
+      "title": "`NormalDist.overlap()` returns incorrect values when one distribution has an extremely large mean, violating both its doc and mathematical correctness.",
+      "number": 140941,
+      "url": "https://github.com/python/cpython/issues/140941",
+      "author": "T90REAL",
+      "state": "closed",
+      "discussion_entries": 4
+    },
+    {
+      "title": "Add overlap() method to statistics.NormalDist()",
+      "number": 80350,
+      "url": "https://github.com/python/cpython/issues/80350",
+      "author": "rhettinger",
+      "state": "closed",
+      "discussion_entries": 3
+    },
+    {
+      "title": "bpo-36169 : Add overlap() method to statistics.NormalDist",
+      "number": 12149,
+      "url": "https://github.com/python/cpython/pull/12149",
+      "author": "rhettinger",
+      "state": "closed",
+      "discussion_entries": 0
+    },
+    {
+      "title": "NormalDist.overlap() only needs one example",
+      "number": 12218,
+      "url": "https://github.com/python/cpython/pull/12218",
+      "author": "rhettinger",
+      "state": "closed",
+      "discussion_entries": 1
+    },
+    {
+      "title": "Improve docs for NormalDist",
+      "number": 82086,
+      "url": "https://github.com/python/cpython/issues/82086",
+      "author": "e1afdd59-e3e8-4817-96a8-290a8b7436c4",
+      "state": "closed",
+      "discussion_entries": 9
+    },
+    {
+      "title": "random.choices produces strongly biased results for equal subnormal weights",
+      "number": 158748,
+      "url": "https://github.com/python/cpython/issues/158748",
+      "author": "augusto-rehfeldt",
+      "state": "closed",
+      "discussion_entries": 2
+    },
+    {
+      "title": "Overflow handling in `statistics.mean()` and `statistics.fmean()`",
+      "number": 132667,
+      "url": "https://github.com/python/cpython/issues/132667",
+      "author": "olliefr",
+      "state": "closed",
+      "discussion_entries": 5
+    },
+    {
+      "title": "Simplify overlap() formula for case where variances are equal",
+      "number": 12323,
+      "url": "https://github.com/python/cpython/pull/12323",
+      "author": "rhettinger",
+      "state": "closed",
+      "discussion_entries": 1
+    }
+  ],
+  "web_queries": [
+    "Python statistics NormalDist.overlap slightly different standard deviations nearly equal variances cancellation intersection inaccurate normal overlapping coefficient large common mean close variances Inman Bradley Python",
+    "overlapping coefficient two normal distributions numerical stability quadratic roots nearly equal standard deviations overlapping package Weitzman calculate overlap normal distributions stable normal tails"
+  ],
+  "history": [
+    {
+      "sha": "41f0b78cbf204649bbae71662a115425c58f048d",
+      "subject": "Simplify overlap() formula for case where variances are equal (GH-12323)",
+      "url": "https://github.com/python/cpython/commit/41f0b78cbf204649bbae71662a115425c58f048d"
+    },
+    {
+      "sha": "318d537daabf2bd5f781255c7e25bfce260cf227",
+      "subject": "bpo-36169 : Add overlap() method to statistics.NormalDist (GH-12149)",
+      "url": "https://github.com/python/cpython/commit/318d537daabf2bd5f781255c7e25bfce260cf227"
+    },
+    {
+      "sha": "9e456bc70e7bc9ee9726d356d7167457e585fd4c",
+      "subject": "bpo-36018: Add properties for mean and stdev (GH-12022)",
+      "url": "https://github.com/python/cpython/commit/9e456bc70e7bc9ee9726d356d7167457e585fd4c"
+    }
+  ],
+  "news": "Searched Misc/NEWS.d for overlap() or NormalDist together with overlap. Python 3.8.0a3 records the introduction of NormalDist.overlap."
+}

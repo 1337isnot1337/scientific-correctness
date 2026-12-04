@@ -1,0 +1,58 @@
+======================================================================
+FAIL: test_overlap_adjacent_stdevs (test.test_statistics.TestNormalDistC.test_overlap_adjacent_stdevs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "patched/Lib/test/test_statistics.py", line 3237, in test_overlap_adjacent_stdevs
+    self.assertTrue(math.isclose(a.overlap(b), expected, rel_tol=2e-14))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_overlap_common_translation (test.test_statistics.TestNormalDistC.test_overlap_common_translation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "patched/Lib/test/test_statistics.py", line 3245, in test_overlap_common_translation
+    self.assertTrue(math.isclose(actual, expected, rel_tol=2e-15))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_overlap_disparate_stdevs (test.test_statistics.TestNormalDistC.test_overlap_disparate_stdevs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "patched/Lib/test/test_statistics.py", line 3252, in test_overlap_disparate_stdevs
+    self.assertTrue(math.isclose(actual, 1.1883956506105103e-25, rel_tol=2e-14))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_overlap_adjacent_stdevs (test.test_statistics.TestNormalDistPython.test_overlap_adjacent_stdevs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "patched/Lib/test/test_statistics.py", line 3237, in test_overlap_adjacent_stdevs
+    self.assertTrue(math.isclose(a.overlap(b), expected, rel_tol=2e-14))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_overlap_common_translation (test.test_statistics.TestNormalDistPython.test_overlap_common_translation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "patched/Lib/test/test_statistics.py", line 3245, in test_overlap_common_translation
+    self.assertTrue(math.isclose(actual, expected, rel_tol=2e-15))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_overlap_disparate_stdevs (test.test_statistics.TestNormalDistPython.test_overlap_disparate_stdevs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "patched/Lib/test/test_statistics.py", line 3252, in test_overlap_disparate_stdevs
+    self.assertTrue(math.isclose(actual, 1.1883956506105103e-25, rel_tol=2e-14))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 411 tests in 63.447s
+
+FAILED (failures=6)

@@ -1,0 +1,113 @@
+diff --git a/Lib/statistics.py b/Lib/statistics.py
+index aaf3799..8991d77 100644
+--- a/Lib/statistics.py
++++ b/Lib/statistics.py
+@@ -137,9 +137,9 @@
+ from fractions import Fraction
+ from decimal import Decimal
+ from itertools import compress, count, groupby, repeat
+ from bisect import bisect_left, bisect_right
+-from math import hypot, sqrt, fabs, exp, erfc, log, fsum, sumprod
++from math import hypot, sqrt, fabs, exp, erf, erfc, log, log1p, fsum, sumprod
+ from math import isfinite, isinf, pi, sin, cosh
+ from math import sinpi, cospi, tanpi, asinpi, acospi, atanpi
+ from functools import reduce
+ from operator import itemgetter
+@@ -1313,20 +1313,50 @@ def overlap(self, other):
+             raise TypeError('Expected another NormalDist instance')
+         X, Y = self, other
+         if (Y._sigma, Y._mu) < (X._sigma, X._mu):  # sort to assure commutativity
+             X, Y = Y, X
+-        X_var, Y_var = X.variance, Y.variance
+-        if not X_var or not Y_var:
++        s, t = X._sigma, Y._sigma
++        if not s or not t:
+             raise StatisticsError('overlap() not defined when sigma is zero')
+-        dv = Y_var - X_var
+-        dm = fabs(Y._mu - X._mu)
+-        if not dv:
+-            return erfc(dm / (2.0 * X._sigma * _SQRT2))
+-        a = X._mu * Y_var - Y._mu * X_var
+-        b = X._sigma * Y._sigma * sqrt(dm * dm + dv * log(Y_var / X_var))
+-        x1 = (a + b) / dv
+-        x2 = (a - b) / dv
+-        return 1.0 - (fabs(Y.cdf(x1) - X.cdf(x1)) + fabs(Y.cdf(x2) - X.cdf(x2)))
++        # Translate and reflect so the narrower density is centered at zero.
++        distance = fabs(Y._mu - X._mu)
++        d = (distance / t if isfinite(distance)
++             else fabs(Y._mu / t - X._mu / t))
++        if s == t:
++            return erfc(d / (2.0 * _SQRT2))
++        if isinf(d):
++            return 0.0
++
++        r = s / t
++        gap = (t - s) / t
++        v = gap * (1.0 + r)                  # 1 - r**2
++        log_ratio = log1p((t - s) / s)
++        if isinf(log_ratio):
++            log_ratio = log(t) - log(s)
++        L = 2.0 * log_ratio
++        h = hypot(d, sqrt(v * L))
++        # At a crossing, z**2 - (r*z - d)**2 = L in units of s.
++        # Rationalize (h - d) / v as L / (h + d).
++        c = L / (h + d)
++        a, b = d / gap, d / (1.0 + r)
++        narrow_tails = erfc((a + c) / _SQRT2) + erfc((b + c) / _SQRT2)
++        lo, hi = -a - r*c, -b + r*c          # crossings in units of t
++        halfwidth = r * h / v
++        if r < sys.float_info.min:
++            halfwidth = (s * h) / t          # here v rounds to one
++        center = -d / v
++        if halfwidth * (1.0 + fabs(center)) < 0.01:
++            # Integrate the wide density around the interval midpoint when
++            # the two CDF values would agree to many significant digits.
++            u, w = (center * halfwidth)**2, halfwidth**2
++            correction = (u - w) / 6.0 + (u*u - 6.0*u*w + 3.0*w*w) / 120.0
++            middle = halfwidth * ((4.0 / _SQRT2PI) *
++                                  exp(-0.5 * center * center) * (1.0 + correction))
++        elif hi >= 0.0:
++            middle = erf(hi / _SQRT2) - erf(lo / _SQRT2)
++        else:
++            middle = erfc(-hi / _SQRT2) - erfc(-lo / _SQRT2)
++        return 0.5 * (narrow_tails + middle)
+ 
+     def zscore(self, x):
+         """Compute the Standard Score.  (x - mean) / stdev
+ 
+diff --git a/Lib/test/test_statistics.py b/Lib/test/test_statistics.py
+index 266d928..fabdd31 100644
+--- a/Lib/test/test_statistics.py
++++ b/Lib/test/test_statistics.py
+@@ -3227,8 +3227,31 @@ def overlap_numeric(X, Y, *, steps=8_192, z=5):
+             X.overlap(NormalDist(1, 0))             # right operand sigma is zero
+         with self.assertRaises(self.module.StatisticsError):
+             NormalDist(1, 0).overlap(X)             # left operand sigma is zero
+ 
++    def test_overlap_adjacent_stdevs(self):
++        NormalDist = self.module.NormalDist
++        a = NormalDist(0, 1)
++        b = NormalDist(12, math.nextafter(1.0, 2.0))
++        # Direct high-precision integration of min(pdf_a, pdf_b).
++        expected = 1.9731752900754045e-9
++        self.assertTrue(math.isclose(a.overlap(b), expected, rel_tol=2e-14))
++        self.assertEqual(a.overlap(b), b.overlap(a))
++
++    def test_overlap_common_translation(self):
++        NormalDist = self.module.NormalDist
++        offset = 2**55
++        expected = NormalDist(0, 1).overlap(NormalDist(0, 2))
++        actual = NormalDist(offset, 1).overlap(NormalDist(offset, 2))
++        self.assertTrue(math.isclose(actual, expected, rel_tol=2e-15))
++
++    def test_overlap_disparate_stdevs(self):
++        NormalDist = self.module.NormalDist
++        actual = NormalDist(0, 1e-25).overlap(NormalDist(2, 1))
++        # Integrating between the crossings must retain a tiny interval
++        # even when its endpoints round to the same wide-normal z-score.
++        self.assertTrue(math.isclose(actual, 1.1883956506105103e-25, rel_tol=2e-14))
++
+     def test_zscore(self):
+         NormalDist = self.module.NormalDist
+         X = NormalDist(100, 15)
+         self.assertEqual(X.zscore(142), 2.8)

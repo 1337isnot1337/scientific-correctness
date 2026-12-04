@@ -1,0 +1,9 @@
+3.16.0a2+dev (heads/main:47a261d, Dec  4 2026, 15:33:37) [GCC 16.2.1 20260810]
+means 0 and 1.5 adjacent widths, returned 0.46719279265744396
+adjacent widths, quadrature 0.45325470475373647
+equal widths, exact formula 0.4532547047537364
+means 0 and 12.0 adjacent widths, returned 3.167124183378611e-05
+adjacent widths, quadrature 1.9731752900754045e-09
+equal widths, exact formula 1.973175290075403e-09
+common mean 0 returned 0.6773254311652315 quadrature 0.6773254311652314
+common mean 36028797018963968 returned 1.0 quadrature 0.6773254311652314
