@@ -1,0 +1,109 @@
+
+Query "power_divergence" "exp" "lambda"
+7
+14298	issue	closed	scipy.stats.chisquare is not working
+20943	issue	closed	TST: test failures on windows with SciPy 1.14.0rc1
+13362	issue	closed	BUG: power_divergence is raising on master when it does not in 1.6 or earlier
+13193	pr	closed	MAINT: stats: chisquare check sum of observed/expected frequencies
+5331	issue	closed	errors on windows 32 and 64 bit with numpy 1.10.0
+5426	issue	closed	ERROR: test_stats.test_chisquare_masked_arrays
+3579	issue	closed	Errors on scipy 0.14.x branch using MKL, Ubuntu 14.04 x86_64
+
+Query "power_divergence" "negative statistic"
+0
+
+Query "Cressie" "cancellation"
+0
+
+Query "Cressie" "negative" "lambda"
+1
+21073	issue	closed	MAINT: `cluster`/`stats`: array API test failures in main
+
+Query "power_divergence" "rounding"
+0
+
+Query "power_divergence" "precision loss"
+0
+2026-12-04T13:50:00-06:00
+
+Query "power_divergence" "rounding" in:comments
+0
+
+Query "power_divergence" "expm1" in:comments
+0
+
+Query "Cressie" "cancellation" in:comments
+0
+
+Query "power divergence" "near zero"
+0
+
+Query "lambda" "negative statistic" "chisquare"
+0
+
+Query "power_divergence" "loss of significance"
+0
+
+Query "power_divergence" "inaccurate"
+1
+12506	issue	closed	ENH: stats: one-sided p-values for statistical tests
+
+Related tracker records
+https://github.com/scipy/scipy/issues/12282	API: stats.chisquare: must observed and expected frequencies add to same total?	closed
+https://github.com/scipy/scipy/issues/13362	BUG: power_divergence is raising on master when it does not in 1.6 or earlier	closed
+https://github.com/scipy/scipy/issues/14298	scipy.stats.chisquare is not working	closed
+https://github.com/scipy/scipy/issues/21073	MAINT: `cluster`/`stats`: array API test failures in main	closed
+https://github.com/scipy/scipy/pull/13193	MAINT: stats: chisquare check sum of observed/expected frequencies	closed
+
+Release-note matches
+5d9605d01d086dbaa1f41f48636f39adabca85af:doc/source/release/0.13.0-notes.rst:188:The function `scipy.stats.power_divergence` has been added for the
+5d9605d01d086dbaa1f41f48636f39adabca85af:doc/source/release/0.13.0-notes.rst:189:Cressie-Read power divergence statistic and goodness of fit test.
+5d9605d01d086dbaa1f41f48636f39adabca85af:doc/source/release/0.15.0-notes.rst:400:- `#3652 <https://github.com/scipy/scipy/pull/3652>`__: fix wrong option name in power_divergence dosctring example
+5d9605d01d086dbaa1f41f48636f39adabca85af:doc/source/release/1.14.0-notes.rst:189:  - `scipy.stats.power_divergence`
+5d9605d01d086dbaa1f41f48636f39adabca85af:doc/source/release/1.14.0-notes.rst:197:  `scipy.stats.power_divergence` have deprecated support for masked array
+5d9605d01d086dbaa1f41f48636f39adabca85af:doc/source/release/1.14.0-notes.rst:692:* `#20753 <https://github.com/scipy/scipy/pull/20753>`__: ENH: stats.chisquare/power_divergence: add array API support
+5d9605d01d086dbaa1f41f48636f39adabca85af:doc/source/release/1.16.0-notes.rst:191:  `~scipy.stats.power_divergence`, `~scipy.stats.chisquare`,
+5d9605d01d086dbaa1f41f48636f39adabca85af:doc/source/release/1.16.0-notes.rst:264:  `scipy.stats.power_divergence` and `scipy.stats.chisquare`.
+5d9605d01d086dbaa1f41f48636f39adabca85af:doc/source/release/1.16.0-notes.rst:703:* `#22079 <https://github.com/scipy/scipy/pull/22079>`__: DEP: stats: remove support for masked arrays from ``power_divergence``...
+5d9605d01d086dbaa1f41f48636f39adabca85af:doc/source/release/1.16.0-notes.rst:864:* `#22456 <https://github.com/scipy/scipy/pull/22456>`__: ENH: stats: add nan_policy support to power_divergence, chisquare
+5d9605d01d086dbaa1f41f48636f39adabca85af:doc/source/release/1.4.0-notes.rst:938:* `#10900 <https://github.com/scipy/scipy/pull/10900>`__: MAINT: stats: Use keepdims to simplify a few lines in power_divergence.
+5d9605d01d086dbaa1f41f48636f39adabca85af:doc/source/release/1.8.0-notes.rst:506:* `#14277 <https://github.com/scipy/scipy/issues/14277>`__: Broken reference in docstring of scipy.stats.power_divergence
+
+Query "power_divergence" "Cressie"
+3
+14298	closed	scipy.stats.chisquare is not working
+13193	closed	MAINT: stats: chisquare check sum of observed/expected frequencies
+2559	closed	ENH: stats: Add the power_divergence function that generalizes the chi-squared test statistic, and allow it to be used in chi2_contingency.
+
+Query "power_divergence" "near" is:pr
+0
+
+Query "power_divergence" "expm1" is:pr
+0
+
+Query "power_divergence" "lambda" "numerical"
+2
+14298	closed	scipy.stats.chisquare is not working
+13362	closed	BUG: power_divergence is raising on master when it does not in 1.6 or earlier
+
+Discussion in #12282
+https://github.com/scipy/scipy/issues/12282#issuecomment-2402422473	I did not go through all the details.\r\n\r\nIt looks to me that this is a different hypothesis test that also uses a asymptotic chisquare distribution.\r\n`stats chisquare` and `power divergence` are GOF test for distributions with
+https://github.com/scipy/scipy/issues/12282#issuecomment-2405687680	(kind of interesting)\r\n\r\nlooking a bit at the simulations and iminuit\r\n\r\nThe last part of https://hdembinski.github.io/posts/gof_test_statistic.html\r\nshows that the test is sensitive to having a good estimate of the averag
+
+Discussion in #13362
+https://github.com/scipy/scipy/issues/13362#issuecomment-756308107	The full log of the run showing the error in power_divergence:\r\n\r\n[statsmodels-pip-pre-log.txt](https://github.com/scipy/scipy/files/5783403/statsmodels-pip-pre-log.txt)\r\n
+https://github.com/scipy/scipy/issues/13362#issuecomment-756309608	blame 5fb232730b41b60a79f822db7fd47909dd5f6947\r\n
+https://github.com/scipy/scipy/issues/13362#issuecomment-766360685	I don't think so.  The whole point of comparing observed and expected\ntotals is that they represent different alternatives under the assumption\nthat the frequencies sum to the same.\nFirst of all, if you go to the description of th
+https://github.com/scipy/scipy/issues/13362#issuecomment-785118990	> Again, this statement doesn't make sense.  The\r\nfunction is conducting the frequentist statistical test.  The property we\r\nare talking about, that is, that the values have to sum to the same, is\r\nabout what are the valid inpu
+https://github.com/scipy/scipy/issues/13362#issuecomment-1306775189	Dear Matt, \r\n\r\nWhat is said in that discussion is not in general correct. It's wrong in the context of non parametric statistics. Look at page 143 of (Elements of Simulation, Byron J.T. Morgan) ( https://books.google.cz/books?id
+
+Discussion in #20753
+
+Discussion in #21073
+
+Origin of the general formula
+242:+        terms = (f_obs - f_exp)**2 / f_exp
+245:+        terms = 2.0 * special.xlogy(f_obs, f_obs / f_exp)
+248:+        terms = 2.0 * special.xlogy(f_exp, f_exp / f_obs)
+251:+        terms = f_obs * ((f_obs / f_exp)**lambda_ - 1)
+252:+        terms /= 0.5 * lambda_ * (lambda_ + 1)

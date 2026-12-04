@@ -1,0 +1,2 @@
+https://github.com/scipy/scipy/pull/26810	OPEN	Kiril1Shevtsov	a7c545db14529c6e12837f1ee266a2423038ea43	Avoid overflow when normalizing finite entropy weights
+5d9605d01d086dbaa1f41f48636f39adabca85af	HEAD

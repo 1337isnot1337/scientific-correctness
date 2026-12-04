@@ -1,0 +1,1034 @@
+........................................................................ [ 47%]
+......................FFFFFFFFFFFFFFFFFFFFFFFFFFFF...................... [ 94%]
+........                                                                 [100%]
+=================================== FAILURES ===================================
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[numpy-1e-15-0.903405746332953-0.3418701439098312-float32] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x7756008016d0>
+xp = <module 'scipy._external.array_api_compat.numpy' from '<audit-root>/env/scipy-power-divergence-head/scipy/_external/array_api_compat/numpy/__init__.py'>
+dtype = <class 'numpy.float32'>, lambda_ = 1e-15, stat = 0.903405746332953
+pval = 0.3418701439098312
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1.90735e-06, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 0.9034057
+E       Max relative difference among violations: 1.
+E        ACTUAL: array(0., dtype=float32)
+E        DESIRED: array(0.903406, dtype=float32)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[numpy-1e-15-0.903405746332953-0.3418701439098312-float64] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600801790>
+xp = <module 'scipy._external.array_api_compat.numpy' from '<audit-root>/env/scipy-power-divergence-head/scipy/_external/array_api_compat/numpy/__init__.py'>
+dtype = <class 'numpy.float64'>, lambda_ = 1e-15, stat = 0.903405746332953
+pval = 0.3418701439098312
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=3.55271e-15, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 5.5358878
+E       Max relative difference among violations: 6.12779786
+E        ACTUAL: array(6.439294)
+E        DESIRED: array(0.903406)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[numpy--1e-15-0.903405746332953-0.3418701439098312-float32] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600801850>
+xp = <module 'scipy._external.array_api_compat.numpy' from '<audit-root>/env/scipy-power-divergence-head/scipy/_external/array_api_compat/numpy/__init__.py'>
+dtype = <class 'numpy.float32'>, lambda_ = -1e-15, stat = 0.903405746332953
+pval = 0.3418701439098312
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1.90735e-06, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 0.9034057
+E       Max relative difference among violations: 1.
+E        ACTUAL: array(0., dtype=float32)
+E        DESIRED: array(0.903406, dtype=float32)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[numpy--1e-15-0.903405746332953-0.3418701439098312-float64] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600801d90>
+xp = <module 'scipy._external.array_api_compat.numpy' from '<audit-root>/env/scipy-power-divergence-head/scipy/_external/array_api_compat/numpy/__init__.py'>
+dtype = <class 'numpy.float64'>, lambda_ = -1e-15, stat = 0.903405746332953
+pval = 0.3418701439098312
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=3.55271e-15, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 3.3458964
+E       Max relative difference among violations: 3.70364746
+E        ACTUAL: array(-2.442491)
+E        DESIRED: array(0.903406)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[numpy-1e-17-0.903405746332953-0.3418701439098312-float32] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600801e50>
+xp = <module 'scipy._external.array_api_compat.numpy' from '<audit-root>/env/scipy-power-divergence-head/scipy/_external/array_api_compat/numpy/__init__.py'>
+dtype = <class 'numpy.float32'>, lambda_ = 1e-17, stat = 0.903405746332953
+pval = 0.3418701439098312
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1.90735e-06, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 0.9034057
+E       Max relative difference among violations: 1.
+E        ACTUAL: array(0., dtype=float32)
+E        DESIRED: array(0.903406, dtype=float32)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[numpy-1e-17-0.903405746332953-0.3418701439098312-float64] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600801f10>
+xp = <module 'scipy._external.array_api_compat.numpy' from '<audit-root>/env/scipy-power-divergence-head/scipy/_external/array_api_compat/numpy/__init__.py'>
+dtype = <class 'numpy.float64'>, lambda_ = 1e-17, stat = 0.903405746332953
+pval = 0.3418701439098312
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=3.55271e-15, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 0.90340575
+E       Max relative difference among violations: 1.
+E        ACTUAL: array(0.)
+E        DESIRED: array(0.903406)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[numpy-5e-324-0.903405746332953-0.3418701439098312-float32] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600801fd0>
+xp = <module 'scipy._external.array_api_compat.numpy' from '<audit-root>/env/scipy-power-divergence-head/scipy/_external/array_api_compat/numpy/__init__.py'>
+dtype = <class 'numpy.float32'>, lambda_ = 5e-324, stat = 0.903405746332953
+pval = 0.3418701439098312
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1.90735e-06, atol=0
+E       
+E       nan location mismatch:
+E        ACTUAL: array(nan, dtype=float32)
+E        DESIRED: array(0.903406, dtype=float32)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[numpy-5e-324-0.903405746332953-0.3418701439098312-float64] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600802090>
+xp = <module 'scipy._external.array_api_compat.numpy' from '<audit-root>/env/scipy-power-divergence-head/scipy/_external/array_api_compat/numpy/__init__.py'>
+dtype = <class 'numpy.float64'>, lambda_ = 5e-324, stat = 0.903405746332953
+pval = 0.3418701439098312
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=3.55271e-15, atol=0
+E       
+E       nan location mismatch:
+E        ACTUAL: array(nan)
+E        DESIRED: array(0.903406)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[numpy--0.9999999999999998-0.9102794849046486-0.3400402740284939-float32] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600802150>
+xp = <module 'scipy._external.array_api_compat.numpy' from '<audit-root>/env/scipy-power-divergence-head/scipy/_external/array_api_compat/numpy/__init__.py'>
+dtype = <class 'numpy.float32'>, lambda_ = -0.9999999999999998
+stat = 0.9102794849046486, pval = 0.3400402740284939
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1.90735e-06, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 4.2949673e+09
+E       Max relative difference among violations: 4.718295e+09
+E        ACTUAL: array(4.294967e+09, dtype=float32)
+E        DESIRED: array(0.91028, dtype=float32)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[numpy--0.9999999999999998-0.9102794849046486-0.3400402740284939-float64] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600802210>
+xp = <module 'scipy._external.array_api_compat.numpy' from '<audit-root>/env/scipy-power-divergence-head/scipy/_external/array_api_compat/numpy/__init__.py'>
+dtype = <class 'numpy.float64'>, lambda_ = -0.9999999999999998
+stat = 0.9102794849046486, pval = 0.3400402740284939
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=3.55271e-15, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 28.91027948
+E       Max relative difference among violations: 31.75978363
+E        ACTUAL: array(-28.)
+E        DESIRED: array(0.910279)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[numpy--1.0000000000000002-0.9102794849046486-0.3400402740284939-float32] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x7756008022d0>
+xp = <module 'scipy._external.array_api_compat.numpy' from '<audit-root>/env/scipy-power-divergence-head/scipy/_external/array_api_compat/numpy/__init__.py'>
+dtype = <class 'numpy.float32'>, lambda_ = -1.0000000000000002
+stat = 0.9102794849046486, pval = 0.3400402740284939
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1.90735e-06, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 4.2949673e+09
+E       Max relative difference among violations: 4.718295e+09
+E        ACTUAL: array(-4.294967e+09, dtype=float32)
+E        DESIRED: array(0.91028, dtype=float32)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[numpy--1.0000000000000002-0.9102794849046486-0.3400402740284939-float64] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600802390>
+xp = <module 'scipy._external.array_api_compat.numpy' from '<audit-root>/env/scipy-power-divergence-head/scipy/_external/array_api_compat/numpy/__init__.py'>
+dtype = <class 'numpy.float64'>, lambda_ = -1.0000000000000002
+stat = 0.9102794849046486, pval = 0.3400402740284939
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=3.55271e-15, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 19.08972052
+E       Max relative difference among violations: 20.97127402
+E        ACTUAL: array(20.)
+E        DESIRED: array(0.910279)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[array_api_strict-1e-15-0.903405746332953-0.3418701439098312-float32] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600802450>
+xp = <module 'array_api_strict' from '<audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+dtype = array_api_strict.float32, lambda_ = 1e-15, stat = 0.903405746332953
+pval = 0.3418701439098312
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1.90735e-06, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 0.9034057
+E       Max relative difference among violations: 1.
+E        ACTUAL: array(0., dtype=float32)
+E        DESIRED: array(0.903406, dtype=float32)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[array_api_strict-1e-15-0.903405746332953-0.3418701439098312-float64] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600802510>
+xp = <module 'array_api_strict' from '<audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+dtype = array_api_strict.float64, lambda_ = 1e-15, stat = 0.903405746332953
+pval = 0.3418701439098312
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=3.55271e-15, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 5.5358878
+E       Max relative difference among violations: 6.12779786
+E        ACTUAL: array(6.439294)
+E        DESIRED: array(0.903406)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[array_api_strict--1e-15-0.903405746332953-0.3418701439098312-float32] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x7756008025d0>
+xp = <module 'array_api_strict' from '<audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+dtype = array_api_strict.float32, lambda_ = -1e-15, stat = 0.903405746332953
+pval = 0.3418701439098312
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1.90735e-06, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 0.9034057
+E       Max relative difference among violations: 1.
+E        ACTUAL: array(0., dtype=float32)
+E        DESIRED: array(0.903406, dtype=float32)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[array_api_strict--1e-15-0.903405746332953-0.3418701439098312-float64] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600802690>
+xp = <module 'array_api_strict' from '<audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+dtype = array_api_strict.float64, lambda_ = -1e-15, stat = 0.903405746332953
+pval = 0.3418701439098312
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=3.55271e-15, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 3.3458964
+E       Max relative difference among violations: 3.70364746
+E        ACTUAL: array(-2.442491)
+E        DESIRED: array(0.903406)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[array_api_strict-1e-17-0.903405746332953-0.3418701439098312-float32] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600802780>
+xp = <module 'array_api_strict' from '<audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+dtype = array_api_strict.float32, lambda_ = 1e-17, stat = 0.903405746332953
+pval = 0.3418701439098312
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1.90735e-06, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 0.9034057
+E       Max relative difference among violations: 1.
+E        ACTUAL: array(0., dtype=float32)
+E        DESIRED: array(0.903406, dtype=float32)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[array_api_strict-1e-17-0.903405746332953-0.3418701439098312-float64] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600802870>
+xp = <module 'array_api_strict' from '<audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+dtype = array_api_strict.float64, lambda_ = 1e-17, stat = 0.903405746332953
+pval = 0.3418701439098312
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=3.55271e-15, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 0.90340575
+E       Max relative difference among violations: 1.
+E        ACTUAL: array(0.)
+E        DESIRED: array(0.903406)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[array_api_strict-5e-324-0.903405746332953-0.3418701439098312-float32] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600802930>
+xp = <module 'array_api_strict' from '<audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+dtype = array_api_strict.float32, lambda_ = 5e-324, stat = 0.903405746332953
+pval = 0.3418701439098312
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1.90735e-06, atol=0
+E       
+E       nan location mismatch:
+E        ACTUAL: array(nan, dtype=float32)
+E        DESIRED: array(0.903406, dtype=float32)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[array_api_strict-5e-324-0.903405746332953-0.3418701439098312-float64] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x7756008029f0>
+xp = <module 'array_api_strict' from '<audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+dtype = array_api_strict.float64, lambda_ = 5e-324, stat = 0.903405746332953
+pval = 0.3418701439098312
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=3.55271e-15, atol=0
+E       
+E       nan location mismatch:
+E        ACTUAL: array(nan)
+E        DESIRED: array(0.903406)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[array_api_strict--0.9999999999999998-0.9102794849046486-0.3400402740284939-float32] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600802ab0>
+xp = <module 'array_api_strict' from '<audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+dtype = array_api_strict.float32, lambda_ = -0.9999999999999998
+stat = 0.9102794849046486, pval = 0.3400402740284939
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1.90735e-06, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 4.2949673e+09
+E       Max relative difference among violations: 4.718295e+09
+E        ACTUAL: array(4.294967e+09, dtype=float32)
+E        DESIRED: array(0.91028, dtype=float32)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[array_api_strict--0.9999999999999998-0.9102794849046486-0.3400402740284939-float64] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600802b70>
+xp = <module 'array_api_strict' from '<audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+dtype = array_api_strict.float64, lambda_ = -0.9999999999999998
+stat = 0.9102794849046486, pval = 0.3400402740284939
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=3.55271e-15, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 28.91027948
+E       Max relative difference among violations: 31.75978363
+E        ACTUAL: array(-28.)
+E        DESIRED: array(0.910279)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[array_api_strict--1.0000000000000002-0.9102794849046486-0.3400402740284939-float32] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600802c30>
+xp = <module 'array_api_strict' from '<audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+dtype = array_api_strict.float32, lambda_ = -1.0000000000000002
+stat = 0.9102794849046486, pval = 0.3400402740284939
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1.90735e-06, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 4.2949673e+09
+E       Max relative difference among violations: 4.718295e+09
+E        ACTUAL: array(-4.294967e+09, dtype=float32)
+E        DESIRED: array(0.91028, dtype=float32)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_log_likelihood_limits[array_api_strict--1.0000000000000002-0.9102794849046486-0.3400402740284939-float64] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600802cf0>
+xp = <module 'array_api_strict' from '<audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+dtype = array_api_strict.float64, lambda_ = -1.0000000000000002
+stat = 0.9102794849046486, pval = 0.3400402740284939
+
+    @pytest.mark.parametrize("dtype", ["float32", "float64"])
+    @pytest.mark.parametrize(("lambda_", "stat", "pval"), [
+        (1e-15, 0.9034057463329530, 0.3418701439098312),
+        (-1e-15, 0.9034057463329530, 0.3418701439098312),
+        (1e-17, 0.9034057463329530, 0.3418701439098312),
+        (float.fromhex("0x0.0000000000001p-1022"),
+         0.9034057463329530, 0.3418701439098312),
+        (-1 + 2.**-52, 0.9102794849046486, 0.3400402740284939),
+        (-1 - 2.**-52, 0.9102794849046486, 0.3400402740284939),
+    ])
+    def test_power_divergence_near_log_likelihood_limits(self, xp, dtype, lambda_,
+                                                        stat, pval):
+        # References were calculated from the defining formula with Decimal.
+        # For two bins, the chi-square tail is erfc(sqrt(statistic / 2)).
+        dtype = getattr(xp, dtype)
+        obs = xp.asarray([23, 17], dtype=dtype)
+        exp = xp.asarray([20, 20], dtype=dtype)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        rtol = 16 * xp.finfo(dtype).eps
+>       xp_assert_close(res.statistic, xp.asarray(stat, dtype=dtype), rtol=rtol)
+E       AssertionError: 
+E       Not equal to tolerance rtol=3.55271e-15, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 19.08972052
+E       Max relative difference among violations: 20.97127402
+E        ACTUAL: array(20.)
+E        DESIRED: array(0.910279)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4514: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_minus_one_zero_expected[numpy--0.9999999999999998] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600802fc0>
+xp = <module 'scipy._external.array_api_compat.numpy' from '<audit-root>/env/scipy-power-divergence-head/scipy/_external/array_api_compat/numpy/__init__.py'>
+lambda_ = -0.9999999999999998
+
+    @pytest.mark.parametrize("lambda_", [-1 + 2.**-52, -1 - 2.**-52])
+    def test_power_divergence_near_minus_one_zero_expected(self, xp, lambda_):
+        obs = xp.asarray([20., 20.], dtype=xp.float64)
+        exp = xp.asarray([40., 0.], dtype=xp.float64)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        # The exact statistic at -1 is 2 * 40 * log(40 / 20).
+        expected = xp.asarray(80 * math.log(2), dtype=xp.float64)
+>       xp_assert_close(res.statistic, expected, rtol=1e-14)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-14, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 23.45177444
+E       Max relative difference among violations: 0.42292198
+E        ACTUAL: array(32.)
+E        DESIRED: array(55.451774)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4524: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_minus_one_zero_expected[numpy--1.0000000000000002] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x775600803230>
+xp = <module 'scipy._external.array_api_compat.numpy' from '<audit-root>/env/scipy-power-divergence-head/scipy/_external/array_api_compat/numpy/__init__.py'>
+lambda_ = -1.0000000000000002
+
+    @pytest.mark.parametrize("lambda_", [-1 + 2.**-52, -1 - 2.**-52])
+    def test_power_divergence_near_minus_one_zero_expected(self, xp, lambda_):
+        obs = xp.asarray([20., 20.], dtype=xp.float64)
+        exp = xp.asarray([40., 0.], dtype=xp.float64)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        # The exact statistic at -1 is 2 * 40 * log(40 / 20).
+        expected = xp.asarray(80 * math.log(2), dtype=xp.float64)
+>       xp_assert_close(res.statistic, expected, rtol=1e-14)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-14, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 8.54822556
+E       Max relative difference among violations: 0.15415603
+E        ACTUAL: array(64.)
+E        DESIRED: array(55.451774)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4524: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_minus_one_zero_expected[array_api_strict--0.9999999999999998] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x7756008032f0>
+xp = <module 'array_api_strict' from '<audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+lambda_ = -0.9999999999999998
+
+    @pytest.mark.parametrize("lambda_", [-1 + 2.**-52, -1 - 2.**-52])
+    def test_power_divergence_near_minus_one_zero_expected(self, xp, lambda_):
+        obs = xp.asarray([20., 20.], dtype=xp.float64)
+        exp = xp.asarray([40., 0.], dtype=xp.float64)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        # The exact statistic at -1 is 2 * 40 * log(40 / 20).
+        expected = xp.asarray(80 * math.log(2), dtype=xp.float64)
+>       xp_assert_close(res.statistic, expected, rtol=1e-14)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-14, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 23.45177444
+E       Max relative difference among violations: 0.42292198
+E        ACTUAL: array(32.)
+E        DESIRED: array(55.451774)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4524: AssertionError
+_ TestPowerDivergence.test_power_divergence_near_minus_one_zero_expected[array_api_strict--1.0000000000000002] _
+
+self = <scipy.stats.tests.test_stats.TestPowerDivergence object at 0x7756007ce960>
+xp = <module 'array_api_strict' from '<audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+lambda_ = -1.0000000000000002
+
+    @pytest.mark.parametrize("lambda_", [-1 + 2.**-52, -1 - 2.**-52])
+    def test_power_divergence_near_minus_one_zero_expected(self, xp, lambda_):
+        obs = xp.asarray([20., 20.], dtype=xp.float64)
+        exp = xp.asarray([40., 0.], dtype=xp.float64)
+        res = stats.power_divergence(obs, exp, lambda_=lambda_)
+        # The exact statistic at -1 is 2 * 40 * log(40 / 20).
+        expected = xp.asarray(80 * math.log(2), dtype=xp.float64)
+>       xp_assert_close(res.statistic, expected, rtol=1e-14)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-14, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 8.54822556
+E       Max relative difference among violations: 0.15415603
+E        ACTUAL: array(64.)
+E        DESIRED: array(55.451774)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py:4524: AssertionError
+=============================== warnings summary ===============================
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[numpy-5e-324-0.903405746332953-0.3418701439098312-float32]
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[numpy-5e-324-0.903405746332953-0.3418701439098312-float64]
+  <audit-root>/env/scipy-power-divergence-head/scipy/stats/_stats_py.py:7285: RuntimeWarning: invalid value encountered in divide
+    terms /= 0.5 * lambda_ * (lambda_ + 1)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[array_api_strict-5e-324-0.903405746332953-0.3418701439098312-float32]
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[array_api_strict-5e-324-0.903405746332953-0.3418701439098312-float64]
+  <audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/_array_object.py:1258: RuntimeWarning: invalid value encountered in divide
+    self._array.__itruediv__(other._array)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_minus_one_zero_expected[numpy--0.9999999999999998]
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_minus_one_zero_expected[numpy--1.0000000000000002]
+  <audit-root>/env/scipy-power-divergence-head/scipy/stats/_stats_py.py:7284: RuntimeWarning: divide by zero encountered in divide
+    terms = f_obs * ((f_obs / f_exp)**lambda_ - 1)
+
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_minus_one_zero_expected[array_api_strict--0.9999999999999998]
+env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_minus_one_zero_expected[array_api_strict--1.0000000000000002]
+  <audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/_array_object.py:977: RuntimeWarning: divide by zero encountered in divide
+    res = self._array.__truediv__(other._array)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[numpy-1e-15-0.903405746332953-0.3418701439098312-float32]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[numpy-1e-15-0.903405746332953-0.3418701439098312-float64]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[numpy--1e-15-0.903405746332953-0.3418701439098312-float32]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[numpy--1e-15-0.903405746332953-0.3418701439098312-float64]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[numpy-1e-17-0.903405746332953-0.3418701439098312-float32]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[numpy-1e-17-0.903405746332953-0.3418701439098312-float64]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[numpy-5e-324-0.903405746332953-0.3418701439098312-float32]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[numpy-5e-324-0.903405746332953-0.3418701439098312-float64]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[numpy--0.9999999999999998-0.9102794849046486-0.3400402740284939-float32]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[numpy--0.9999999999999998-0.9102794849046486-0.3400402740284939-float64]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[numpy--1.0000000000000002-0.9102794849046486-0.3400402740284939-float32]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[numpy--1.0000000000000002-0.9102794849046486-0.3400402740284939-float64]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[array_api_strict-1e-15-0.903405746332953-0.3418701439098312-float32]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[array_api_strict-1e-15-0.903405746332953-0.3418701439098312-float64]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[array_api_strict--1e-15-0.903405746332953-0.3418701439098312-float32]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[array_api_strict--1e-15-0.903405746332953-0.3418701439098312-float64]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[array_api_strict-1e-17-0.903405746332953-0.3418701439098312-float32]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[array_api_strict-1e-17-0.903405746332953-0.3418701439098312-float64]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[array_api_strict-5e-324-0.903405746332953-0.3418701439098312-float32]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[array_api_strict-5e-324-0.903405746332953-0.3418701439098312-float64]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[array_api_strict--0.9999999999999998-0.9102794849046486-0.3400402740284939-float32]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[array_api_strict--0.9999999999999998-0.9102794849046486-0.3400402740284939-float64]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[array_api_strict--1.0000000000000002-0.9102794849046486-0.3400402740284939-float32]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_log_likelihood_limits[array_api_strict--1.0000000000000002-0.9102794849046486-0.3400402740284939-float64]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_minus_one_zero_expected[numpy--0.9999999999999998]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_minus_one_zero_expected[numpy--1.0000000000000002]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_minus_one_zero_expected[array_api_strict--0.9999999999999998]
+FAILED env/scipy-power-divergence-head/scipy/stats/tests/test_stats.py::TestPowerDivergence::test_power_divergence_near_minus_one_zero_expected[array_api_strict--1.0000000000000002]
+28 failed, 124 passed, 2278 deselected, 8 warnings in 7.65s
+
+Exit status 1

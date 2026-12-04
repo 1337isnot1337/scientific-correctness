@@ -1,0 +1,11 @@
+2026-12-04T13:53:14-06:00
+5d9605d01d086dbaa1f41f48636f39adabca85af	HEAD
+5d9605d01d086dbaa1f41f48636f39adabca85af 2026-12-04T17:06:52+00:00 ENH: linalg.circulant: add array api support (#26958)
+3.12.3 2.0.0.dev0+git20261201.9542bb9 2.6.0.dev0+git20261129.61ae52f 2.6.1
+Current main matches baseline runtime file scipy/stats/_stats_py.py
+Current main matches baseline runtime file scipy/stats/_axis_nan_policy.py
+Current main matches baseline runtime file scipy/stats/contingency.py
+Current main matches baseline runtime file scipy/stats/__init__.py
+Current main matches baseline runtime file scipy/_lib/_array_api.py
+Current main matches baseline runtime file scipy/conftest.py
+Current production files checked against the installed baseline overlay. The test module is current with only the draft regression applied. Compiled extensions came from the development wheel.

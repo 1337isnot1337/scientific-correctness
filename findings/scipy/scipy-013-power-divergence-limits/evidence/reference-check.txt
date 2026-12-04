@@ -1,0 +1,6 @@
+numpy float32: 86 comparisons passed
+numpy float64: 86 comparisons passed
+array_api_strict float32: 86 comparisons passed
+array_api_strict float64: 86 comparisons passed
+Near-equal counts, contingency tables, NaN omission and shapes,
+slightly unequal totals, and zero observed counts also passed.

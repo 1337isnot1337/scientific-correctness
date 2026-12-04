@@ -1,0 +1,5 @@
+Small weights: 0.6931471805599453
+<audit-root>/env/scipy-power-divergence-head/scipy/stats/_entropy.py:151: RuntimeWarning: overflow encountered in reduce
+  pk = pk / xp.sum(pk, axis=axis, keepdims=True)
+Large weights: 0.0
+Expected in both cases: 0.6931471805599453
