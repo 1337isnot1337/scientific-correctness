@@ -13,11 +13,13 @@ Run [reproduce.py](reproduce.py) with the statsmodels development build installe
 
 ## Root cause and patch
 
-The implementation substitutes `1e-16` for a zero factor before summing logarithms. It restores zero only at the index of that factor, allowing later cumulative products to retain the substituted mass. The patch computes the log factors with `log1p(-d/n)`. A zero factor becomes negative infinity, which carries through later log products and exponentiates to zero. The regression checks the event times, risk sets, and exact zero probabilities. [Patch](fix.patch)
+The implementation substitutes `1e-16` for a zero factor before summing logarithms. It restores zero only at the index of that factor, allowing later cumulative products to retain the substituted mass. The patch computes the log factors with `log1p(-d/n)`, capping `d/n` at one because a weighted risk set with delayed entry can round slightly below its event weight. A zero factor becomes negative infinity, which carries through later log products and exponentiates to zero. The regression checks the event times, risk sets, and exact zero probabilities. A second test covers the weighted rounding case. [Patch](fix.patch)
 
 ## Current development validation
 
 Reproduced on a native editable build of current `main` under Python 3.14.10. The shallow checkout reports `0.1.dev1+g64d1362e2.d20261204` with the local test change present. The regression failed before the implementation change. The patched duration suite passed all 156 tests, and Ruff and the Git whitespace check passed. [Pinned development revision](https://github.com/statsmodels/statsmodels/commit/64d1362e2ddc1519d11aad0eb9f17fb6fd00d677) · [Current development output](evidence/development.txt) · [Patched output](evidence/patched.txt) · [Before tests](evidence/before-tests.txt) · [After tests](evidence/after-tests.txt)
+
+**Audit, December 4, 2026.** Without the cap, the draft returned NaN instead of zero when rounding put a weighted risk set below its event weight. Four observations with weight 0.1, one with delayed entry, gave survival probabilities `[0, nan]`. In a random search, 9,329 of 20,000 weighted cases produced a non-finite value. The unpatched code returns zero there. With the cap, the search found no non-finite values, the weighted test passed before and after the change, and the nightly duration suite passed 128 tests. [Audit record](../../../archive/audit-2026-12-04/README.md#statsmodels-001)
 
 ## Prior reports and attempted fixes
 

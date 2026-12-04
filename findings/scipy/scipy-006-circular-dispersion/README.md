@@ -50,6 +50,8 @@ near-antipodal pairs, and NaN omission. The five results in the table
 matched the exact pair formulas.
 [Patch](fix.patch) · [Baseline failures](evidence/baseline-tests.txt) · [Patched tests](evidence/patched-tests.txt) · [Numerical controls](evidence/controls.txt)
 
+**Audit, December 4, 2026.** The regression identified each function with `func is stats.circvar`. Under SciPy's lazy Dask wrapper that comparison is false, so the test checked a variance against the standard-deviation formula and failed after the patch. The test now looks each function up by name. The implementation is unchanged. With `SCIPY_ARRAY_API=1` on the nightly build, 18 new cases failed before the change and the patched test file passed 268 tests, with 2 skips and 15 expected failures. [Audit record](../../../archive/audit-2026-12-04/README.md#scipy-006)
+
 ## Upstream status
 
 PR #20766 improves angle scaling and rotation and handles the sign of

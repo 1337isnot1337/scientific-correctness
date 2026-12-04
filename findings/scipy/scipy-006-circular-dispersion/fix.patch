@@ -78,20 +78,21 @@ diff --git a/scipy/stats/tests/test_circstats.py b/scipy/stats/tests/test_circst
 index 6d90b49..53d9b1a 100644
 --- a/scipy/stats/tests/test_circstats.py
 +++ b/scipy/stats/tests/test_circstats.py
-@@ -309,6 +309,25 @@ class TestCircFuncs:
+@@ -309,6 +309,26 @@ class TestCircFuncs:
          xp_assert_close(stats.circvar(x, high=180), xp.asarray(0.2339555554617))
          xp_assert_close(stats.circstd(x, high=180), xp.asarray(20.91551378))
  
-+    @pytest.mark.parametrize("func", [stats.circvar, stats.circstd])
++    @pytest.mark.parametrize("name", ["circvar", "circstd"])
 +    @pytest.mark.parametrize("dtype, delta", [("float32", 1e-5), ("float64", 1e-9)])
-+    def test_circdispersion_nearly_identical(self, func, dtype, delta, xp):
++    def test_circdispersion_nearly_identical(self, name, dtype, delta, xp):
++        func = getattr(stats, name)  # look up at run time for lazy backends
 +        dtype = getattr(xp, dtype)
 +        sample = xp.asarray([-delta, delta], dtype=dtype)
 +        delta = float(sample[1])
 +        # R = cos(delta) for this symmetric pair. Compute 1 - R without
 +        # subtracting nearly equal numbers.
 +        var = 2 * math.sin(delta / 2)**2
-+        expected = var if func is stats.circvar else math.sqrt(-2 * math.log1p(-var))
++        expected = var if name == "circvar" else math.sqrt(-2 * math.log1p(-var))
 +        xp_assert_close(func(sample), xp.asarray(expected, dtype=dtype), atol=0)
 +
 +    @pytest.mark.parametrize("dtype, delta", [("float32", 1e-25), ("float64", 1e-200)])

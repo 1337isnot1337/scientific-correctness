@@ -15,9 +15,9 @@ index 18acb93..84c4f81 100644
 -            cum_weights = np.cumsum(weights / np.sum(weights))
 +            if complementary:
 +                # Sum from the right to preserve small tail probabilities.
-+                tail_weights = np.cumulative_sum(
-+                    weights[:0:-1], dtype=np.result_type(weights, 1.),
-+                    include_initial=True)
++                dtype = np.result_type(weights, 1.)
++                tail_weights = np.concatenate(  # cumulative_sum needs NumPy 2.1
++                    [np.zeros(1, dtype), np.cumsum(weights[:0:-1], dtype=dtype)])
 +                cum_weights = tail_weights[::-1] / np.sum(weights)
 +            else:
 +                cum_weights = np.cumsum(weights / np.sum(weights))
