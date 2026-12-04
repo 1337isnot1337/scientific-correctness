@@ -1,0 +1,17 @@
+scikit-learn 1.10.dev0, NumPy 2.5.5, SciPy 2.0.0.dev0+git20261203.80a1a3e, Python 3.12.15
+integer ratio relative weights ['3/4', '1/4']
+median absolute error 0.0 exact 0
+D2 for constant zero 0.0 exact 0.0
+quantile grid [0.0, 0.0, 0.0, 4.0, 8.0] exact [0, 0, 0, 4, 8]
+same ratio scaled relative weights ['3/4', '1/4']
+median absolute error 0.0 exact 0
+D2 for constant zero 0.0 exact 0.0
+quantile grid [0.0, 0.0, 0.0, 4.0, 8.0] exact [0, 0, 0, 4, 8]
+normalized strict majority relative weights ['8388609/16777216', '8388607/16777216']
+median absolute error 0.0 exact 0
+D2 for constant zero 0.0 exact 0.0
+quantile grid [0.0, 0.0, 0.0, 8.0, 8.0] exact [0, 0, 0, 8, 8]
+exact tie relative weights ['1/2', '1/2']
+median absolute error 4.0 exact 4
+D2 for constant zero 0.0 exact 0.0
+quantile grid [0.0, 0.0, 4.0, 8.0, 8.0] exact [0, 0, 4, 8, 8]

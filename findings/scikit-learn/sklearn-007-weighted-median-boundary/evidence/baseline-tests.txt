@@ -1,0 +1,112 @@
+...........................................................FFFFFF....... [  6%]
+..ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssss [ 12%]
+ss...ssssssssssss...ssssssssssss.................sss.........sss........ [ 18%]
+........................................................................ [ 24%]
+........................................................................ [ 31%]
+........................................................................ [ 37%]
+.........ssssssssssssssssssssssssssssssssssss......................s.s.s [ 43%]
+.s.s...........s.s.s.s.s...........s.s.s.s.s...........s.s.s.s.s........ [ 49%]
+...s.s.s.s.s...........s.s.s.s.s........................................ [ 56%]
+........................................................................ [ 62%]
+...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssssssss [ 68%]
+sss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssssssss...ss [ 74%]
+ssssssssss...ssssssssssss................s.s.s.s.s.s.s.s................ [ 80%]
+.......s.s.............................................................. [ 87%]
+........................................ssssssssssss.................... [ 93%]
+........................................................................ [ 99%]
+.....                                                                    [100%]
+=================================== FAILURES ===================================
+__________ test_weighted_percentile_exact_cdf_boundary[False-float32] __________
+baseline/sklearn/utils/tests/test_stats.py:206: in test_weighted_percentile_exact_cdf_boundary
+    assert_array_equal(result, expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 3 / 5 (60%)
+E   Mismatch at indices:
+E    [0]: 4.0 (ACTUAL), 0 (DESIRED)
+E    [1]: 4.0 (ACTUAL), 0 (DESIRED)
+E    [2]: 4.0 (ACTUAL), 0 (DESIRED)
+E   Max absolute difference among violations: 4.
+E   Max relative difference among violations: inf
+E    ACTUAL: array([4., 4., 4., 4., 8.], dtype=float32)
+E    DESIRED: array([0, 0, 0, 4, 8])
+__________ test_weighted_percentile_exact_cdf_boundary[False-float64] __________
+baseline/sklearn/utils/tests/test_stats.py:206: in test_weighted_percentile_exact_cdf_boundary
+    assert_array_equal(result, expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 3 / 5 (60%)
+E   Mismatch at indices:
+E    [0]: 4.0 (ACTUAL), 0 (DESIRED)
+E    [1]: 4.0 (ACTUAL), 0 (DESIRED)
+E    [2]: 4.0 (ACTUAL), 0 (DESIRED)
+E   Max absolute difference among violations: 4.
+E   Max relative difference among violations: inf
+E    ACTUAL: array([4., 4., 4., 4., 8.])
+E    DESIRED: array([0, 0, 0, 4, 8])
+__________ test_weighted_percentile_exact_cdf_boundary[True-float32] ___________
+baseline/sklearn/utils/tests/test_stats.py:206: in test_weighted_percentile_exact_cdf_boundary
+    assert_array_equal(result, expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 3 / 5 (60%)
+E   Mismatch at indices:
+E    [0]: 4.0 (ACTUAL), 0 (DESIRED)
+E    [1]: 4.0 (ACTUAL), 0 (DESIRED)
+E    [2]: 4.0 (ACTUAL), 0 (DESIRED)
+E   Max absolute difference among violations: 4.
+E   Max relative difference among violations: inf
+E    ACTUAL: array([4., 4., 4., 4., 8.], dtype=float32)
+E    DESIRED: array([0, 0, 0, 4, 8])
+__________ test_weighted_percentile_exact_cdf_boundary[True-float64] ___________
+baseline/sklearn/utils/tests/test_stats.py:206: in test_weighted_percentile_exact_cdf_boundary
+    assert_array_equal(result, expected)
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 3 / 5 (60%)
+E   Mismatch at indices:
+E    [0]: 4.0 (ACTUAL), 0 (DESIRED)
+E    [1]: 4.0 (ACTUAL), 0 (DESIRED)
+E    [2]: 4.0 (ACTUAL), 0 (DESIRED)
+E   Max absolute difference among violations: 4.
+E   Max relative difference among violations: inf
+E    ACTUAL: array([4., 4., 4., 4., 8.])
+E    DESIRED: array([0, 0, 0, 4, 8])
+__________ test_weighted_percentile_decimal_rank_at_exact_jump[False] __________
+baseline/sklearn/utils/tests/test_stats.py:219: in test_weighted_percentile_decimal_rank_at_exact_jump
+    assert_array_equal(result, [4.0])
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Mismatch at index:
+E    [0]: 8.0 (ACTUAL), 4.0 (DESIRED)
+E   Max absolute difference among violations: 4.
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([8.])
+E    DESIRED: array([4.])
+__________ test_weighted_percentile_decimal_rank_at_exact_jump[True] ___________
+baseline/sklearn/utils/tests/test_stats.py:219: in test_weighted_percentile_decimal_rank_at_exact_jump
+    assert_array_equal(result, [4.0])
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 1 / 1 (100%)
+E   Mismatch at index:
+E    [0]: 8.0 (ACTUAL), 4.0 (DESIRED)
+E   Max absolute difference among violations: 4.
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([8.])
+E    DESIRED: array([4.])
+=========================== short test summary info ============================
+FAILED source::test_weighted_percentile_exact_cdf_boundary[False-float32] - A...
+FAILED source::test_weighted_percentile_exact_cdf_boundary[False-float64] - A...
+FAILED source::test_weighted_percentile_exact_cdf_boundary[True-float32] - As...
+FAILED source::test_weighted_percentile_exact_cdf_boundary[True-float64] - As...
+FAILED source::test_weighted_percentile_decimal_rank_at_exact_jump[False] - A...
+FAILED source::test_weighted_percentile_decimal_rank_at_exact_jump[True] - As...
+6 failed, 837 passed, 314 skipped, 2822 warnings in 13.56s

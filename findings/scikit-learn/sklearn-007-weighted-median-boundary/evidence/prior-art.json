@@ -1,0 +1,267 @@
+{
+  "date_utc": "2026-12-04",
+  "revision": "5f8d767e4c65cf91f55486738ddbed226d71c7db",
+  "threads": [
+    {
+      "number": 31775,
+      "title": "MNT Refactor `_average_weighted_percentile` to avoid double sort",
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/31775",
+      "count": 115,
+      "author": "lucyleeow"
+    },
+    {
+      "number": 30787,
+      "title": "Remove `median_absolute_error` from `METRICS_WITHOUT_SAMPLE_WEIGHT`",
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/30787",
+      "count": 46,
+      "author": "lucyleeow"
+    },
+    {
+      "number": 33127,
+      "title": "FIX: fix boundary 0-weight edge-case in `_weighted_percentile`",
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/33127",
+      "count": 11,
+      "author": "cakedev0"
+    },
+    {
+      "number": 34248,
+      "title": "PRF: Optimize binning in HGBT",
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/34248",
+      "count": 27,
+      "author": "cakedev0"
+    },
+    {
+      "number": 31671,
+      "title": "ENH add Array API support for `d2_pinball_score` and `d2_absolute_error_score`",
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/31671",
+      "count": 64,
+      "author": "virchan"
+    },
+    {
+      "number": 34959,
+      "title": "MNT Fix _weighted_percentile with nans and average=True",
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/34959",
+      "count": 2,
+      "author": "jeremiedbb"
+    },
+    {
+      "number": 32761,
+      "title": "Quantile transformer sample weight",
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/32761",
+      "count": 96,
+      "author": "snath-xoc"
+    },
+    {
+      "number": 20528,
+      "title": "Fix `_weighted_percentile` for `percentile=0`",
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/20528",
+      "count": 2,
+      "author": "mlondschien"
+    },
+    {
+      "number": 11813,
+      "title": "utils.stats._weighted_percentile may throw IndexError",
+      "url": "https://github.com/scikit-learn/scikit-learn/issues/11813",
+      "count": 4,
+      "author": "Gerenuk"
+    },
+    {
+      "number": 32538,
+      "title": "PERF: support multiple percentile ranks in input of `_weighted_percentile`",
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/32538",
+      "count": 33,
+      "author": "cakedev0"
+    },
+    {
+      "number": 30408,
+      "title": "`partial_fit` for `RobustScaler`",
+      "url": "https://github.com/scikit-learn/scikit-learn/issues/30408",
+      "count": 3,
+      "author": "zaccharieramzi"
+    },
+    {
+      "number": 14696,
+      "title": "ENH Support sample weights in HGBT",
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/14696",
+      "count": 186,
+      "author": "adrinjalali"
+    },
+    {
+      "number": 29431,
+      "title": "Add array API support for _weighted_percentile",
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/29431",
+      "count": 186,
+      "author": "EmilyXinyi"
+    },
+    {
+      "number": 29907,
+      "title": "Fix sample weight passing in `KBinsDiscretizer`",
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/29907",
+      "count": 235,
+      "author": "snath-xoc"
+    },
+    {
+      "number": 30945,
+      "title": "Refactor weighted percentile functions to avoid redundant sorting",
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/30945",
+      "count": 16,
+      "author": "arjun-sundar3363"
+    }
+  ],
+  "searches": [
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"_weighted_percentile\" \"fraction_above\" in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"weighted percentile\" \"tiny weights\" in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"weighted percentile\" \"small weights\" in:title,body,comments",
+      "count": 4,
+      "matches": [
+        {
+          "title": "Quantile transformer sample weight",
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/32761"
+        },
+        {
+          "title": "ENH add Array API support for `d2_pinball_score` and `d2_absolute_error_score`",
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/31671"
+        },
+        {
+          "title": "Fix sample weight passing in `KBinsDiscretizer`",
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/29907"
+        },
+        {
+          "title": "ENH Support sample weights in HGBT",
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/14696"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"median_absolute_error\" \"small weights\" in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"averaged_inverted_cdf\" \"epsilon\" in:title,body,comments",
+      "count": 1,
+      "matches": [
+        {
+          "title": "`partial_fit` for `RobustScaler`",
+          "url": "https://github.com/scikit-learn/scikit-learn/issues/30408"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"_weighted_percentile\" \"machine epsilon\" in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"weighted_percentile\" \"absolute tolerance\" in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"_weighted_percentile\" \"constant multiplier\" in:title,body,comments",
+      "count": 1,
+      "matches": [
+        {
+          "title": "MNT Refactor `_average_weighted_percentile` to avoid double sort",
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/31775"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"median_absolute_error\" \"rescaling\" in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scikit-learn/scikit-learn \"averaged_inverted_cdf\" \"cumulative sum\" in:title,body,comments",
+      "count": 5,
+      "matches": [
+        {
+          "title": "MNT Refactor `_average_weighted_percentile` to avoid double sort",
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/31775"
+        },
+        {
+          "title": "PERF: support multiple percentile ranks in input of `_weighted_percentile`",
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/32538"
+        },
+        {
+          "title": "Remove `median_absolute_error` from `METRICS_WITHOUT_SAMPLE_WEIGHT`",
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/30787"
+        },
+        {
+          "title": "Refactor weighted percentile functions to avoid redundant sorting",
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/30945"
+        },
+        {
+          "title": "Add array API support for _weighted_percentile",
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/29431"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "\"fraction_above\" \"small weights\" in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"median_absolute_error\" \"tiny weights\" in:title,body,comments",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scikit-learn/scikit-learn weighted percentile precision",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scikit-learn/scikit-learn weighted percentile scale invariance",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scikit-learn/scikit-learn weighted percentile tiny",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scikit-learn/scikit-learn averaged_inverted_cdf epsilon",
+      "count": 0,
+      "matches": []
+    }
+  ],
+  "release_note_search": "Searched doc/whats_new for weighted_percentile, averaged_inverted_cdf and weighted binning; read v1.8 and v1.9 notes plus the QuantileTransformer development entry.",
+  "web_queries": [
+    "scikit-learn \"fraction_above\" weights epsilon weighted percentile absolute tolerance weighted median \"31775\"",
+    "scikit-learn median_absolute_error scaled small weights median quantile scaled weights eps absolute tolerance sklearn sample_weight HGBT averaged_inverted_cdf"
+  ],
+  "closest_prior_reports": [
+    "https://github.com/scikit-learn/scikit-learn/pull/31775#issuecomment-3265736054",
+    "https://github.com/scikit-learn/scikit-learn/pull/31775#issuecomment-3288112176",
+    "https://github.com/scikit-learn/scikit-learn/pull/30787#discussion_r2115155238"
+  ]
+}

@@ -1,0 +1,125 @@
+diff --git a/sklearn/utils/stats.py b/sklearn/utils/stats.py
+index 26a836f..a6eb6f0 100644
+--- a/sklearn/utils/stats.py
++++ b/sklearn/utils/stats.py
+@@ -38,6 +38,20 @@ def _nanquantile(X, feature, quantiles):
+     return np.nanquantile(column, quantiles, axis=0)
+ 
+ 
++def _averaged_percentile_rank(cdf, rank, target, xp):
++    # Search in mass units first. If rank / 100 * total rounds off a CDF
++    # jump, check the two adjacent jumps in probability units as well.
++    index = xp.searchsorted(cdf, target)
++    last = cdf.shape[0] - 1
++    upper = cdf[xp.clip(index, 0, last)]
++    lower = cdf[xp.clip(index - 1, 0, last)]
++    total = xp.where(cdf[-1] == 0, xp.ones_like(cdf[-1]), cdf[-1])
++    prob = rank / 100
++    snapped = xp.where(upper / total == prob, upper, target)
++    snapped = xp.where(lower / total == prob, lower, snapped)
++    return xp.where((rank > 0) & (rank < 100) & (upper != target), snapped, target)
++
++
+ def _weighted_percentile(
+     array, sample_weight, percentile_rank=50, average=False, xp=None
+ ):
+@@ -171,6 +185,16 @@ def _weighted_percentile(
+     for p_idx, p_rank in enumerate(percentile_rank):
+         adjusted_percentile_rank = p_rank / 100 * weight_cdf[..., -1]
+ 
++        if average:
++            adjusted_percentile_rank = xp.stack(
++                [
++                    _averaged_percentile_rank(
++                        weight_cdf[j, ...], p_rank, adjusted_percentile_rank[j], xp
++                    )
++                    for j in range(n_features)
++                ]
++            )
++
+         # Ignore leading `sample_weight=0` observations
+         # when `percentile_rank=0` (#20528)
+         mask = adjusted_percentile_rank == 0
+@@ -199,11 +223,11 @@ def _weighted_percentile(
+         percentile_in_sorted = sorted_idx[percentile_indices, col_indices]
+ 
+         if average:
+-            # From Hyndman and Fan (1996), `fraction_above` is `g`
+-            fraction_above = (
+-                weight_cdf[col_indices, percentile_indices] - adjusted_percentile_rank
++            # A strictly positive gap selects a single observation, regardless
++            # of the units of weight. A shifted zero target is an endpoint.
++            is_fraction_above = mask | (
++                weight_cdf[col_indices, percentile_indices] > adjusted_percentile_rank
+             )
+-            is_fraction_above = fraction_above > xp.finfo(floating_dtype).eps
+             percentile_plus_one_indices = xp.clip(percentile_indices + 1, 0, max_idx)
+             percentile_plus_one_in_sorted = sorted_idx[
+                 percentile_plus_one_indices, col_indices
+@@ -254,14 +278,20 @@ def _weighted_percentile_1d_sorted(array, sample_weight, percentile_rank):
+     - `sample_weight` has strictly positive values
+     - `percentile_rank` is a 1D array
+     """
+-    weight_cdf = np.cumsum(sample_weight, dtype=array.dtype)
++    dtype = np.result_type(array.dtype, percentile_rank.dtype)
++    percentile_rank = np.asarray(percentile_rank, dtype=dtype)
++    weight_cdf = np.cumsum(sample_weight, dtype=dtype)
+     adjusted_percentile_rank = percentile_rank / 100 * weight_cdf[-1]
+ 
++    adjusted_percentile_rank = _averaged_percentile_rank(
++        weight_cdf, percentile_rank, adjusted_percentile_rank, np
++    )
+     percentile_indices = np.searchsorted(weight_cdf, adjusted_percentile_rank)
+     percentile_indices = np.clip(percentile_indices, 0, array.shape[0] - 1)
+ 
+-    fraction_above = weight_cdf[percentile_indices] - adjusted_percentile_rank
+-    is_fraction_above = fraction_above > np.finfo(array.dtype).eps
++    is_fraction_above = (percentile_rank == 0) | (
++        weight_cdf[percentile_indices] > adjusted_percentile_rank
++    )
+     percentile_plus_one_indices = np.clip(percentile_indices + 1, 0, array.shape[0] - 1)
+ 
+     return np.where(
+diff --git a/sklearn/utils/tests/test_stats.py b/sklearn/utils/tests/test_stats.py
+index 26512cf..42accbd 100644
+--- a/sklearn/utils/tests/test_stats.py
++++ b/sklearn/utils/tests/test_stats.py
+@@ -187,6 +187,38 @@ def test_weighted_percentile_constant_multiplier(
+     assert percentile == approx(percentile_multiplier)
+ 
+ 
++@pytest.mark.parametrize("dtype", [np.float32, np.float64])
++@pytest.mark.parametrize("sorted_1d", [False, True])
++def test_weighted_percentile_exact_cdf_boundary(dtype, sorted_1d):
++    x = np.array([0, 8], dtype=dtype)
++    ranks = np.array([0, 25, 50, 75, 100], dtype=dtype)
++    eps = np.finfo(dtype).eps
++    for weights, expected in [
++        ([3 * eps / 4, eps / 4], [0, 0, 0, 4, 8]),
++        ([0.5 + eps / 2, 0.5 - eps / 2], [0, 0, 0, 8, 8]),
++        ([eps / 4, eps / 4], [0, 0, 4, 8, 8]),
++    ]:
++        w = np.array(weights, dtype=dtype)
++        if sorted_1d:
++            result = _weighted_percentile_1d_sorted(x, w, ranks)
++        else:
++            result = _weighted_percentile(x, w, ranks, average=True)
++        assert_array_equal(result, expected)
++
++
++@pytest.mark.parametrize("sorted_1d", [False, True])
++def test_weighted_percentile_decimal_rank_at_exact_jump(sorted_1d):
++    x = np.array([0.0, 8.0])
++    for rank in (7, 29):
++        w = np.array([rank, 100 - rank]) / 128
++        ranks = np.array([rank], dtype=np.float64)
++        if sorted_1d:
++            result = _weighted_percentile_1d_sorted(x, w, ranks)
++        else:
++            result = _weighted_percentile(x, w, ranks, average=True)
++        assert_array_equal(result, [4.0])
++
++
+ @pytest.mark.parametrize("percentile_rank", [np.array([0]), np.array([20, 50, 100])])
+ def test_weighted_percentile_1d_sorted_matches_weighted_percentile(
+     global_random_seed, percentile_rank

@@ -1,0 +1,2 @@
+{'generic': 7272, 'sorted': 2424, 'binning': 12, 'public medians': 72}
+Extreme lower-endpoint checks passed.
