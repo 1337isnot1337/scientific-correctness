@@ -1,0 +1,4 @@
+torch.float16 pairs 144 max relative error on normal results {'mean': '0.000651466', 'variance': '0.00097561'}
+torch.float32 pairs 144 max relative error on normal results {'mean': '1.19209e-07', 'variance': '1.19209e-07'}
+torch.float64 pairs 144 max relative error on normal results {'mean': '2.22045e-16', 'variance': '2.89495e-16'}
+ordinary float64 gradients [1.3333333333333333, -0.33333333333333326, 1.3333333333333333, -1.8333333333333333]

@@ -1,0 +1,56 @@
+diff --git a/test/distributions/test_distributions.py b/test/distributions/test_distributions.py
+index 0426d91..19d96ce 100644
+--- a/test/distributions/test_distributions.py
++++ b/test/distributions/test_distributions.py
+@@ -3787,6 +3787,27 @@ class TestDistributionsDevice(DistributionsTestCase):
+ 
+         self._check_log_prob(Pareto(scale, alpha), ref_log_prob)
+ 
++    @dtypes(torch.float16, torch.float32, torch.float64)
++    @parametrize("moment", ["mean", "variance"])
++    def test_pareto_moments_avoid_overflow(self, device, dtype, moment):
++        large = {torch.float16: 512.0, torch.float32: 1e20, torch.float64: 1e200}[dtype]
++        scale = torch.tensor([1.0, 2.0, 3.0, large], device=device, dtype=dtype)
++        dist = Pareto(scale, scale)
++
++        # Reference values from the first two raw Pareto moments.
++        mean = 513.0019569471624 if dtype == torch.float16 else large
++        variance = 1.007854656217901 if dtype == torch.float16 else 1.0
++        expected = {
++            "mean": [inf, 4.0, 4.5, mean],
++            "variance": [inf, inf, 6.75, variance],
++        }
++        self.assertEqual(
++            getattr(dist, moment),
++            scale.new_tensor(expected[moment]),
++            rtol=2 * torch.finfo(dtype).eps,
++            atol=0,
++        )
++
+     @unittest.skipIf(not TEST_NUMPY, "NumPy not found")
+     def test_pareto_sample(self):
+         set_rng_seed(1)  # see Note [Randomized statistical tests]
+diff --git a/torch/distributions/pareto.py b/torch/distributions/pareto.py
+index eb833f3..dbee6cf 100644
+--- a/torch/distributions/pareto.py
++++ b/torch/distributions/pareto.py
+@@ -54,7 +54,7 @@ class Pareto(TransformedDistribution):
+     def mean(self) -> Tensor:
+         # mean is inf for alpha <= 1
+         a = self.alpha.clamp(min=1)
+-        return a * self.scale / (a - 1)
++        return self.scale / ((a - 1) / a)
+ 
+     @property
+     def mode(self) -> Tensor:
+@@ -64,7 +64,9 @@ class Pareto(TransformedDistribution):
+     def variance(self) -> Tensor:
+         # var is inf for alpha <= 2
+         a = self.alpha.clamp(min=2)
+-        return self.scale.pow(2) * a / ((a - 1).pow(2) * (a - 2))
++        # Rescale before squaring to avoid overflowing either factor.
++        scaled = self.scale / (a - 1)
++        return (scaled * (a / (a - 2))) * scaled
+ 
+     @constraints.dependent_property(is_discrete=False, event_dim=0)
+     def support(self) -> constraints.Constraint:

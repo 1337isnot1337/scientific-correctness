@@ -1,0 +1,16 @@
+PyTorch 2.17.0.dev20261203+cpu (05929eeea0cdee9514cacf43f59c3356fcbc0ef5); CPU
+torch.float16, scale=1024, alpha=64
+  mean     inf  reference 1040.253968253968
+  variance nan  reference 272.7137899365242
+torch.float16, scale=512, alpha=512
+  mean     inf  reference 513.0019569471624
+  variance nan  reference 1.007854656217901
+torch.float32, scale=1.00000002e+20, alpha=1.00000002e+20
+  mean     inf  reference 1.000000020040877e+20
+  variance nan  reference 1
+torch.float64, scale=1e+200, alpha=1e+200
+  mean     inf  reference 1e+200
+  variance nan  reference 1
+torch.float64, scale=3, alpha=3
+  mean     4.5  reference 4.5
+  variance 6.75  reference 6.75
