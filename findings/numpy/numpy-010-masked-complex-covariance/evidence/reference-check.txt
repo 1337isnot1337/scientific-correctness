@@ -1,0 +1,2 @@
+972 covariance and correlation entries matched the scalar reference.
+Real-input conversions, insufficient observations and zero variance passed.

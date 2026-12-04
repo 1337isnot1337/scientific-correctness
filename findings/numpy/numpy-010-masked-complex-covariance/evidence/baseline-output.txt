@@ -1,0 +1,8 @@
+NumPy 2.7.0.dev0+git20261204.a595280 commit a595280102bbf157cd583a72df75d3ac9bfc7181
+Exact covariance and correlation [[1, (-0-1j)], [1j, 1]]
+NumPy cov [[(1+0j), -1j], [1j, (1+0j)]] warnings []
+Masked cov [[1.0, 0.0], [0.0, 0.0]] warnings ['ComplexWarning']
+Masked corrcoef [[1.0, None], [None, None]] warnings ['ComplexWarning']
+Masked variance of the imaginary signal 0.0 warnings ['ComplexWarning']
+Mixed real/complex masked cov [[1.0, 0.0], [0.0, 0.0]] warnings ['ComplexWarning']
+Mixed real/complex masked corrcoef [[1.0, None], [None, None]] warnings ['ComplexWarning']

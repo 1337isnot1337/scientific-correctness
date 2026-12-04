@@ -1,0 +1,369 @@
+{
+  "date": "2026-12-04",
+  "revision": "a595280102bbf157cd583a72df75d3ac9bfc7181",
+  "searches": [
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"ma.cov\" complex in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"ma.corrcoef\" complex in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"_covhelper\" complex in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"masked\" covariance imaginary in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"masked\" correlation \"imaginary part\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"covariance\" \"ComplexWarning\" in:title,body,comments",
+      "total": 3,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/numpy/numpy/pull/30411",
+          "title": "ENH: linalg: return complex arrays from eigvals/eigvecs"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/29000",
+          "title": "Make `eig/eigvals` always return complex eigenvalues"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/14733",
+          "title": "MAINT: Disallow complex covariances in multivariate_normal"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"ma.cov\" \"dtype=float\" in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/20586",
+          "title": "BUG: np.ma.corrcoef returns incorrect data"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"ma.corrcoef\" \"single\" in:title,body,comments",
+      "total": 4,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/numpy/numpy/pull/32525",
+          "title": "BUG: use pairwise-complete observations in ma.cov and ma.corrcoef"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/20586",
+          "title": "BUG: np.ma.corrcoef returns incorrect data"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/26285",
+          "title": "ENH: Decrease wall time of `ma.cov` and `ma.corrcoef`"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/5683",
+          "title": "BUG: deprecation for ignored corrcoef args"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"ma.cov\" \"pairwise\" in:title,body,comments",
+      "total": 3,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/numpy/numpy/pull/32525",
+          "title": "BUG: use pairwise-complete observations in ma.cov and ma.corrcoef"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/15601",
+          "title": "BUG: ma.corrcoef produces wrong results and takes very long."
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/26285",
+          "title": "ENH: Decrease wall time of `ma.cov` and `ma.corrcoef`"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "\"numpy.ma.cov\" complex in:title,body,comments",
+      "total": 2,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/21561",
+          "title": "BUG 1.22.4: sphinx warnings `reference target not found`"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/7351",
+          "title": "ENH: Be more forgiving about integer-valued parameters"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "\"np.ma.cov\" imaginary in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"ma.corrcoef\" \"ComplexWarning\" in:title,body,comments",
+      "total": 15,
+      "incomplete": false,
+      "summary": "All 15 results were downstream dependency updates. None described a covariance calculation."
+    },
+    {
+      "kind": "commits",
+      "query": "repo:numpy/numpy ma.cov complex",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:numpy/numpy ma.corrcoef complex",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:numpy/numpy masked covariance complex",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:numpy/numpy complex cov conjugate",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:numpy/numpy ma.cov ma.corrcoef",
+      "total": 2,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/numpy/numpy/commit/9b1a9c56ef9cb3144ff5e58b0d32918f42269f8a",
+          "title": "Merge pull request #26285 from christopher-titchen/fix-ma-cov"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/commit/a93e7ce4d78e77ae094e0045c1a6cf3a4bc7f8f0",
+          "title": "BENCH: :white_check_mark: Benchmark ma.cov and ma.corrcoef functions."
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"cov\" \"complex\" in:title",
+      "total": 5,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/numpy/numpy/pull/10666",
+          "title": "BUG: fix complex casting error in cov with aweights"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/3882",
+          "title": "Fix for cov() with complex input"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/2716",
+          "title": "Fix for cov() failing when a complex input matrix is given"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/2680",
+          "title": "cov() fails for complex input (Trac #2088)"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/597",
+          "title": "cov fails with complex data (Trac #2137)"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"corrcoef\" \"complex\" in:title",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"complex\" \"covariance\" in:title",
+      "total": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/numpy/numpy/pull/14733",
+          "title": "MAINT: Disallow complex covariances in multivariate_normal"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"masked arrays\" \"complex values\" \"covariance\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    }
+  ],
+  "threads": [
+    {
+      "number": 15601,
+      "title": "BUG: ma.corrcoef produces wrong results and takes very long.",
+      "url": "https://github.com/numpy/numpy/issues/15601",
+      "author": "Wrzlprmft",
+      "state": "open",
+      "entries": 4
+    },
+    {
+      "number": 20586,
+      "title": "BUG: np.ma.corrcoef returns incorrect data",
+      "url": "https://github.com/numpy/numpy/issues/20586",
+      "author": "mwjury",
+      "state": "open",
+      "entries": 1
+    },
+    {
+      "number": 26285,
+      "title": "ENH: Decrease wall time of `ma.cov` and `ma.corrcoef`",
+      "url": "https://github.com/numpy/numpy/pull/26285",
+      "author": "christophertitchen",
+      "state": "closed",
+      "entries": 8
+    },
+    {
+      "number": 32525,
+      "title": "BUG: use pairwise-complete observations in ma.cov and ma.corrcoef",
+      "url": "https://github.com/numpy/numpy/pull/32525",
+      "author": "danggeun",
+      "state": "open",
+      "entries": 9
+    },
+    {
+      "number": 33023,
+      "title": "ENH: lower np.cov peak memory with column blocks and a checked first-block shift",
+      "url": "https://github.com/numpy/numpy/pull/33023",
+      "author": "teerthsharma",
+      "state": "closed",
+      "entries": 1
+    },
+    {
+      "number": 597,
+      "title": "cov fails with complex data (Trac #2137)",
+      "url": "https://github.com/numpy/numpy/issues/597",
+      "author": "numpy-gitbot",
+      "state": "closed",
+      "entries": 0
+    },
+    {
+      "number": 2680,
+      "title": "cov() fails for complex input (Trac #2088)",
+      "url": "https://github.com/numpy/numpy/issues/2680",
+      "author": "numpy-gitbot",
+      "state": "closed",
+      "entries": 1
+    },
+    {
+      "number": 2716,
+      "title": "Fix for cov() failing when a complex input matrix is given",
+      "url": "https://github.com/numpy/numpy/pull/2716",
+      "author": "vaamarnath",
+      "state": "closed",
+      "entries": 8
+    },
+    {
+      "number": 3882,
+      "title": "Fix for cov() with complex input",
+      "url": "https://github.com/numpy/numpy/pull/3882",
+      "author": "Nodd",
+      "state": "closed",
+      "entries": 28
+    },
+    {
+      "number": 10666,
+      "title": "BUG: fix complex casting error in cov with aweights",
+      "url": "https://github.com/numpy/numpy/pull/10666",
+      "author": "dfreese",
+      "state": "closed",
+      "entries": 16
+    },
+    {
+      "number": 2684,
+      "title": "numpy.ma.average casts complex to float under certain conditions (Trac #2092)",
+      "url": "https://github.com/numpy/numpy/issues/2684",
+      "author": "numpy-gitbot",
+      "state": "closed",
+      "entries": 1
+    }
+  ],
+  "history": {
+    "file": "numpy/ma/extras.py",
+    "commits_returned": 222,
+    "introduction": "https://github.com/numpy/numpy/commit/127d6ed3644fa236cefe1fbf5bffa38ed1993211",
+    "original_code": "Both inputs were converted to float before a conjugating dot product."
+  },
+  "related_patch": {
+    "pr": 32525,
+    "head": "0ee3479f356f4fd288b40166f87a07b613d67a92",
+    "module": "numpy/ma/extras.py",
+    "result": "The PR retains both real casts. See related-pr-output.txt for a runtime check with that module in the pinned development environment."
+  },
+  "release_notes": [
+    "doc/source/release/1.10.0-notes.rst",
+    "doc/source/release/2.1.0-notes.rst",
+    "doc/source/release/2.4.0-notes.rst"
+  ],
+  "web_queries": [
+    "numpy ma cov mask loses complex imaginary discards imaginary covariance np.ma.cov complex bug NumPy GitHub masked corrcoef single variable returns masked",
+    "\"ma.cov\" \"complex\" NumPy imaginary cast covariance loses imaginary part masked arrays",
+    "\"numpy.ma.corrcoef\" complex covariance ComplexWarning NumPy complex-valued masked array bug"
+  ],
+  "precedent": {
+    "issues": [
+      2680,
+      597
+    ],
+    "earlier_prs": [
+      2716,
+      3882
+    ],
+    "applied_commit": "84c52d80b05510e10e730ce9c8c026aadb429594",
+    "result": "2012 reports describe the same cast in ordinary np.cov, including an equivalent phase example. The applied fix changed numpy/lib/function_base.py and its tests. numpy/ma/extras.py kept the cast."
+  }
+}

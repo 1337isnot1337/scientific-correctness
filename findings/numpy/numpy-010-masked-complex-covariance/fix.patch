@@ -1,0 +1,67 @@
+diff --git a/numpy/ma/extras.py b/numpy/ma/extras.py
+index 78c7b0d..51864ce 100644
+--- a/numpy/ma/extras.py
++++ b/numpy/ma/extras.py
+@@ -1668,7 +1668,13 @@ def _covhelper(x, y=None, rowvar=True, allow_masked=True):
+     coefficients.
+ 
+     """
+-    x = ma.array(x, ndmin=2, copy=True, dtype=float)
++    def as_observations(a, *, copy):
++        a = ma.array(a, ndmin=2, copy=False)
++        # Retain floating-point precision and the imaginary part of complex data.
++        dtype = np.result_type(a.dtype, np.float64) if a.dtype.kind in "fc" else float
++        return a.astype(dtype, copy=copy)
++
++    x = as_observations(x, copy=True)
+     xmask = ma.getmaskarray(x)
+     # Quick exit if we can't process masked data
+     if not allow_masked and xmask.any():
+@@ -1694,7 +1700,7 @@ def _covhelper(x, y=None, rowvar=True, allow_masked=True):
+             xnm_dtype = np.float32
+         xnotmask = np.logical_not(xmask).astype(xnm_dtype)
+     else:
+-        y = array(y, copy=False, ndmin=2, dtype=float)
++        y = as_observations(y, copy=False)
+         ymask = ma.getmaskarray(y)
+         if not allow_masked and ymask.any():
+             raise ValueError("Cannot process masked data.")
+@@ -1867,7 +1873,7 @@ def corrcoef(x, y=None, rowvar=True, allow_masked=True,
+     corr = cov(x, y, rowvar, allow_masked=allow_masked)
+     # The non-masked version returns a masked value for a scalar.
+     try:
+-        std = ma.sqrt(ma.diagonal(corr))
++        std = ma.sqrt(ma.diagonal(corr).real)
+     except ValueError:
+         return ma.MaskedConstant()
+     corr /= ma.multiply.outer(std, std)
+diff --git a/numpy/ma/tests/test_extras.py b/numpy/ma/tests/test_extras.py
+index 0f82481..3bb9f0b 100644
+--- a/numpy/ma/tests/test_extras.py
++++ b/numpy/ma/tests/test_extras.py
+@@ -1340,6 +1340,25 @@ def test_covhelper(self):
+             np.vstack((~mask, ~mask)),
+         )
+ 
++    @pytest.mark.parametrize("func", [cov, corrcoef])
++    @pytest.mark.parametrize("rowvar", [True, False])
++    def test_complex_covariance(self, func, rowvar):
++        x = np.array([[0, 1, 2], [0, 1j, 2j]])
++        expected = [[1, -1j], [1j, 1]]
++        result = func(x if rowvar else x.T, rowvar=rowvar)
++        assert not np.ma.getmaskarray(result).any()
++        np.testing.assert_allclose(result.data, expected)
++
++    @pytest.mark.parametrize("func", [cov, corrcoef])
++    @pytest.mark.parametrize("swap", [True, False])
++    def test_complex_second_input_with_mask(self, func, swap):
++        x = np.array([0., 1., 2., 15.])
++        y = np.ma.array([0, 1j, 2j, 100j], mask=[0, 0, 0, 1])
++        expected = np.array([[1, -1j], [1j, 1]])
++        result = func(y, x) if swap else func(x, y)
++        assert not np.ma.getmaskarray(result).any()
++        np.testing.assert_allclose(result.data, expected.T if swap else expected)
++
+     def test_1d_without_missing(self):
+         # Test cov on 1D variable w/o missing values
+         x = self._create_data()
