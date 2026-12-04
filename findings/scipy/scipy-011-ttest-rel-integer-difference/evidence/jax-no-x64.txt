@@ -1,0 +1,4 @@
+SciPy 5d9605d01d086dbaa1f41f48636f39adabca85af JAX 0.12.2.dev20261204+81ec538
+jax_enable_x64: False
+<class 'jax.numpy.uint8'> eager: (Array(-3.4641018, dtype=float32), Array(0.03708995, dtype=float32)) JIT: (Array(-3.4641016, dtype=float32), Array(0.03708995, dtype=float32))
+<class 'jax.numpy.int32'> eager: (Array(-3.4641018, dtype=float32), Array(0.03708995, dtype=float32)) JIT: (Array(-3.4641016, dtype=float32), Array(0.03708995, dtype=float32))

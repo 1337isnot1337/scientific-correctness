@@ -2,7 +2,7 @@
 
 A public review registry for numerical and statistical results in scientific software. Each finding links a small example, its expected result, the upstream revision examined, and the evidence gathered so far. The original investigations used AI assistance. The issues track independent review.
 
-**57 records across 14 projects.** 55 have draft fixes and regression tests. The pandas `corrwith` record has a regression test and earlier implementation proposals. The PyTorch interpolation record has a reproducer and an earlier report. Two investigations of xarray weighted quantiles share one record.
+**58 records across 14 projects.** 56 have draft fixes and regression tests. The pandas `corrwith` record has a regression test and earlier implementation proposals. The PyTorch interpolation record has a reproducer and an earlier report. Two investigations of xarray weighted quantiles share one record.
 
 [Open review queue](https://github.com/1337isnot1337/scientific-correctness/issues) · [Pilot reviews](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+label%3Apilot) · [Reviewer guide](REVIEWING.md) · [Screening and known cases](screening/README.md) · [Default-branch comparison](prior-art/default-branches.md) · [Fresh-clone verification](archive/clone-verification/README.md) · [Audit, December 4](archive/audit-2026-12-04/README.md)
 
@@ -55,6 +55,7 @@ The patch column describes the material in this repository. Review issues carry 
 | SCIPY-008 | [SciPy’s weighted Stouffer test returns NaN for a zero-weight endpoint](findings/scipy/scipy-008-stouffer-zero-weight/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/30) | [✅](archive/audit-2026-12-04/README.md) |
 | SCIPY-009 | [SciPy rounds positive Russell–Rao dissimilarities to zero](findings/scipy/scipy-009-russellrao-weights/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/45) | Pending |
 | SCIPY-010 | [SciPy spherical interpolation accepts coincident points outside the unit sphere](findings/scipy/scipy-010-slerp-unit-sphere/README.md) | Draft fix · related prior work | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/46) | Pending |
+| SCIPY-011 | [SciPy integer subtraction can reverse the paired t-test](findings/scipy/scipy-011-ttest-rel-integer-difference/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/57) | Pending |
 | SCIPY-012 | [SciPy circular statistics lose phase with large offsets in non-radian units](findings/scipy/scipy-012-circular-large-offset/README.md) | Draft fix · related prior work | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/53) | Pending |
 | SKLEARN-001 | [scikit-learn F-beta overflows when it squares beta](findings/scikit-learn/sklearn-001-fbeta-narrow-scalar/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/31) | [✅](archive/audit-2026-12-04/README.md) |
 | SKLEARN-002 | [Scikit-learn max_error wraps integer residuals](findings/scikit-learn/sklearn-002-max-error-integers/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/32) | [✅](archive/audit-2026-12-04/README.md) |

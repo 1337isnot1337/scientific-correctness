@@ -1,0 +1,13 @@
+int8: 260 exact differences after float64 rounding
+uint8: 260 exact differences after float64 rounding
+int16: 260 exact differences after float64 rounding
+uint16: 260 exact differences after float64 rounding
+int32: 260 exact differences after float64 rounding
+uint32: 260 exact differences after float64 rounding
+int64: 260 exact differences after float64 rounding
+uint64: 260 exact differences after float64 rounding
+MArray uint8 with a masked pair: TtestResult(statistic=MArray(array(-3.46410162), array(False)), pvalue=MArray(array(0.03708995), array(False)), df=MArray(array(2.), array(False)))
+Batched uint8 with keepdims: TtestResult(statistic=array([[-3.46410162],
+       [ 3.46410162]]), pvalue=array([[0.03708995],
+       [0.96291005]]), df=array([[2],
+       [2]]))
