@@ -1,0 +1,73 @@
+diff --git a/test/distributions/test_distributions.py b/test/distributions/test_distributions.py
+index 0426d91..1a166d9 100644
+--- a/test/distributions/test_distributions.py
++++ b/test/distributions/test_distributions.py
+@@ -6352,6 +6352,33 @@ class TestConstraintsDevice(DistributionsTestCase):
+ class TestNumericalStabilityDevice(DistributionsTestCase):
+     hw_classification = HardwareClassification.ACCELERATOR
+ 
++    @dtypes(torch.float32, torch.float64)
++    def test_weibull_variance_large_concentration(self, device, dtype):
++        if dtype == torch.float32:
++            k, unit_variance, large = 1e5, 1.6448910372477483e-10, 1e20
++        else:
++            k, unit_variance, large = 1e16, 1.644934066848226e-32, 1e200
++        scale = torch.tensor([1.0, large, 2.0], device=device, dtype=dtype)
++        concentration = torch.tensor([k, large, 1.0], device=device, dtype=dtype)
++        # High-precision gamma moments, the large-k limit for scale=k,
++        # and the exact variance of an exponential distribution.
++        expected = scale.new_tensor([unit_variance, math.pi**2 / 6, 4.0])
++        actual = Weibull(scale, concentration).variance
++        self.assertEqual(actual, expected, atol=0, rtol=3 * torch.finfo(dtype).eps)
++
++    @dtypes(torch.float32, torch.float64)
++    def test_weibull_variance_concentration_gradient(self, device, dtype):
++        # Differentiate the gamma-moment formula at fixed scale.
++        k, derivative = (
++            (8.0, -0.2767633203068043)
++            if dtype == torch.float32
++            else (32.0, -0.09151523799219003)
++        )
++        shape = torch.tensor(k, device=device, dtype=dtype, requires_grad=True)
++        variance = Weibull(shape.detach(), shape).variance
++        (actual,) = torch.autograd.grad(variance, shape)
++        self.assertEqual(actual, shape.new_tensor(derivative), atol=0, rtol=1e-6)
++
+     def _test_pdf_score(
+         self,
+         dist_class,
+diff --git a/torch/distributions/weibull.py b/torch/distributions/weibull.py
+index 22f48e2..9e74d12 100644
+--- a/torch/distributions/weibull.py
++++ b/torch/distributions/weibull.py
+@@ -83,10 +83,26 @@ class Weibull(TransformedDistribution):
+ 
+     @property
+     def variance(self) -> Tensor:
+-        return self.scale.pow(2) * (
+-            torch.exp(torch.lgamma(1 + 2 * self.concentration_reciprocal))
+-            - torch.exp(2 * torch.lgamma(1 + self.concentration_reciprocal))
+-        )
++        x = self.concentration_reciprocal
++        cutoff = 1 / 32 if x.dtype == torch.float64 else 1 / 8
++        concentrated = x <= cutoff
++        # The unit-scale variance V(x) = Gamma(1+2x) - Gamma(1+x)**2
++        # vanishes quadratically. The [4/4] Pade approximant to V(x)/x**2
++        # at zero retains the leading term pi**2/6 without cancellation.
++        t = torch.where(concentrated, x, 0.0)
++        num, den = 0.4341129028540602, -0.7639869538530903
++        for a, b in (
++            (0.41816684159576917, -0.8155776311263548),
++            (1.479116513623858, 2.3074811844730942),
++            (1.0620245798704377, 3.2615907935443182),
++            (1.6449340668482264, 1.0),
++        ):
++            num, den = num * t + a, den * t + b
++
++        moment_difference = (2 * x + 1).lgamma().exp() - (2 * (x + 1).lgamma()).exp()
++        factor = torch.where(concentrated, num / den, moment_difference)
++        scale = self.scale / torch.where(concentrated, self.concentration, 1)
++        return scale * (scale * factor)
+ 
+     def entropy(self):
+         return (

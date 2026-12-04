@@ -1,0 +1,10 @@
+torch.float32 91 value, scale-gradient, shape-gradient worst relative errors: [1.8518550821778698e-06, 1.8105492253709526e-06, 1.400037680695562e-06]
+torch.float64 91 value, scale-gradient, shape-gradient worst relative errors: [8.615651260310477e-14, 8.601727404761198e-14, 1.8197346949803656e-14]
+torch.float16 passed 6 concentrated controls
+torch.bfloat16 passed 6 concentrated controls
+Unit-scale centered quadrature, k = 100000.0 1.64489103724774833183569e-10
+Unit-scale centered quadrature, k = 10000000000000000.0 1.64493406684822600616469e-32
+Pade numerator, ascending powers: [1.6449340668482264, 1.0620245798704377, 1.479116513623858, 0.41816684159576917, 0.4341129028540602]
+Pade denominator, ascending powers: [1.0, 3.2615907935443182, 2.3074811844730942, -0.8155776311263548, -0.7639869538530903]
+Max high-precision relative error on 1024 grid points up to 0.03125 3.2138602e-15
+Max high-precision relative error on 1024 grid points up to 0.125 6.0957777e-10

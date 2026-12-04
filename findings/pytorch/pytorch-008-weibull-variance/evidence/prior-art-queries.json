@@ -1,0 +1,254 @@
+{
+  "checked_utc": "2026-12-04",
+  "coverage": "Up to 30 returned titles are retained per query. The registry issue opened during intake is excluded as earlier work.",
+  "queries": [
+    {
+      "query": "repo:pytorch/pytorch Weibull variance in:title,body,comments",
+      "count": 5,
+      "incomplete": false,
+      "results": [
+        {
+          "title": "Weibull.mode returns nan or a wrong value for concentration < 1, Kumaraswamy.mode is always nan",
+          "url": "https://github.com/pytorch/pytorch/issues/198186"
+        },
+        {
+          "title": "[Distributions] Add Frechet (Inverse Weibull) distribution",
+          "url": "https://github.com/pytorch/pytorch/pull/179471"
+        },
+        {
+          "title": "add generalized pareto distribution (GPD)",
+          "url": "https://github.com/pytorch/pytorch/pull/135968"
+        },
+        {
+          "title": "Implementation of Weibull distribution",
+          "url": "https://github.com/pytorch/pytorch/pull/9454"
+        },
+        {
+          "title": "Do not use fork to invoke test scripts in pytorch rocm CI",
+          "url": "https://github.com/pytorch/pytorch/pull/14600"
+        }
+      ]
+    },
+    {
+      "query": "repo:pytorch/pytorch \"Weibull.variance\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "results": []
+    },
+    {
+      "query": "repo:pytorch/pytorch Weibull cancellation in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "results": []
+    },
+    {
+      "query": "repo:pytorch/pytorch Weibull \"negative variance\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "results": []
+    },
+    {
+      "query": "repo:pytorch/pytorch Weibull precision in:title,body,comments",
+      "count": 7,
+      "incomplete": false,
+      "results": [
+        {
+          "title": "[distributions] Keep precision of small cdf/icdf tail values",
+          "url": "https://github.com/pytorch/pytorch/pull/203700"
+        },
+        {
+          "title": "torch.distributions: Exponential/Cauchy cdf and icdf lose small tail probabilities",
+          "url": "https://github.com/pytorch/pytorch/issues/201397"
+        },
+        {
+          "title": "Request to import pytest in test/*.py",
+          "url": "https://github.com/pytorch/pytorch/issues/11578"
+        },
+        {
+          "title": "[CUDA] Accurate exponential_ tails: build -log(1-u) from raw Philox bits (fixes multinomial bias for p < ~1e-7)",
+          "url": "https://github.com/pytorch/pytorch/pull/202464"
+        },
+        {
+          "title": "[Distributions] Add Frechet (Inverse Weibull) distribution",
+          "url": "https://github.com/pytorch/pytorch/pull/179471"
+        },
+        {
+          "title": "[typing] Add type hints to `__init__` methods in `torch.distributions`.",
+          "url": "https://github.com/pytorch/pytorch/pull/144197"
+        },
+        {
+          "title": "Fix type annotations and make MyPy run on torch/",
+          "url": "https://github.com/pytorch/pytorch/pull/36584"
+        }
+      ]
+    },
+    {
+      "query": "\"Weibull.variance\" \"PyTorch\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "results": []
+    },
+    {
+      "query": "\"weibull\" \"negative variance\" in:title,body,comments",
+      "count": 59,
+      "incomplete": false,
+      "results": [
+        {
+          "title": "[PYTORCH-008] Weibull variance loses positive dispersion at large concentration",
+          "url": "https://github.com/1337isnot1337/scientific-correctness/issues/38"
+        },
+        {
+          "title": "Problem with Wald CI in transreg with weibull model option for internal and external infection models",
+          "url": "https://github.com/ekenah/TranStat/issues/7"
+        },
+        {
+          "title": "Add population moment methods to univariate distributions",
+          "url": "https://github.com/ProteusLLP/proteusllp-actuarial-library/pull/207"
+        },
+        {
+          "title": "Give a typical group's survival interval from the covariance, not from draws",
+          "url": "https://github.com/huttoncp/illume/pull/18"
+        },
+        {
+          "title": "MixtureModel.cb bounds each x on its own (#710, MixtureModel.cb per x)",
+          "url": "https://github.com/derrynknife/SurPyval/pull/722"
+        },
+        {
+          "title": "Warn on a Weibull scale that cannot be represented, and refuse to predict from it (#566, PR 1 of 2)",
+          "url": "https://github.com/ehrlinger/TemporalHazard/pull/573"
+        },
+        {
+          "title": "hzr_bootstrap(): size the monotone check's step on the whole predictor",
+          "url": "https://github.com/ehrlinger/TemporalHazard/pull/663"
+        },
+        {
+          "title": "Add statement pages for probability declarations",
+          "url": "https://github.com/facebookresearch/atlas-lean/pull/12365"
+        },
+        {
+          "title": "AKS-96: Random streams and distribution sampling",
+          "url": "https://github.com/Gravelaw/Ithax/pull/15"
+        },
+        {
+          "title": "Implement the Bayesian R\u00b2 using the conditional mean and variance of each family",
+          "url": "https://github.com/bambinos/bambi/pull/1090"
+        },
+        {
+          "title": "Wald cb(on='hf') returns NaN for every x when one x is far in the tail, and the warning blames the covariance",
+          "url": "https://github.com/derrynknife/SurPyval/issues/652"
+        },
+        {
+          "title": "Add time-varying Cox, cause-specific Cox, RMST, Weibull AFT",
+          "url": "https://github.com/Ask-Mallard/mallard-code-library/pull/7"
+        },
+        {
+          "title": "[Merged by Bors] - feat: construct generalized gamma laws and sharp moments",
+          "url": "https://github.com/TauCetiProject/TauCeti/pull/18683"
+        },
+        {
+          "title": "Wald cb: each x on its own, Hf on the log scale in the tail (#652)",
+          "url": "https://github.com/derrynknife/SurPyval/pull/701"
+        },
+        {
+          "title": "fix(distributions): stabilise GEV variance/skew/kurtosis for small \u03be",
+          "url": "https://github.com/jejjohnson/xtremax/pull/95"
+        },
+        {
+          "title": "Support alternative SD priors and target-only calibration",
+          "url": "https://github.com/liesel-devs/liesel_gam/pull/125"
+        },
+        {
+          "title": "feat: complete native Table17.8 Gompertz duration workflow",
+          "url": "https://github.com/SaehwanPark/tabdat-explore-rs/pull/336"
+        },
+        {
+          "title": "chore: clean-up",
+          "url": "https://github.com/stdlib-js/stdlib/pull/15039"
+        },
+        {
+          "title": "Share the sidebar and keep the mid-width infobox readable",
+          "url": "https://github.com/ChrisWnuczynski/stat-wiki/pull/89"
+        },
+        {
+          "title": "Robustness analysis: does oddpub's differential sensitivity reorder the funder/journal rankings? (Phase 0 cheap pre-screen \u2192 conditional LLM arm)",
+          "url": "https://github.com/nimh-dsst/osm-preprint-2026/issues/56"
+        },
+        {
+          "title": "Fix R-fidelity gaps from the survival-core audit",
+          "url": "https://github.com/Cameron-Lyons/survival/pull/734"
+        },
+        {
+          "title": "Add statement pages for probability declarations",
+          "url": "https://github.com/facebookresearch/atlas-lean/pull/7931"
+        },
+        {
+          "title": "fix(hazard): $se keeps the standard errors it can compute",
+          "url": "https://github.com/ehrlinger/TemporalHazard/pull/173"
+        },
+        {
+          "title": "Add compact penalized AFT fitting and frailty reports",
+          "url": "https://github.com/Cameron-Lyons/survival/pull/668"
+        },
+        {
+          "title": "test: migrate `stats/base/dists/logistic/cdf` to ULP-based assertions",
+          "url": "https://github.com/stdlib-js/stdlib/pull/14607"
+        },
+        {
+          "title": "Bug: 719 tests fail, should be zero",
+          "url": "https://github.com/SauersML/gam/issues/2627"
+        },
+        {
+          "title": "test: migrate `stats/base/dists/logistic/quantile` to ULP-based assertions",
+          "url": "https://github.com/stdlib-js/stdlib/pull/15221"
+        },
+        {
+          "title": "Import probability prerequisites (from rme)",
+          "url": "https://github.com/Morrison-Lab/pds/pull/3"
+        },
+        {
+          "title": "Finish the probability prerequisites: topic pages, remaining rme content, and a correctness pass",
+          "url": "https://github.com/Morrison-Lab/pds/pull/8"
+        },
+        {
+          "title": "AD suite has no scenario at the valid_moments boundary",
+          "url": "https://github.com/EpiAware/ReparameterisedDistributions.jl/issues/94"
+        }
+      ]
+    },
+    {
+      "query": "repo:pytorch/pytorch Weibull in:title",
+      "count": 7,
+      "incomplete": false,
+      "results": [
+        {
+          "title": "[distributions] Fix Weibull.mode (concentration<1) and Kumaraswamy.mode",
+          "url": "https://github.com/pytorch/pytorch/pull/200616"
+        },
+        {
+          "title": "`torch.distributions.Weibull.mode` returns wrong values or `NaN` when `concentration <= 1`",
+          "url": "https://github.com/pytorch/pytorch/issues/207516"
+        },
+        {
+          "title": "Add Frechet/Inverse Weibull distribution",
+          "url": "https://github.com/pytorch/pytorch/issues/179430"
+        },
+        {
+          "title": "Weibull.mode returns nan or a wrong value for concentration < 1, Kumaraswamy.mode is always nan",
+          "url": "https://github.com/pytorch/pytorch/issues/198186"
+        },
+        {
+          "title": "[Distributions] Add Frechet (Inverse Weibull) distribution",
+          "url": "https://github.com/pytorch/pytorch/pull/179471"
+        },
+        {
+          "title": "Patch Weibull.mode",
+          "url": "https://github.com/pytorch/pytorch/pull/144628"
+        },
+        {
+          "title": "Implementation of Weibull distribution",
+          "url": "https://github.com/pytorch/pytorch/pull/9454"
+        }
+      ]
+    }
+  ]
+}

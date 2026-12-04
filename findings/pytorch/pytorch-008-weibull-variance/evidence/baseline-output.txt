@@ -1,0 +1,4 @@
+PyTorch 2.17.0.dev20261204+cpu (c9373e99f288b233249f4566a1ae130558d01a4e), CPU
+torch.float32, k=100000, variance=0, reference=1.6448910372477483318e-10
+torch.float64, k=1e+08, variance=0, reference=1.6449340238174553228e-16
+torch.float64, k=1e+16, variance=-1.1102230246251565e-16, reference=1.6449340668482260062e-32

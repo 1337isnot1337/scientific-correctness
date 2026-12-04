@@ -2,7 +2,7 @@
 
 A public review registry for numerical and statistical results in scientific software. Each finding links a small example, its expected result, the upstream revision examined, and the evidence gathered so far. The original investigations used AI assistance. The issues track independent review.
 
-**37 records across 12 projects.** Thirty-five have draft fixes and regression tests. The pandas `corrwith` record has a regression test and earlier implementation proposals. The PyTorch interpolation record has a reproducer and an earlier report. Two investigations of xarray weighted quantiles share one record.
+**38 records across 12 projects.** Thirty-six have draft fixes and regression tests. The pandas `corrwith` record has a regression test and earlier implementation proposals. The PyTorch interpolation record has a reproducer and an earlier report. Two investigations of xarray weighted quantiles share one record.
 
 [Open review queue](https://github.com/1337isnot1337/scientific-correctness/issues) · [Pilot reviews](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+label%3Apilot) · [Reviewer guide](REVIEWING.md) · [Screening and known cases](screening/README.md) · [Default-branch comparison](prior-art/default-branches.md) · [Fresh-clone verification](archive/clone-verification/README.md)
 
@@ -34,6 +34,7 @@ The patch column describes the material in this repository. Review issues carry 
 | PYTORCH-005 | [PyTorch HalfNormal CDF rounds small positive probabilities to zero](findings/pytorch/pytorch-005-half-normal-cdf/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/21) |
 | PYTORCH-006 | [PyTorch log-normal variance can return NaN for a finite spread](findings/pytorch/pytorch-006-log-normal-variance/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/22) |
 | PYTORCH-007 | [PyTorch RelaxedBernoulli loses large logits in sampling and log-density](findings/pytorch/pytorch-007-relaxed-bernoulli-logits/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/23) |
+| PYTORCH-008 | [PyTorch returns zero or negative Weibull variance at large concentration](findings/pytorch/pytorch-008-weibull-variance/README.md) | Draft fix · related prior work | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/38) |
 | SCIPY-001 | [SciPy logrank can report a false positive when event times are tied](findings/scipy/scipy-001-logrank-ties/README.md) | Draft fix · prior work | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/24) |
 | SCIPY-002 | [SciPy spearmanrho loses the order of mixed-dtype observations](findings/scipy/scipy-002-spearman-mixed-dtypes/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/25) |
 | SCIPY-003 | [SciPy chatterjeexi creates ties when converting large integers](findings/scipy/scipy-003-chatterjee-false-ties/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/26) |
