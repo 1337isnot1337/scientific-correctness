@@ -1,0 +1,10 @@
+ref: refs/heads/main	HEAD
+3539ba4f15850b2eb4ff5cff2e8ddc11feabf3da	HEAD
+
+Baseline library files tested
+83a9594cf7962039745cf91c62f79ef3527dcb793c036dc0854d1e10e02b09c2  checkouts/xarray/xarray/core/duck_array_ops.py
+83a9594cf7962039745cf91c62f79ef3527dcb793c036dc0854d1e10e02b09c2  env/xarray-regression-baseline/xarray/core/duck_array_ops.py
+
+Current public call sites for the two integration methods
+9056:                    integ = duck_array_ops.cumulative_trapezoid(
+9061:                    integ = duck_array_ops.trapz(

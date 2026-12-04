@@ -1,0 +1,39 @@
+2026-12-04 05:24:40 UTC
+ref: refs/heads/main	HEAD
+64d1362e2ddc1519d11aad0eb9f17fb6fd00d677	HEAD
+
+"DescrStatsW" "quantile" in:title,body,comments
+{"incomplete_results":false,"items":[{"number":11453,"state":"open","title":"ENH: keep pandas labels in DescrStatsW.quantile output","url":"https://github.com/statsmodels/statsmodels/pull/11453"},{"number":771,"state":"open","title":"weighted stats class for pandas objects","url":"https://github.com/statsmodels/statsmodels/issues/771"},{"number":8667,"state":"open","title":"DescrStatsW.quantile() function produce inconsistent results ","url":"https://github.com/statsmodels/statsmodels/issues/8667"},{"number":11401,"state":"closed","title":"BUG: Preserve fractional weighted quantiles for integer data","url":"https://github.com/statsmodels/statsmodels/pull/11401"},{"number":11410,"state":"closed","title":"DOC: Fix the release notes and directives of nine merged PRs","url":"https://github.com/statsmodels/statsmodels/pull/11410"},{"number":10404,"state":"closed","title":"BUG: reject probs outside [0, 1] in DescrStatsW.quantile","url":"https://github.com/statsmodels/statsmodels/pull/10404"},{"number":10371,"state":"closed","title":"BUG: Reject non-finite weights in DescrStatsW","url":"https://github.com/statsmodels/statsmodels/pull/10371"},{"number":7013,"state":"open","title":"BUG/DOC: stats.api add missing and review","url":"https://github.com/statsmodels/statsmodels/issues/7013"},{"number":10194,"state":"closed","title":"TST: Cover public API coverage gaps (batch: tools/stats/base/iolib)","url":"https://github.com/statsmodels/statsmodels/pull/10194"},{"number":7046,"state":"closed","title":"weightstats quantile error with len 1 array","url":"https://github.com/statsmodels/statsmodels/issues/7046"},{"number":4282,"state":"closed","title":"Computing quantiles fails when shape of weights is (1,).","url":"https://github.com/statsmodels/statsmodels/issues/4282"},{"number":6745,"state":"closed","title":"Broken links in documentation","url":"https://github.com/statsmodels/statsmodels/issues/6745"}],"total_count":12}
+
+"quantile" "zero weights" in:title,body,comments
+{"incomplete_results":false,"items":[{"number":2485,"state":"open","title":"REF: Quantile Regression: handling of zero residuals is asymmetric","url":"https://github.com/statsmodels/statsmodels/issues/2485"},{"number":3180,"state":"open","title":"ENH: using weights for cross-validation","url":"https://github.com/statsmodels/statsmodels/issues/3180"},{"number":3762,"state":"open","title":"ENH Survey methods GSOC","url":"https://github.com/statsmodels/statsmodels/pull/3762"},{"number":7046,"state":"closed","title":"weightstats quantile error with len 1 array","url":"https://github.com/statsmodels/statsmodels/issues/7046"},{"number":4282,"state":"closed","title":"Computing quantiles fails when shape of weights is (1,).","url":"https://github.com/statsmodels/statsmodels/issues/4282"},{"number":2377,"state":"closed","title":"QuantReg fails when a residual is exactly zero.","url":"https://github.com/statsmodels/statsmodels/issues/2377"}],"total_count":6}
+
+"quantile" "zero-weight" in:title,body,comments
+{"incomplete_results":false,"items":[{"number":2485,"state":"open","title":"REF: Quantile Regression: handling of zero residuals is asymmetric","url":"https://github.com/statsmodels/statsmodels/issues/2485"},{"number":3180,"state":"open","title":"ENH: using weights for cross-validation","url":"https://github.com/statsmodels/statsmodels/issues/3180"},{"number":3762,"state":"open","title":"ENH Survey methods GSOC","url":"https://github.com/statsmodels/statsmodels/pull/3762"},{"number":7436,"state":"open","title":"ENH: special case exactly identified GMM, M-estimator estimating equations","url":"https://github.com/statsmodels/statsmodels/issues/7436"},{"number":7046,"state":"closed","title":"weightstats quantile error with len 1 array","url":"https://github.com/statsmodels/statsmodels/issues/7046"},{"number":4282,"state":"closed","title":"Computing quantiles fails when shape of weights is (1,).","url":"https://github.com/statsmodels/statsmodels/issues/4282"},{"number":2377,"state":"closed","title":"QuantReg fails when a residual is exactly zero.","url":"https://github.com/statsmodels/statsmodels/issues/2377"}],"total_count":7}
+
+"weightstats" "zero weights" in:title,body,comments
+{"incomplete_results":false,"items":[{"number":10355,"state":"closed","title":"BUG: validate weights in DescrStatsW","url":"https://github.com/statsmodels/statsmodels/pull/10355"},{"number":8404,"state":"closed","title":"FAQ: Cochran-Armitage trend test","url":"https://github.com/statsmodels/statsmodels/issues/8404"},{"number":7046,"state":"closed","title":"weightstats quantile error with len 1 array","url":"https://github.com/statsmodels/statsmodels/issues/7046"},{"number":4282,"state":"closed","title":"Computing quantiles fails when shape of weights is (1,).","url":"https://github.com/statsmodels/statsmodels/issues/4282"}],"total_count":4}
+
+"zero" "asrepeats" in:title,body,comments
+{"incomplete_results":false,"items":[],"total_count":0}
+
+"DescrStatsW" "zero" "percentile" in:title,body,comments
+{"incomplete_results":false,"items":[],"total_count":0}
+
+Quantile source history
+48ef5821b9f792a5b023074e1a21473a8754346d 2026-11-30 BUG: Preserve fractional weighted quantiles for integer data
+298c5f9d8eb301af1db8bbb895c80443e1d26e8c 2026-11-28 DOC: Move the deprecation schedules for 0.16 and 0.17 one release later
+8585ed84f8247eed06510b63523490c7099d4865 2026-10-05 BUG: Keep array alpha working in the t confidence intervals
+3179cc8ac18e2a5a5ee1736acc85018c1cf8a93a 2026-10-05 Merge branch 'main' into sq/tconfint-alpha
+2acd2ae592f2025a5fe5be040a4c629d2b275fab 2026-10-05 Merge pull request #10334 from simpleqt/sq/tost-interval-validation
+39ec26159a47a22a37a7614670b6a06d92c016ee 2026-10-05 Merge pull request #10404 from simpleqt/sq/dsw-quantile-probs
+223c8399951724239f9b3e9fda8fcec096c7027d 2026-10-04 Merge branch 'main' into sq/tost-interval-validation
+
+Current release-note search
+checkouts/statsmodels/docs/source/release/version0.16.0.rst:1301:- ``DescrStatsW``, ``CompareMeans`` and the functions that use them no longer
+checkouts/statsmodels/docs/source/release/version0.16.0.rst:1305:- ``DescrStatsW`` rejects weights that are negative or not finite with a
+checkouts/statsmodels/docs/source/release/version0.16.0.rst:1648:  ``zconfint``, the t and z confidence intervals of ``DescrStatsW`` and
+checkouts/statsmodels/docs/source/release/version0.16.0.rst:1703:- ``probs`` of ``DescrStatsW.quantile`` has to be in [0, 1] and ``ddof`` of
+checkouts/statsmodels/docs/source/release/version0.16.0.rst:1719:  Poisson functions) in the TOST methods of ``DescrStatsW`` and
+checkouts/statsmodels/docs/upcoming_changes/11401.behavior.rst:1:- ``DescrStatsW.quantile`` returned truncated integer values for integer data
+checkouts/statsmodels/docs/upcoming_changes/11401.behavior.rst:3:  ``DescrStatsW([1, 2], weights=[1, 1]).quantile([0.5])`` returned 1 and now

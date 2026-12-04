@@ -1,0 +1,4 @@
+s.s.s.s.s.s.                                                             [100%]
+6 passed, 6 skipped, 2461 deselected in 0.68s
+
+Exit status: 0

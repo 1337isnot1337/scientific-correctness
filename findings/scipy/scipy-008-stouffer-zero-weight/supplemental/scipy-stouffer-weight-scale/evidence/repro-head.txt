@@ -1,0 +1,15 @@
+<audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/numpy/linalg/_linalg.py:2796: RuntimeWarning: overflow encountered in multiply
+  s = (x.conj() * x).real
+<audit-root>/env/scipy-verified-stouffer-head/scipy/stats/_stats_py.py:9105: RuntimeWarning: divide by zero encountered in scalar divide
+  statistic = (xp.sum(weights * Zi, axis=axis)
+<audit-root>/env/scipy-verified-stouffer-head/scipy/stats/_stats_py.py:9105: RuntimeWarning: invalid value encountered in multiply
+  statistic = (xp.sum(weights * Zi, axis=axis)
+SciPy 2.0.0.dev0+git20261201.9542bb9
+Analytic formula with ordinary-scale weights  Z 2.511576206293717, p 0.0060096665945644822
+Weights multiplied by 2**0  Z 2.511576206293717, p 0.0060096665945644752
+Weights multiplied by 2**600  Z 0, p 0.5
+Weights multiplied by 2**-600  Z inf, p 0
+Weights multiplied by 2**1020  Z 0, p 0.5
+Weights multiplied by 2**-1074  Z inf, p 0
+Reference from the single nonzero-weight study  Z 1.6448536269514726, p 0.050000000000000017
+Zero-weight boundaries  Z nan, p nan

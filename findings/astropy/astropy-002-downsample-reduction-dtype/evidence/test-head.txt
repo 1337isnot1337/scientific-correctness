@@ -1,0 +1,255 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+____________ test_downsample_preserves_reduction_dtype[None-100.5] _____________
+
+aggregate_func = None, expected = 100.5
+
+    @pytest.mark.parametrize(
+        "aggregate_func, expected",
+        [(None, 100.5), (np.mean, 100.5), (np.add, 201)],
+    )
+    def test_downsample_preserves_reduction_dtype(aggregate_func, expected):
+        start = Time("2025-01-01", scale="tai")
+        ts = TimeSeries(
+            time=start + [0.25, 1.25, 4.25] * u.s,
+            data={"counts": np.array([100, 101, 7], dtype=np.int8)},
+        )
+        result = aggregate_downsample(
+            ts,
+            time_bin_start=start,
+            time_bin_size=2 * u.s,
+            n_bins=3,
+            aggregate_func=aggregate_func,
+        )["counts"]
+        assert_equal(result.mask, [False, True, False])
+>       assert_equal(result[[0, 2]].data.data, [expected, 7])
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 1 / 2 (50%)
+E       Mismatch at index:
+E        [0]: 100 (ACTUAL), 100.5 (DESIRED)
+E       Max absolute difference among violations: 0.5
+E       Max relative difference among violations: 0.00497512
+E        ACTUAL: array([100,   7], dtype=int8)
+E        DESIRED: array([100.5,   7. ])
+
+astropy/timeseries/tests/test_downsample.py:341: AssertionError
+____________ test_downsample_preserves_reduction_dtype[mean-100.5] _____________
+
+aggregate_func = <function mean at 0x7c66edd01b70>, expected = 100.5
+
+    @pytest.mark.parametrize(
+        "aggregate_func, expected",
+        [(None, 100.5), (np.mean, 100.5), (np.add, 201)],
+    )
+    def test_downsample_preserves_reduction_dtype(aggregate_func, expected):
+        start = Time("2025-01-01", scale="tai")
+        ts = TimeSeries(
+            time=start + [0.25, 1.25, 4.25] * u.s,
+            data={"counts": np.array([100, 101, 7], dtype=np.int8)},
+        )
+        result = aggregate_downsample(
+            ts,
+            time_bin_start=start,
+            time_bin_size=2 * u.s,
+            n_bins=3,
+            aggregate_func=aggregate_func,
+        )["counts"]
+        assert_equal(result.mask, [False, True, False])
+>       assert_equal(result[[0, 2]].data.data, [expected, 7])
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 1 / 2 (50%)
+E       Mismatch at index:
+E        [0]: 100 (ACTUAL), 100.5 (DESIRED)
+E       Max absolute difference among violations: 0.5
+E       Max relative difference among violations: 0.00497512
+E        ACTUAL: array([100,   7], dtype=int8)
+E        DESIRED: array([100.5,   7. ])
+
+astropy/timeseries/tests/test_downsample.py:341: AssertionError
+______________ test_downsample_preserves_reduction_dtype[add-201] ______________
+
+aggregate_func = <ufunc 'add'>, expected = 201
+
+    @pytest.mark.parametrize(
+        "aggregate_func, expected",
+        [(None, 100.5), (np.mean, 100.5), (np.add, 201)],
+    )
+    def test_downsample_preserves_reduction_dtype(aggregate_func, expected):
+        start = Time("2025-01-01", scale="tai")
+        ts = TimeSeries(
+            time=start + [0.25, 1.25, 4.25] * u.s,
+            data={"counts": np.array([100, 101, 7], dtype=np.int8)},
+        )
+        result = aggregate_downsample(
+            ts,
+            time_bin_start=start,
+            time_bin_size=2 * u.s,
+            n_bins=3,
+            aggregate_func=aggregate_func,
+        )["counts"]
+        assert_equal(result.mask, [False, True, False])
+>       assert_equal(result[[0, 2]].data.data, [expected, 7])
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 1 / 2 (50%)
+E       Mismatch at index:
+E        [0]: -55 (ACTUAL), 201 (DESIRED)
+E       Max absolute difference among violations: 256
+E       Max relative difference among violations: 1.27363184
+E        ACTUAL: array([-55,   7], dtype=int8)
+E        DESIRED: array([201,   7])
+
+astropy/timeseries/tests/test_downsample.py:341: AssertionError
+______________ test_downsample_preserves_reduced_integer_quantity ______________
+
+    def test_downsample_preserves_reduced_integer_quantity():
+        start = Time("2025-01-01", scale="tai")
+        ts = TimeSeries(
+            time=start + [0.25, 1.25, 4.25] * u.s,
+            data={"counts": u.Quantity([2**53, 1, 7], u.ct, dtype=np.int64)},
+        )
+        result = aggregate_downsample(
+            ts,
+            time_bin_start=start,
+            time_bin_size=2 * u.s,
+            n_bins=3,
+            aggregate_func=np.add,
+        )["counts"]
+>       assert_equal(result.mask, [False, True, False])
+                     ^^^^^^^^^^^
+
+astropy/timeseries/tests/test_downsample.py:357: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Quantity [    9007199254740992, -9223372036854775808,
+                              7] ct>
+attr = 'mask'
+
+    def __getattr__(self, attr):
+        """
+        Quantities are able to directly convert to other units that
+        have the same physical type.
+        """
+        if not self._include_easy_conversion_members:
+>           raise AttributeError(
+                f"'{self.__class__.__name__}' object has no '{attr}' member"
+            )
+E           AttributeError: 'Quantity' object has no 'mask' member
+
+astropy/units/quantity.py:1179: AttributeError
+___________________ test_downsample_mean_of_integer_quantity ___________________
+
+    def test_downsample_mean_of_integer_quantity():
+        start = Time("2025-01-01", scale="tai")
+        ts = TimeSeries(
+            time=start + [0.25, 1.25, 4.25] * u.s,
+            data={"counts": u.Quantity([1, 2, 5], u.ct, dtype=np.int8)},
+        )
+>       result = aggregate_downsample(
+            ts, time_bin_start=start, time_bin_size=2 * u.s, n_bins=3
+        )["counts"]
+
+astropy/timeseries/tests/test_downsample.py:369: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+astropy/timeseries/downsample.py:339: in aggregate_downsample
+    data[unique_indices] = u.Quantity(
+    ^^^^^^^^^^^^^^^^^^^^
+astropy/units/quantity.py:1388: in __setitem__
+    self.view(np.ndarray).__setitem__(i, self._to_own_unit(value))
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Quantity [0, 0, 0] ct>, value = <Quantity [1.5, 5. ] ct>
+check_precision = True, unit = Unit("ct")
+
+    def _to_own_unit(self, value, check_precision=True, *, unit=None):
+        """Convert value to one's own unit (or that given).
+    
+        Here, non-quantities are treated as dimensionless, and care is taken
+        for values of 0, infinity or nan, which are allowed to have any unit.
+    
+        Parameters
+        ----------
+        value : anything convertible to `~astropy.units.Quantity`
+            The value to be converted to the requested unit.
+        check_precision : bool
+            Whether to forbid conversion of float to integer if that changes
+            the input number.  Default: `True`.
+        unit : `~astropy.units.Unit` or None
+            The unit to convert to.  By default, the unit of ``self``.
+    
+        Returns
+        -------
+        value : number or `~numpy.ndarray`
+            In the requested units.
+    
+        """
+        if unit is None:
+            unit = self.unit
+        try:
+            _value = value.to_value(unit)
+        except AttributeError:
+            # We're not a Quantity.
+            # First remove two special cases (with a fast test):
+            # 1) Maybe masked printing? MaskedArray with quantities does not
+            # work very well, but no reason to break even repr and str.
+            # 2) np.ma.masked? useful if we're a MaskedQuantity.
+            if value is np.ma.masked or (
+                value is np.ma.masked_print_option and self.dtype.kind == "O"
+            ):
+                return value
+            # Now, let's try a more general conversion.
+            # Plain arrays will be converted to dimensionless in the process,
+            # but anything with a unit attribute will use that.
+            try:
+                as_quantity = Quantity(value)
+                _value = as_quantity.to_value(unit)
+            except UnitsError:
+                # last chance: if this was not something with a unit
+                # and is all 0, inf, or nan, we treat it as arbitrary unit.
+                if not hasattr(value, "unit") and can_have_arbitrary_unit(
+                    as_quantity.value
+                ):
+                    _value = as_quantity.value
+                else:
+                    raise
+    
+        if self.dtype.kind == "i" and check_precision:
+            # If, e.g., we are casting float to int, we want to fail if
+            # precision is lost, but let things pass if it works.
+            _value = np.array(_value, copy=None, subok=True)
+            if not np.can_cast(_value.dtype, self.dtype):
+                self_dtype_array = np.array(_value, self.dtype, subok=True)
+                if not np.all((self_dtype_array == _value) | np.isnan(_value)):
+>                   raise TypeError(
+                        "cannot convert value type to array type without precision loss"
+                    )
+E                   TypeError: cannot convert value type to array type without precision loss
+
+astropy/units/quantity.py:1813: TypeError
+=============================== warnings summary ===============================
+astropy/timeseries/tests/test_downsample.py::test_downsample_preserves_reduced_integer_quantity
+astropy/timeseries/tests/test_downsample.py::test_downsample_mean_of_integer_quantity
+  <audit-root>/env/astropy-verified-dtype-head/astropy/units/quantity.py:1811: RuntimeWarning: invalid value encountered in cast
+    self_dtype_array = np.array(_value, self.dtype, subok=True)
+
+astropy/timeseries/tests/test_downsample.py::test_downsample_preserves_reduced_integer_quantity
+astropy/timeseries/tests/test_downsample.py::test_downsample_mean_of_integer_quantity
+  <audit-root>/env/astropy-dev/lib/python3.12/site-packages/numpy/_core/numeric.py:475: RuntimeWarning: invalid value encountered in cast
+    multiarray.copyto(res, fill_value, casting='unsafe')
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED astropy/timeseries/tests/test_downsample.py::test_downsample_preserves_reduction_dtype[None-100.5]
+FAILED astropy/timeseries/tests/test_downsample.py::test_downsample_preserves_reduction_dtype[mean-100.5]
+FAILED astropy/timeseries/tests/test_downsample.py::test_downsample_preserves_reduction_dtype[add-201]
+FAILED astropy/timeseries/tests/test_downsample.py::test_downsample_preserves_reduced_integer_quantity
+FAILED astropy/timeseries/tests/test_downsample.py::test_downsample_mean_of_integer_quantity
+5 failed, 36 deselected, 4 warnings in 0.25s
+
+Exit status: 1

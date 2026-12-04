@@ -1,0 +1,2 @@
+1/2 | with all endpoints and evalf comparison 1 | exact comparison 1
+9999999999/10000000000 | with all endpoints and evalf comparison sqrt(100000000000000000001)/10000000000 | exact comparison 1

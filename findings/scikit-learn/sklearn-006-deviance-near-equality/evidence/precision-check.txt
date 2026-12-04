@@ -1,0 +1,6 @@
+numpy float32: 330 cases, max relative error 1.04e-05
+numpy float64: 678 cases, max relative error 2.63e-14
+numpy: 2 weighted cases
+array_api_strict float32: 330 cases, max relative error 1.04e-05
+array_api_strict float64: 678 cases, max relative error 2.63e-14
+array_api_strict: 2 weighted cases

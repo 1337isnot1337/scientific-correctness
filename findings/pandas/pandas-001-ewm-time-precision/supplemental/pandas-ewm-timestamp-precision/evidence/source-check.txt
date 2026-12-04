@@ -1,0 +1,10 @@
+ref: refs/heads/main	HEAD
+4e25e60b8bf6b16f6c871a757c8b6d55f54f8629	HEAD
+
+Matching current-main and executed implementation hashes
+3330161ab973a42f97f216b679e8ac72142f30894a30bf904bab137ad768e844  checkouts/pandas/pandas/core/window/ewm.py
+3330161ab973a42f97f216b679e8ac72142f30894a30bf904bab137ad768e844  env/pandas-verified-head/pandas/core/window/ewm.py
+42f8e9860371ee7c552994798fa83aeea21d2591fde998d3e7af9e00cf514dc9  checkouts/pandas/pandas/core/generic.py
+42f8e9860371ee7c552994798fa83aeea21d2591fde998d3e7af9e00cf514dc9  env/pandas-verified-head/pandas/core/generic.py
+
+Wheel-to-head diff of window modules and Cython, expected empty

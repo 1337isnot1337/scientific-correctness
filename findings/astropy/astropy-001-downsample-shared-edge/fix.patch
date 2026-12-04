@@ -1,0 +1,57 @@
+diff --git a/astropy/timeseries/downsample.py b/astropy/timeseries/downsample.py
+index 0f63ace..ad85a91 100644
+--- a/astropy/timeseries/downsample.py
++++ b/astropy/timeseries/downsample.py
+@@ -293,16 +293,12 @@ def aggregate_downsample(
+ 
+     rel_subset_time = rel_ts_sorted_time[keep]
+ 
+-    # Figure out which bin each row falls in by sorting with respect
+-    # to the bin end times
+-    indices = np.searchsorted(rel_bin_end, rel_subset_time)
+-
+-    # For time == bin_start[i+1] == bin_end[i], let bin_start takes precedence
+-    if len(indices) and np.all(rel_bin_start[1:] >= rel_bin_end[:-1]):
+-        indices_start = np.searchsorted(
+-            rel_subset_time, rel_bin_start[rel_bin_start <= rel_ts_sorted_time[-1]]
+-        )
+-        indices[indices_start] = np.arange(len(indices_start))
++    if np.all(rel_bin_start[1:] >= rel_bin_end[:-1]):
++        # Points in gaps were removed above. At a shared edge, the bin
++        # starting at that edge takes precedence for every matching point.
++        indices = np.searchsorted(rel_bin_start, rel_subset_time, side="right") - 1
++    else:
++        indices = np.searchsorted(rel_bin_end, rel_subset_time)
+ 
+     # Determine rows where values are defined
+     if len(indices):
+diff --git a/astropy/timeseries/tests/test_downsample.py b/astropy/timeseries/tests/test_downsample.py
+index ad03140..72a4a73 100644
+--- a/astropy/timeseries/tests/test_downsample.py
++++ b/astropy/timeseries/tests/test_downsample.py
+@@ -403,6 +403,25 @@ def test_downsample_with_masked_array(masked_cls, aggregate_func):
+     assert_masked_equal(down3["m"], expected3)
+ 
+ 
++@pytest.mark.parametrize("fixed_width", [True, False])
++def test_downsample_duplicate_times_at_shared_edge(fixed_width):
++    start = Time("2025-01-01", scale="tai")
++    ts = TimeSeries(
++        time=start + [1, 1] * u.s,
++        data={"flux": [1.0, 3.0]},
++    )
++    if fixed_width:
++        bin_kwargs = {"time_bin_start": start, "time_bin_size": 1 * u.s, "n_bins": 2}
++    else:
++        bin_kwargs = {
++            "time_bin_start": start + [0, 1] * u.s,
++            "time_bin_end": start + [1, 2] * u.s,
++        }
++    result = aggregate_downsample(ts, **bin_kwargs)["flux"]
++    assert_equal(result.mask, [True, False])
++    assert_equal(result[1], 2.0)
++
++
+ @pytest.mark.parametrize(
+     "diff_from_base", [1 * u.year, 10 * u.year, 50 * u.year, 100 * u.year]
+ )

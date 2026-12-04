@@ -1,0 +1,69 @@
+GitHub searches included open and closed issues, PRs and indexed comments.
+2026-12-04T08:36:42-06:00
+
+Query "combine_pvalues" "overflow"
+2
+20743	pr	closed	ENH: `stats._xp_mean`, an array API compatible `mean` with `weights` and `nan_policy`
+20986	pr	closed	DEV: `gh_lists`: single -> double backticks
+
+Query "combine_pvalues" "underflow"
+1
+3109	pr	closed	ENH Added Fisher's method and Stouffer's Z-score method
+
+Query "stouffer" "overflow"
+0
+
+Query "stouffer" "scale" "weights"
+2
+15452	pr	closed	BUG/DOC/TST: combine_pvalues: fix Tippett and Pearson
+3109	pr	closed	ENH Added Fisher's method and Stouffer's Z-score method
+
+Query "combine_pvalues" "weight" "precision"
+1
+20900	pr	closed	ENH: stats: add array API support to combine_pvalues
+
+Query "xp_vector_norm" "overflow"
+1
+24450	pr	open	ENH: sparse.linalg.cg: batched and array API CG solver 
+2026-12-04T08:38:46-06:00
+
+Query "stouffer" "zero weight"
+1
+23941	pr	closed	ENH: stats.quantile: add support for frequency weights
+
+Query "stouffer" "zero weights"
+1
+23941	pr	closed	ENH: stats.quantile: add support for frequency weights
+
+Query "combine_pvalues" "zero weight"
+2
+23941	pr	closed	ENH: stats.quantile: add support for frequency weights
+20743	pr	closed	ENH: `stats._xp_mean`, an array API compatible `mean` with `weights` and `nan_policy`
+
+Query "combine_pvalues" "nan" "weight"
+7
+23941	pr	closed	ENH: stats.quantile: add support for frequency weights
+21109	pr	closed	MAINT: `stats.combine_pvalues`: fix native `axis` support for `method='stouffer'`
+20974	pr	closed	ENH: `stats.combine_pvalues`: add native axis support
+20900	pr	closed	ENH: stats: add array API support to combine_pvalues
+20743	pr	closed	ENH: `stats._xp_mean`, an array API compatible `mean` with `weights` and `nan_policy`
+19980	pr	closed	ENH: stats: add axis/nan_policy support to `f_oneway` and `alexandergovern`
+3109	pr	closed	ENH Added Fisher's method and Stouffer's Z-score method
+
+Query "combine_pvalues" "normalization"
+0
+
+Query "combine_pvalues" "rescale"
+0
+
+Closest prior records
+https://github.com/scipy/scipy/pull/3109 added Fisher and Stouffer. Its underflow comment concerns Fisher's chi-square tail, not the Stouffer weight norm.
+https://github.com/scipy/scipy/pull/20900 added Array API support.
+https://github.com/scipy/scipy/pull/20974 added native axis support and https://github.com/scipy/scipy/pull/21109 fixed the case where n-D inputs were reduced over the wrong dimensions. These PRs retain the direct dot product and norm.
+https://github.com/scipy/scipy/issues/8506 describes a nonzero-weight observation at p=1 giving -Inf and a pooled p-value of 1, and discusses the genuine p=0 and p=1 boundaries. It does not raise the effect of an exact zero weight on an endpoint.
+https://github.com/scipy/scipy/pull/23941 discusses zero weights in quantiles and notes separately that Stouffer weights are not frequency weights. It does not report the combination of a zero weight with a Stouffer endpoint.
+https://github.com/scipy/scipy/pull/15452 fixed Tippett and Pearson.
+https://github.com/scipy/scipy/pull/20743 changes the array-API mean helper, not the Stouffer calculation.
+Current release notes were searched for combine_pvalues, Stouffer and weights. Historical entries cover the methods, API and axis behavior above.
+Web searches included the function and method names with extreme scales, overflow, underflow, normalization, and zero weights.
+No matching report or fix for either reproduced weighted Stouffer failure was found.

@@ -1,0 +1,88 @@
+2026-12-04T13:44:38-06:00
+astropy 4ec0d27c3e5d7bc81b8c62429cb62a32e9b245e7	HEAD
+matplotlib 8737c377dd8dd665a3ef08c5712cd1889a99b831	HEAD
+numpy a595280102bbf157cd583a72df75d3ac9bfc7181	HEAD
+pandas 92363de4d8c16b5c0edd5736ef2ea5e1728de423	HEAD
+scikit-learn 5f8d767e4c65cf91f55486738ddbed226d71c7db	HEAD
+scipy 5d9605d01d086dbaa1f41f48636f39adabca85af	HEAD
+statsmodels 64d1362e2ddc1519d11aad0eb9f17fb6fd00d677	HEAD
+survival 6bc670d2faa0dc97c17df2b3f468495e2de53e58	HEAD
+xarray 3539ba4f15850b2eb4ff5cff2e8ddc11feabf3da	HEAD
+
+Target source comparison for moved heads. The diff commands below exit successfully only when the selected files are unchanged.
+Astropy timeseries directory unchanged.
+NumPy covariance implementation module and test file unchanged.
+pandas Python and Cython window code unchanged. NDFrame module copied from the new head.
+SciPy circular-statistics and Stouffer implementation files and compared helpers unchanged.
+
+Representative reproductions with equivalent target modules and original wheels, with the pandas generic.py overlay refreshed.
+Astropy 9.0.0.dev54+g7957d1010
+Reference (None = empty bin) [None, 2.0]
+fixed width [1.0, 3.0]
+explicit ends [1.0, 3.0]
+<audit-root>/env/astropy-dev/lib/python3.12/site-packages/astropy/units/quantity.py:1811: RuntimeWarning: invalid value encountered in cast
+  self_dtype_array = np.array(_value, self.dtype, subok=True)
+<audit-root>/env/astropy-dev/lib/python3.12/site-packages/numpy/_core/numeric.py:475: RuntimeWarning: invalid value encountered in cast
+  multiarray.copyto(res, fill_value, casting='unsafe')
+Astropy 9.0.0.dev54+g7957d1010
+None represents a masked value; nan represents an unmasked NaN.
+Default mean of int8 column expected [100.5, None, 7]
+  actual [100, None, 7], dtype int8
+Sum of int8 column expected [201, None, 7]
+  actual [-55, None, 7], dtype int8
+Default mean of integer Quantity expected [100.5, nan, 7]
+  TypeError: cannot convert value type to array type without precision loss
+Sum of integer Quantity expected [9007199254740993, None, 7]
+  actual [9007199254740992, -9223372036854775808, 7], dtype int64
+NumPy 2.6.0.dev0+git20261129.61ae52f, revision 61ae52f1aef6b3a4e2d62af9ea830cc24a7784bb
+shared=False, expected=1.692307692307692
+  call 1: actual=1.692307692307693, f=[4.0, 1.0, 1.0], a=[2.0, 1.0, 1.0]
+  call 2: actual=1.024390243902439, f=[8.0, 1.0, 1.0], a=[2.0, 1.0, 1.0]
+shared=True, expected=1.692307692307692
+  call 1: actual=2.444444444444445, f=[4.0, 1.0, 1.0], a=[4.0, 1.0, 1.0]
+  call 2: actual=2.484848484848485, f=[16.0, 1.0, 1.0], a=[16.0, 1.0, 1.0]
+pandas development wheel 3.2.0.dev0+814.g2e82c4e (2e82c4ed4bdeec5ed13253a20421e25b8571955d)
+epoch control, adjust=True: expected 0.6666666666666666, actual 0.6666666666666666
+epoch control, adjust=False: expected 0.5, actual 0.5
+modern timestamps, adjust=True: expected 0.6666666666666666, actual 0.5
+modern timestamps, adjust=False: expected 0.5, actual 0
+difference wider than int64, adjust=True: expected 0.8, actual 0.8
+difference wider than int64, adjust=False: expected 0.75, actual 0.75
+SciPy 2.0.0.dev0+git20261201.9542bb9, revision 9542bb9269102777b3498661380d3b7dc3ab591c
+NumPy 2.5.5
+               low    statistic            expected              actual
+float64
+                 0   mean - low                   3                   3
+                 0     variance  0.2928932188134524  0.2928932188134524
+                 0          std   1.060041454077588   1.060041454077588
+ -4503599627370496   mean - low                   3                   3
+ -4503599627370496     variance  0.2928932188134524  0.2683111311261791
+ -4503599627370496          std   1.060041454077588   1.006423011261294
+  4503599627370496   mean - low                   3                   2
+  4503599627370496     variance  0.2928932188134524  0.2683111311261791
+  4503599627370496          std   1.060041454077588   1.006423011261294
+  4503599627370497   mean - low                   3                   3
+  4503599627370497     variance  0.2928932188134524  0.2683111311261791
+  4503599627370497          std   1.060041454077588   1.006423011261294
+float32
+                 0   mean - low                   3                   3
+                 0     variance  0.2928932188134524  0.2928932309150696
+                 0          std   1.060041454077588   1.060041427612305
+           4194304   mean - low                   3                   3
+           4194304     variance  0.2928932188134524  0.3590031266212463
+           4194304          std   1.060041454077588   1.200808167457581
+<audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/numpy/linalg/_linalg.py:2796: RuntimeWarning: overflow encountered in multiply
+  s = (x.conj() * x).real
+<audit-root>/env/scipy-verified-stouffer-head/scipy/stats/_stats_py.py:9105: RuntimeWarning: divide by zero encountered in scalar divide
+  statistic = (xp.sum(weights * Zi, axis=axis)
+<audit-root>/env/scipy-verified-stouffer-head/scipy/stats/_stats_py.py:9105: RuntimeWarning: invalid value encountered in multiply
+  statistic = (xp.sum(weights * Zi, axis=axis)
+SciPy 2.0.0.dev0+git20261201.9542bb9
+Analytic formula with ordinary-scale weights  Z 2.511576206293717, p 0.0060096665945644822
+Weights multiplied by 2**0  Z 2.511576206293717, p 0.0060096665945644752
+Weights multiplied by 2**600  Z 0, p 0.5
+Weights multiplied by 2**-600  Z inf, p 0
+Weights multiplied by 2**1020  Z 0, p 0.5
+Weights multiplied by 2**-1074  Z inf, p 0
+Reference from the single nonzero-weight study  Z 1.6448536269514726, p 0.050000000000000017
+Zero-weight boundaries  Z nan, p nan

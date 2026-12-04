@@ -1,0 +1,34 @@
+2026-12-04 05:00:09 UTC
+ref: refs/heads/master	HEAD
+6bc670d2faa0dc97c17df2b3f468495e2de53e58	HEAD
+
+GitHub issue and PR searches, all states
+
+Query: brier
+[{"number":247,"state":"closed","title":"brier with start-stop times failed due to model.extract of \"(id)\" column","url":"https://github.com/therneau/survival/issues/247"},{"number":243,"state":"closed","title":"`survfit.coxphms()` produces an error with more than one strata","url":"https://github.com/therneau/survival/issues/243"},{"number":191,"state":"closed","title":"brier Function Not Exported","url":"https://github.com/therneau/survival/issues/191"}]
+
+Query: "tied" "censoring"
+[]
+
+Query: "evaluation time" "censoring"
+[]
+
+Query: "censoring distribution"
+[{"number":329,"state":"open","title":"stratum specific weights in finegray function","url":"https://github.com/therneau/survival/issues/329"},{"number":361,"state":"open","title":"Fix scale derivatives for interval-censored survreg residuals","url":"https://github.com/therneau/survival/pull/361"},{"number":319,"state":"closed","title":"Clarification on cluster/id usage in `coxph()` after `finegray()`, and difference from `crr()`","url":"https://github.com/therneau/survival/issues/319"},{"number":255,"state":"closed","title":"Standard errors for new data exhibit unexpected behavior","url":"https://github.com/therneau/survival/issues/255"},{"number":260,"state":"closed","title":"error when tstart != 0","url":"https://github.com/therneau/survival/issues/260"}]
+
+Pull requests only, all states, brier
+[]
+
+NEWS entries matching brier or censoring distribution
+341:    \item Add the brier function, along with tests and a new vignette.
+945:    censoring distribution G was incorrect which leads to incorrect weights,
+
+Recent source history
+71c2132 A collection of small bug fixes and help file updates
+e8de7b7 Add the brier function, vignette and new tests.
+f6774b2 Add Brier score, first steps to a faster concordance.
+68932fb Pass the tests (mostly), some errors in resid.surfit
+dba6231 Add breastca data set, collapse.c function and init update, downstream .R files
+
+CRAN source artifact SHA-256
+c3a3781103abd8296bea42a7295852f2f4a5a1e10819ca5096ed01797ad040de  env/survival_3.8-13.tar.gz

@@ -1,0 +1,1 @@
+6075 signed timestamp differences match exact integer subtraction before scaling.

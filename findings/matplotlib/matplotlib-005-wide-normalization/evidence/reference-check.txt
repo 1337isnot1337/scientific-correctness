@@ -1,0 +1,2 @@
+135 normalized values matched the exact affine and power formulas.
+Colorizer assigned the three expected distinct RGBA colors.

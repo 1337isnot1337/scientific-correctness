@@ -1,0 +1,10 @@
+head
+mean_poisson_deviance n=1000 best 0.284 ms/call
+mean_gamma_deviance n=1000 best 0.257 ms/call
+mean_poisson_deviance n=100000 best 2.037 ms/call
+mean_gamma_deviance n=100000 best 1.232 ms/call
+patched
+mean_poisson_deviance n=1000 best 0.338 ms/call
+mean_gamma_deviance n=1000 best 0.303 ms/call
+mean_poisson_deviance n=100000 best 4.810 ms/call
+mean_gamma_deviance n=100000 best 4.305 ms/call

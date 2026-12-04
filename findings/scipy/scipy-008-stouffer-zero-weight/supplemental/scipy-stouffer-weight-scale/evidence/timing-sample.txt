@@ -1,0 +1,6 @@
+head
+n=1000 best 0.250 ms/call
+n=100000 best 2.055 ms/call
+patched
+n=1000 best 0.280 ms/call
+n=100000 best 3.169 ms/call

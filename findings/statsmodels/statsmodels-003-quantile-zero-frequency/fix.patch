@@ -1,0 +1,64 @@
+diff --git a/statsmodels/stats/tests/test_weightstats.py b/statsmodels/stats/tests/test_weightstats.py
+index fa2556b1..51988346 100644
+--- a/statsmodels/stats/tests/test_weightstats.py
++++ b/statsmodels/stats/tests/test_weightstats.py
+@@ -1124,6 +1124,23 @@ def test_descrstatsw_all_zero_weights_raises():
+     assert_allclose(d.quantile([0.25, 0.75]), [3.0, 3.0])
+ 
+ 
++def test_quantile_ignores_zero_frequency_weights():
++    data = np.array([1.0, 10.0, 10.0, 20.0, 30.0, 100.0])
++    weights = np.array([0, 1, 1, 0, 2, 0], dtype=np.intp)
++    probs = [0, 0.25, 0.5, 0.75, 1]
++    repeated = np.repeat(data, weights)
++    expected = np.quantile(repeated, probs, method="averaged_inverted_cdf")
++    result = DescrStatsW(data, weights).quantile(probs, return_pandas=False)
++    np.testing.assert_array_equal(result, expected)
++
++
++def test_quantile_without_positive_weight_nonmissing_data():
++    data = np.array([[np.nan, 2.0], [10.0, 15.0]])
++    result = DescrStatsW(data, [1, 0]).quantile([0, 0.5, 1], return_pandas=False)
++    expected = [[np.nan, 2.0], [np.nan, 2.0], [np.nan, 2.0]]
++    np.testing.assert_array_equal(result, expected)
++
++
+ def test_tconfint_alpha_out_of_range():
+     # alpha outside (0, 1) previously returned (inf, -inf) silently
+     x = np.array([1.0, 2.0, 3.0, 4.0, 5.0])
+diff --git a/statsmodels/stats/weightstats.py b/statsmodels/stats/weightstats.py
+index 2f987bd8..f0769004 100644
+--- a/statsmodels/stats/weightstats.py
++++ b/statsmodels/stats/weightstats.py
+@@ -286,7 +286,10 @@ class DescrStatsW:
+ 
+         Notes
+         -----
+-        To compute the quantiles, first, the weights are summed over
++        Zero-weight observations are excluded. If a variable has no nonmissing
++        observations with positive weight, its quantiles are NaN.
++
++        To compute the quantiles, the remaining weights are summed over
+         exact ties yielding distinct data values y_1 < y_2 < ..., and
+         corresponding weights w_1, w_2, ....  Let s_j denote the sum
+         of the first j weights, and let W denote the sum of all the
+@@ -298,6 +301,8 @@ class DescrStatsW:
+         .. versionchanged:: 0.16.0
+            Integer data at exact cumulative-weight boundaries return
+            floating-point midpoints instead of truncating fractional parts.
++           Zero-weight observations previously affected the reported quantiles
++           at cumulative-weight boundaries.
+ 
+         References
+         ----------
+@@ -344,7 +349,9 @@ class DescrStatsW:
+         df = pd.DataFrame(index=np.arange(len(self.weights)))
+         df["weights"] = self.weights
+         df["vec"] = vec
+-        dfg = df.groupby("vec").agg("sum")
++        dfg = df.loc[df["weights"] > 0].groupby("vec").agg("sum")
++        if dfg.empty:
++            return np.full(probs.shape, np.nan)
+         weights = dfg.values[:, 0]
+         values = np.asarray(dfg.index)
+ 

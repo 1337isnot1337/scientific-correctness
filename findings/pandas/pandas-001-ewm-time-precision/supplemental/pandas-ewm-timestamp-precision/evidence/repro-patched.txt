@@ -1,0 +1,7 @@
+pandas development wheel 3.2.0.dev0+814.g2e82c4e (2e82c4ed4bdeec5ed13253a20421e25b8571955d)
+epoch control, adjust=True: expected 0.6666666666666666, actual 0.6666666666666666
+epoch control, adjust=False: expected 0.5, actual 0.5
+modern timestamps, adjust=True: expected 0.6666666666666666, actual 0.6666666666666666
+modern timestamps, adjust=False: expected 0.5, actual 0.5
+difference wider than int64, adjust=True: expected 0.8, actual 0.8
+difference wider than int64, adjust=False: expected 0.75, actual 0.75

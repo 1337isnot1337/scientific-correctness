@@ -1,0 +1,11 @@
+scikit-learn 1.10.dev0
+float32, observed 1, fit 1.0000038146972656
+  mean_poisson_deviance: actual 1.4551877931812118e-11, reference 1.4551878221038576e-11
+  D² power 1: actual -3.0, reference -3.0000000000097013
+  mean_gamma_deviance: actual 1.4551841502619123e-11, reference 1.4551841213816180e-11
+  D² power 2: actual -3.0, reference -3.0000000000291038
+float64, observed 1, fit 1.0000000009313226
+  mean_poisson_deviance: actual 8.6736173744987453e-19, reference 8.6736173744987450e-19
+  D² power 1: actual -3.0, reference -3.0000000000000000
+  mean_gamma_deviance: actual 8.6736173691134543e-19, reference 8.6736173691134546e-19
+  D² power 2: actual -3.0, reference -3.0000000000000000

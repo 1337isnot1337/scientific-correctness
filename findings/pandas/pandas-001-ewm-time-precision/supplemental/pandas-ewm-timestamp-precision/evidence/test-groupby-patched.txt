@@ -1,0 +1,21 @@
+.............................................................................................................................
+============================= slowest 30 durations =============================
+0.01s call     tests/window/test_groupby.py::TestExpanding::test_expanding_corr_cov[corr]
+0.01s call     tests/window/test_groupby.py::TestExpanding::test_expanding_corr_cov[cov]
+0.01s call     tests/window/test_groupby.py::TestRolling::test_rolling_corr_cov_other_diff_size_as_groups[corr]
+0.01s call     tests/window/test_groupby.py::TestRolling::test_rolling_corr_cov_other_diff_size_as_groups[cov]
+0.01s call     tests/window/test_groupby.py::TestRolling::test_rolling_corr_cov_unordered[cov-expected_values0]
+0.01s call     tests/window/test_groupby.py::TestRolling::test_groupby_rolling_agg_namedagg
+0.01s call     tests/window/test_groupby.py::TestExpanding::test_groupby_expanding_agg_namedagg
+0.01s call     tests/window/test_groupby.py::TestEWM::test_dont_mutate_obj_after_slicing
+0.01s call     tests/window/test_groupby.py::TestEWM::test_pairwise_methods[corr-expected_data0]
+0.01s call     tests/window/test_groupby.py::TestEWM::test_groupby_ewm_agg_namedagg
+0.01s call     tests/window/test_groupby.py::TestEWM::test_pairwise_methods[cov-expected_data1]
+0.01s call     tests/window/test_groupby.py::TestRolling::test_groupby_rolling_center_center
+0.01s call     tests/window/test_groupby.py::TestRolling::test_rolling_corr_cov_unordered[corr-expected_values1]
+0.01s call     tests/window/test_groupby.py::TestRolling::test_getitem
+
+(16 durations < 0.005s hidden.  Use -vv to show these durations.)
+125 passed in 0.59s
+
+Exit status: 0

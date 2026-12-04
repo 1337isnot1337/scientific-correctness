@@ -1,0 +1,151 @@
+diff --git a/lib/matplotlib/colors.py b/lib/matplotlib/colors.py
+index e8cfdf9..0b3b24f 100644
+--- a/lib/matplotlib/colors.py
++++ b/lib/matplotlib/colors.py
+@@ -215,6 +215,36 @@ def _sanitize_extrema(ex):
+         ret = float(ex)
+     return ret
+ 
++
++def _normalize_linear(data, vmin, vmax):
++    """Normalize the unmasked data buffer in place."""
++    if (max(abs(vmin), abs(vmax)) > np.finfo(data.dtype).max / 2
++            and np.isfinite(vmin) and np.isfinite(vmax)):
++        # Halving first keeps both endpoint and data differences representable.
++        dtype = np.result_type(data.dtype, type(vmin), type(vmax))
++        scaled = np.multiply(data, 0.5, dtype=dtype)
++        scaled -= vmin / 2
++        scaled /= vmax / 2 - vmin / 2
++        data[...] = scaled
++    else:
++        data -= vmin
++        data /= vmax - vmin
++
++
++def _linear_span_overflows(vmin, vmax, dtype):
++    if vmin < 0 < vmax:
++        half_span = vmax / 2 - vmin / 2
++        return half_span > np.finfo(dtype).max / 2 and np.isfinite(half_span)
++    return False
++
++
++def _interpolate_wide(value, vmin, vmax):
++    dtype = np.result_type(np.asarray(value).dtype, type(vmin), type(vmax))
++    value = np.asanyarray(value, dtype=dtype)
++    # A convex combination avoids explicitly forming the overflowing span.
++    return (1 - value) * vmin + value * vmax
++
++
+ _nth_color_re = re.compile(r"\AC[0-9]+\Z")
+ 
+ 
+@@ -2556,8 +2586,7 @@ class Normalize(Norm):
+                                      mask=mask)
+             # ma division is very slow; we can take a shortcut
+             resdat = result.data
+-            resdat -= vmin
+-            resdat /= (vmax - vmin)
++            _normalize_linear(resdat, vmin, vmax)
+             result = np.ma.array(resdat, mask=result.mask, copy=False)
+         if is_scalar:
+             result = result[0]
+@@ -2579,10 +2608,10 @@ class Normalize(Norm):
+         (vmax,), _ = self.process_value(self.vmax)
+ 
+         if np.iterable(value):
+-            val = np.ma.asarray(value)
+-            return vmin + val * (vmax - vmin)
+-        else:
+-            return vmin + value * (vmax - vmin)
++            value = np.ma.asarray(value)
++        if _linear_span_overflows(vmin, vmax, np.result_type(vmin, vmax)):
++            return _interpolate_wide(value, vmin, vmax)
++        return vmin + value * (vmax - vmin)
+ 
+     def autoscale(self, A):
+         # docstring inherited
+@@ -3177,8 +3206,7 @@ class PowerNorm(Normalize):
+                 result = np.ma.array(np.clip(result.filled(vmax), vmin, vmax),
+                                      mask=mask)
+             resdat = result.data
+-            resdat -= vmin
+-            resdat /= (vmax - vmin)
++            _normalize_linear(resdat, vmin, vmax)
+             resdat[resdat > 0] = np.power(resdat[resdat > 0], gamma)
+ 
+             result = np.ma.array(resdat, mask=result.mask, copy=False)
+@@ -3197,8 +3225,11 @@ class PowerNorm(Normalize):
+ 
+         resdat = result.data
+         resdat[resdat > 0] = np.power(resdat[resdat > 0], 1 / gamma)
+-        resdat *= (vmax - vmin)
+-        resdat += vmin
++        if _linear_span_overflows(vmin, vmax, resdat.dtype):
++            resdat[...] = _interpolate_wide(resdat, vmin, vmax)
++        else:
++            resdat *= (vmax - vmin)
++            resdat += vmin
+ 
+         result = np.ma.array(resdat, mask=result.mask, copy=False)
+         if is_scalar:
+diff --git a/lib/matplotlib/tests/test_colors.py b/lib/matplotlib/tests/test_colors.py
+index 0bd4cb7..d1fa72a 100644
+--- a/lib/matplotlib/tests/test_colors.py
++++ b/lib/matplotlib/tests/test_colors.py
+@@ -628,6 +628,56 @@ def test_Normalize():
+     assert_array_almost_equal(norm(1 + 50 * eps), 0.5, decimal=3)
+ 
+ 
++@pytest.mark.parametrize("dtype, limit", [
++    (np.float16, 60000),
++    (np.float32, 3e38),
++    (np.float64, 1e308),
++])
++@pytest.mark.parametrize("power", [False, True])
++def test_wide_linear_norm(dtype, limit, power):
++    limit = float(dtype(limit))
++    values = np.array([-limit, -limit / 2, 0, limit / 2, limit], dtype=dtype)
++    expected = np.array([0, 0.25, 0.5, 0.75, 1], dtype=dtype)
++    if power:
++        norm = mcolors.PowerNorm(2, vmin=-limit, vmax=limit)
++        expected **= 2
++    else:
++        norm = mcolors.Normalize(vmin=-limit, vmax=limit)
++    actual = norm(values)
++    assert actual.dtype == dtype
++    assert_array_equal(actual, expected)
++    assert norm(values[2]) == expected[2]
++
++
++@pytest.mark.parametrize("dtype, limit", [
++    (np.float16, 60000),
++    (np.float32, 3e38),
++    (np.float64, 1e308),
++])
++@pytest.mark.parametrize("power", [False, True])
++def test_wide_linear_norm_inverse(dtype, limit, power):
++    limit = float(dtype(limit))
++    values = np.array([0, 0.25, 0.5, 0.75, 1], dtype=dtype)
++    expected = np.array([-limit, -limit / 2, 0, limit / 2, limit], dtype=dtype)
++    if power:
++        norm = mcolors.PowerNorm(2, vmin=-limit, vmax=limit)
++        values **= 2
++    else:
++        norm = mcolors.Normalize(vmin=-limit, vmax=limit)
++    assert_array_equal(norm.inverse(values), expected)
++    assert norm.inverse(values[2]) == 0
++
++
++def test_wide_linear_norm_clip_and_mask():
++    norm = mcolors.Normalize(vmin=-1e308, vmax=1e308)
++    values = np.ma.array([-1.5e308, -1e308, 0, 1e308, 1.5e308],
++                         mask=[False, False, True, False, False])
++    result = norm(values)
++    assert_array_equal(result.mask, values.mask)
++    assert_array_equal(result.compressed(), [-0.25, 0, 1, 1.25])
++    assert_array_equal(norm(values, clip=True).compressed(), [0, 0, 1, 1])
++
++
+ def test_FuncNorm():
+     def forward(x):
+         return (x**2)

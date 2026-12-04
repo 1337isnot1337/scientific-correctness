@@ -1,0 +1,563 @@
+FFFFFF..FFFFF                                                            [100%]
+=================================== FAILURES ===================================
+__________________ test_wide_linear_norm[False-float16-60000] __________________
+
+dtype = <class 'numpy.float16'>, limit = 60000.0, power = False
+
+    @pytest.mark.parametrize("dtype, limit", [
+        (np.float16, 60000),
+        (np.float32, 3e38),
+        (np.float64, 1e308),
+    ])
+    @pytest.mark.parametrize("power", [False, True])
+    def test_wide_linear_norm(dtype, limit, power):
+        limit = float(dtype(limit))
+        values = np.array([-limit, -limit / 2, 0, limit / 2, limit], dtype=dtype)
+        expected = np.array([0, 0.25, 0.5, 0.75, 1], dtype=dtype)
+        if power:
+            norm = mcolors.PowerNorm(2, vmin=-limit, vmax=limit)
+            expected **= 2
+        else:
+            norm = mcolors.Normalize(vmin=-limit, vmax=limit)
+>       actual = norm(values)
+                 ^^^^^^^^^^^^
+
+matplotlib/tests/test_colors.py:646: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.colors.Normalize object at 0x7d14a6c35e50>
+value = array([-6.e+04, -3.e+04,  0.e+00,  3.e+04,  6.e+04], dtype=float16)
+clip = False
+
+    def __call__(self, value, clip=None):
+        # docstring inherited
+        if clip is None:
+            clip = self.clip
+    
+        result, is_scalar = self.process_value(value)
+    
+        if self.vmin is None or self.vmax is None:
+            self.autoscale_None(result)
+        # Convert at least to float, without losing precision.
+        (vmin,), _ = self.process_value(self.vmin)
+        (vmax,), _ = self.process_value(self.vmax)
+        if vmin == vmax:
+            result.fill(0)  # Or should it be all masked?  Or 0.5?
+        elif vmin > vmax:
+            raise ValueError("minvalue must be less than or equal to maxvalue")
+        else:
+            if clip:
+                mask = np.ma.getmask(result)
+                result = np.ma.array(np.clip(result.filled(vmax), vmin, vmax),
+                                     mask=mask)
+            # ma division is very slow; we can take a shortcut
+            resdat = result.data
+>           resdat -= vmin
+E           RuntimeWarning: overflow encountered in subtract
+
+matplotlib/colors.py:2559: RuntimeWarning
+__________________ test_wide_linear_norm[False-float32-3e+38] __________________
+
+dtype = <class 'numpy.float32'>, limit = 3.0000000054977558e+38, power = False
+
+    @pytest.mark.parametrize("dtype, limit", [
+        (np.float16, 60000),
+        (np.float32, 3e38),
+        (np.float64, 1e308),
+    ])
+    @pytest.mark.parametrize("power", [False, True])
+    def test_wide_linear_norm(dtype, limit, power):
+        limit = float(dtype(limit))
+        values = np.array([-limit, -limit / 2, 0, limit / 2, limit], dtype=dtype)
+        expected = np.array([0, 0.25, 0.5, 0.75, 1], dtype=dtype)
+        if power:
+            norm = mcolors.PowerNorm(2, vmin=-limit, vmax=limit)
+            expected **= 2
+        else:
+            norm = mcolors.Normalize(vmin=-limit, vmax=limit)
+>       actual = norm(values)
+                 ^^^^^^^^^^^^
+
+matplotlib/tests/test_colors.py:646: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.colors.Normalize object at 0x7d14a69ca810>
+value = array([-3.0e+38, -1.5e+38,  0.0e+00,  1.5e+38,  3.0e+38], dtype=float32)
+clip = False
+
+    def __call__(self, value, clip=None):
+        # docstring inherited
+        if clip is None:
+            clip = self.clip
+    
+        result, is_scalar = self.process_value(value)
+    
+        if self.vmin is None or self.vmax is None:
+            self.autoscale_None(result)
+        # Convert at least to float, without losing precision.
+        (vmin,), _ = self.process_value(self.vmin)
+        (vmax,), _ = self.process_value(self.vmax)
+        if vmin == vmax:
+            result.fill(0)  # Or should it be all masked?  Or 0.5?
+        elif vmin > vmax:
+            raise ValueError("minvalue must be less than or equal to maxvalue")
+        else:
+            if clip:
+                mask = np.ma.getmask(result)
+                result = np.ma.array(np.clip(result.filled(vmax), vmin, vmax),
+                                     mask=mask)
+            # ma division is very slow; we can take a shortcut
+            resdat = result.data
+>           resdat -= vmin
+E           RuntimeWarning: overflow encountered in subtract
+
+matplotlib/colors.py:2559: RuntimeWarning
+_________________ test_wide_linear_norm[False-float64-1e+308] __________________
+
+dtype = <class 'numpy.float64'>, limit = 1e+308, power = False
+
+    @pytest.mark.parametrize("dtype, limit", [
+        (np.float16, 60000),
+        (np.float32, 3e38),
+        (np.float64, 1e308),
+    ])
+    @pytest.mark.parametrize("power", [False, True])
+    def test_wide_linear_norm(dtype, limit, power):
+        limit = float(dtype(limit))
+        values = np.array([-limit, -limit / 2, 0, limit / 2, limit], dtype=dtype)
+        expected = np.array([0, 0.25, 0.5, 0.75, 1], dtype=dtype)
+        if power:
+            norm = mcolors.PowerNorm(2, vmin=-limit, vmax=limit)
+            expected **= 2
+        else:
+            norm = mcolors.Normalize(vmin=-limit, vmax=limit)
+>       actual = norm(values)
+                 ^^^^^^^^^^^^
+
+matplotlib/tests/test_colors.py:646: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.colors.Normalize object at 0x7d14a685e660>
+value = array([-1.e+308, -5.e+307,  0.e+000,  5.e+307,  1.e+308]), clip = False
+
+    def __call__(self, value, clip=None):
+        # docstring inherited
+        if clip is None:
+            clip = self.clip
+    
+        result, is_scalar = self.process_value(value)
+    
+        if self.vmin is None or self.vmax is None:
+            self.autoscale_None(result)
+        # Convert at least to float, without losing precision.
+        (vmin,), _ = self.process_value(self.vmin)
+        (vmax,), _ = self.process_value(self.vmax)
+        if vmin == vmax:
+            result.fill(0)  # Or should it be all masked?  Or 0.5?
+        elif vmin > vmax:
+            raise ValueError("minvalue must be less than or equal to maxvalue")
+        else:
+            if clip:
+                mask = np.ma.getmask(result)
+                result = np.ma.array(np.clip(result.filled(vmax), vmin, vmax),
+                                     mask=mask)
+            # ma division is very slow; we can take a shortcut
+            resdat = result.data
+>           resdat -= vmin
+E           RuntimeWarning: overflow encountered in subtract
+
+matplotlib/colors.py:2559: RuntimeWarning
+__________________ test_wide_linear_norm[True-float16-60000] ___________________
+
+dtype = <class 'numpy.float16'>, limit = 60000.0, power = True
+
+    @pytest.mark.parametrize("dtype, limit", [
+        (np.float16, 60000),
+        (np.float32, 3e38),
+        (np.float64, 1e308),
+    ])
+    @pytest.mark.parametrize("power", [False, True])
+    def test_wide_linear_norm(dtype, limit, power):
+        limit = float(dtype(limit))
+        values = np.array([-limit, -limit / 2, 0, limit / 2, limit], dtype=dtype)
+        expected = np.array([0, 0.25, 0.5, 0.75, 1], dtype=dtype)
+        if power:
+            norm = mcolors.PowerNorm(2, vmin=-limit, vmax=limit)
+            expected **= 2
+        else:
+            norm = mcolors.Normalize(vmin=-limit, vmax=limit)
+>       actual = norm(values)
+                 ^^^^^^^^^^^^
+
+matplotlib/tests/test_colors.py:646: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.colors.PowerNorm object at 0x7d14a685fa70>
+value = array([-6.e+04, -3.e+04,  0.e+00,  3.e+04,  6.e+04], dtype=float16)
+clip = False
+
+    def __call__(self, value, clip=None):
+        if clip is None:
+            clip = self.clip
+    
+        result, is_scalar = self.process_value(value)
+    
+        self.autoscale_None(result)
+        gamma = self.gamma
+        vmin, vmax = self.vmin, self.vmax
+        if vmin > vmax:
+            raise ValueError("minvalue must be less than or equal to maxvalue")
+        elif vmin == vmax:
+            result.fill(0)
+        else:
+            if clip:
+                mask = np.ma.getmask(result)
+                result = np.ma.array(np.clip(result.filled(vmax), vmin, vmax),
+                                     mask=mask)
+            resdat = result.data
+>           resdat -= vmin
+E           RuntimeWarning: overflow encountered in subtract
+
+matplotlib/colors.py:3180: RuntimeWarning
+__________________ test_wide_linear_norm[True-float32-3e+38] ___________________
+
+dtype = <class 'numpy.float32'>, limit = 3.0000000054977558e+38, power = True
+
+    @pytest.mark.parametrize("dtype, limit", [
+        (np.float16, 60000),
+        (np.float32, 3e38),
+        (np.float64, 1e308),
+    ])
+    @pytest.mark.parametrize("power", [False, True])
+    def test_wide_linear_norm(dtype, limit, power):
+        limit = float(dtype(limit))
+        values = np.array([-limit, -limit / 2, 0, limit / 2, limit], dtype=dtype)
+        expected = np.array([0, 0.25, 0.5, 0.75, 1], dtype=dtype)
+        if power:
+            norm = mcolors.PowerNorm(2, vmin=-limit, vmax=limit)
+            expected **= 2
+        else:
+            norm = mcolors.Normalize(vmin=-limit, vmax=limit)
+>       actual = norm(values)
+                 ^^^^^^^^^^^^
+
+matplotlib/tests/test_colors.py:646: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.colors.PowerNorm object at 0x7d14a6b11e50>
+value = array([-3.0e+38, -1.5e+38,  0.0e+00,  1.5e+38,  3.0e+38], dtype=float32)
+clip = False
+
+    def __call__(self, value, clip=None):
+        if clip is None:
+            clip = self.clip
+    
+        result, is_scalar = self.process_value(value)
+    
+        self.autoscale_None(result)
+        gamma = self.gamma
+        vmin, vmax = self.vmin, self.vmax
+        if vmin > vmax:
+            raise ValueError("minvalue must be less than or equal to maxvalue")
+        elif vmin == vmax:
+            result.fill(0)
+        else:
+            if clip:
+                mask = np.ma.getmask(result)
+                result = np.ma.array(np.clip(result.filled(vmax), vmin, vmax),
+                                     mask=mask)
+            resdat = result.data
+>           resdat -= vmin
+E           RuntimeWarning: overflow encountered in subtract
+
+matplotlib/colors.py:3180: RuntimeWarning
+__________________ test_wide_linear_norm[True-float64-1e+308] __________________
+
+dtype = <class 'numpy.float64'>, limit = 1e+308, power = True
+
+    @pytest.mark.parametrize("dtype, limit", [
+        (np.float16, 60000),
+        (np.float32, 3e38),
+        (np.float64, 1e308),
+    ])
+    @pytest.mark.parametrize("power", [False, True])
+    def test_wide_linear_norm(dtype, limit, power):
+        limit = float(dtype(limit))
+        values = np.array([-limit, -limit / 2, 0, limit / 2, limit], dtype=dtype)
+        expected = np.array([0, 0.25, 0.5, 0.75, 1], dtype=dtype)
+        if power:
+            norm = mcolors.PowerNorm(2, vmin=-limit, vmax=limit)
+            expected **= 2
+        else:
+            norm = mcolors.Normalize(vmin=-limit, vmax=limit)
+>       actual = norm(values)
+                 ^^^^^^^^^^^^
+
+matplotlib/tests/test_colors.py:646: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.colors.PowerNorm object at 0x7d14a6b13800>
+value = array([-1.e+308, -5.e+307,  0.e+000,  5.e+307,  1.e+308]), clip = False
+
+    def __call__(self, value, clip=None):
+        if clip is None:
+            clip = self.clip
+    
+        result, is_scalar = self.process_value(value)
+    
+        self.autoscale_None(result)
+        gamma = self.gamma
+        vmin, vmax = self.vmin, self.vmax
+        if vmin > vmax:
+            raise ValueError("minvalue must be less than or equal to maxvalue")
+        elif vmin == vmax:
+            result.fill(0)
+        else:
+            if clip:
+                mask = np.ma.getmask(result)
+                result = np.ma.array(np.clip(result.filled(vmax), vmin, vmax),
+                                     mask=mask)
+            resdat = result.data
+>           resdat -= vmin
+E           RuntimeWarning: overflow encountered in subtract
+
+matplotlib/colors.py:3180: RuntimeWarning
+_____________ test_wide_linear_norm_inverse[False-float64-1e+308] ______________
+
+dtype = <class 'numpy.float64'>, limit = 1e+308, power = False
+
+    @pytest.mark.parametrize("dtype, limit", [
+        (np.float16, 60000),
+        (np.float32, 3e38),
+        (np.float64, 1e308),
+    ])
+    @pytest.mark.parametrize("power", [False, True])
+    def test_wide_linear_norm_inverse(dtype, limit, power):
+        limit = float(dtype(limit))
+        values = np.array([0, 0.25, 0.5, 0.75, 1], dtype=dtype)
+        expected = np.array([-limit, -limit / 2, 0, limit / 2, limit], dtype=dtype)
+        if power:
+            norm = mcolors.PowerNorm(2, vmin=-limit, vmax=limit)
+            values **= 2
+        else:
+            norm = mcolors.Normalize(vmin=-limit, vmax=limit)
+>       assert_array_equal(norm.inverse(values), expected)
+                           ^^^^^^^^^^^^^^^^^^^^
+
+matplotlib/tests/test_colors.py:667: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.colors.Normalize object at 0x7d14a6b139b0>
+value = array([0.  , 0.25, 0.5 , 0.75, 1.  ])
+
+    def inverse(self, value):
+        """
+        Maps the normalized value (i.e., index in the colormap) back to image
+        data value.
+    
+        Parameters
+        ----------
+        value
+            Normalized value.
+        """
+        if not self.scaled():
+            raise ValueError("Not invertible until both vmin and vmax are set")
+        (vmin,), _ = self.process_value(self.vmin)
+        (vmax,), _ = self.process_value(self.vmax)
+    
+        if np.iterable(value):
+            val = np.ma.asarray(value)
+>           return vmin + val * (vmax - vmin)
+                                 ^^^^^^^^^^^
+E           RuntimeWarning: overflow encountered in scalar subtract
+
+matplotlib/colors.py:2583: RuntimeWarning
+______________ test_wide_linear_norm_inverse[True-float16-60000] _______________
+
+dtype = <class 'numpy.float16'>, limit = 60000.0, power = True
+
+    @pytest.mark.parametrize("dtype, limit", [
+        (np.float16, 60000),
+        (np.float32, 3e38),
+        (np.float64, 1e308),
+    ])
+    @pytest.mark.parametrize("power", [False, True])
+    def test_wide_linear_norm_inverse(dtype, limit, power):
+        limit = float(dtype(limit))
+        values = np.array([0, 0.25, 0.5, 0.75, 1], dtype=dtype)
+        expected = np.array([-limit, -limit / 2, 0, limit / 2, limit], dtype=dtype)
+        if power:
+            norm = mcolors.PowerNorm(2, vmin=-limit, vmax=limit)
+            values **= 2
+        else:
+            norm = mcolors.Normalize(vmin=-limit, vmax=limit)
+>       assert_array_equal(norm.inverse(values), expected)
+                           ^^^^^^^^^^^^^^^^^^^^
+
+matplotlib/tests/test_colors.py:667: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.colors.PowerNorm object at 0x7d14a685eae0>
+value = array([0.    , 0.0625, 0.25  , 0.5625, 1.    ], dtype=float16)
+
+    def inverse(self, value):
+        if not self.scaled():
+            raise ValueError("Not invertible until scaled")
+    
+        result, is_scalar = self.process_value(value)
+    
+        gamma = self.gamma
+        vmin, vmax = self.vmin, self.vmax
+    
+        resdat = result.data
+        resdat[resdat > 0] = np.power(resdat[resdat > 0], 1 / gamma)
+>       resdat *= (vmax - vmin)
+E       RuntimeWarning: overflow encountered in cast
+
+matplotlib/colors.py:3200: RuntimeWarning
+______________ test_wide_linear_norm_inverse[True-float32-3e+38] _______________
+
+dtype = <class 'numpy.float32'>, limit = 3.0000000054977558e+38, power = True
+
+    @pytest.mark.parametrize("dtype, limit", [
+        (np.float16, 60000),
+        (np.float32, 3e38),
+        (np.float64, 1e308),
+    ])
+    @pytest.mark.parametrize("power", [False, True])
+    def test_wide_linear_norm_inverse(dtype, limit, power):
+        limit = float(dtype(limit))
+        values = np.array([0, 0.25, 0.5, 0.75, 1], dtype=dtype)
+        expected = np.array([-limit, -limit / 2, 0, limit / 2, limit], dtype=dtype)
+        if power:
+            norm = mcolors.PowerNorm(2, vmin=-limit, vmax=limit)
+            values **= 2
+        else:
+            norm = mcolors.Normalize(vmin=-limit, vmax=limit)
+>       assert_array_equal(norm.inverse(values), expected)
+                           ^^^^^^^^^^^^^^^^^^^^
+
+matplotlib/tests/test_colors.py:667: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.colors.PowerNorm object at 0x7d14a685fc50>
+value = array([0.    , 0.0625, 0.25  , 0.5625, 1.    ], dtype=float32)
+
+    def inverse(self, value):
+        if not self.scaled():
+            raise ValueError("Not invertible until scaled")
+    
+        result, is_scalar = self.process_value(value)
+    
+        gamma = self.gamma
+        vmin, vmax = self.vmin, self.vmax
+    
+        resdat = result.data
+        resdat[resdat > 0] = np.power(resdat[resdat > 0], 1 / gamma)
+>       resdat *= (vmax - vmin)
+E       RuntimeWarning: overflow encountered in cast
+
+matplotlib/colors.py:3200: RuntimeWarning
+______________ test_wide_linear_norm_inverse[True-float64-1e+308] ______________
+
+dtype = <class 'numpy.float64'>, limit = 1e+308, power = True
+
+    @pytest.mark.parametrize("dtype, limit", [
+        (np.float16, 60000),
+        (np.float32, 3e38),
+        (np.float64, 1e308),
+    ])
+    @pytest.mark.parametrize("power", [False, True])
+    def test_wide_linear_norm_inverse(dtype, limit, power):
+        limit = float(dtype(limit))
+        values = np.array([0, 0.25, 0.5, 0.75, 1], dtype=dtype)
+        expected = np.array([-limit, -limit / 2, 0, limit / 2, limit], dtype=dtype)
+        if power:
+            norm = mcolors.PowerNorm(2, vmin=-limit, vmax=limit)
+            values **= 2
+        else:
+            norm = mcolors.Normalize(vmin=-limit, vmax=limit)
+>       assert_array_equal(norm.inverse(values), expected)
+                           ^^^^^^^^^^^^^^^^^^^^
+
+matplotlib/tests/test_colors.py:667: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.colors.PowerNorm object at 0x7d14a6b13170>
+value = array([0.    , 0.0625, 0.25  , 0.5625, 1.    ])
+
+    def inverse(self, value):
+        if not self.scaled():
+            raise ValueError("Not invertible until scaled")
+    
+        result, is_scalar = self.process_value(value)
+    
+        gamma = self.gamma
+        vmin, vmax = self.vmin, self.vmax
+    
+        resdat = result.data
+        resdat[resdat > 0] = np.power(resdat[resdat > 0], 1 / gamma)
+>       resdat *= (vmax - vmin)
+E       RuntimeWarning: invalid value encountered in multiply
+
+matplotlib/colors.py:3200: RuntimeWarning
+_____________________ test_wide_linear_norm_clip_and_mask ______________________
+
+    def test_wide_linear_norm_clip_and_mask():
+        norm = mcolors.Normalize(vmin=-1e308, vmax=1e308)
+        values = np.ma.array([-1.5e308, -1e308, 0, 1e308, 1.5e308],
+                             mask=[False, False, True, False, False])
+>       result = norm(values)
+                 ^^^^^^^^^^^^
+
+matplotlib/tests/test_colors.py:675: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.colors.Normalize object at 0x7d14a6b133e0>
+value = masked_array(data=[-1.5e+308, -1e+308, --, 1e+308, 1.5e+308],
+             mask=[False, False,  True, False, False],
+       fill_value=1e+20)
+clip = False
+
+    def __call__(self, value, clip=None):
+        # docstring inherited
+        if clip is None:
+            clip = self.clip
+    
+        result, is_scalar = self.process_value(value)
+    
+        if self.vmin is None or self.vmax is None:
+            self.autoscale_None(result)
+        # Convert at least to float, without losing precision.
+        (vmin,), _ = self.process_value(self.vmin)
+        (vmax,), _ = self.process_value(self.vmax)
+        if vmin == vmax:
+            result.fill(0)  # Or should it be all masked?  Or 0.5?
+        elif vmin > vmax:
+            raise ValueError("minvalue must be less than or equal to maxvalue")
+        else:
+            if clip:
+                mask = np.ma.getmask(result)
+                result = np.ma.array(np.clip(result.filled(vmax), vmin, vmax),
+                                     mask=mask)
+            # ma division is very slow; we can take a shortcut
+            resdat = result.data
+>           resdat -= vmin
+E           RuntimeWarning: overflow encountered in subtract
+
+matplotlib/colors.py:2559: RuntimeWarning
+=========================== short test summary info ============================
+FAILED matplotlib/tests/test_colors.py::test_wide_linear_norm[False-float16-60000]
+FAILED matplotlib/tests/test_colors.py::test_wide_linear_norm[False-float32-3e+38]
+FAILED matplotlib/tests/test_colors.py::test_wide_linear_norm[False-float64-1e+308]
+FAILED matplotlib/tests/test_colors.py::test_wide_linear_norm[True-float16-60000]
+FAILED matplotlib/tests/test_colors.py::test_wide_linear_norm[True-float32-3e+38]
+FAILED matplotlib/tests/test_colors.py::test_wide_linear_norm[True-float64-1e+308]
+FAILED matplotlib/tests/test_colors.py::test_wide_linear_norm_inverse[False-float64-1e+308]
+FAILED matplotlib/tests/test_colors.py::test_wide_linear_norm_inverse[True-float16-60000]
+FAILED matplotlib/tests/test_colors.py::test_wide_linear_norm_inverse[True-float32-3e+38]
+FAILED matplotlib/tests/test_colors.py::test_wide_linear_norm_inverse[True-float64-1e+308]
+FAILED matplotlib/tests/test_colors.py::test_wide_linear_norm_clip_and_mask
+11 failed, 2 passed, 329 deselected in 2.43s
+
+Exit status: 1

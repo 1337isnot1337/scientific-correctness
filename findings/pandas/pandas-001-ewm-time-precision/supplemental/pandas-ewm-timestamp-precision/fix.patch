@@ -1,0 +1,55 @@
+diff --git a/pandas/core/window/ewm.py b/pandas/core/window/ewm.py
+index bd983b5..705596c 100644
+--- a/pandas/core/window/ewm.py
++++ b/pandas/core/window/ewm.py
+@@ -118,9 +118,17 @@ def _calculate_deltas(
+     unit = cast("TimeUnit", unit)
+     if isinstance(times, ABCSeries):
+         times = times._values
+-    _times = np.asarray(times.view(np.int64), dtype=np.float64)
++    ticks = np.asarray(times.view(np.int64))
++    # Convert elapsed times to float only after subtracting so that nearby
++    # timestamps remain distinct. Unsigned differences also preserve the
++    # magnitude of intervals wider than the signed integer range.
++    deltas = np.diff(ticks.view(np.uint64))
++    backwards = ticks[1:] < ticks[:-1]
++    deltas[backwards] = -deltas[backwards]
++    elapsed = deltas.astype(np.float64)
++    elapsed[backwards] *= -1
+     _halflife = float(Timedelta(halflife).as_unit(unit)._value)
+-    return np.diff(_times) / _halflife
++    return elapsed / _halflife
+ 
+ 
+ @set_module("pandas.api.typing")
+diff --git a/pandas/tests/window/test_ewm.py b/pandas/tests/window/test_ewm.py
+index 455d03f..e4b2460 100644
+--- a/pandas/tests/window/test_ewm.py
++++ b/pandas/tests/window/test_ewm.py
+@@ -118,6 +118,26 @@ def test_ewma_with_times_variable_spacing(tz_aware_fixture, unit, adjust):
+     tm.assert_frame_equal(result, expected)
+ 
+ 
++def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
++    times = pd.date_range(
++        "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
++    )
++    values = pd.Series([0.0, 1.0])
++    result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
++    expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
++    tm.assert_series_equal(result, expected)
++
++
++def test_ewma_with_times_interval_exceeding_int64(adjust):
++    # At nanosecond resolution, this two-half-life interval exceeds int64.
++    times = np.array([-(2**62), 2**62], dtype="int64").view("datetime64[ns]")
++    halflife = pd.Timedelta(2**62, unit="ns")
++    values = pd.Series([0.0, 1.0])
++    result = values.ewm(times=times, halflife=halflife, adjust=adjust).mean()
++    expected = pd.Series([0.0, 0.8 if adjust else 0.75])
++    tm.assert_series_equal(result, expected)
++
++
+ def test_ewm_with_nat_raises(halflife_with_times):
+     # GH#38535
+     ser = pd.Series(range(1))

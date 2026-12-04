@@ -1,0 +1,15 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 67%]
+..................................                                       [100%]
+============================= slowest 30 durations =============================
+0.02s call     ::TestWeightstats::test_comparemeans_convenient_interface
+0.02s call     ::test_ztest_ztost
+0.01s call     ::TestZTest::test
+0.01s call     ::TestSim2::test_quantiles
+
+(26 durations < 0.005s hidden.  Use -vv to show these durations.)
+106 passed in 1.43s
+
+Exit status: 0

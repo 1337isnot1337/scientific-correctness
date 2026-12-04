@@ -1,0 +1,3 @@
+numpy: 29241 residuals and 81 maxima match rounded Python integers
+array_api_strict: 29241 residuals and 81 maxima match rounded Python integers
+array_api_strict: 29241 residuals and 81 maxima within 1 float32 ULP

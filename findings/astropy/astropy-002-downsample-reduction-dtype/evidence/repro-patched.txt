@@ -1,0 +1,10 @@
+Astropy 9.0.0.dev54+g7957d1010
+None represents a masked value; nan represents an unmasked NaN.
+Default mean of int8 column expected [100.5, None, 7]
+  actual [100.5, None, 7.0], dtype float64
+Sum of int8 column expected [201, None, 7]
+  actual [201, None, 7], dtype int64
+Default mean of integer Quantity expected [100.5, nan, 7]
+  actual [100.5, nan, 7.0], dtype float64
+Sum of integer Quantity expected [9007199254740993, None, 7]
+  actual [9007199254740993, None, 7], dtype int64

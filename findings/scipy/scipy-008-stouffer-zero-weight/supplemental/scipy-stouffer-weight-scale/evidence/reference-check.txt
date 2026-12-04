@@ -1,0 +1,3 @@
+numpy: 92 comparisons with the standard-library reference
+array_api_strict: 92 comparisons with the standard-library reference
+NumPy: NaN omission, masked p-value, and masked weight agree with deleting the pair

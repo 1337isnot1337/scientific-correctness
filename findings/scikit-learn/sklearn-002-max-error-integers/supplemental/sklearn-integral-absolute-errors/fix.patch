@@ -1,0 +1,154 @@
+diff --git a/sklearn/metrics/_regression.py b/sklearn/metrics/_regression.py
+index 19cece0..8c696b9 100644
+--- a/sklearn/metrics/_regression.py
++++ b/sklearn/metrics/_regression.py
+@@ -19,6 +19,8 @@ from sklearn.exceptions import UndefinedMetricWarning
+ from sklearn.utils._array_api import (
+     _average,
+     _find_matching_floating_dtype,
++    _is_numpy_namespace,
++    _max_precision_float_dtype,
+     _median,
+     get_namespace,
+     get_namespace_and_device,
+@@ -947,12 +949,11 @@ def median_absolute_error(
+     _, y_true, y_pred, sample_weight, multioutput = _check_reg_targets(
+         y_true, y_pred, sample_weight, multioutput, xp=xp, device=device
+     )
++    errors = _absolute_residuals(y_true, y_pred, xp, device)
+     if sample_weight is None:
+-        output_errors = _median(xp.abs(y_pred - y_true), axis=0)
++        output_errors = _median(errors, axis=0)
+     else:
+-        output_errors = _weighted_percentile(
+-            xp.abs(y_pred - y_true), sample_weight=sample_weight, average=True
+-        )
++        output_errors = _weighted_percentile(errors, sample_weight, average=True)
+     if isinstance(multioutput, str):
+         if multioutput == "raw_values":
+             return output_errors
+@@ -963,6 +964,62 @@ def median_absolute_error(
+     return float(_average(output_errors, weights=multioutput, xp=xp))
+ 
+ 
++def _absolute_residuals(y_true, y_pred, xp, device):
++    """Compute the absolute differences without integer overflow."""
++    dtypes = (y_true.dtype, y_pred.dtype)
++    if not all(xp.isdtype(dtype, ("bool", "integral")) for dtype in dtypes):
++        return xp.abs(y_true - y_pred)
++
++    float_dtype = _max_precision_float_dtype(xp, device)
++    bits = max(
++        1 if xp.isdtype(dtype, "bool") else xp.iinfo(dtype).bits for dtype in dtypes
++    )
++    exact_float_cast = bits <= 16 or (bits <= 32 and xp.finfo(float_dtype).bits == 64)
++    if _is_numpy_namespace(xp):
++        # Check actual values before taking the fast path for wide integer dtypes.
++        if exact_float_cast or all(
++            int(np.min(values)) >= -(2**53) and int(np.max(values)) <= 2**53
++            for values in (y_true, y_pred)
++        ):
++            differences = np.subtract(y_true, y_pred, dtype=float_dtype)
++            return np.abs(differences, out=differences)
++        if y_true.dtype.kind == y_pred.dtype.kind:
++            # In this order the exact difference is nonnegative and fits in uint64.
++            differences = np.subtract(
++                np.maximum(y_true, y_pred),
++                np.minimum(y_true, y_pred),
++                dtype=np.uint64,
++                casting="unsafe",
++            )
++            return differences.astype(float_dtype, copy=False)
++    elif exact_float_cast:
++        return xp.abs(xp.astype(y_true, float_dtype) - xp.astype(y_pred, float_dtype))
++
++    # Keep nearby large integers distinct. Split each value so that the
++    # signed differences of the high and low parts both fit in an integer.
++    shift, integer_dtype = (32, xp.int64) if bits == 64 else (16, xp.int32)
++    radix = 1 << shift
++    mask = radix - 1
++
++    def split(values):
++        if xp.isdtype(values.dtype, "bool") or xp.iinfo(values.dtype).max < radix:
++            values = xp.astype(values, integer_dtype, copy=False)
++        return (
++            xp.astype(values >> shift, integer_dtype, copy=False),
++            xp.astype(values & mask, integer_dtype, copy=False),
++        )
++
++    true_high, true_low = split(y_true)
++    pred_high, pred_low = split(y_pred)
++    high, low = true_high - pred_high, true_low - pred_low
++    negative = (high < 0) | ((high == 0) & (low < 0))
++    high = xp.where(negative, -high, high)
++    low = xp.where(negative, -low, low)
++    # Borrow before converting to float, so the two terms have the same sign.
++    high = high - xp.astype(low < 0, integer_dtype, copy=False)
++    return xp.astype(high, float_dtype) * radix + xp.astype(low & mask, float_dtype)
++
++
+ def _assemble_fraction_of_explained_deviance(
+     numerator, denominator, n_outputs, multioutput, force_finite, xp, device
+ ):
+@@ -1372,7 +1429,7 @@ def max_error(y_true, y_pred):
+     )
+     if y_type == "continuous-multioutput":
+         raise ValueError("Multioutput not supported in max_error")
+-    return float(xp.max(xp.abs(y_true - y_pred)))
++    return float(xp.max(_absolute_residuals(y_true, y_pred, xp, device)))
+ 
+ 
+ def _mean_tweedie_deviance(y_true, y_pred, sample_weight, power):
+diff --git a/sklearn/metrics/tests/test_regression.py b/sklearn/metrics/tests/test_regression.py
+index 8a67ff3..5fd4b78 100644
+--- a/sklearn/metrics/tests/test_regression.py
++++ b/sklearn/metrics/tests/test_regression.py
+@@ -133,6 +133,48 @@ def test_root_mean_squared_error_multioutput_raw_value():
+     assert np.sqrt(mse) == pytest.approx(rmse)
+ 
+ 
++@pytest.mark.parametrize(
++    "y_true, y_pred, expected_median, expected_max",
++    [
++        (np.array([0, 2, 4], np.uint8), np.array([2, 5, 9], np.uint8), 3, 5),
++        (np.array([100, -128], np.int8), np.array([-100, 0], np.int8), 164, 200),
++        (np.array([2**63 - 2], np.int64), np.array([2**63 - 1], np.int64), 1, 1),
++        (
++            np.array([-(2**63)], np.int64),
++            np.array([2**63 - 1], np.int64),
++            float(2**64 - 1),
++            float(2**64 - 1),
++        ),
++        (np.array([2**63 + 1], np.uint64), np.array([2**63 - 1], np.int64), 2, 2),
++        (
++            np.array([-(2**63)], np.int64),
++            np.array([2**64 - 1], np.uint64),
++            float(2**64 + 2**63 - 1),
++            float(2**64 + 2**63 - 1),
++        ),
++        (np.array([False, False]), np.array([True, False]), 0.5, 1),
++    ],
++)
++def test_absolute_residual_metrics_integral(
++    y_true, y_pred, expected_median, expected_max
++):
++    assert median_absolute_error(y_true, y_pred) == expected_median
++    assert median_absolute_error(y_pred, y_true) == expected_median
++    assert max_error(y_true, y_pred) == expected_max
++    assert max_error(y_pred, y_true) == expected_max
++
++
++def test_median_absolute_error_integral_weighted_multioutput():
++    y_true = np.array([[4, 2], [1, 7]], dtype=np.uint8)
++    y_pred = np.array([[0, 3], [7, 4]], dtype=np.uint8)
++    assert_array_equal(
++        median_absolute_error(
++            y_true, y_pred, sample_weight=[3, 1], multioutput="raw_values"
++        ),
++        [4, 1],
++    )
++
++
+ def test_multioutput_regression():
+     y_true = np.array([[1, 0, 0, 1], [0, 1, 1, 1], [1, 1, 0, 1]])
+     y_pred = np.array([[0, 0, 0, 1], [1, 0, 1, 1], [0, 0, 0, 1]])

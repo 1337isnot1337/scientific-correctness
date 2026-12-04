@@ -1,0 +1,3 @@
+# Astropy multidimensional downsampling
+
+As of December 3, 2026, Astropy issue #13225 reports that `aggregate_downsample()` can return incorrect results for a column with trailing dimensions. Open PR #20286 supplies a reproducer and changes the reduction and output shape to preserve those dimensions. The current default branch was `7957d101088c623e6dc6e5d64c698176b211b2b2`. This candidate has prior art and was excluded from the patch set. [Issue #13225](https://github.com/astropy/astropy/issues/13225) · [PR #20286](https://github.com/astropy/astropy/pull/20286) · [Source verification](../../../findings/astropy/astropy-001-downsample-shared-edge/evidence/source-check.txt)

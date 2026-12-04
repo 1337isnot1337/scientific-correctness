@@ -1,0 +1,298 @@
+FF.FF.FF                                                                 [100%]
+=================================== FAILURES ===================================
+_________ test_absolute_residual_metrics_integral[y_true0-y_pred0-3-5] _________
+
+y_true = array([0, 2, 4], dtype=uint8), y_pred = array([2, 5, 9], dtype=uint8)
+expected_median = 3, expected_max = 5
+
+    @pytest.mark.parametrize(
+        "y_true, y_pred, expected_median, expected_max",
+        [
+            (np.array([0, 2, 4], np.uint8), np.array([2, 5, 9], np.uint8), 3, 5),
+            (np.array([100, -128], np.int8), np.array([-100, 0], np.int8), 164, 200),
+            (np.array([2**63 - 2], np.int64), np.array([2**63 - 1], np.int64), 1, 1),
+            (
+                np.array([-(2**63)], np.int64),
+                np.array([2**63 - 1], np.int64),
+                float(2**64 - 1),
+                float(2**64 - 1),
+            ),
+            (np.array([2**63 + 1], np.uint64), np.array([2**63 - 1], np.int64), 2, 2),
+            (
+                np.array([-(2**63)], np.int64),
+                np.array([2**64 - 1], np.uint64),
+                float(2**64 + 2**63 - 1),
+                float(2**64 + 2**63 - 1),
+            ),
+            (np.array([False, False]), np.array([True, False]), 0.5, 1),
+        ],
+    )
+    def test_absolute_residual_metrics_integral(
+        y_true, y_pred, expected_median, expected_max
+    ):
+        assert median_absolute_error(y_true, y_pred) == expected_median
+>       assert median_absolute_error(y_pred, y_true) == expected_median
+E       assert 253.0 == 3
+E        +  where 253.0 = median_absolute_error(array([2, 5, 9], dtype=uint8), array([0, 2, 4], dtype=uint8))
+
+sklearn/metrics/tests/test_regression.py:162: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+I: Seeding RNGs with 971337405
+_______ test_absolute_residual_metrics_integral[y_true1-y_pred1-164-200] _______
+
+y_true = array([ 100, -128], dtype=int8)
+y_pred = array([-100,    0], dtype=int8), expected_median = 164
+expected_max = 200
+
+    @pytest.mark.parametrize(
+        "y_true, y_pred, expected_median, expected_max",
+        [
+            (np.array([0, 2, 4], np.uint8), np.array([2, 5, 9], np.uint8), 3, 5),
+            (np.array([100, -128], np.int8), np.array([-100, 0], np.int8), 164, 200),
+            (np.array([2**63 - 2], np.int64), np.array([2**63 - 1], np.int64), 1, 1),
+            (
+                np.array([-(2**63)], np.int64),
+                np.array([2**63 - 1], np.int64),
+                float(2**64 - 1),
+                float(2**64 - 1),
+            ),
+            (np.array([2**63 + 1], np.uint64), np.array([2**63 - 1], np.int64), 2, 2),
+            (
+                np.array([-(2**63)], np.int64),
+                np.array([2**64 - 1], np.uint64),
+                float(2**64 + 2**63 - 1),
+                float(2**64 + 2**63 - 1),
+            ),
+            (np.array([False, False]), np.array([True, False]), 0.5, 1),
+        ],
+    )
+    def test_absolute_residual_metrics_integral(
+        y_true, y_pred, expected_median, expected_max
+    ):
+>       assert median_absolute_error(y_true, y_pred) == expected_median
+E       assert -36.0 == 164
+E        +  where -36.0 = median_absolute_error(array([ 100, -128], dtype=int8), array([-100,    0], dtype=int8))
+
+sklearn/metrics/tests/test_regression.py:161: AssertionError
+_ test_absolute_residual_metrics_integral[y_true3-y_pred3-1.8446744073709552e+19-1.8446744073709552e+19] _
+
+y_true = array([-9223372036854775808]), y_pred = array([9223372036854775807])
+expected_median = 1.8446744073709552e+19, expected_max = 1.8446744073709552e+19
+
+    @pytest.mark.parametrize(
+        "y_true, y_pred, expected_median, expected_max",
+        [
+            (np.array([0, 2, 4], np.uint8), np.array([2, 5, 9], np.uint8), 3, 5),
+            (np.array([100, -128], np.int8), np.array([-100, 0], np.int8), 164, 200),
+            (np.array([2**63 - 2], np.int64), np.array([2**63 - 1], np.int64), 1, 1),
+            (
+                np.array([-(2**63)], np.int64),
+                np.array([2**63 - 1], np.int64),
+                float(2**64 - 1),
+                float(2**64 - 1),
+            ),
+            (np.array([2**63 + 1], np.uint64), np.array([2**63 - 1], np.int64), 2, 2),
+            (
+                np.array([-(2**63)], np.int64),
+                np.array([2**64 - 1], np.uint64),
+                float(2**64 + 2**63 - 1),
+                float(2**64 + 2**63 - 1),
+            ),
+            (np.array([False, False]), np.array([True, False]), 0.5, 1),
+        ],
+    )
+    def test_absolute_residual_metrics_integral(
+        y_true, y_pred, expected_median, expected_max
+    ):
+>       assert median_absolute_error(y_true, y_pred) == expected_median
+E       assert 1.0 == 1.8446744073709552e+19
+E        +  where 1.0 = median_absolute_error(array([-9223372036854775808]), array([9223372036854775807]))
+
+sklearn/metrics/tests/test_regression.py:161: AssertionError
+_________ test_absolute_residual_metrics_integral[y_true4-y_pred4-2-2] _________
+
+y_true = array([9223372036854775809], dtype=uint64)
+y_pred = array([9223372036854775807]), expected_median = 2, expected_max = 2
+
+    @pytest.mark.parametrize(
+        "y_true, y_pred, expected_median, expected_max",
+        [
+            (np.array([0, 2, 4], np.uint8), np.array([2, 5, 9], np.uint8), 3, 5),
+            (np.array([100, -128], np.int8), np.array([-100, 0], np.int8), 164, 200),
+            (np.array([2**63 - 2], np.int64), np.array([2**63 - 1], np.int64), 1, 1),
+            (
+                np.array([-(2**63)], np.int64),
+                np.array([2**63 - 1], np.int64),
+                float(2**64 - 1),
+                float(2**64 - 1),
+            ),
+            (np.array([2**63 + 1], np.uint64), np.array([2**63 - 1], np.int64), 2, 2),
+            (
+                np.array([-(2**63)], np.int64),
+                np.array([2**64 - 1], np.uint64),
+                float(2**64 + 2**63 - 1),
+                float(2**64 + 2**63 - 1),
+            ),
+            (np.array([False, False]), np.array([True, False]), 0.5, 1),
+        ],
+    )
+    def test_absolute_residual_metrics_integral(
+        y_true, y_pred, expected_median, expected_max
+    ):
+>       assert median_absolute_error(y_true, y_pred) == expected_median
+E       assert 0.0 == 2
+E        +  where 0.0 = median_absolute_error(array([9223372036854775809], dtype=uint64), array([9223372036854775807]))
+
+sklearn/metrics/tests/test_regression.py:161: AssertionError
+________ test_absolute_residual_metrics_integral[y_true6-y_pred6-0.5-1] ________
+
+y_true = array([False, False]), y_pred = array([ True, False])
+expected_median = 0.5, expected_max = 1
+
+    @pytest.mark.parametrize(
+        "y_true, y_pred, expected_median, expected_max",
+        [
+            (np.array([0, 2, 4], np.uint8), np.array([2, 5, 9], np.uint8), 3, 5),
+            (np.array([100, -128], np.int8), np.array([-100, 0], np.int8), 164, 200),
+            (np.array([2**63 - 2], np.int64), np.array([2**63 - 1], np.int64), 1, 1),
+            (
+                np.array([-(2**63)], np.int64),
+                np.array([2**63 - 1], np.int64),
+                float(2**64 - 1),
+                float(2**64 - 1),
+            ),
+            (np.array([2**63 + 1], np.uint64), np.array([2**63 - 1], np.int64), 2, 2),
+            (
+                np.array([-(2**63)], np.int64),
+                np.array([2**64 - 1], np.uint64),
+                float(2**64 + 2**63 - 1),
+                float(2**64 + 2**63 - 1),
+            ),
+            (np.array([False, False]), np.array([True, False]), 0.5, 1),
+        ],
+    )
+    def test_absolute_residual_metrics_integral(
+        y_true, y_pred, expected_median, expected_max
+    ):
+>       assert median_absolute_error(y_true, y_pred) == expected_median
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+sklearn/metrics/tests/test_regression.py:161: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sklearn/utils/_param_validation.py:218: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+y_true = array([[False],
+       [False]])
+y_pred = array([[ True],
+       [False]]), multioutput = 'uniform_average'
+sample_weight = None
+
+    @validate_params(
+        {
+            "y_true": ["array-like"],
+            "y_pred": ["array-like"],
+            "multioutput": [StrOptions({"raw_values", "uniform_average"}), "array-like"],
+            "sample_weight": ["array-like", None],
+        },
+        prefer_skip_nested_validation=True,
+    )
+    def median_absolute_error(
+        y_true, y_pred, *, multioutput="uniform_average", sample_weight=None
+    ):
+        """Median absolute error regression loss.
+    
+        Median absolute error output is non-negative floating point. The best value
+        is 0.0. Read more in the :ref:`User Guide <median_absolute_error>`.
+    
+        Parameters
+        ----------
+        y_true : array-like of shape (n_samples,) or (n_samples, n_outputs)
+            Ground truth (correct) target values.
+    
+        y_pred : array-like of shape (n_samples,) or (n_samples, n_outputs)
+            Estimated target values.
+    
+        multioutput : {'raw_values', 'uniform_average'} or array-like of shape \
+                (n_outputs,), default='uniform_average'
+            Defines aggregating of multiple output values. Array-like value defines
+            weights used to average errors.
+    
+            'raw_values' :
+                Returns a full set of errors in case of multioutput input.
+    
+            'uniform_average' :
+                Errors of all outputs are averaged with uniform weight.
+    
+        sample_weight : array-like of shape (n_samples,), default=None
+            Sample weights.
+    
+        Returns
+        -------
+        loss : float or ndarray of floats
+            If multioutput is 'raw_values', then mean absolute error is returned
+            for each output separately.
+            If multioutput is 'uniform_average' or an ndarray of weights, then the
+            weighted average of all output errors is returned.
+    
+        Examples
+        --------
+        >>> from sklearn.metrics import median_absolute_error
+        >>> y_true = [3, -0.5, 2, 7]
+        >>> y_pred = [2.5, 0.0, 2, 8]
+        >>> median_absolute_error(y_true, y_pred)
+        0.5
+        >>> y_true = [[0.5, 1], [-1, 1], [7, -6]]
+        >>> y_pred = [[0, 2], [-1, 2], [8, -5]]
+        >>> median_absolute_error(y_true, y_pred)
+        0.75
+        >>> median_absolute_error(y_true, y_pred, multioutput='raw_values')
+        array([0.5, 1. ])
+        >>> median_absolute_error(y_true, y_pred, multioutput=[0.3, 0.7])
+        0.85
+        """
+        xp, _, device = get_namespace_and_device(y_pred)
+        _, y_true, y_pred, sample_weight, multioutput = _check_reg_targets(
+            y_true, y_pred, sample_weight, multioutput, xp=xp, device=device
+        )
+        if sample_weight is None:
+>           output_errors = _median(xp.abs(y_pred - y_true), axis=0)
+                                           ^^^^^^^^^^^^^^^
+E           TypeError: numpy boolean subtract, the `-` operator, is not supported, use the bitwise_xor, the `^` operator, or the logical_xor function instead.
+
+sklearn/metrics/_regression.py:951: TypeError
+___________ test_median_absolute_error_integral_weighted_multioutput ___________
+
+    def test_median_absolute_error_integral_weighted_multioutput():
+        y_true = np.array([[4, 2], [1, 7]], dtype=np.uint8)
+        y_pred = np.array([[0, 3], [7, 4]], dtype=np.uint8)
+>       assert_array_equal(
+            median_absolute_error(
+                y_true, y_pred, sample_weight=[3, 1], multioutput="raw_values"
+            ),
+            [4, 1],
+        )
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 1 / 2 (50%)
+E       Mismatch at index:
+E        [0]: 252.0 (ACTUAL), 4 (DESIRED)
+E       Max absolute difference among violations: 248.
+E       Max relative difference among violations: 62.
+E        ACTUAL: array([252.,   1.])
+E        DESIRED: array([4, 1])
+
+sklearn/metrics/tests/test_regression.py:170: AssertionError
+=========================== short test summary info ============================
+FAILED sklearn/metrics/tests/test_regression.py::test_absolute_residual_metrics_integral[y_true0-y_pred0-3-5]
+FAILED sklearn/metrics/tests/test_regression.py::test_absolute_residual_metrics_integral[y_true1-y_pred1-164-200]
+FAILED sklearn/metrics/tests/test_regression.py::test_absolute_residual_metrics_integral[y_true3-y_pred3-1.8446744073709552e+19-1.8446744073709552e+19]
+FAILED sklearn/metrics/tests/test_regression.py::test_absolute_residual_metrics_integral[y_true4-y_pred4-2-2]
+FAILED sklearn/metrics/tests/test_regression.py::test_absolute_residual_metrics_integral[y_true6-y_pred6-0.5-1]
+FAILED sklearn/metrics/tests/test_regression.py::test_median_absolute_error_integral_weighted_multioutput
+6 failed, 2 passed, 28 deselected in 0.26s
+
+Exit status: 1

@@ -1,0 +1,88 @@
+GitHub searches covered repository issues and pull requests in titles, bodies, and indexed comments. Both open and closed items were searched.
+2026-12-04T08:18:30-06:00
+
+Query "mean_poisson_deviance" "negative"
+11
+15531	issue	open	Enforce positive sample_weight
+35010	pr	closed	ENH Expose min_cat_support parameter in HistGradientBoosting
+35009	pr	closed	ENH Expose min_cat_support parameter in HistGradientBoosting
+22548	pr	closed	ENH migrate GLMs / TweedieRegressor to linear loss
+29549	issue	closed	Follow-up after mean_poisson_deviance array API PR
+26176	pr	closed	fix(areaScores): consistency b/w aupr auroc
+28106	pr	closed	ENH Use Array API in mean_tweedie_deviance
+19836	pr	closed	ENH Adds Poisson criterion in RandomForestRegressor #19304
+18737	pr	closed	FIX numerical rounding issue causing test_poisson_zero_nodes to fail at random
+17386	pr	closed	[MRG] ENH add Poisson splitting criterion for single trees
+14300	pr	closed	Minimal Generalized linear models implementation (L2 + lbfgs)
+
+Query "mean_poisson_deviance" "underflow"
+0
+
+Query "mean_poisson_deviance" "precision"
+9
+11435	issue	open	Metrics which are degenerate with a single sample should raise an error if passed a single sample
+15531	issue	open	Enforce positive sample_weight
+26024	issue	closed	Make more of the "tools" of scikit-learn Array API compatible
+25639	pr	closed	FEA Implementation of "threshold-dependent metric per threshold value" curve
+32143	pr	closed	FEAT: Add adjusted_r2_score metric
+32142	pr	closed	FEAT: Add adjusted_r2_score metric
+32141	pr	closed	Feature adjusted r2
+30128	pr	closed	ENH Reduce redundancy in floating type checks for Array API support in `_regression.py`
+18737	pr	closed	FIX numerical rounding issue causing test_poisson_zero_nodes to fail at random
+
+Query "poisson deviance" "numerical"
+9
+15123	issue	closed	A common private module for differentiable loss functions used as objective functions in estimators
+26176	pr	closed	fix(areaScores): consistency b/w aupr auroc
+30081	pr	closed	MAINT fragmenting the changelog of 1.6
+22409	pr	closed	FEA Add Gamma deviance as loss function to HGBT
+19088	pr	closed	[MRG] Common Private Loss Module
+19836	pr	closed	ENH Adds Poisson criterion in RandomForestRegressor #19304
+18737	pr	closed	FIX numerical rounding issue causing test_poisson_zero_nodes to fail at random
+15761	issue	closed	Fix documentation of default values in all classes
+14300	pr	closed	Minimal Generalized linear models implementation (L2 + lbfgs)
+
+Query "mean_gamma_deviance" "negative"
+7
+15531	issue	open	Enforce positive sample_weight
+35010	pr	closed	ENH Expose min_cat_support parameter in HistGradientBoosting
+35009	pr	closed	ENH Expose min_cat_support parameter in HistGradientBoosting
+26176	pr	closed	fix(areaScores): consistency b/w aupr auroc
+22409	pr	closed	FEA Add Gamma deviance as loss function to HGBT
+18394	pr	closed	ENH Add Categorical support for HistGradientBoosting
+17036	pr	closed	FEA add d2_tweedie_score
+
+Query "mean_gamma_deviance" "precision"
+9
+11435	issue	open	Metrics which are degenerate with a single sample should raise an error if passed a single sample
+15531	issue	open	Enforce positive sample_weight
+26024	issue	closed	Make more of the "tools" of scikit-learn Array API compatible
+29382	pr	closed	Release 1.5.1
+25639	pr	closed	FEA Implementation of "threshold-dependent metric per threshold value" curve
+32143	pr	closed	FEAT: Add adjusted_r2_score metric
+32142	pr	closed	FEAT: Add adjusted_r2_score metric
+32141	pr	closed	Feature adjusted r2
+30128	pr	closed	ENH Reduce redundancy in floating type checks for Array API support in `_regression.py`
+
+Query "mean_tweedie_deviance" "cancellation"
+0
+
+Query "tweedie deviance" "log1p"
+1
+14300	pr	closed	Minimal Generalized linear models implementation (L2 + lbfgs)
+
+Query "tweedie deviance" "cancellation"
+0
+
+Manually reviewed related records
+https://github.com/scikit-learn/scikit-learn/issues/29549 and https://github.com/scikit-learn/scikit-learn/pull/28106 concern namespace interoperability and Array API support.
+https://github.com/scikit-learn/scikit-learn/pull/18737 is about rounding near zero in the cumulative target sum of a decision-tree split criterion, separate from the public scoring functions.
+https://github.com/scikit-learn/scikit-learn/pull/22409 adds Gamma loss to histogram gradient boosting. Its tests compare against the public metric.
+https://github.com/scikit-learn/scikit-learn/pull/14300 introduced GLM support. Its discussion of log1p and Poisson did not cover this cancellation in the public metric.
+https://github.com/scikit-learn/scikit-learn/issues/15531 is about negative sample weights. The reproductions use no weights or strictly positive weights.
+https://github.com/scikit-learn/scikit-learn/pull/17036 introduced D2 Tweedie scoring.
+The current checkout's doc/whats_new was searched for the three metric names and D2; no corresponding fix was found.
+Web searches included the metric names, negative values, close predictions, cancellation and numerical precision.
+
+Mathematical prior art used in the patch
+https://cloud.r-project.org/web/packages/DPQ/vignettes/log1pmx-etc.pdf discusses stable near-equality evaluation of the Poisson deviance part and log1p transformations. The local patch applies the odd-power log-ratio expansion to the public scikit-learn metric paths.

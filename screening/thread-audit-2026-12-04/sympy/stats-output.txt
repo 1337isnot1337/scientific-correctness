@@ -1,0 +1,5 @@
+SymPy 1.15.0rc2.post231.dev0+g1f573c2.uninstalled
+Binomial sum of scores 4, density 0, expected 1/2
+Bernoulli constant 7, probability 1/2, expected 1
+Binomial constant 14, probability 1/4, expected 1
+Skellam at 1 with rates 1 and 0, density nan, expected exp(-1)

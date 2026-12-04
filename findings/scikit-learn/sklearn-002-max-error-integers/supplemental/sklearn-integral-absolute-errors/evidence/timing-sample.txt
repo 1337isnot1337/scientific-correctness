@@ -1,0 +1,14 @@
+head
+max_error float64 0.392 ms/call
+median_absolute_error float64 0.831 ms/call
+max_error int64 small values 0.300 ms/call
+median_absolute_error int64 small values 0.509 ms/call
+max_error int64 near the positive limit 0.285 ms/call
+median_absolute_error int64 near the positive limit 0.573 ms/call
+patched
+max_error float64 0.463 ms/call
+median_absolute_error float64 0.894 ms/call
+max_error int64 small values 0.505 ms/call
+median_absolute_error int64 small values 1.221 ms/call
+max_error int64 near the positive limit 1.683 ms/call
+median_absolute_error int64 near the positive limit 1.085 ms/call

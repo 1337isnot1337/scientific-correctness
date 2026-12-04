@@ -1,0 +1,6 @@
+Xarray 2026.12.1.dev1+g3539ba4f1
+boolean indicator: expected 1, actual 0.5, cumulative 0.5
+constant int16 signal: expected 20000, actual -12768, cumulative -12768
+descending uint8 coordinates: expected -1, actual 255, cumulative 255
+adjacent large uint64 coordinates: expected -1, actual 1.84467e+19, cumulative 1.84467e+19
+cancelling int64 sample values: expected -0.5, actual -0.5, cumulative -0.5

@@ -1,0 +1,23 @@
+2026-12-04T08:31:09-06:00
+https://github.com/scikit-learn/scikit-learn.git
+ref: refs/heads/main	HEAD
+5f8d767e4c65cf91f55486738ddbed226d71c7db	HEAD
+5f8d767e4c65cf91f55486738ddbed226d71c7db
+2026-12-03T18:57:28-08:00
+DOC fix broken redirect links in doc/developers/tips.rst (#35595)
+
+Exact Python source hashes
+adf714224e146ebbb9232795c30b2676c4570bf489dd5f11240837c0be3cb4a4  checkouts/scikit-learn/sklearn/metrics/_regression.py
+adf714224e146ebbb9232795c30b2676c4570bf489dd5f11240837c0be3cb4a4  env/sklearn-verified-absolute-error-head/sklearn/metrics/_regression.py
+d574b1b815f480f07a4f5050787b8edbccbdd3d792afc54c2cf33e03d54ff934  checkouts/scikit-learn/sklearn/utils/_array_api.py
+d574b1b815f480f07a4f5050787b8edbccbdd3d792afc54c2cf33e03d54ff934  env/sklearn-verified-absolute-error-head/sklearn/utils/_array_api.py
+1349199f46234e154d39b9bce7439cd353ec182b8b9beba53b7a9956f9f96d86  checkouts/scikit-learn/sklearn/utils/validation.py
+1349199f46234e154d39b9bce7439cd353ec182b8b9beba53b7a9956f9f96d86  env/sklearn-verified-absolute-error-head/sklearn/utils/validation.py
+58cc91034440b8c09fca3c3da160c8807493be5e818eb62d8bf8597d326ceb7f  checkouts/scikit-learn/sklearn/utils/stats.py
+58cc91034440b8c09fca3c3da160c8807493be5e818eb62d8bf8597d326ceb7f  env/sklearn-verified-absolute-error-head/sklearn/utils/stats.py
+
+Compiled extensions from the scientific Python development wheel
+{"url":"https://pypi.anaconda.org/scientific-python-nightly-wheels/simple/scikit-learn/1.10.dev0/scikit_learn-1.10.dev0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl","archive_info":{}}
+3.12.3 NumPy 2.5.5 SciPy 1.18.1 scikit-learn 1.10.dev0 Array API Strict 2.6.1
+<audit-root>/env/sklearn-verified-absolute-error-head/sklearn/__init__.py
+Patch applies to the clean checkout.

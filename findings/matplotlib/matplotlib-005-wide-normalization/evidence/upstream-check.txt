@@ -1,0 +1,122 @@
+2026-12-04T08:45:38-06:00
+
+Query "Normalize" "vmin" "overflow"
+9
+11324	issue	closed	matplotlib 3.3.0 debian amd64: tests errors
+26596	issue	closed	[Bug]: Deprecation warning from numpy when setting limits on categorical axis with categories
+9391	issue	closed	imshow doesn't normalize the color range in RGB images 
+4318	issue	closed	pyplot.savefig fails with ValueError: cannot convert float NaN to integer
+3644	issue	closed	Feature Request: manually set colorbar without mappable
+7141	issue	closed	Feature request: auto locate minor ticks on log scaled color bar
+6825	issue	closed	I broke imshow(<signed integer array>) :-(
+6394	issue	closed	Severe bug in ``imshow`` when plotting images with small values
+5534	pr	closed	Fix #5524.  Use finfo.max instead of np.inf
+
+Query "Normalize" "vmax" "overflow"
+9
+11324	issue	closed	matplotlib 3.3.0 debian amd64: tests errors
+26596	issue	closed	[Bug]: Deprecation warning from numpy when setting limits on categorical axis with categories
+9391	issue	closed	imshow doesn't normalize the color range in RGB images 
+4318	issue	closed	pyplot.savefig fails with ValueError: cannot convert float NaN to integer
+3644	issue	closed	Feature Request: manually set colorbar without mappable
+7141	issue	closed	Feature request: auto locate minor ticks on log scaled color bar
+6825	issue	closed	I broke imshow(<signed integer array>) :-(
+6394	issue	closed	Severe bug in ``imshow`` when plotting images with small values
+5534	pr	closed	Fix #5524.  Use finfo.max instead of np.inf
+
+Query "TwoSlopeNorm" "overflow"
+0
+
+Query "CenteredNorm" "overflow"
+0
+
+Query "vmax-vmin" "overflow"
+21
+29698	pr	closed	Improve tick subsampling in LogLocator.
+28775	pr	closed	DOC: manually placing images example
+26596	issue	closed	[Bug]: Deprecation warning from numpy when setting limits on categorical axis with categories
+25744	issue	closed	[MNT]: handle new deprecation from numpy (casting single-element arrays to scalar)
+8981	issue	closed	Incorrect imshow extent in PDF backend
+9391	issue	closed	imshow doesn't normalize the color range in RGB images 
+19430	issue	closed	Inconsistent colore range with contour
+12655	issue	closed	auto-ticks do not handle values near bounds gracefully
+18280	issue	closed	Floating point image RGB values must be in the 0..1 range
+16297	pr	closed	DOC: fix description of vmin/vmax in scatter
+4318	issue	closed	pyplot.savefig fails with ValueError: cannot convert float NaN to integer
+13729	issue	closed	imshow with LogNorm and colorbar borks under extreme dynamic range image
+3644	issue	closed	Feature Request: manually set colorbar without mappable
+9015	issue	closed	boundaries with changing figure size (using imshow)
+7141	issue	closed	Feature request: auto locate minor ticks on log scaled color bar
+6825	issue	closed	I broke imshow(<signed integer array>) :-(
+6394	issue	closed	Severe bug in ``imshow`` when plotting images with small values
+5534	pr	closed	Fix #5524.  Use finfo.max instead of np.inf
+1991	pr	closed	bugfix for matplotlib/ticker.py (python 3.3)
+2258	issue	closed	End ticks in colorbar missing 
+1828	issue	closed	AttributeError with big float Value(s)
+
+Query "Normalize" "float32" "overflow"
+1
+6825	issue	closed	I broke imshow(<signed integer array>) :-(
+
+Query "Normalize" "large range"
+17
+21167	issue	open	[Bug]: Incorrect color mapping close to normalization limits for float32 inputs
+29517	pr	open	Introducing Spectral Colors
+31008	issue	open	Discussion: Use of masked arrays internally
+28229	issue	closed	[Bug]: constant valued line plot has strange/unexpected y-axis
+7294	pr	closed	ENH: Added FuncNorm and PiecewiseNorm classes in colors
+21178	pr	closed	Add asinh axis scaling (*smooth* symmetric logscale)
+13008	issue	closed	`SymLogNorm` does not work with `tricontourf`
+7711	issue	closed	Colorbar: changing the norm does not update the Formatter
+16860	issue	closed	hist() with density=True and logarithm scale is not usable
+20488	pr	closed	FIX: Include 0 when checking lognorm vmin
+17453	pr	closed	Displaying colorbars with specified boundaries correctly
+16910	issue	closed	Axes.imshow draws invalid color at value is 0 when max of 'X' not equal to vmax
+10072	issue	closed	imshow doesn't properly display some images
+15336	issue	closed	DivergingNorm is a misleading name
+6483	issue	closed	Range determination for data with NaNs
+10220	pr	closed	Clip RGB data to valid range for imshow
+10567	issue	closed	imshow in 2.1: color resolution depends on outliers? 
+
+Query "Normalize.inverse" "overflow"
+0
+
+Query "Colorbar" "1e308"
+0
+
+2026-12-04T13:38:43-06:00
+
+Query "PowerNorm" "overflow"
+1
+9391	issue	closed	imshow doesn't normalize the color range in RGB images 
+
+Query "PowerNorm" "float16"
+1
+7294	pr	closed	ENH: Added FuncNorm and PiecewiseNorm classes in colors
+
+Query "Normalize" "float16"
+3
+7294	pr	closed	ENH: Added FuncNorm and PiecewiseNorm classes in colors
+22773	pr	closed	Refactor hist for less numerical errors
+10768	pr	closed	Fix crash when imshow encounters longdouble data
+
+Query "Normalize" "1e308"
+1
+5546	pr	closed	Fix #5524: Use large, but finite, values for contour extensions
+
+Query "colors" "vmin" "vmax" "inf" "subtract"
+0
+
+Checked current documentation and API change notes for overflow in Normalize and PowerNorm.
+
+Recent changes to lib/matplotlib/colors.py
+2c07c11 Merge pull request #32605 from trygvrad/mv-fixes
+e4aeeb1 FIX: LogNorm masks non-positive values when vmin and vmax are equal
+fa74b52 Fix MultiNorm handling and colorbar removal without an Axes
+4013e78 Fix spacing in docstrings
+f25322b docs: clarify boundaryNorm upperboundary (#32196)
+ca156cf Multivar imshow (#30597)
+79bef15 MNT: Fix handling of ints in hsv_to_rgb()
+6f4a6f7 FIX: allow non-strict monotonicity in LinearSegmented.from_list values
+ca8df27 DOC: clarify valid inputs and return type of same_color (#31904)
+05d7a84 Fix clabel manual index (#31706)

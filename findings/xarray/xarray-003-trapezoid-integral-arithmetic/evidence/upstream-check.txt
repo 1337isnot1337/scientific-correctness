@@ -1,0 +1,45 @@
+2026-12-04 05:30:41 UTC
+ref: refs/heads/main	HEAD
+3539ba4f15850b2eb4ff5cff2e8ddc11feabf3da	HEAD
+
+"integrate" "overflow" in:title,body,comments
+{"incomplete_results":false,"items":[{"number":11927,"state":"closed","title":"fix(indexing): select coarse datetime64 slices beyond ns range (#10975)","url":"https://github.com/pydata/xarray/pull/11927"},{"number":7493,"state":"closed","title":"Interoperability with Pandas 2.0 non-nanosecond datetime","url":"https://github.com/pydata/xarray/issues/7493"},{"number":9618,"state":"closed","title":"Relax nanosecond datetime restriction in CF time decoding","url":"https://github.com/pydata/xarray/pull/9618"},{"number":5997,"state":"closed","title":"Increase the usage of augmented assignment statements","url":"https://github.com/pydata/xarray/issues/5997"},{"number":3642,"state":"closed","title":"Make datetime_to_numeric more robust to overflow errors","url":"https://github.com/pydata/xarray/pull/3642"},{"number":3631,"state":"closed","title":"Add support for CFTimeIndex in get_clean_interp_index","url":"https://github.com/pydata/xarray/pull/3631"},{"number":1820,"state":"closed","title":"WIP: html repr","url":"https://github.com/pydata/xarray/pull/1820"},{"number":3425,"state":"closed","title":"Html repr","url":"https://github.com/pydata/xarray/pull/3425"}],"total_count":8}
+
+"trapz" "overflow" in:title,body,comments
+{"incomplete_results":false,"items":[],"total_count":0}
+
+"cumulative_trapezoid" "overflow" in:title,body,comments
+{"incomplete_results":false,"items":[],"total_count":0}
+
+"integrate" "boolean" in:title,body,comments
+{"incomplete_results":false,"items":[{"number":10574,"state":"open","title":"integration of marray into xarray","url":"https://github.com/pydata/xarray/issues/10574"},{"number":11280,"state":"open","title":"Codec-based alternative to attribute-based scale-offset encoding","url":"https://github.com/pydata/xarray/issues/11280"},{"number":5692,"state":"closed","title":"Explicit indexes","url":"https://github.com/pydata/xarray/pull/5692"},{"number":1603,"state":"closed","title":"Explicit indexes in xarray's data-model (Future of MultiIndex)","url":"https://github.com/pydata/xarray/issues/1603"},{"number":3245,"state":"closed","title":"sparse and other duck array issues","url":"https://github.com/pydata/xarray/issues/3245"},{"number":4031,"state":"closed","title":"0.16.0 release","url":"https://github.com/pydata/xarray/issues/4031"},{"number":3550,"state":"closed","title":"cov() and corr() - finalization","url":"https://github.com/pydata/xarray/pull/3550"},{"number":3238,"state":"closed","title":"tests for arrays with units","url":"https://github.com/pydata/xarray/pull/3238"},{"number":3039,"state":"closed","title":"Set up CI with Azure Pipelines (and remove Appveyor)","url":"https://github.com/pydata/xarray/pull/3039"},{"number":2689,"state":"closed","title":"[Feature Request] Dataset.loc should accept comparisons with a contained DataArray as key","url":"https://github.com/pydata/xarray/issues/2689"},{"number":1252,"state":"closed","title":"CFTimeIndex","url":"https://github.com/pydata/xarray/pull/1252"},{"number":2055,"state":"closed","title":"Documentation on assign a value and vectorized indexing","url":"https://github.com/pydata/xarray/issues/2055"},{"number":1905,"state":"closed","title":"Added PNC backend to xarray ","url":"https://github.com/pydata/xarray/pull/1905"}],"total_count":13}
+
+"integrate" "descending" in:title,body,comments
+{"incomplete_results":false,"items":[{"number":11624,"state":"closed","title":"Fix negative size for empty RangeIndex arange","url":"https://github.com/pydata/xarray/pull/11624"},{"number":9618,"state":"closed","title":"Relax nanosecond datetime restriction in CF time decoding","url":"https://github.com/pydata/xarray/pull/9618"}],"total_count":2}
+
+"integrate" "unsigned" in:title,body,comments
+{"incomplete_results":false,"items":[{"number":10439,"state":"closed","title":"Decoding int32 arrays with CF-Conventions applied.","url":"https://github.com/pydata/xarray/issues/10439"},{"number":1803,"state":"closed","title":"Switch (some) coding/encoding in conventions.py to use xarray.coding.","url":"https://github.com/pydata/xarray/pull/1803"}],"total_count":2}
+
+"trapezoid" "integer" in:title,body,comments
+{"incomplete_results":false,"items":[],"total_count":0}
+
+Current changelog references
+3355:- Import trapz/trapezoid depending on numpy version
+5587:- Removed the deprecated ``dim`` kwarg to :py:func:`DataArray.integrate` (:pull:`5630`)
+5732:- Add 'cumulative' option to :py:meth:`Dataset.integrate` and
+5733:  :py:meth:`DataArray.integrate` so that result is a cumulative integral, like
+5734:  :py:func:`scipy.integrate.cumulative_trapezoidal` (:pull:`5153`).
+5990:- ``dim`` argument to :py:meth:`DataArray.integrate` is being deprecated in
+5991:  favour of a ``coord`` argument, for consistency with :py:meth:`Dataset.integrate`.
+7096:- Fix the documentation of :py:meth:`Dataset.integrate` and
+7097:  :py:meth:`DataArray.integrate` and add an example to
+7098:  :py:meth:`Dataset.integrate`. (:pull:`3469`)
+7661:  :py:meth:`~xarray.DataArray.integrate` methods. See :ref:`compute.coarsen`
+7731:- :py:meth:`DataArray.integrate` and
+7732:  :py:meth:`Dataset.integrate` are newly added.
+
+Open NumPy PR, separate implementation
+{"created_at":"2026-11-21T05:12:37Z","html_url":"https://github.com/numpy/numpy/pull/33395","state":"open","title":"BUG: avoid integer overflow in np.trapezoid for narrow integer inputs"}
+
+Open Xarray PR, separate weighted quantile candidate
+{"created_at":"2026-11-13T11:44:16Z","html_url":"https://github.com/pydata/xarray/pull/11882","state":"open","title":"Fix lazy block identity, weighted quantiles and Zarr writes"}

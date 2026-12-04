@@ -1,0 +1,20 @@
+2026-12-04T08:43:45-06:00
+https://github.com/scipy/scipy.git
+ref: refs/heads/main	HEAD
+fcf6e75c2f0e5ca45b2729184587a55bf355c9a4	HEAD
+fcf6e75c2f0e5ca45b2729184587a55bf355c9a4
+2026-12-04T10:49:57+00:00
+ENH: `xp` support for `geometric_slerp()` (#26973)
+
+Resolved SciPy 2.0.0.dev0 from the scientific Python nightly index using uv.
+Index https://pypi.anaconda.org/scientific-python-nightly-wheels/simple/
+Python 3.12.3 SciPy 2.0.0.dev0+git20261201.9542bb9 NumPy 2.6.0.dev0+git20261129.61ae52f Array API Strict 2.6.1
+<audit-root>/env/scipy-verified-stouffer-head/scipy/__init__.py
+
+Production targets in current checkout and unmodified test overlay
+630ab5cf87fea8e8a46df50e40c97ebee6917b48121875ab89f1b6cb67b56973  <audit-root>/env/scipy-stouffer-clean/scipy/stats/_stats_py.py
+630ab5cf87fea8e8a46df50e40c97ebee6917b48121875ab89f1b6cb67b56973  <audit-root>/env/scipy-verified-stouffer-head/scipy/stats/_stats_py.py
+53e7313201d6cdd5ebdd7592c7ef609e029f3237dbd92d9bb9168622ffddf65f  <audit-root>/env/scipy-stouffer-clean/scipy/_lib/_array_api.py
+53e7313201d6cdd5ebdd7592c7ef609e029f3237dbd92d9bb9168622ffddf65f  <audit-root>/env/scipy-verified-stouffer-head/scipy/_lib/_array_api.py
+The official wheel stats module also matched current main byte for byte.
+The patch applies to clean current main.

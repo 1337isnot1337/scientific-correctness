@@ -1,0 +1,18 @@
+2026-12-03T23:39:53-06:00
+https://github.com/astropy/astropy.git
+ref: refs/heads/main	HEAD
+7957d101088c623e6dc6e5d64c698176b211b2b2	HEAD
+7957d101088c623e6dc6e5d64c698176b211b2b2
+2026-12-03T15:38:18-05:00
+Remove deprecated introspection.isinstancemethod() and introspection.find_mod_objs() (#19770)
+
+Development wheel URL
+https://pypi.anaconda.org/astropy/simple/astropy/9.0.0.dev54+g7957d1010/astropy-9.0.0.dev54+g7957d1010-cp312-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Python 3.12.3 | Astropy 9.0.0.dev54+g7957d1010 | NumPy 2.5.5 | SciPy 1.18.1
+
+Source module hashes
+f4b7ae21ea883a7f4df3f6e398482a01609d1139700dc8e30068c812ed2b4d2c  checkouts/astropy/astropy/timeseries/downsample.py
+f4b7ae21ea883a7f4df3f6e398482a01609d1139700dc8e30068c812ed2b4d2c  env/astropy-dev/lib/python3.12/site-packages/astropy/timeseries/downsample.py
+
+Checked main and the official development wheel contain identical downsample.py files.
+New tests ran against separate copies of the wheel package with only the test file added to the baseline. Patched runs replaced the target source module as well.

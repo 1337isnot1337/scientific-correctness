@@ -1,0 +1,872 @@
+...........................................................................................................................................FFFFFFFFFFFFFFFFFFFFFFFFFFFF...........................................................................................................................................ssssssssssss........ssssssssssssssss.............................................................................................................................................
+=================================== FAILURES ===================================
+____________ test_ewma_with_times_one_nanosecond_apart['UTC'-True] _____________
+
+tz_aware_fixture = 'UTC', adjust = True
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.5]
+E   [right]: [0.0, 0.6666666666666666]
+E   At positional index 1, first diff: 0.5 != 0.6666666666666666
+
+pandas/_libs/testing.pyx:227: AssertionError
+____________ test_ewma_with_times_one_nanosecond_apart['UTC'-False] ____________
+
+tz_aware_fixture = 'UTC', adjust = False
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.0]
+E   [right]: [0.0, 0.5]
+E   At positional index 1, first diff: 0.0 != 0.5
+
+pandas/_libs/testing.pyx:227: AssertionError
+_________ test_ewma_with_times_one_nanosecond_apart['US/Eastern'-True] _________
+
+tz_aware_fixture = 'US/Eastern', adjust = True
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.5]
+E   [right]: [0.0, 0.6666666666666666]
+E   At positional index 1, first diff: 0.5 != 0.6666666666666666
+
+pandas/_libs/testing.pyx:227: AssertionError
+________ test_ewma_with_times_one_nanosecond_apart['US/Eastern'-False] _________
+
+tz_aware_fixture = 'US/Eastern', adjust = False
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.0]
+E   [right]: [0.0, 0.5]
+E   At positional index 1, first diff: 0.0 != 0.5
+
+pandas/_libs/testing.pyx:227: AssertionError
+_________ test_ewma_with_times_one_nanosecond_apart['Asia/Tokyo'-True] _________
+
+tz_aware_fixture = 'Asia/Tokyo', adjust = True
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.5]
+E   [right]: [0.0, 0.6666666666666666]
+E   At positional index 1, first diff: 0.5 != 0.6666666666666666
+
+pandas/_libs/testing.pyx:227: AssertionError
+________ test_ewma_with_times_one_nanosecond_apart['Asia/Tokyo'-False] _________
+
+tz_aware_fixture = 'Asia/Tokyo', adjust = False
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.0]
+E   [right]: [0.0, 0.5]
+E   At positional index 1, first diff: 0.0 != 0.5
+
+pandas/_libs/testing.pyx:227: AssertionError
+____ test_ewma_with_times_one_nanosecond_apart['dateutil/US/Pacific'-True] _____
+
+tz_aware_fixture = 'dateutil/US/Pacific', adjust = True
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.5]
+E   [right]: [0.0, 0.6666666666666666]
+E   At positional index 1, first diff: 0.5 != 0.6666666666666666
+
+pandas/_libs/testing.pyx:227: AssertionError
+____ test_ewma_with_times_one_nanosecond_apart['dateutil/US/Pacific'-False] ____
+
+tz_aware_fixture = 'dateutil/US/Pacific', adjust = False
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.0]
+E   [right]: [0.0, 0.5]
+E   At positional index 1, first diff: 0.0 != 0.5
+
+pandas/_libs/testing.pyx:227: AssertionError
+__ test_ewma_with_times_one_nanosecond_apart['dateutil/Asia/Singapore'-True] ___
+
+tz_aware_fixture = 'dateutil/Asia/Singapore', adjust = True
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.5]
+E   [right]: [0.0, 0.6666666666666666]
+E   At positional index 1, first diff: 0.5 != 0.6666666666666666
+
+pandas/_libs/testing.pyx:227: AssertionError
+__ test_ewma_with_times_one_nanosecond_apart['dateutil/Asia/Singapore'-False] __
+
+tz_aware_fixture = 'dateutil/Asia/Singapore', adjust = False
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.0]
+E   [right]: [0.0, 0.5]
+E   At positional index 1, first diff: 0.0 != 0.5
+
+pandas/_libs/testing.pyx:227: AssertionError
+___________ test_ewma_with_times_one_nanosecond_apart['+01:15'-True] ___________
+
+tz_aware_fixture = '+01:15', adjust = True
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.5]
+E   [right]: [0.0, 0.6666666666666666]
+E   At positional index 1, first diff: 0.5 != 0.6666666666666666
+
+pandas/_libs/testing.pyx:227: AssertionError
+__________ test_ewma_with_times_one_nanosecond_apart['+01:15'-False] ___________
+
+tz_aware_fixture = '+01:15', adjust = False
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.0]
+E   [right]: [0.0, 0.5]
+E   At positional index 1, first diff: 0.0 != 0.5
+
+pandas/_libs/testing.pyx:227: AssertionError
+___________ test_ewma_with_times_one_nanosecond_apart['-02:15'-True] ___________
+
+tz_aware_fixture = '-02:15', adjust = True
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.5]
+E   [right]: [0.0, 0.6666666666666666]
+E   At positional index 1, first diff: 0.5 != 0.6666666666666666
+
+pandas/_libs/testing.pyx:227: AssertionError
+__________ test_ewma_with_times_one_nanosecond_apart['-02:15'-False] ___________
+
+tz_aware_fixture = '-02:15', adjust = False
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.0]
+E   [right]: [0.0, 0.5]
+E   At positional index 1, first diff: 0.0 != 0.5
+
+pandas/_libs/testing.pyx:227: AssertionError
+_________ test_ewma_with_times_one_nanosecond_apart['UTC+01:15'-True] __________
+
+tz_aware_fixture = 'UTC+01:15', adjust = True
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.5]
+E   [right]: [0.0, 0.6666666666666666]
+E   At positional index 1, first diff: 0.5 != 0.6666666666666666
+
+pandas/_libs/testing.pyx:227: AssertionError
+_________ test_ewma_with_times_one_nanosecond_apart['UTC+01:15'-False] _________
+
+tz_aware_fixture = 'UTC+01:15', adjust = False
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.0]
+E   [right]: [0.0, 0.5]
+E   At positional index 1, first diff: 0.0 != 0.5
+
+pandas/_libs/testing.pyx:227: AssertionError
+_________ test_ewma_with_times_one_nanosecond_apart['UTC-02:15'-True] __________
+
+tz_aware_fixture = 'UTC-02:15', adjust = True
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.5]
+E   [right]: [0.0, 0.6666666666666666]
+E   At positional index 1, first diff: 0.5 != 0.6666666666666666
+
+pandas/_libs/testing.pyx:227: AssertionError
+_________ test_ewma_with_times_one_nanosecond_apart['UTC-02:15'-False] _________
+
+tz_aware_fixture = 'UTC-02:15', adjust = False
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.0]
+E   [right]: [0.0, 0.5]
+E   At positional index 1, first diff: 0.0 != 0.5
+
+pandas/_libs/testing.pyx:227: AssertionError
+___________ test_ewma_with_times_one_nanosecond_apart[tzutc()-True] ____________
+
+tz_aware_fixture = tzutc(), adjust = True
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.5]
+E   [right]: [0.0, 0.6666666666666666]
+E   At positional index 1, first diff: 0.5 != 0.6666666666666666
+
+pandas/_libs/testing.pyx:227: AssertionError
+___________ test_ewma_with_times_one_nanosecond_apart[tzutc()-False] ___________
+
+tz_aware_fixture = tzutc(), adjust = False
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.0]
+E   [right]: [0.0, 0.5]
+E   At positional index 1, first diff: 0.0 != 0.5
+
+pandas/_libs/testing.pyx:227: AssertionError
+__________ test_ewma_with_times_one_nanosecond_apart[tzlocal()-True] ___________
+
+tz_aware_fixture = tzlocal(), adjust = True
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.5]
+E   [right]: [0.0, 0.6666666666666666]
+E   At positional index 1, first diff: 0.5 != 0.6666666666666666
+
+pandas/_libs/testing.pyx:227: AssertionError
+__________ test_ewma_with_times_one_nanosecond_apart[tzlocal()-False] __________
+
+tz_aware_fixture = tzlocal(), adjust = False
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.0]
+E   [right]: [0.0, 0.5]
+E   At positional index 1, first diff: 0.0 != 0.5
+
+pandas/_libs/testing.pyx:227: AssertionError
+____ test_ewma_with_times_one_nanosecond_apart[datetime.timezone.utc-True] _____
+
+tz_aware_fixture = datetime.timezone.utc, adjust = True
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.5]
+E   [right]: [0.0, 0.6666666666666666]
+E   At positional index 1, first diff: 0.5 != 0.6666666666666666
+
+pandas/_libs/testing.pyx:227: AssertionError
+____ test_ewma_with_times_one_nanosecond_apart[datetime.timezone.utc-False] ____
+
+tz_aware_fixture = datetime.timezone.utc, adjust = False
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.0]
+E   [right]: [0.0, 0.5]
+E   At positional index 1, first diff: 0.0 != 0.5
+
+pandas/_libs/testing.pyx:227: AssertionError
+_ test_ewma_with_times_one_nanosecond_apart[datetime.timezone(datetime.timedelta(seconds=3600))-True] _
+
+tz_aware_fixture = datetime.timezone(datetime.timedelta(seconds=3600))
+adjust = True
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.5]
+E   [right]: [0.0, 0.6666666666666666]
+E   At positional index 1, first diff: 0.5 != 0.6666666666666666
+
+pandas/_libs/testing.pyx:227: AssertionError
+_ test_ewma_with_times_one_nanosecond_apart[datetime.timezone(datetime.timedelta(seconds=3600))-False] _
+
+tz_aware_fixture = datetime.timezone(datetime.timedelta(seconds=3600))
+adjust = False
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.0]
+E   [right]: [0.0, 0.5]
+E   At positional index 1, first diff: 0.0 != 0.5
+
+pandas/_libs/testing.pyx:227: AssertionError
+_ test_ewma_with_times_one_nanosecond_apart[datetime.timezone(datetime.timedelta(days=-1, seconds=82800), 'foo')-True] _
+
+tz_aware_fixture = datetime.timezone(datetime.timedelta(days=-1, seconds=82800), 'foo')
+adjust = True
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.5]
+E   [right]: [0.0, 0.6666666666666666]
+E   At positional index 1, first diff: 0.5 != 0.6666666666666666
+
+pandas/_libs/testing.pyx:227: AssertionError
+_ test_ewma_with_times_one_nanosecond_apart[datetime.timezone(datetime.timedelta(days=-1, seconds=82800), 'foo')-False] _
+
+tz_aware_fixture = datetime.timezone(datetime.timedelta(days=-1, seconds=82800), 'foo')
+adjust = False
+
+    def test_ewma_with_times_one_nanosecond_apart(tz_aware_fixture, adjust):
+        times = pd.date_range(
+            "2026-01-01", periods=2, freq="ns", unit="ns", tz=tz_aware_fixture
+        )
+        values = pd.Series([0.0, 1.0])
+        result = values.ewm(times=times, halflife="1ns", adjust=adjust).mean()
+        expected = pd.Series([0.0, 2 / 3 if adjust else 0.5])
+>       tm.assert_series_equal(result, expected)
+
+env/pandas-verified-head/pandas/tests/window/test_ewm.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (50.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.0]
+E   [right]: [0.0, 0.5]
+E   At positional index 1, first diff: 0.0 != 0.5
+
+pandas/_libs/testing.pyx:227: AssertionError
+============================= slowest 30 durations =============================
+0.02s call     tests/window/test_ewm.py::test_ewm_pairwise_cov_corr[corr]
+0.02s call     tests/window/test_ewm.py::test_ewm_pairwise_cov_corr[cov]
+0.01s call     tests/window/test_groupby.py::TestExpanding::test_expanding_corr_cov[cov]
+0.01s call     tests/window/test_groupby.py::TestExpanding::test_expanding_corr_cov[corr]
+0.01s call     tests/window/test_ewm.py::test_numeric_only_corr_cov_frame[False-False-corr]
+0.01s call     tests/window/test_ewm.py::test_numeric_only_corr_cov_frame[False-False-cov]
+0.01s call     tests/window/test_groupby.py::TestRolling::test_rolling_corr_cov_other_diff_size_as_groups[corr]
+0.01s call     tests/window/test_groupby.py::TestRolling::test_rolling_corr_cov_other_diff_size_as_groups[cov]
+0.01s call     tests/window/test_ewm.py::test_numeric_only_corr_cov_frame[True-False-corr]
+0.01s call     tests/window/test_groupby.py::TestEWM::test_dont_mutate_obj_after_slicing
+0.01s call     tests/window/test_ewm.py::test_numeric_only_corr_cov_frame[True-False-cov]
+0.01s call     tests/window/test_groupby.py::TestEWM::test_groupby_ewm_agg_namedagg
+0.01s call     tests/window/test_groupby.py::TestEWM::test_pairwise_methods[corr-expected_data0]
+0.01s call     tests/window/test_groupby.py::TestRolling::test_groupby_rolling_agg_namedagg
+0.01s call     tests/window/test_groupby.py::TestEWM::test_pairwise_methods[cov-expected_data1]
+0.01s call     tests/window/test_groupby.py::TestRolling::test_groupby_rolling_center_center
+0.01s call     tests/window/test_groupby.py::TestExpanding::test_groupby_expanding_agg_namedagg
+0.01s call     tests/window/test_groupby.py::TestRolling::test_groupby_monotonic
+0.01s call     tests/window/test_groupby.py::TestRolling::test_rolling_corr_cov_unordered[cov-expected_values0]
+
+(11 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart['UTC'-True]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart['UTC'-False]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart['US/Eastern'-True]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart['US/Eastern'-False]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart['Asia/Tokyo'-True]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart['Asia/Tokyo'-False]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart['dateutil/US/Pacific'-True]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart['dateutil/US/Pacific'-False]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart['dateutil/Asia/Singapore'-True]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart['dateutil/Asia/Singapore'-False]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart['+01:15'-True]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart['+01:15'-False]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart['-02:15'-True]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart['-02:15'-False]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart['UTC+01:15'-True]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart['UTC+01:15'-False]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart['UTC-02:15'-True]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart['UTC-02:15'-False]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart[tzutc()-True]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart[tzutc()-False]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart[tzlocal()-True]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart[tzlocal()-False]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart[datetime.timezone.utc-True]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart[datetime.timezone.utc-False]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart[datetime.timezone(datetime.timedelta(seconds=3600))-True]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart[datetime.timezone(datetime.timedelta(seconds=3600))-False]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart[datetime.timezone(datetime.timedelta(days=-1, seconds=82800), 'foo')-True]
+FAILED env/pandas-verified-head/pandas/tests/window/test_ewm.py::test_ewma_with_times_one_nanosecond_apart[datetime.timezone(datetime.timedelta(days=-1, seconds=82800), 'foo')-False]
+28 failed, 427 passed, 28 skipped in 1.48s
+
+Exit status: 1

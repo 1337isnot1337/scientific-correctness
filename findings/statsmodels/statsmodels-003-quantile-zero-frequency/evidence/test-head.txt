@@ -1,0 +1,63 @@
+bringing up nodes...
+bringing up nodes...
+
+...................................................................F...F [ 67%]
+..................................                                       [100%]
+=================================== FAILURES ===================================
+____________ test_quantile_without_positive_weight_nonmissing_data _____________
+[gw0] linux -- Python 3.12.3 <audit-root>/env/statsmodels-dev/bin/python
+
+    def test_quantile_without_positive_weight_nonmissing_data():
+        data = np.array([[np.nan, 2.0], [10.0, 15.0]])
+        result = DescrStatsW(data, [1, 0]).quantile([0, 0.5, 1], return_pandas=False)
+        expected = [[np.nan, 2.0], [np.nan, 2.0], [np.nan, 2.0]]
+>       np.testing.assert_array_equal(result, expected)
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       nan location mismatch:
+E        ACTUAL: array([[10. ,  2. ],
+E              [10. ,  2. ],
+E              [10. ,  8.5]])
+E        DESIRED: array([[nan,  2.],
+E              [nan,  2.],
+E              [nan,  2.]])
+
+env/statsmodels-verified-head/statsmodels/stats/tests/test_weightstats.py:1141: AssertionError
+_________________ test_quantile_ignores_zero_frequency_weights _________________
+[gw1] linux -- Python 3.12.3 <audit-root>/env/statsmodels-dev/bin/python
+
+    def test_quantile_ignores_zero_frequency_weights():
+        data = np.array([1.0, 10.0, 10.0, 20.0, 30.0, 100.0])
+        weights = np.array([0, 1, 1, 0, 2, 0], dtype=np.intp)
+        probs = [0, 0.25, 0.5, 0.75, 1]
+        repeated = np.repeat(data, weights)
+        expected = np.quantile(repeated, probs, method="averaged_inverted_cdf")
+        result = DescrStatsW(data, weights).quantile(probs, return_pandas=False)
+>       np.testing.assert_array_equal(result, expected)
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 3 / 5 (60%)
+E       Mismatch at indices:
+E        [0]: 5.5 (ACTUAL), 10.0 (DESIRED)
+E        [2]: 15.0 (ACTUAL), 20.0 (DESIRED)
+E        [4]: 65.0 (ACTUAL), 30.0 (DESIRED)
+E       Max absolute difference among violations: 35.
+E       Max relative difference among violations: 1.16666667
+E        ACTUAL: array([ 5.5, 10. , 15. , 30. , 65. ])
+E        DESIRED: array([10., 10., 20., 30., 30.])
+
+env/statsmodels-verified-head/statsmodels/stats/tests/test_weightstats.py:1134: AssertionError
+============================= slowest 30 durations =============================
+0.02s call     ::TestWeightstats::test_comparemeans_convenient_interface
+0.02s call     ::test_ztest_ztost
+0.01s call     ::TestZTest::test
+
+(27 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED checkouts/statsmodels::test_quantile_without_positive_weight_nonmissing_data
+FAILED checkouts/statsmodels::test_quantile_ignores_zero_frequency_weights - ...
+2 failed, 104 passed in 1.45s
+
+Exit status: 1

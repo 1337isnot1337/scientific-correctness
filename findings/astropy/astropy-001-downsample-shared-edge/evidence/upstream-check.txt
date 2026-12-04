@@ -1,0 +1,81 @@
+2026-12-03T23:38:35-06:00
+Repository astropy/astropy. GitHub search scope includes titles, bodies and indexed comments, open and closed issues and pull requests.
+
+Query "aggregate_downsample"
+35
+20286	pr	open	BUG: preserve trailing dimensions in aggregate_downsample
+13225	issue	open	aggregate_downsample has unexpected behaviour for multidimensional variables
+13078	issue	open	aggregate_downsample() API tweak to improve performance
+20303	pr	open	Fix FoldedTimeSeries  with normalized phase operations: copy, etc.
+13093	issue	open	aggregate_downsample(): much slower for non-Quantity columns
+17609	issue	open	Introduce a new API for piecewise reduction
+18070	issue	open	FoldedTimeSeries with normalized phase : failed in various operations, e.g., `copy()`,  `aggregate_downsample()`
+20409	issue	open	Table.group_by().groups.aggregate() gives wrong results (or silently drops the column) for multidimensional columns
+20319	pr	closed	Support masked Time in aggregate_downsample; mask BLS transit_time only if needed
+20297	issue	closed	`aggregate_downsample()` on a TimeSeries object with a subset of columns failed with `TypeError`
+20299	pr	closed	Workaround for `aggregate_downsample()` a subset of columns
+20361	pr	closed	Fix problems in TimeSeries primary key handling
+20354	pr	closed	fix(timeseries): preserve primary_key on sliced tables and fix aggregate_downsample
+20362	pr	closed	Set Table primary key when copied indices are attached
+18023	pr	closed	ENH,BUG: Timeseries downsampling can now deal with MaskedColumn
+18200	pr	closed	Backport PR #18188 on branch v7.1.x (Fix aggregate_downsample performance regression  non-default `aggregate_func `)
+18188	pr	closed	Fix aggregate_downsample performance regression  non-default `aggregate_func `
+18176	issue	closed	`aggregate_downsample()` performance degradation when using non default `aggregate_func` in v7.1.0
+17991	issue	closed	`aggregate_downsample()` raises `NotImplementedError` for `MaskedQuantity` columns
+17541	issue	closed	Improve the `aggregate_downsample` performance by using a new default `aggregate_func`
+17859	issue	closed	missing support for Masked TimeSeries in downsample
+17574	pr	closed	To improve the `aggregate_downsample` performance by using a new default `aggregate_func`
+8691	issue	closed	3.2rc1 Doctest failure in timeseries
+13126	pr	closed	Fix `aggregate_downsample` performance hit for plain ndarray columns
+13069	pr	closed	Fix aggregate_downsample() performance degradation
+13925	pr	closed	Backport PR #13069 on branch v5.0.x (Fix aggregate_downsample() performance degradation)
+13058	issue	closed	timeseries aggregate_downsample() appears to be significantly slower in Astropy 5
+12527	pr	closed	Edge case bugs when using `aggregate_downsample` with custom binning
+12697	pr	closed	Backport PR #12527 on branch v5.0.x (Edge case bugs when using `aggregate_downsample` with custom binning)
+11266	pr	closed	Adding custom bins to aggregate_downsample
+12840	issue	closed	No longer able to read BinnedTimeSeries with datetime column saved as ECSV after upgrading from 4.2.1 -> 5.0+
+12435	issue	closed	`MaskedQuantity` breaking `np.nanmean` etc. methods in `aggregate_downsample`
+12014	issue	closed	to_pandas() from binned timed series with bin_time_start
+11262	issue	closed	Invalid combination of arguments to BinnedTimeSeries should raise a warning
+8540	pr	closed	Added new astropy.timeseries sub-package
+
+Query "aggregate_downsample" "duplicate"
+3
+20361	pr	closed	Fix problems in TimeSeries primary key handling
+20354	pr	closed	fix(timeseries): preserve primary_key on sliced tables and fix aggregate_downsample
+8540	pr	closed	Added new astropy.timeseries sub-package
+
+Query "aggregate_downsample" "same time"
+8
+18070	issue	open	FoldedTimeSeries with normalized phase : failed in various operations, e.g., `copy()`,  `aggregate_downsample()`
+20319	pr	closed	Support masked Time in aggregate_downsample; mask BLS transit_time only if needed
+20361	pr	closed	Fix problems in TimeSeries primary key handling
+20354	pr	closed	fix(timeseries): preserve primary_key on sliced tables and fix aggregate_downsample
+18188	pr	closed	Fix aggregate_downsample performance regression  non-default `aggregate_func `
+13069	pr	closed	Fix aggregate_downsample() performance degradation
+12014	issue	closed	to_pandas() from binned timed series with bin_time_start
+8540	pr	closed	Added new astropy.timeseries sub-package
+
+Query "downsample" "bin boundary"
+0
+
+Query "downsample" "edge" "duplicate"
+0
+
+Query "indices_start" "searchsorted"
+3
+13058	issue	closed	timeseries aggregate_downsample() appears to be significantly slower in Astropy 5
+12527	pr	closed	Edge case bugs when using `aggregate_downsample` with custom binning
+11266	pr	closed	Adding custom bins to aggregate_downsample
+
+Reviewed related items and their changes
+https://github.com/astropy/astropy/pull/11266 added custom bins.
+https://github.com/astropy/astropy/pull/12527 addressed a conflicting n_bins value, custom bins beyond the observation range, and a negative generated bin size.
+https://github.com/astropy/astropy/pull/12527#issuecomment-984019182 identifies a separate failure of indices[indices_start] when multiple bin starts resolve to a single observation. The example has one observation and the proposed fix is the guard in current main. It does not cover multiple observations at one shared edge.
+https://github.com/astropy/astropy/issues/13058#issuecomment-1089253818 discusses the same searchsorted code in the context of performance and quotes the later-bin precedence rule.
+https://github.com/astropy/astropy/pull/13069 restored performance, including a change to vectorized bin assignments.
+https://github.com/astropy/astropy/pull/20361 addresses copied table indices and primary keys.
+https://github.com/astropy/astropy/pull/20319 handles masked timestamps.
+None of these matches simultaneous observations split across a shared bin edge.
+Public web searches for Astropy aggregate_downsample duplicate times or shared bin boundaries found related documentation and general reports.
+The checked-out current main CHANGES.rst and docs/changes/timeseries were searched for aggregate_downsample and for downsampling, shared edges, and duplicates.

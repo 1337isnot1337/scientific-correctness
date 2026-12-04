@@ -1,0 +1,60 @@
+diff --git a/scipy/stats/_stats_py.py b/scipy/stats/_stats_py.py
+index cede56db8..d92156289 100644
+--- a/scipy/stats/_stats_py.py
++++ b/scipy/stats/_stats_py.py
+@@ -9101,9 +9101,17 @@ def combine_pvalues(pvalues, method='fisher', weights=None, *, axis=0):
+ 
+         norm = _SimpleNormal()
+         Zi = norm.isf(pvalues)
++        # Scale each slice before computing the dot product and norm.
++        scale = xp.max(xp.abs(weights), axis=axis, keepdims=True)
++        scaled_weights = weights / xp.where(scale == 0, 1, scale)
++        # Infinite scores depend only on the sign of a nonzero weight.
++        # A zero weight excludes the corresponding endpoint.
++        infinite = xp.isinf(Zi)
++        Zi = xp.where(infinite & (weights == 0), 0, Zi)
++        score_weights = xp.where(infinite, xp.sign(weights), scaled_weights)
+         # Consider `vecdot` when data-apis/array-api#910 is resolved
+-        statistic = (xp.sum(weights * Zi, axis=axis)
+-                     / xp_vector_norm(weights, axis=axis))
++        statistic = (xp.sum(score_weights * Zi, axis=axis)
++                     / xp_vector_norm(scaled_weights, axis=axis))
+         pval = _get_pvalue(statistic, norm, alternative="greater", xp=xp)
+ 
+     else:
+diff --git a/scipy/stats/tests/test_stats.py b/scipy/stats/tests/test_stats.py
+index c760bb9fc..54d3cb988 100644
+--- a/scipy/stats/tests/test_stats.py
++++ b/scipy/stats/tests/test_stats.py
+@@ -8228,6 +8228,31 @@ class TestCombinePvalues:
+         xp_assert_close(res.statistic, xp.asarray(expected_statistic))
+         xp_assert_close(res.pvalue, xp.asarray(expected_pvalue))
+ 
++    @pytest.mark.parametrize("dtype, exponent", [("float32", 80), ("float64", 600)])
++    def test_stouffer_weight_scale(self, xp, dtype, exponent):
++        dtype = getattr(xp, dtype)
++        p = xp.asarray([[0.01, 0.05], [0.01, 0.05]], dtype=dtype)
++        weights = xp.asarray([[2.**exponent, 2.**(exponent + 1)],
++                              [2.**-exponent, 2.**(1 - exponent)]], dtype=dtype)
++        res = stats.combine_pvalues(p, method='stouffer', weights=weights, axis=1)
++        xp_assert_close(res.statistic, xp.full((2,), 2.511576206293717, dtype=dtype))
++        xp_assert_close(res.pvalue, xp.full((2,), 0.006009666594564475, dtype=dtype))
++
++    def test_stouffer_zero_weight_endpoints(self, xp):
++        p = xp.asarray([0., 0.05, 1.])
++        weights = xp.asarray([0., 1., 0.])
++        res = stats.combine_pvalues(p, method='stouffer', weights=weights)
++        xp_assert_close(res.statistic, xp.asarray(1.6448536269514729))
++        xp_assert_close(res.pvalue, xp.asarray(0.05))
++
++    @pytest.mark.parametrize("p0, statistic", [(0., np.inf), (1., -np.inf)])
++    def test_stouffer_nonzero_weight_endpoints(self, xp, p0, statistic):
++        p = xp.asarray([p0, 0.05], dtype=xp.float64)
++        weights = xp.asarray([2.**-600, 2.**500], dtype=xp.float64)
++        res = stats.combine_pvalues(p, method='stouffer', weights=weights)
++        xp_assert_equal(res.statistic, xp.asarray(statistic, dtype=xp.float64))
++        xp_assert_equal(res.pvalue, xp.asarray(p0, dtype=xp.float64))
++
+     methods = ["fisher", "pearson", "tippett", "stouffer", "mudholkar_george"]
+ 
+     @pytest.mark.parametrize("variant", ["single", "all", "random"])

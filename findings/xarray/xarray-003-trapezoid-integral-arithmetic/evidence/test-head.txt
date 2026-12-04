@@ -1,0 +1,991 @@
+Xarray source: <audit-root>/env/xarray-regression-baseline/xarray/__init__.py
+....FFFF.FFFFFFF.FFF....                                                 [100%]
+=================================== FAILURES ===================================
+_____________ test_trapezoid_integral_inputs[numpy-boolean-values] _____________
+
+use_dask = False, coord = [0, 1], values = [True, True], expected = 1.0
+
+    @pytest.mark.parametrize(
+        "coord, values, expected",
+        [
+            pytest.param([0, 1], [True, True], 1.0, id="boolean-values"),
+            pytest.param(
+                [0, 1],
+                np.array([20_000, 20_000], dtype=np.int16),
+                20_000.0,
+                id="int16-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**63 - 1, 2**63 - 1], dtype=np.int64),
+                float(2**63 - 1),
+                id="int64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**64 - 1, 2**64 - 1], dtype=np.uint64),
+                float(2**64 - 1),
+                id="uint64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                -0.5,
+                id="opposite-signs",
+            ),
+            pytest.param(
+                np.array([8, 7], dtype=np.uint8),
+                [1.0, 1.0],
+                -1.0,
+                id="descending-uint8-coordinates",
+            ),
+            pytest.param(
+                np.array([2**63 + 7, 2**63 + 6], dtype=np.uint64),
+                [1.0, 1.0],
+                -1.0,
+                id="adjacent-uint64-coordinates",
+            ),
+            pytest.param(
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                [1.0, 1.0],
+                float(2**64 - 1),
+                id="wide-int64-interval",
+            ),
+        ],
+    )
+    def test_trapezoid_integral_inputs(
+        use_dask: bool, coord: ArrayLike, values: ArrayLike, expected: float
+    ) -> None:
+        da = xr.DataArray(values, dims="x", coords={"x": coord})
+        if use_dask:
+            da = da.chunk({"x": 1})
+    
+>       assert_equal(da.integrate("x").compute(), xr.DataArray(expected))
+E       AssertionError: Left and right DataArray objects are not equal
+E       Differing values:
+E       L
+E           array(0.5)
+E       R
+E           array(1.)
+
+<audit-root>/env/xarray-regression-baseline/xarray/tests/test_dataset.py:8801: AssertionError
+______________ test_trapezoid_integral_inputs[numpy-int16-values] ______________
+
+use_dask = False, coord = [0, 1], values = array([20000, 20000], dtype=int16)
+expected = 20000.0
+
+    @pytest.mark.parametrize(
+        "coord, values, expected",
+        [
+            pytest.param([0, 1], [True, True], 1.0, id="boolean-values"),
+            pytest.param(
+                [0, 1],
+                np.array([20_000, 20_000], dtype=np.int16),
+                20_000.0,
+                id="int16-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**63 - 1, 2**63 - 1], dtype=np.int64),
+                float(2**63 - 1),
+                id="int64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**64 - 1, 2**64 - 1], dtype=np.uint64),
+                float(2**64 - 1),
+                id="uint64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                -0.5,
+                id="opposite-signs",
+            ),
+            pytest.param(
+                np.array([8, 7], dtype=np.uint8),
+                [1.0, 1.0],
+                -1.0,
+                id="descending-uint8-coordinates",
+            ),
+            pytest.param(
+                np.array([2**63 + 7, 2**63 + 6], dtype=np.uint64),
+                [1.0, 1.0],
+                -1.0,
+                id="adjacent-uint64-coordinates",
+            ),
+            pytest.param(
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                [1.0, 1.0],
+                float(2**64 - 1),
+                id="wide-int64-interval",
+            ),
+        ],
+    )
+    def test_trapezoid_integral_inputs(
+        use_dask: bool, coord: ArrayLike, values: ArrayLike, expected: float
+    ) -> None:
+        da = xr.DataArray(values, dims="x", coords={"x": coord})
+        if use_dask:
+            da = da.chunk({"x": 1})
+    
+>       assert_equal(da.integrate("x").compute(), xr.DataArray(expected))
+E       AssertionError: Left and right DataArray objects are not equal
+E       Differing values:
+E       L
+E           array(-12768.)
+E       R
+E           array(20000.)
+
+<audit-root>/env/xarray-regression-baseline/xarray/tests/test_dataset.py:8801: AssertionError
+______________ test_trapezoid_integral_inputs[numpy-int64-values] ______________
+
+use_dask = False, coord = [0.0, 1.0]
+values = array([9223372036854775807, 9223372036854775807])
+expected = 9.223372036854776e+18
+
+    @pytest.mark.parametrize(
+        "coord, values, expected",
+        [
+            pytest.param([0, 1], [True, True], 1.0, id="boolean-values"),
+            pytest.param(
+                [0, 1],
+                np.array([20_000, 20_000], dtype=np.int16),
+                20_000.0,
+                id="int16-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**63 - 1, 2**63 - 1], dtype=np.int64),
+                float(2**63 - 1),
+                id="int64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**64 - 1, 2**64 - 1], dtype=np.uint64),
+                float(2**64 - 1),
+                id="uint64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                -0.5,
+                id="opposite-signs",
+            ),
+            pytest.param(
+                np.array([8, 7], dtype=np.uint8),
+                [1.0, 1.0],
+                -1.0,
+                id="descending-uint8-coordinates",
+            ),
+            pytest.param(
+                np.array([2**63 + 7, 2**63 + 6], dtype=np.uint64),
+                [1.0, 1.0],
+                -1.0,
+                id="adjacent-uint64-coordinates",
+            ),
+            pytest.param(
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                [1.0, 1.0],
+                float(2**64 - 1),
+                id="wide-int64-interval",
+            ),
+        ],
+    )
+    def test_trapezoid_integral_inputs(
+        use_dask: bool, coord: ArrayLike, values: ArrayLike, expected: float
+    ) -> None:
+        da = xr.DataArray(values, dims="x", coords={"x": coord})
+        if use_dask:
+            da = da.chunk({"x": 1})
+    
+>       assert_equal(da.integrate("x").compute(), xr.DataArray(expected))
+E       AssertionError: Left and right DataArray objects are not equal
+E       Differing values:
+E       L
+E           array(-1.)
+E       R
+E           array(9.223372e+18)
+
+<audit-root>/env/xarray-regression-baseline/xarray/tests/test_dataset.py:8801: AssertionError
+_____________ test_trapezoid_integral_inputs[numpy-uint64-values] ______________
+
+use_dask = False, coord = [0.0, 1.0]
+values = array([18446744073709551615, 18446744073709551615], dtype=uint64)
+expected = 1.8446744073709552e+19
+
+    @pytest.mark.parametrize(
+        "coord, values, expected",
+        [
+            pytest.param([0, 1], [True, True], 1.0, id="boolean-values"),
+            pytest.param(
+                [0, 1],
+                np.array([20_000, 20_000], dtype=np.int16),
+                20_000.0,
+                id="int16-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**63 - 1, 2**63 - 1], dtype=np.int64),
+                float(2**63 - 1),
+                id="int64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**64 - 1, 2**64 - 1], dtype=np.uint64),
+                float(2**64 - 1),
+                id="uint64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                -0.5,
+                id="opposite-signs",
+            ),
+            pytest.param(
+                np.array([8, 7], dtype=np.uint8),
+                [1.0, 1.0],
+                -1.0,
+                id="descending-uint8-coordinates",
+            ),
+            pytest.param(
+                np.array([2**63 + 7, 2**63 + 6], dtype=np.uint64),
+                [1.0, 1.0],
+                -1.0,
+                id="adjacent-uint64-coordinates",
+            ),
+            pytest.param(
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                [1.0, 1.0],
+                float(2**64 - 1),
+                id="wide-int64-interval",
+            ),
+        ],
+    )
+    def test_trapezoid_integral_inputs(
+        use_dask: bool, coord: ArrayLike, values: ArrayLike, expected: float
+    ) -> None:
+        da = xr.DataArray(values, dims="x", coords={"x": coord})
+        if use_dask:
+            da = da.chunk({"x": 1})
+    
+>       assert_equal(da.integrate("x").compute(), xr.DataArray(expected))
+E       AssertionError: Left and right DataArray objects are not equal
+E       Differing values:
+E       L
+E           array(9.223372e+18)
+E       R
+E           array(1.844674e+19)
+
+<audit-root>/env/xarray-regression-baseline/xarray/tests/test_dataset.py:8801: AssertionError
+______ test_trapezoid_integral_inputs[numpy-descending-uint8-coordinates] ______
+
+use_dask = False, coord = array([8, 7], dtype=uint8), values = [1.0, 1.0]
+expected = -1.0
+
+    @pytest.mark.parametrize(
+        "coord, values, expected",
+        [
+            pytest.param([0, 1], [True, True], 1.0, id="boolean-values"),
+            pytest.param(
+                [0, 1],
+                np.array([20_000, 20_000], dtype=np.int16),
+                20_000.0,
+                id="int16-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**63 - 1, 2**63 - 1], dtype=np.int64),
+                float(2**63 - 1),
+                id="int64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**64 - 1, 2**64 - 1], dtype=np.uint64),
+                float(2**64 - 1),
+                id="uint64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                -0.5,
+                id="opposite-signs",
+            ),
+            pytest.param(
+                np.array([8, 7], dtype=np.uint8),
+                [1.0, 1.0],
+                -1.0,
+                id="descending-uint8-coordinates",
+            ),
+            pytest.param(
+                np.array([2**63 + 7, 2**63 + 6], dtype=np.uint64),
+                [1.0, 1.0],
+                -1.0,
+                id="adjacent-uint64-coordinates",
+            ),
+            pytest.param(
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                [1.0, 1.0],
+                float(2**64 - 1),
+                id="wide-int64-interval",
+            ),
+        ],
+    )
+    def test_trapezoid_integral_inputs(
+        use_dask: bool, coord: ArrayLike, values: ArrayLike, expected: float
+    ) -> None:
+        da = xr.DataArray(values, dims="x", coords={"x": coord})
+        if use_dask:
+            da = da.chunk({"x": 1})
+    
+>       assert_equal(da.integrate("x").compute(), xr.DataArray(expected))
+E       AssertionError: Left and right DataArray objects are not equal
+E       Differing values:
+E       L
+E           array(255.)
+E       R
+E           array(-1.)
+
+<audit-root>/env/xarray-regression-baseline/xarray/tests/test_dataset.py:8801: AssertionError
+______ test_trapezoid_integral_inputs[numpy-adjacent-uint64-coordinates] _______
+
+use_dask = False
+coord = array([9223372036854775815, 9223372036854775814], dtype=uint64)
+values = [1.0, 1.0], expected = -1.0
+
+    @pytest.mark.parametrize(
+        "coord, values, expected",
+        [
+            pytest.param([0, 1], [True, True], 1.0, id="boolean-values"),
+            pytest.param(
+                [0, 1],
+                np.array([20_000, 20_000], dtype=np.int16),
+                20_000.0,
+                id="int16-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**63 - 1, 2**63 - 1], dtype=np.int64),
+                float(2**63 - 1),
+                id="int64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**64 - 1, 2**64 - 1], dtype=np.uint64),
+                float(2**64 - 1),
+                id="uint64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                -0.5,
+                id="opposite-signs",
+            ),
+            pytest.param(
+                np.array([8, 7], dtype=np.uint8),
+                [1.0, 1.0],
+                -1.0,
+                id="descending-uint8-coordinates",
+            ),
+            pytest.param(
+                np.array([2**63 + 7, 2**63 + 6], dtype=np.uint64),
+                [1.0, 1.0],
+                -1.0,
+                id="adjacent-uint64-coordinates",
+            ),
+            pytest.param(
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                [1.0, 1.0],
+                float(2**64 - 1),
+                id="wide-int64-interval",
+            ),
+        ],
+    )
+    def test_trapezoid_integral_inputs(
+        use_dask: bool, coord: ArrayLike, values: ArrayLike, expected: float
+    ) -> None:
+        da = xr.DataArray(values, dims="x", coords={"x": coord})
+        if use_dask:
+            da = da.chunk({"x": 1})
+    
+>       assert_equal(da.integrate("x").compute(), xr.DataArray(expected))
+E       AssertionError: Left and right DataArray objects are not equal
+E       Differing values:
+E       L
+E           array(1.844674e+19)
+E       R
+E           array(-1.)
+
+<audit-root>/env/xarray-regression-baseline/xarray/tests/test_dataset.py:8801: AssertionError
+__________ test_trapezoid_integral_inputs[numpy-wide-int64-interval] ___________
+
+use_dask = False, coord = array([-9223372036854775808,  9223372036854775807])
+values = [1.0, 1.0], expected = 1.8446744073709552e+19
+
+    @pytest.mark.parametrize(
+        "coord, values, expected",
+        [
+            pytest.param([0, 1], [True, True], 1.0, id="boolean-values"),
+            pytest.param(
+                [0, 1],
+                np.array([20_000, 20_000], dtype=np.int16),
+                20_000.0,
+                id="int16-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**63 - 1, 2**63 - 1], dtype=np.int64),
+                float(2**63 - 1),
+                id="int64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**64 - 1, 2**64 - 1], dtype=np.uint64),
+                float(2**64 - 1),
+                id="uint64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                -0.5,
+                id="opposite-signs",
+            ),
+            pytest.param(
+                np.array([8, 7], dtype=np.uint8),
+                [1.0, 1.0],
+                -1.0,
+                id="descending-uint8-coordinates",
+            ),
+            pytest.param(
+                np.array([2**63 + 7, 2**63 + 6], dtype=np.uint64),
+                [1.0, 1.0],
+                -1.0,
+                id="adjacent-uint64-coordinates",
+            ),
+            pytest.param(
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                [1.0, 1.0],
+                float(2**64 - 1),
+                id="wide-int64-interval",
+            ),
+        ],
+    )
+    def test_trapezoid_integral_inputs(
+        use_dask: bool, coord: ArrayLike, values: ArrayLike, expected: float
+    ) -> None:
+        da = xr.DataArray(values, dims="x", coords={"x": coord})
+        if use_dask:
+            da = da.chunk({"x": 1})
+    
+>       assert_equal(da.integrate("x").compute(), xr.DataArray(expected))
+E       AssertionError: Left and right DataArray objects are not equal
+E       Differing values:
+E       L
+E           array(-1.)
+E       R
+E           array(1.844674e+19)
+
+<audit-root>/env/xarray-regression-baseline/xarray/tests/test_dataset.py:8801: AssertionError
+_____________ test_trapezoid_integral_inputs[dask-boolean-values] ______________
+
+use_dask = True, coord = [0, 1], values = [True, True], expected = 1.0
+
+    @pytest.mark.parametrize(
+        "coord, values, expected",
+        [
+            pytest.param([0, 1], [True, True], 1.0, id="boolean-values"),
+            pytest.param(
+                [0, 1],
+                np.array([20_000, 20_000], dtype=np.int16),
+                20_000.0,
+                id="int16-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**63 - 1, 2**63 - 1], dtype=np.int64),
+                float(2**63 - 1),
+                id="int64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**64 - 1, 2**64 - 1], dtype=np.uint64),
+                float(2**64 - 1),
+                id="uint64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                -0.5,
+                id="opposite-signs",
+            ),
+            pytest.param(
+                np.array([8, 7], dtype=np.uint8),
+                [1.0, 1.0],
+                -1.0,
+                id="descending-uint8-coordinates",
+            ),
+            pytest.param(
+                np.array([2**63 + 7, 2**63 + 6], dtype=np.uint64),
+                [1.0, 1.0],
+                -1.0,
+                id="adjacent-uint64-coordinates",
+            ),
+            pytest.param(
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                [1.0, 1.0],
+                float(2**64 - 1),
+                id="wide-int64-interval",
+            ),
+        ],
+    )
+    def test_trapezoid_integral_inputs(
+        use_dask: bool, coord: ArrayLike, values: ArrayLike, expected: float
+    ) -> None:
+        da = xr.DataArray(values, dims="x", coords={"x": coord})
+        if use_dask:
+            da = da.chunk({"x": 1})
+    
+>       assert_equal(da.integrate("x").compute(), xr.DataArray(expected))
+E       AssertionError: Left and right DataArray objects are not equal
+E       Differing values:
+E       L
+E           array(0.5)
+E       R
+E           array(1.)
+
+<audit-root>/env/xarray-regression-baseline/xarray/tests/test_dataset.py:8801: AssertionError
+______________ test_trapezoid_integral_inputs[dask-int16-values] _______________
+
+use_dask = True, coord = [0, 1], values = array([20000, 20000], dtype=int16)
+expected = 20000.0
+
+    @pytest.mark.parametrize(
+        "coord, values, expected",
+        [
+            pytest.param([0, 1], [True, True], 1.0, id="boolean-values"),
+            pytest.param(
+                [0, 1],
+                np.array([20_000, 20_000], dtype=np.int16),
+                20_000.0,
+                id="int16-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**63 - 1, 2**63 - 1], dtype=np.int64),
+                float(2**63 - 1),
+                id="int64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**64 - 1, 2**64 - 1], dtype=np.uint64),
+                float(2**64 - 1),
+                id="uint64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                -0.5,
+                id="opposite-signs",
+            ),
+            pytest.param(
+                np.array([8, 7], dtype=np.uint8),
+                [1.0, 1.0],
+                -1.0,
+                id="descending-uint8-coordinates",
+            ),
+            pytest.param(
+                np.array([2**63 + 7, 2**63 + 6], dtype=np.uint64),
+                [1.0, 1.0],
+                -1.0,
+                id="adjacent-uint64-coordinates",
+            ),
+            pytest.param(
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                [1.0, 1.0],
+                float(2**64 - 1),
+                id="wide-int64-interval",
+            ),
+        ],
+    )
+    def test_trapezoid_integral_inputs(
+        use_dask: bool, coord: ArrayLike, values: ArrayLike, expected: float
+    ) -> None:
+        da = xr.DataArray(values, dims="x", coords={"x": coord})
+        if use_dask:
+            da = da.chunk({"x": 1})
+    
+>       assert_equal(da.integrate("x").compute(), xr.DataArray(expected))
+E       AssertionError: Left and right DataArray objects are not equal
+E       Differing values:
+E       L
+E           array(-12768.)
+E       R
+E           array(20000.)
+
+<audit-root>/env/xarray-regression-baseline/xarray/tests/test_dataset.py:8801: AssertionError
+______________ test_trapezoid_integral_inputs[dask-int64-values] _______________
+
+use_dask = True, coord = [0.0, 1.0]
+values = array([9223372036854775807, 9223372036854775807])
+expected = 9.223372036854776e+18
+
+    @pytest.mark.parametrize(
+        "coord, values, expected",
+        [
+            pytest.param([0, 1], [True, True], 1.0, id="boolean-values"),
+            pytest.param(
+                [0, 1],
+                np.array([20_000, 20_000], dtype=np.int16),
+                20_000.0,
+                id="int16-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**63 - 1, 2**63 - 1], dtype=np.int64),
+                float(2**63 - 1),
+                id="int64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**64 - 1, 2**64 - 1], dtype=np.uint64),
+                float(2**64 - 1),
+                id="uint64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                -0.5,
+                id="opposite-signs",
+            ),
+            pytest.param(
+                np.array([8, 7], dtype=np.uint8),
+                [1.0, 1.0],
+                -1.0,
+                id="descending-uint8-coordinates",
+            ),
+            pytest.param(
+                np.array([2**63 + 7, 2**63 + 6], dtype=np.uint64),
+                [1.0, 1.0],
+                -1.0,
+                id="adjacent-uint64-coordinates",
+            ),
+            pytest.param(
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                [1.0, 1.0],
+                float(2**64 - 1),
+                id="wide-int64-interval",
+            ),
+        ],
+    )
+    def test_trapezoid_integral_inputs(
+        use_dask: bool, coord: ArrayLike, values: ArrayLike, expected: float
+    ) -> None:
+        da = xr.DataArray(values, dims="x", coords={"x": coord})
+        if use_dask:
+            da = da.chunk({"x": 1})
+    
+>       assert_equal(da.integrate("x").compute(), xr.DataArray(expected))
+E       AssertionError: Left and right DataArray objects are not equal
+E       Differing values:
+E       L
+E           array(-1.)
+E       R
+E           array(9.223372e+18)
+
+<audit-root>/env/xarray-regression-baseline/xarray/tests/test_dataset.py:8801: AssertionError
+______________ test_trapezoid_integral_inputs[dask-uint64-values] ______________
+
+use_dask = True, coord = [0.0, 1.0]
+values = array([18446744073709551615, 18446744073709551615], dtype=uint64)
+expected = 1.8446744073709552e+19
+
+    @pytest.mark.parametrize(
+        "coord, values, expected",
+        [
+            pytest.param([0, 1], [True, True], 1.0, id="boolean-values"),
+            pytest.param(
+                [0, 1],
+                np.array([20_000, 20_000], dtype=np.int16),
+                20_000.0,
+                id="int16-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**63 - 1, 2**63 - 1], dtype=np.int64),
+                float(2**63 - 1),
+                id="int64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**64 - 1, 2**64 - 1], dtype=np.uint64),
+                float(2**64 - 1),
+                id="uint64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                -0.5,
+                id="opposite-signs",
+            ),
+            pytest.param(
+                np.array([8, 7], dtype=np.uint8),
+                [1.0, 1.0],
+                -1.0,
+                id="descending-uint8-coordinates",
+            ),
+            pytest.param(
+                np.array([2**63 + 7, 2**63 + 6], dtype=np.uint64),
+                [1.0, 1.0],
+                -1.0,
+                id="adjacent-uint64-coordinates",
+            ),
+            pytest.param(
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                [1.0, 1.0],
+                float(2**64 - 1),
+                id="wide-int64-interval",
+            ),
+        ],
+    )
+    def test_trapezoid_integral_inputs(
+        use_dask: bool, coord: ArrayLike, values: ArrayLike, expected: float
+    ) -> None:
+        da = xr.DataArray(values, dims="x", coords={"x": coord})
+        if use_dask:
+            da = da.chunk({"x": 1})
+    
+>       assert_equal(da.integrate("x").compute(), xr.DataArray(expected))
+E       AssertionError: Left and right DataArray objects are not equal
+E       Differing values:
+E       L
+E           array(9.223372e+18)
+E       R
+E           array(1.844674e+19)
+
+<audit-root>/env/xarray-regression-baseline/xarray/tests/test_dataset.py:8801: AssertionError
+______ test_trapezoid_integral_inputs[dask-descending-uint8-coordinates] _______
+
+use_dask = True, coord = array([8, 7], dtype=uint8), values = [1.0, 1.0]
+expected = -1.0
+
+    @pytest.mark.parametrize(
+        "coord, values, expected",
+        [
+            pytest.param([0, 1], [True, True], 1.0, id="boolean-values"),
+            pytest.param(
+                [0, 1],
+                np.array([20_000, 20_000], dtype=np.int16),
+                20_000.0,
+                id="int16-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**63 - 1, 2**63 - 1], dtype=np.int64),
+                float(2**63 - 1),
+                id="int64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**64 - 1, 2**64 - 1], dtype=np.uint64),
+                float(2**64 - 1),
+                id="uint64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                -0.5,
+                id="opposite-signs",
+            ),
+            pytest.param(
+                np.array([8, 7], dtype=np.uint8),
+                [1.0, 1.0],
+                -1.0,
+                id="descending-uint8-coordinates",
+            ),
+            pytest.param(
+                np.array([2**63 + 7, 2**63 + 6], dtype=np.uint64),
+                [1.0, 1.0],
+                -1.0,
+                id="adjacent-uint64-coordinates",
+            ),
+            pytest.param(
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                [1.0, 1.0],
+                float(2**64 - 1),
+                id="wide-int64-interval",
+            ),
+        ],
+    )
+    def test_trapezoid_integral_inputs(
+        use_dask: bool, coord: ArrayLike, values: ArrayLike, expected: float
+    ) -> None:
+        da = xr.DataArray(values, dims="x", coords={"x": coord})
+        if use_dask:
+            da = da.chunk({"x": 1})
+    
+>       assert_equal(da.integrate("x").compute(), xr.DataArray(expected))
+E       AssertionError: Left and right DataArray objects are not equal
+E       Differing values:
+E       L
+E           array(255.)
+E       R
+E           array(-1.)
+
+<audit-root>/env/xarray-regression-baseline/xarray/tests/test_dataset.py:8801: AssertionError
+_______ test_trapezoid_integral_inputs[dask-adjacent-uint64-coordinates] _______
+
+use_dask = True
+coord = array([9223372036854775815, 9223372036854775814], dtype=uint64)
+values = [1.0, 1.0], expected = -1.0
+
+    @pytest.mark.parametrize(
+        "coord, values, expected",
+        [
+            pytest.param([0, 1], [True, True], 1.0, id="boolean-values"),
+            pytest.param(
+                [0, 1],
+                np.array([20_000, 20_000], dtype=np.int16),
+                20_000.0,
+                id="int16-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**63 - 1, 2**63 - 1], dtype=np.int64),
+                float(2**63 - 1),
+                id="int64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**64 - 1, 2**64 - 1], dtype=np.uint64),
+                float(2**64 - 1),
+                id="uint64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                -0.5,
+                id="opposite-signs",
+            ),
+            pytest.param(
+                np.array([8, 7], dtype=np.uint8),
+                [1.0, 1.0],
+                -1.0,
+                id="descending-uint8-coordinates",
+            ),
+            pytest.param(
+                np.array([2**63 + 7, 2**63 + 6], dtype=np.uint64),
+                [1.0, 1.0],
+                -1.0,
+                id="adjacent-uint64-coordinates",
+            ),
+            pytest.param(
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                [1.0, 1.0],
+                float(2**64 - 1),
+                id="wide-int64-interval",
+            ),
+        ],
+    )
+    def test_trapezoid_integral_inputs(
+        use_dask: bool, coord: ArrayLike, values: ArrayLike, expected: float
+    ) -> None:
+        da = xr.DataArray(values, dims="x", coords={"x": coord})
+        if use_dask:
+            da = da.chunk({"x": 1})
+    
+>       assert_equal(da.integrate("x").compute(), xr.DataArray(expected))
+E       AssertionError: Left and right DataArray objects are not equal
+E       Differing values:
+E       L
+E           array(1.844674e+19)
+E       R
+E           array(-1.)
+
+<audit-root>/env/xarray-regression-baseline/xarray/tests/test_dataset.py:8801: AssertionError
+___________ test_trapezoid_integral_inputs[dask-wide-int64-interval] ___________
+
+use_dask = True, coord = array([-9223372036854775808,  9223372036854775807])
+values = [1.0, 1.0], expected = 1.8446744073709552e+19
+
+    @pytest.mark.parametrize(
+        "coord, values, expected",
+        [
+            pytest.param([0, 1], [True, True], 1.0, id="boolean-values"),
+            pytest.param(
+                [0, 1],
+                np.array([20_000, 20_000], dtype=np.int16),
+                20_000.0,
+                id="int16-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**63 - 1, 2**63 - 1], dtype=np.int64),
+                float(2**63 - 1),
+                id="int64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([2**64 - 1, 2**64 - 1], dtype=np.uint64),
+                float(2**64 - 1),
+                id="uint64-values",
+            ),
+            pytest.param(
+                [0.0, 1.0],
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                -0.5,
+                id="opposite-signs",
+            ),
+            pytest.param(
+                np.array([8, 7], dtype=np.uint8),
+                [1.0, 1.0],
+                -1.0,
+                id="descending-uint8-coordinates",
+            ),
+            pytest.param(
+                np.array([2**63 + 7, 2**63 + 6], dtype=np.uint64),
+                [1.0, 1.0],
+                -1.0,
+                id="adjacent-uint64-coordinates",
+            ),
+            pytest.param(
+                np.array([-(2**63), 2**63 - 1], dtype=np.int64),
+                [1.0, 1.0],
+                float(2**64 - 1),
+                id="wide-int64-interval",
+            ),
+        ],
+    )
+    def test_trapezoid_integral_inputs(
+        use_dask: bool, coord: ArrayLike, values: ArrayLike, expected: float
+    ) -> None:
+        da = xr.DataArray(values, dims="x", coords={"x": coord})
+        if use_dask:
+            da = da.chunk({"x": 1})
+    
+>       assert_equal(da.integrate("x").compute(), xr.DataArray(expected))
+E       AssertionError: Left and right DataArray objects are not equal
+E       Differing values:
+E       L
+E           array(-1.)
+E       R
+E           array(1.844674e+19)
+
+<audit-root>/env/xarray-regression-baseline/xarray/tests/test_dataset.py:8801: AssertionError
+=========================== short test summary info ============================
+FAILED xarray/tests/test_dataset.py::test_trapezoid_integral_inputs[numpy-boolean-values]
+FAILED xarray/tests/test_dataset.py::test_trapezoid_integral_inputs[numpy-int16-values]
+FAILED xarray/tests/test_dataset.py::test_trapezoid_integral_inputs[numpy-int64-values]
+FAILED xarray/tests/test_dataset.py::test_trapezoid_integral_inputs[numpy-uint64-values]
+FAILED xarray/tests/test_dataset.py::test_trapezoid_integral_inputs[numpy-descending-uint8-coordinates]
+FAILED xarray/tests/test_dataset.py::test_trapezoid_integral_inputs[numpy-adjacent-uint64-coordinates]
+FAILED xarray/tests/test_dataset.py::test_trapezoid_integral_inputs[numpy-wide-int64-interval]
+FAILED xarray/tests/test_dataset.py::test_trapezoid_integral_inputs[dask-boolean-values]
+FAILED xarray/tests/test_dataset.py::test_trapezoid_integral_inputs[dask-int16-values]
+FAILED xarray/tests/test_dataset.py::test_trapezoid_integral_inputs[dask-int64-values]
+FAILED xarray/tests/test_dataset.py::test_trapezoid_integral_inputs[dask-uint64-values]
+FAILED xarray/tests/test_dataset.py::test_trapezoid_integral_inputs[dask-descending-uint8-coordinates]
+FAILED xarray/tests/test_dataset.py::test_trapezoid_integral_inputs[dask-adjacent-uint64-coordinates]
+FAILED xarray/tests/test_dataset.py::test_trapezoid_integral_inputs[dask-wide-int64-interval]
+14 failed, 10 passed, 616 deselected in 3.12s
+
+Exit status: 1

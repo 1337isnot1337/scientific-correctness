@@ -1,0 +1,1 @@
+112 exact rectangle distances agreed with interval geometry

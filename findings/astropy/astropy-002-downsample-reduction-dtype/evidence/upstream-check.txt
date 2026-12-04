@@ -1,0 +1,49 @@
+2026-12-03T23:38:40-06:00
+Repository astropy/astropy. GitHub search scope includes titles, bodies and indexed comments, open and closed issues and pull requests. The full function-name search is recorded in ../astropy-downsample-shared-edge/upstream-check.txt.
+
+Query "aggregate_downsample" "truncate"
+0
+
+Query "aggregate_downsample" "fractional"
+0
+
+Query "aggregate_downsample" "integer"
+7
+20297	issue	closed	`aggregate_downsample()` on a TimeSeries object with a subset of columns failed with `TypeError`
+20361	pr	closed	Fix problems in TimeSeries primary key handling
+20354	pr	closed	fix(timeseries): preserve primary_key on sliced tables and fix aggregate_downsample
+20362	pr	closed	Set Table primary key when copied indices are attached
+13126	pr	closed	Fix `aggregate_downsample` performance hit for plain ndarray columns
+11266	pr	closed	Adding custom bins to aggregate_downsample
+12435	issue	closed	`MaskedQuantity` breaking `np.nanmean` etc. methods in `aggregate_downsample`
+
+Query "downsample" "dtype" "mean"
+8
+17574	pr	closed	To improve the `aggregate_downsample` performance by using a new default `aggregate_func`
+8691	issue	closed	3.2rc1 Doctest failure in timeseries
+13069	pr	closed	Fix aggregate_downsample() performance degradation
+14175	pr	closed	ENH nddata: collapse operations on NDDataArray, improved Masked Quantity support
+12840	issue	closed	No longer able to read BinnedTimeSeries with datetime column saved as ECSV after upgrading from 4.2.1 -> 5.0+
+11266	pr	closed	Adding custom bins to aggregate_downsample
+12435	issue	closed	`MaskedQuantity` breaking `np.nanmean` etc. methods in `aggregate_downsample`
+3453	pr	closed	Add block_reduce and block_replicate functions
+
+Query "aggregate_downsample" "rounding"
+0
+
+Query "downsample" "precision loss"
+1
+13069	pr	closed	Fix aggregate_downsample() performance degradation
+
+Query "downsample" "int8"
+1
+12840	issue	closed	No longer able to read BinnedTimeSeries with datetime column saved as ECSV after upgrading from 4.2.1 -> 5.0+
+
+Reviewed related items and their changes
+https://github.com/astropy/astropy/pull/13126 is a closed implementation of a faster reduceat route for ndarray columns. It still allocates the destination with the input dtype.
+https://github.com/astropy/astropy/pull/17574 improves the default reduction speed. The destination's dtype still comes from the source column.
+https://github.com/astropy/astropy/pull/18023 supports masked columns and quantities.
+https://github.com/astropy/astropy/pull/20286 is open and handles trailing dimensions for https://github.com/astropy/astropy/issues/13225. Its proposed code still allocates using the input dtype.
+None of these matches downsampling that truncates or wraps a correctly computed one-dimensional reduction.
+Public web searches with integer truncation, fractional means, and the Quantity precision-loss exception found documentation and general dtype reports.
+The checked-out current main CHANGES.rst and docs/changes/timeseries were searched for aggregate_downsample and downsampling with terms including integer, rounding, and precision.

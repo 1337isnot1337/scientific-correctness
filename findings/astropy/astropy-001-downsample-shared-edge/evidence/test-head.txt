@@ -1,0 +1,68 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____________ test_downsample_duplicate_times_at_shared_edge[True] _____________
+
+fixed_width = True
+
+    @pytest.mark.parametrize("fixed_width", [True, False])
+    def test_downsample_duplicate_times_at_shared_edge(fixed_width):
+        start = Time("2025-01-01", scale="tai")
+        ts = TimeSeries(
+            time=start + [1, 1] * u.s,
+            data={"flux": [1.0, 3.0]},
+        )
+        if fixed_width:
+            bin_kwargs = {"time_bin_start": start, "time_bin_size": 1 * u.s, "n_bins": 2}
+        else:
+            bin_kwargs = {
+                "time_bin_start": start + [0, 1] * u.s,
+                "time_bin_end": start + [1, 2] * u.s,
+            }
+        result = aggregate_downsample(ts, **bin_kwargs)["flux"]
+>       assert_equal(result.mask, [True, False])
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 1 / 2 (50%)
+E       Mismatch at index:
+E        [0]: False (ACTUAL), True (DESIRED)
+E        ACTUAL: array([False, False])
+E        DESIRED: array([ True, False])
+
+astropy/timeseries/tests/test_downsample.py:421: AssertionError
+____________ test_downsample_duplicate_times_at_shared_edge[False] _____________
+
+fixed_width = False
+
+    @pytest.mark.parametrize("fixed_width", [True, False])
+    def test_downsample_duplicate_times_at_shared_edge(fixed_width):
+        start = Time("2025-01-01", scale="tai")
+        ts = TimeSeries(
+            time=start + [1, 1] * u.s,
+            data={"flux": [1.0, 3.0]},
+        )
+        if fixed_width:
+            bin_kwargs = {"time_bin_start": start, "time_bin_size": 1 * u.s, "n_bins": 2}
+        else:
+            bin_kwargs = {
+                "time_bin_start": start + [0, 1] * u.s,
+                "time_bin_end": start + [1, 2] * u.s,
+            }
+        result = aggregate_downsample(ts, **bin_kwargs)["flux"]
+>       assert_equal(result.mask, [True, False])
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 1 / 2 (50%)
+E       Mismatch at index:
+E        [0]: False (ACTUAL), True (DESIRED)
+E        ACTUAL: array([False, False])
+E        DESIRED: array([ True, False])
+
+astropy/timeseries/tests/test_downsample.py:421: AssertionError
+=========================== short test summary info ============================
+FAILED astropy/timeseries/tests/test_downsample.py::test_downsample_duplicate_times_at_shared_edge[True]
+FAILED astropy/timeseries/tests/test_downsample.py::test_downsample_duplicate_times_at_shared_edge[False]
+2 failed, 36 deselected in 0.65s
+
+Exit status: 1

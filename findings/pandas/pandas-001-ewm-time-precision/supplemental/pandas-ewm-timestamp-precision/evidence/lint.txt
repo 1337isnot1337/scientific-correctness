@@ -1,0 +1,5 @@
+Downloading ruff (10.1MiB)
+ Downloaded ruff
+Installed 1 package in 1ms
+All checks passed!
+2 files already formatted

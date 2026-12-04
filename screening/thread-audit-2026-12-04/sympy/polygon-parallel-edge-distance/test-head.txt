@@ -1,0 +1,20 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________ test_parallel_polygon_distance ________________________
+
+    def test_parallel_polygon_distance():
+        square = Polygon((0, 0), (1, 0), (1, 1), (0, 1))
+        for y in (S.Half, 1 - Rational(1, 10**10)):
+            other = Polygon((2, y), (3, y), (3, y + 1), (2, y + 1))
+>           assert square.distance(other) == 1
+E           assert sqrt(5)/2 == 1
+E            +  where sqrt(5)/2 = distance(Polygon(Point2D(2, 1/2), Point2D(3, 1/2), Point2D(3, 3/2), Point2D(2, 3/2)))
+E            +    where distance = Polygon(Point2D(0, 0), Point2D(1, 0), Point2D(1, 1), Point2D(0, 1)).distance
+
+sympy/geometry/tests/test_polygon.py:712: AssertionError
+                                DO *NOT* COMMIT!                                
+=========================== short test summary info ============================
+FAILED sympy/geometry/tests/test_polygon.py::test_parallel_polygon_distance
+1 failed, 27 deselected in 0.45s
+
+Exit status: 1

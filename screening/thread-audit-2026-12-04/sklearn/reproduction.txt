@@ -1,0 +1,5 @@
+scikit-learn 1.10.dev0
+ANOVA F: expected 13.5; actual -4
+ANOVA p: expected 0.02131164112875671; actual nan
+D2 pinball with scale 1: expected 0; actual 0
+D2 pinball with scale 8.673617379884035e-19: expected 0; actual 0.3333333333333334

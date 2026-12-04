@@ -1,0 +1,83 @@
+diff --git a/sklearn/metrics/_regression.py b/sklearn/metrics/_regression.py
+index 19cece0..f047e89 100644
+--- a/sklearn/metrics/_regression.py
++++ b/sklearn/metrics/_regression.py
+@@ -1393,12 +1393,31 @@ def _mean_tweedie_deviance(y_true, y_pred, sample_weight, power):
+     elif p == 0:
+         # Normal distribution, y and y_pred any real number
+         dev = (y_true - y_pred) ** 2
+-    elif p == 1:
+-        # Poisson distribution
+-        dev = 2 * (xlogy(y_true, y_true / y_pred) - y_true + y_pred)
+-    elif p == 2:
+-        # Gamma distribution
+-        dev = 2 * (xp.log(y_pred / y_true) + y_true / y_pred - 1)
++    elif p in (1, 2):
++        difference = y_true - y_pred
++        close = xp.abs(difference) <= y_pred / 8
++        relative_difference = xp.where(close, difference, 0.0) / y_pred
++        v = relative_difference / (2 + relative_difference)
++        v_squared = v * v
++        # With v = (y_true - y_pred) / (y_true + y_pred), the log ratio
++        # is 2*v plus a rapidly convergent odd-power tail. Separating
++        # the linear term avoids cancellation when the targets are close.
++        log_tail = 0.0
++        for denominator in (13, 11, 9, 7, 5, 3):
++            log_tail = 1 / denominator + v_squared * log_tail
++        log_tail = 2 * v * v_squared * log_tail
++        if p == 1:
++            dev = 2 * xp.where(
++                close,
++                difference * v + y_true * log_tail,
++                xlogy(y_true, y_true / y_pred) - difference,
++            )
++        else:
++            dev = 2 * xp.where(
++                close,
++                relative_difference * v - log_tail,
++                xp.log(y_pred / y_true) + y_true / y_pred - 1,
++            )
+     else:
+         dev = 2 * (
+             xp.pow(y_true, 2 - p) / ((1 - p) * (2 - p))
+diff --git a/sklearn/metrics/tests/test_regression.py b/sklearn/metrics/tests/test_regression.py
+index 8a67ff3..d93b133 100644
+--- a/sklearn/metrics/tests/test_regression.py
++++ b/sklearn/metrics/tests/test_regression.py
+@@ -17,7 +17,9 @@ from sklearn.metrics import (
+     max_error,
+     mean_absolute_error,
+     mean_absolute_percentage_error,
++    mean_gamma_deviance,
+     mean_pinball_loss,
++    mean_poisson_deviance,
+     mean_squared_error,
+     mean_squared_log_error,
+     mean_tweedie_deviance,
+@@ -504,6 +506,26 @@ def test_regression_single_sample(metric):
+         assert np.isnan(score)
+ 
+ 
++@pytest.mark.parametrize("metric", [mean_poisson_deviance, mean_gamma_deviance])
++@pytest.mark.parametrize(
++    "dtype, step", [(np.float32, 2.0**-18), (np.float64, 2.0**-30)]
++)
++def test_deviance_for_close_predictions(metric, dtype, step):
++    observed = np.array([1 - step, 1 + step], dtype=dtype)
++    predicted = np.ones(2, dtype=dtype)
++    # For a unit prediction, both deviances are step**2 + O(step**3).
++    assert_allclose(metric(observed, predicted), step**2, rtol=1e-6, atol=0)
++
++
++@pytest.mark.parametrize("power", [1, 2])
++def test_d2_tweedie_for_nearly_constant_targets(power):
++    step = 2.0**-30
++    observed = [1 - step, 1 + step]
++    # The prediction errors are twice as large as those of the constant
++    # predictor. The deviance ratio is 4 + O(step**2).
++    assert_allclose(d2_tweedie_score(observed, observed[::-1], power=power), -3)
++
++
+ def test_tweedie_deviance_continuity(global_random_seed):
+     n_samples = 100
+ 

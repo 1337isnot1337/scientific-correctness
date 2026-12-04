@@ -1,0 +1,163 @@
+FFFFFF....                                                               [100%]
+=================================== FAILURES ===================================
+_______ TestCombinePvalues.test_stouffer_weight_scale[numpy-float32-80] ________
+
+self = <scipy.stats.tests.test_stats.TestCombinePvalues object at 0x7113604a3fe0>
+xp = <module 'scipy._external.array_api_compat.numpy' from '<audit-root>/env/scipy-verified-stouffer-head/scipy/_external/array_api_compat/numpy/__init__.py'>
+dtype = <class 'numpy.float32'>, exponent = 80
+
+    @pytest.mark.parametrize("dtype, exponent", [("float32", 80), ("float64", 600)])
+    def test_stouffer_weight_scale(self, xp, dtype, exponent):
+        dtype = getattr(xp, dtype)
+        p = xp.asarray([[0.01, 0.05], [0.01, 0.05]], dtype=dtype)
+        weights = xp.asarray([[2.**exponent, 2.**(exponent + 1)],
+                              [2.**-exponent, 2.**(1 - exponent)]], dtype=dtype)
+        res = stats.combine_pvalues(p, method='stouffer', weights=weights, axis=1)
+>       xp_assert_close(res.statistic, xp.full((2,), 2.511576206293717, dtype=dtype))
+E       AssertionError: 
+E       Not equal to tolerance rtol=0.00138107, atol=0
+E       
+E       inf location mismatch:
+E        ACTUAL: array([ 0., inf], dtype=float32)
+E        DESIRED: array([2.511576, 2.511576], dtype=float32)
+
+scipy/stats/tests/test_stats.py:8238: AssertionError
+_______ TestCombinePvalues.test_stouffer_weight_scale[numpy-float64-600] _______
+
+self = <scipy.stats.tests.test_stats.TestCombinePvalues object at 0x7113604a21e0>
+xp = <module 'scipy._external.array_api_compat.numpy' from '<audit-root>/env/scipy-verified-stouffer-head/scipy/_external/array_api_compat/numpy/__init__.py'>
+dtype = <class 'numpy.float64'>, exponent = 600
+
+    @pytest.mark.parametrize("dtype, exponent", [("float32", 80), ("float64", 600)])
+    def test_stouffer_weight_scale(self, xp, dtype, exponent):
+        dtype = getattr(xp, dtype)
+        p = xp.asarray([[0.01, 0.05], [0.01, 0.05]], dtype=dtype)
+        weights = xp.asarray([[2.**exponent, 2.**(exponent + 1)],
+                              [2.**-exponent, 2.**(1 - exponent)]], dtype=dtype)
+        res = stats.combine_pvalues(p, method='stouffer', weights=weights, axis=1)
+>       xp_assert_close(res.statistic, xp.full((2,), 2.511576206293717, dtype=dtype))
+E       AssertionError: 
+E       Not equal to tolerance rtol=5.96046e-08, atol=0
+E       
+E       inf location mismatch:
+E        ACTUAL: array([ 0., inf])
+E        DESIRED: array([2.511576, 2.511576])
+
+scipy/stats/tests/test_stats.py:8238: AssertionError
+__ TestCombinePvalues.test_stouffer_weight_scale[array_api_strict-float32-80] __
+
+self = <scipy.stats.tests.test_stats.TestCombinePvalues object at 0x7113604a3650>
+xp = <module 'array_api_strict' from '<audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+dtype = array_api_strict.float32, exponent = 80
+
+    @pytest.mark.parametrize("dtype, exponent", [("float32", 80), ("float64", 600)])
+    def test_stouffer_weight_scale(self, xp, dtype, exponent):
+        dtype = getattr(xp, dtype)
+        p = xp.asarray([[0.01, 0.05], [0.01, 0.05]], dtype=dtype)
+        weights = xp.asarray([[2.**exponent, 2.**(exponent + 1)],
+                              [2.**-exponent, 2.**(1 - exponent)]], dtype=dtype)
+        res = stats.combine_pvalues(p, method='stouffer', weights=weights, axis=1)
+>       xp_assert_close(res.statistic, xp.full((2,), 2.511576206293717, dtype=dtype))
+E       AssertionError: 
+E       Not equal to tolerance rtol=0.00138107, atol=0
+E       
+E       inf location mismatch:
+E        ACTUAL: array([ 0., inf], dtype=float32)
+E        DESIRED: array([2.511576, 2.511576], dtype=float32)
+
+scipy/stats/tests/test_stats.py:8238: AssertionError
+_ TestCombinePvalues.test_stouffer_weight_scale[array_api_strict-float64-600] __
+
+self = <scipy.stats.tests.test_stats.TestCombinePvalues object at 0x7113608d1eb0>
+xp = <module 'array_api_strict' from '<audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+dtype = array_api_strict.float64, exponent = 600
+
+    @pytest.mark.parametrize("dtype, exponent", [("float32", 80), ("float64", 600)])
+    def test_stouffer_weight_scale(self, xp, dtype, exponent):
+        dtype = getattr(xp, dtype)
+        p = xp.asarray([[0.01, 0.05], [0.01, 0.05]], dtype=dtype)
+        weights = xp.asarray([[2.**exponent, 2.**(exponent + 1)],
+                              [2.**-exponent, 2.**(1 - exponent)]], dtype=dtype)
+        res = stats.combine_pvalues(p, method='stouffer', weights=weights, axis=1)
+>       xp_assert_close(res.statistic, xp.full((2,), 2.511576206293717, dtype=dtype))
+E       AssertionError: 
+E       Not equal to tolerance rtol=5.96046e-08, atol=0
+E       
+E       inf location mismatch:
+E        ACTUAL: array([ 0., inf])
+E        DESIRED: array([2.511576, 2.511576])
+
+scipy/stats/tests/test_stats.py:8238: AssertionError
+________ TestCombinePvalues.test_stouffer_zero_weight_endpoints[numpy] _________
+
+self = <scipy.stats.tests.test_stats.TestCombinePvalues object at 0x7113604a5100>
+xp = <module 'scipy._external.array_api_compat.numpy' from '<audit-root>/env/scipy-verified-stouffer-head/scipy/_external/array_api_compat/numpy/__init__.py'>
+
+    def test_stouffer_zero_weight_endpoints(self, xp):
+        p = xp.asarray([0., 0.05, 1.])
+        weights = xp.asarray([0., 1., 0.])
+        res = stats.combine_pvalues(p, method='stouffer', weights=weights)
+>       xp_assert_close(res.statistic, xp.asarray(1.6448536269514729))
+E       AssertionError: 
+E       Not equal to tolerance rtol=5.96046e-08, atol=0
+E       
+E       nan location mismatch:
+E        ACTUAL: array(nan)
+E        DESIRED: array(1.644854)
+
+scipy/stats/tests/test_stats.py:8245: AssertionError
+___ TestCombinePvalues.test_stouffer_zero_weight_endpoints[array_api_strict] ___
+
+self = <scipy.stats.tests.test_stats.TestCombinePvalues object at 0x7113604a4920>
+xp = <module 'array_api_strict' from '<audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+
+    def test_stouffer_zero_weight_endpoints(self, xp):
+        p = xp.asarray([0., 0.05, 1.])
+        weights = xp.asarray([0., 1., 0.])
+        res = stats.combine_pvalues(p, method='stouffer', weights=weights)
+>       xp_assert_close(res.statistic, xp.asarray(1.6448536269514729))
+E       AssertionError: 
+E       Not equal to tolerance rtol=5.96046e-08, atol=0
+E       
+E       nan location mismatch:
+E        ACTUAL: array(nan)
+E        DESIRED: array(1.644854)
+
+scipy/stats/tests/test_stats.py:8245: AssertionError
+=============================== warnings summary ===============================
+scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_weight_scale[numpy-float32-80]
+scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_weight_scale[numpy-float64-600]
+scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_weight_scale[array_api_strict-float32-80]
+scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_weight_scale[array_api_strict-float64-600]
+  <audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/numpy/linalg/_linalg.py:2796: RuntimeWarning: overflow encountered in multiply
+    s = (x.conj() * x).real
+
+scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_weight_scale[numpy-float32-80]
+scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_weight_scale[numpy-float64-600]
+  <audit-root>/env/scipy-verified-stouffer-head/scipy/stats/_stats_py.py:9105: RuntimeWarning: divide by zero encountered in divide
+    statistic = (xp.sum(weights * Zi, axis=axis)
+
+scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_weight_scale[array_api_strict-float32-80]
+scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_weight_scale[array_api_strict-float64-600]
+  <audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/_array_object.py:977: RuntimeWarning: divide by zero encountered in divide
+    res = self._array.__truediv__(other._array)
+
+scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_zero_weight_endpoints[numpy]
+  <audit-root>/env/scipy-verified-stouffer-head/scipy/stats/_stats_py.py:9105: RuntimeWarning: invalid value encountered in multiply
+    statistic = (xp.sum(weights * Zi, axis=axis)
+
+scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_zero_weight_endpoints[array_api_strict]
+  <audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/_array_object.py:846: RuntimeWarning: invalid value encountered in multiply
+    res = self._array.__mul__(other._array)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_weight_scale[numpy-float32-80]
+FAILED scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_weight_scale[numpy-float64-600]
+FAILED scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_weight_scale[array_api_strict-float32-80]
+FAILED scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_weight_scale[array_api_strict-float64-600]
+FAILED scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_zero_weight_endpoints[numpy]
+FAILED scipy/stats/tests/test_stats.py::TestCombinePvalues::test_stouffer_zero_weight_endpoints[array_api_strict]
+6 failed, 4 passed, 84 deselected, 10 warnings in 3.18s
+
+Exit status: 1

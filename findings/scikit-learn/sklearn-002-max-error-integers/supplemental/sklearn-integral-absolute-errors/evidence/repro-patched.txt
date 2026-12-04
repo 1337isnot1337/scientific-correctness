@@ -1,0 +1,17 @@
+scikit-learn 1.10.dev0
+Unsigned bytes (uint8, uint8)
+  Exact residuals [2, 3, 5], median 3, max 5
+  median_absolute_error: forward 3.0, reverse 3.0
+  max_error: forward 5.0, reverse 5.0
+Signed bytes (int8, int8)
+  Exact residuals [200, 128], median 164.0, max 200
+  median_absolute_error: forward 164.0, reverse 164.0
+  max_error: forward 200.0, reverse 200.0
+Mixed 64-bit inputs around the signed limit (uint64, int64)
+  Exact residuals [2], median 2, max 2
+  median_absolute_error: forward 2.0, reverse 2.0
+  max_error: forward 2.0, reverse 2.0
+Adjacent signed 64-bit values (int64, int64)
+  Exact residuals [1], median 1, max 1
+  median_absolute_error: forward 1.0, reverse 1.0
+  max_error: forward 1.0, reverse 1.0

@@ -1,0 +1,376 @@
+........................................................................ [  0%]
+.............................sss........................................ [  1%]
+........................................................................ [  2%]
+...........................ssssssssssss................ssssssssssss..... [  3%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+........................................................................ [  6%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [  9%]
+........................................................................ [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 14%]
+........................................................................ [ 15%]
+........................................................................ [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 18%]
+........................................................................ [ 19%]
+........................................................................ [ 20%]
+........................................................................ [ 21%]
+........................................................................ [ 22%]
+..............................................ssssssssssss...sssssssssss [ 23%]
+s...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssss [ 24%]
+ssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssss [ 24%]
+sssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ss [ 25%]
+ssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss.. [ 26%]
+.ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssssssssss [ 27%]
+s...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssss [ 28%]
+ssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssss [ 29%]
+sssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ss [ 30%]
+ssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss.. [ 30%]
+.ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssssssssss [ 31%]
+s...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssss [ 32%]
+ssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssss [ 33%]
+sssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ss [ 34%]
+ssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss.. [ 35%]
+.ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssssssssss [ 36%]
+s...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssss [ 36%]
+ssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssss [ 37%]
+sssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ss [ 38%]
+ssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss.. [ 39%]
+.ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssssssssss [ 40%]
+s...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssss [ 41%]
+ssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssss [ 42%]
+sssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ss [ 43%]
+ssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss.. [ 43%]
+.ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssssssssss [ 44%]
+s...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssss [ 45%]
+ssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssss [ 46%]
+sssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ss [ 47%]
+ssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss.. [ 48%]
+.ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssssssssss [ 49%]
+s...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssss [ 49%]
+ssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssss [ 50%]
+sssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ss [ 51%]
+ssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss.. [ 52%]
+.ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssssssssss [ 53%]
+s...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssss [ 54%]
+ssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssss [ 55%]
+sssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ss [ 55%]
+ssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss.. [ 56%]
+.ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssssssssss [ 57%]
+s...ssssssssssss...ssssssssssss...ssssssssssss...sssssssssssssssssssssss [ 58%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 59%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 60%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 61%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 61%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 62%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 63%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 64%]
+sssssss....................................sssssssssssssssssssssssssssss [ 65%]
+sssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ss [ 66%]
+ssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss.. [ 67%]
+.ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...sssssssssss [ 67%]
+s...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssss [ 68%]
+ssss...ssssssssssss...ssssssssssss...sssssssssssssssssssssssssssssssssss [ 69%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 70%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 71%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 72%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 73%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 73%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 74%]
+sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss........... [ 75%]
+........................................................................ [ 76%]
+........................................................................ [ 77%]
+........................................................................ [ 78%]
+........................................................................ [ 79%]
+..............................................................s....sssss [ 80%]
+sssssss...ssssssssssss...ssssssssssss.ssssssssssssssss.................. [ 80%]
+..........................ssssssssssss...ssssssssssss...ssssssssssss...s [ 81%]
+sssssssssss...ssssssssssss..................ssssssssssss...ssssssssssss. [ 82%]
+..ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssss [ 83%]
+ss..............s.ssss....s.s........ssssss......sss...sss....s......... [ 84%]
+.sss......sssssssss.........sss......................................... [ 85%]
+...........x.x.......................................................... [ 86%]
+.................ssssssssssssssssssssssss............................... [ 86%]
+.............................ss......................................... [ 87%]
+........................................................................ [ 88%]
+.................ssssssssssssssssssssssssssssssssssss................... [ 89%]
+........................................................................ [ 90%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 94%]
+........................................................................ [ 95%]
+........................................................................ [ 96%]
+....................................................................ssss [ 97%]
+ssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...s [ 98%]
+sssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss. [ 98%]
+..ssssssssssss...ssssssssssss...ssssssssssss...ssssssssssss...ssssssssss [ 99%]
+ss...ssssssssssss                                                        [100%]
+=============================== warnings summary ===============================
+../sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  <audit-root>/env/sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: sklearn/metrics/tests/test_classification.py::test_d2_log_loss_score_array_api_precision, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+../sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  <audit-root>/env/sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: sklearn/metrics/tests/test_classification.py::test_confusion_matrix_array_api, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+../sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  <audit-root>/env/sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: sklearn/metrics/tests/test_common.py::test_continuous_inf_nan_input, argvalues type: chain
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+../sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+../sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  <audit-root>/env/sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: sklearn/metrics/tests/test_common.py::test_array_api_compliance, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+../sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  <audit-root>/env/sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: sklearn/metrics/tests/test_common.py::test_array_api_classification_mixed_string_numeric_input, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+../sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  <audit-root>/env/sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: sklearn/metrics/tests/test_pairwise.py::test_pairwise_distances_array_api, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+../sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  <audit-root>/env/sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: sklearn/metrics/tests/test_pairwise.py::test_pairwise_parallel_array_api, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+../sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  <audit-root>/env/sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: sklearn/metrics/tests/test_pairwise.py::test_pairwise_kernels_array_api, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+../sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  <audit-root>/env/sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: sklearn/metrics/tests/test_ranking.py::test_multiclass_ovr_roc_auc_zero_sample_weight, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+../sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  <audit-root>/env/sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: sklearn/metrics/tests/test_score_objects.py::test_classification_scorer_array_api_compliance, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+../sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  <audit-root>/env/sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: sklearn/metrics/tests/test_score_objects.py::test_regression_scorer_array_api_compliance, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+sklearn/metrics/tests/test_classification.py: 3 warnings
+sklearn/metrics/tests/test_common.py: 53 warnings
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+sklearn/metrics/tests/test_classification.py: 3 warnings
+sklearn/metrics/tests/test_common.py: 53 warnings
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: Recall is ill-defined and being set to 0.0 in labels with no true samples. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+sklearn/metrics/tests/test_classification.py: 3 warnings
+sklearn/metrics/tests/test_common.py: 9 warnings
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: F-score is ill-defined and being set to 0.0 in labels with no true nor predicted samples. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_warnings[params3-No samples of the positive class are present in `y_true`.]
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_classification.py:2469: RuntimeWarning: invalid value encountered in scalar divide
+    positive_likelihood_ratio = pos_num / pos_denom
+
+sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_warnings[params3-No samples of the positive class are present in `y_true`.]
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_classification.py:2488: RuntimeWarning: invalid value encountered in scalar divide
+    negative_likelihood_ratio = neg_num / neg_denom
+
+sklearn/metrics/tests/test_classification.py::test_likelihood_ratios
+sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_worst
+sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_fp[replace_undefined_by0-1.0]
+sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_fp[replace_undefined_by1-inf]
+sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_fp[replace_undefined_by2-2.0]
+sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_fp[replace_undefined_by3-nan]
+sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_fp[nan-nan]
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/utils/_param_validation.py:218: UndefinedMetricWarning: `positive_likelihood_ratio` is ill-defined and set to `np.nan`. Use the `replace_undefined_by` param to control this behavior. To suppress this warning or turn it into an error, see Python's `warnings` module and `warnings.catch_warnings()`.
+    return func(*args, **kwargs)
+
+sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_worst
+sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_tn[replace_undefined_by0-1.0]
+sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_tn[replace_undefined_by1-0.0]
+sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_tn[replace_undefined_by2-0.5]
+sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_tn[replace_undefined_by3-nan]
+sklearn/metrics/tests/test_classification.py::test_likelihood_ratios_replace_undefined_by_0_tn[nan-nan]
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/utils/_param_validation.py:218: UndefinedMetricWarning: `negative_likelihood_ratio` is ill-defined and set to `np.nan`. Use the `replace_undefined_by` param to control this behavior. To suppress this warning or turn it into an error, see Python's `warnings` module and `warnings.catch_warnings()`.
+    return func(*args, **kwargs)
+
+sklearn/metrics/tests/test_classification.py::test_cohen_kappa_undefined[0.0-test_case1]
+sklearn/metrics/tests/test_classification.py::test_cohen_kappa_undefined[nan-test_case1]
+sklearn/metrics/tests/test_classification.py::test_matthews_corrcoef[42]
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_classification.py:614: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+    warnings.warn(
+
+sklearn/metrics/tests/test_classification.py::test_brier_score_loss_invalid_inputs
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_classification.py:209: UserWarning: Labels passed were ['eggs', 'spam', 'ham', 'yams']. But this function assumes labels are ordered lexicographically. Pass the ordered labels=['eggs', 'ham', 'spam', 'yams'] and ensure that the columns of y_prob correspond to this ordering.
+    warnings.warn(
+
+sklearn/metrics/tests/test_classification.py: 1 warning
+sklearn/metrics/tests/test_common.py: 24 warnings
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_classification.py:2945: UserWarning: y_pred contains classes not in y_true
+    warnings.warn("y_pred contains classes not in y_true")
+
+sklearn/metrics/tests/test_classification.py::test_classification_metric_pos_label_types[classes3-precision_recall_fscore_support]
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_classification.py:1931: UserWarning: Note that pos_label (set to 'one') is ignored when average != 'binary' (got None). You may use labels=[pos_label] to specify a single positive class.
+    warnings.warn(
+
+sklearn/metrics/tests/test_classification.py::test_d2_log_loss_score_label_order
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_classification.py:209: UserWarning: Labels passed were [0, 2, 1]. But this function assumes labels are ordered lexicographically. Pass the ordered labels=[0, 1, 2] and ensure that the columns of y_prob correspond to this ordering.
+    warnings.warn(
+
+sklearn/metrics/tests/test_classification.py::test_d2_brier_score_with_labels
+sklearn/metrics/tests/test_classification.py::test_d2_brier_score_with_labels
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_classification.py:209: UserWarning: Labels passed were [2, 0, 1]. But this function assumes labels are ordered lexicographically. Pass the ordered labels=[0, 1, 2] and ensure that the columns of y_prob correspond to this ordering.
+    warnings.warn(
+
+sklearn/metrics/tests/test_common.py: 21 warnings
+sklearn/metrics/tests/test_ranking.py: 1 warning
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_ranking.py:1232: UserWarning: No positive class found in y_true, recall is set to one for all thresholds.
+    warnings.warn(
+
+sklearn/metrics/tests/test_common.py: 30 warnings
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_ranking.py:475: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+    warnings.warn(
+
+sklearn/metrics/tests/test_common.py: 301 warnings
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/externals/array_api_compat/numpy/_aliases.py:108: RuntimeWarning: invalid value encountered in cast
+    return x.astype(dtype=dtype, copy=copy)
+
+sklearn/metrics/tests/test_common.py::test_normalize_option_binary_classification[top_k_accuracy_score]
+sklearn/metrics/tests/test_common.py::test_normalize_option_binary_classification[top_k_accuracy_score]
+sklearn/metrics/tests/test_common.py::test_returned_value_consistency[top_k_accuracy_score]
+sklearn/metrics/tests/test_ranking.py::test_top_k_accuracy_score_binary[y_score2-2-1]
+sklearn/metrics/tests/test_ranking.py::test_top_k_accuracy_score_binary[y_score5-2-1]
+sklearn/metrics/tests/test_score_objects.py::test_classification_binary_scores[top_k_accuracy-top_k_accuracy_score]
+sklearn/metrics/tests/test_score_objects.py::test_classification_binary_scores[top_k_accuracy-top_k_accuracy_score]
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_ranking.py:2260: UndefinedMetricWarning: 'k' (2) greater than or equal to 'n_classes' (2) will result in a perfect score and is therefore meaningless.
+    warnings.warn(
+
+sklearn/metrics/tests/test_common.py: 75 warnings
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: F-score is ill-defined and being set to 0.0 due to no true nor predicted samples. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+sklearn/metrics/tests/test_common.py: 42 warnings
+sklearn/metrics/tests/test_score_objects.py: 3 warnings
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: F-score is ill-defined and being set to 0.0 in samples with no true nor predicted labels. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+sklearn/metrics/tests/test_common.py::test_averaging_multilabel_all_zeroes[jaccard_score]
+sklearn/metrics/tests/test_common.py::test_averaging_multilabel_all_zeroes[jaccard_score]
+sklearn/metrics/tests/test_common.py::test_averaging_multilabel_all_zeroes[jaccard_score]
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: Jaccard is ill-defined and being set to 0.0 in labels with no true or predicted samples. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+sklearn/metrics/tests/test_common.py: 25 warnings
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: Jaccard is ill-defined and being set to 0.0 due to no true or predicted samples. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+sklearn/metrics/tests/test_common.py: 14 warnings
+sklearn/metrics/tests/test_score_objects.py: 3 warnings
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: Jaccard is ill-defined and being set to 0.0 in samples with no true or predicted labels. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+sklearn/metrics/tests/test_common.py: 76 warnings
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+sklearn/metrics/tests/test_common.py: 40 warnings
+sklearn/metrics/tests/test_score_objects.py: 4 warnings
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in samples with no predicted labels. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+sklearn/metrics/tests/test_common.py: 25 warnings
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: Recall is ill-defined and being set to 0.0 due to no true samples. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+sklearn/metrics/tests/test_common.py: 27 warnings
+sklearn/metrics/tests/test_score_objects.py: 4 warnings
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_classification.py:1878: UndefinedMetricWarning: Recall is ill-defined and being set to 0.0 in samples with no true labels. Use `zero_division` parameter to control this behavior.
+    _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+sklearn/metrics/tests/test_common.py::test_array_api_compliance[adjusted_balanced_accuracy_score-metric5-check_array_api_multiclass_classification_metric-array_api_strict-CPU_DEVICE-float64]
+sklearn/metrics/tests/test_common.py::test_array_api_compliance[adjusted_balanced_accuracy_score-metric5-check_array_api_multiclass_classification_metric-array_api_strict-device1-float32]
+sklearn/metrics/tests/test_common.py::test_array_api_compliance[balanced_accuracy_score-balanced_accuracy_score-check_array_api_multiclass_classification_metric-array_api_strict-CPU_DEVICE-float64]
+sklearn/metrics/tests/test_common.py::test_array_api_compliance[balanced_accuracy_score-balanced_accuracy_score-check_array_api_multiclass_classification_metric-array_api_strict-device1-float32]
+sklearn/metrics/tests/test_common.py::test_array_api_compliance[normalized_confusion_matrix-normalized_confusion_matrix-check_array_api_multiclass_classification_metric-array_api_strict-CPU_DEVICE-float64]
+sklearn/metrics/tests/test_common.py::test_array_api_compliance[normalized_confusion_matrix-normalized_confusion_matrix-check_array_api_multiclass_classification_metric-array_api_strict-device1-float32]
+  <audit-root>/env/sklearn-dev/lib/python3.12/site-packages/array_api_strict/_array_object.py:977: RuntimeWarning: invalid value encountered in divide
+    res = self._array.__truediv__(other._array)
+
+sklearn/metrics/tests/test_common.py: 10 warnings
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/tests/test_common.py:187: RuntimeWarning: invalid value encountered in divide
+    xp.astype(cm, dtype_float)
+
+sklearn/metrics/tests/test_pairwise.py::test_pairwise_distances_chunked_reduce[float64]
+sklearn/metrics/tests/test_pairwise.py::test_pairwise_distances_chunked_reduce_none[float64]
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/utils/_chunking.py:172: UserWarning: Could not adhere to working_memory config. Currently 0MiB, 1MiB required.
+    warnings.warn(
+
+sklearn/metrics/tests/test_regression.py::test_multioutput_regression
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/tests/test_regression.py:176: RuntimeWarning: invalid value encountered in scalar divide
+    - np.abs(y_true[:, i] - y_pred[:, i]).sum()
+
+sklearn/metrics/tests/test_regression.py::test_multioutput_regression
+sklearn/metrics/tests/test_regression.py::test_multioutput_regression
+sklearn/metrics/tests/test_regression.py::test_multioutput_regression
+sklearn/metrics/tests/test_regression.py::test_regression_metrics_at_limits
+sklearn/metrics/tests/test_regression.py::test_regression_metrics_at_limits
+sklearn/metrics/tests/test_regression.py::test_regression_multioutput_array
+sklearn/metrics/tests/test_regression.py::test_regression_multioutput_array
+sklearn/metrics/tests/test_regression.py::test_regression_multioutput_array
+sklearn/metrics/tests/test_regression.py::test_regression_multioutput_array
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_regression.py:976: RuntimeWarning: invalid value encountered in divide
+    output_scores = 1 - (numerator / denominator)
+
+sklearn/metrics/tests/test_regression.py::test_multioutput_regression
+sklearn/metrics/tests/test_regression.py::test_regression_metrics_at_limits
+sklearn/metrics/tests/test_regression.py::test_regression_metrics_at_limits
+sklearn/metrics/tests/test_regression.py::test_regression_multioutput_array
+  <audit-root>/env/sklearn-verified-deviance-patched/sklearn/metrics/_regression.py:976: RuntimeWarning: divide by zero encountered in divide
+    output_scores = 1 - (numerator / denominator)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4140 passed, 4227 skipped, 2 xfailed, 917 warnings in 100.41s (0:01:40)
+
+Exit status: 0

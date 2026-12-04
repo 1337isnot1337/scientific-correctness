@@ -1,0 +1,10 @@
+survival 3.8.14 
+ time           expected             actual           rttright
+ 2.00 0.3342370474136417 0.3342370474136417 0.3342370474136417
+ 2.25 0.3768059732307300 0.3768059732307300 0.3768059732307300
+ 3.00 0.3768059732307300 0.3768059732307300 0.3768059732307300
+ actual_effective_n
+                3.0
+                1.8
+                1.8
+Observed and expected event probabilities agree: TRUE 

@@ -77,3 +77,7 @@ The local draft includes AI-assisted code and has received no
 human review.
 
 [Review SKLEARN-002](https://github.com/1337isnot1337/scientific-correctness/issues/32) · [Default-branch comparison](../../../prior-art/default-branches.md#sklearn-002)
+
+## Supplemental investigation
+
+The integer residual study also covers median absolute error, mixed signedness, and backend range checks. [Reproduction and draft patch](supplemental/sklearn-integral-absolute-errors/README.md)

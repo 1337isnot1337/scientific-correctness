@@ -1,0 +1,8 @@
+WARNING: Overlapping bins should be avoided since they can lead to double-counting of data during binning. [astropy.timeseries.downsample]
+Float-input controls on unmodified main, using the original test bin definitions.
+2 s [1.5, 3.5, 5.0]
+3 s [2.0, 4.5]
+4 s [2.5, 5.0]
+uneven [1.5, 3.0, 4.0]
+disjoint [1.5, 4.5]
+overlap [2.5, 5.0]

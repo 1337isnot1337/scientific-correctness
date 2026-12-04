@@ -1,0 +1,10 @@
+Replayed PR #14633 distance methods and _PodalPair on current master.
+SymPy 1.15.0rc2.post231.dev0+g1f573c2.uninstalled
+Offset 1/2
+  expected squared distance 1
+  distance 1, squared 1
+  reverse-order distance 1
+Offset 9999999999/10000000000
+  expected squared distance 1
+  distance 1, squared 1
+  reverse-order distance 1

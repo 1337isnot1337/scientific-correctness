@@ -1,0 +1,112 @@
+GitHub search covered open and closed issues and PRs in titles, bodies, and indexed comments.
+2026-12-04T08:17:30-06:00
+
+Query "median_absolute_error" "overflow"
+2
+3450	issue	closed	Add sample weight support to more metrics
+2439	issue	closed	MSE is negative when returned by cross_val_score 
+
+Query "median_absolute_error" "unsigned"
+0
+
+Query "median_absolute_error" "integer"
+8
+34776	pr	open	FIX use averaged inverted CDF in weighted DummyRegressor median
+33778	pr	closed	Move mixed array input support of regression metrics to `_check_reg_targets`
+32755	pr	closed	TST Add common test for mixed array API inputs for metrics
+29034	pr	closed	MNT  `_weighted_percentile` supports np.nan values
+15007	pr	closed	Added mean_absolute_percentage_error in metrics fixes #10708
+17225	pr	closed	ENH Sample weights for median_absolute_error
+2439	issue	closed	MSE is negative when returned by cross_val_score 
+12232	pr	closed	[MRG+2] Add max_error to the existing set of metrics for regression
+
+Query "max_error" "overflow"
+2
+13186	pr	closed	Release 0.20.3
+12383	pr	closed	[MRG] Release 0.20.1
+
+Query "max_error" "unsigned"
+0
+
+Query "max_error" "integer"
+7
+30575	pr	closed	Make scorers return python floats
+33778	pr	closed	Move mixed array input support of regression metrics to `_check_reg_targets`
+32755	pr	closed	TST Add common test for mixed array API inputs for metrics
+30081	pr	closed	MAINT fragmenting the changelog of 1.6
+15007	pr	closed	Added mean_absolute_percentage_error in metrics fixes #10708
+12232	pr	closed	[MRG+2] Add max_error to the existing set of metrics for regression
+12383	pr	closed	[MRG] Release 0.20.1
+
+Query "median_absolute_error" "dtype"
+13
+33778	pr	closed	Move mixed array input support of regression metrics to `_check_reg_targets`
+26024	issue	closed	Make more of the "tools" of scikit-learn Array API compatible
+32092	pr	closed	Release 1.7.2
+32755	pr	closed	TST Add common test for mixed array API inputs for metrics
+31406	pr	closed	Add array API support to `median_absolute_error`
+30787	pr	closed	Remove `median_absolute_error` from `METRICS_WITHOUT_SAMPLE_WEIGHT`
+30781	issue	closed	`median_absolute_error` fails `test_regression_sample_weight_invariance`
+30128	pr	closed	ENH Reduce redundancy in floating type checks for Array API support in `_regression.py`
+29978	pr	closed	ENH add support for Array API to `mean_pinball_loss` and `explained_variance_score`
+29034	pr	closed	MNT  `_weighted_percentile` supports np.nan values
+15007	pr	closed	Added mean_absolute_percentage_error in metrics fixes #10708
+6667	pr	closed	[MRG+3] Add mean absolute error splitting criterion to DecisionTreeRegressor
+4491	pr	closed	[MRG+2] rebasing pr/3474 (multioutput regression metrics)
+
+Query "max_error" "dtype"
+11
+30575	pr	closed	Make scorers return python floats
+29382	pr	closed	Release 1.5.1
+33778	pr	closed	Move mixed array input support of regression metrics to `_check_reg_targets`
+26024	issue	closed	Make more of the "tools" of scikit-learn Array API compatible
+32755	pr	closed	TST Add common test for mixed array API inputs for metrics
+30128	pr	closed	ENH Reduce redundancy in floating type checks for Array API support in `_regression.py`
+30081	pr	closed	MAINT fragmenting the changelog of 1.6
+15007	pr	closed	Added mean_absolute_percentage_error in metrics fixes #10708
+14696	pr	closed	ENH Support sample weights in HGBT
+13186	pr	closed	Release 0.20.3
+12383	pr	closed	[MRG] Release 0.20.1
+
+Query "mean_poisson_deviance" "cancellation"
+0
+2026-12-04T08:26:28-06:00
+
+Query "median_absolute_error" "underflow"
+0
+
+Query "max_error" "underflow"
+0
+
+Query "median_absolute_error" "uint8"
+1
+26024	issue	closed	Make more of the "tools" of scikit-learn Array API compatible
+
+Query "max_error" "uint8"
+1
+26024	issue	closed	Make more of the "tools" of scikit-learn Array API compatible
+
+Query "median absolute error" "integer overflow"
+0
+
+Query "maximum absolute error" "integer overflow"
+0
+
+Query "regression metrics" "integer overflow"
+1
+27475	pr	closed	MAINT Parameters validation for sklearn.metrics.pairwise.check_paired_arrays
+
+Query "_check_reg_targets" "overflow"
+1
+29504	issue	closed	Get error "ValueError: Input contains NaN" when MLP regression model is exploding numerically and when early_stopping=True
+
+Manually reviewed related items
+https://github.com/scikit-learn/scikit-learn/issues/28827 reported raw integer overflow in mean_squared_error and mentioned similar risks for other metrics generally. The examples and discussion name mean_squared_error. Current main widens that metric's targets before subtracting and squaring.
+https://github.com/scikit-learn/scikit-learn/pull/33778 changed input validation and supported integer data passed to torch.quantile. It floats the residuals after subtraction; the exact defect here occurs before that conversion.
+https://github.com/scikit-learn/scikit-learn/pull/32755 added mixed Array API input tests, not a change to integer subtraction or promotion.
+https://github.com/scikit-learn/scikit-learn/pull/29212 adapted max_error for the Array API and retained subtraction in the raw dtype.
+https://github.com/scikit-learn/scikit-learn/pull/31406 adapted median_absolute_error for the Array API.
+https://github.com/scikit-learn/scikit-learn/pull/30128 consolidated floating dtype validation for the metrics already using it.
+Web searches included the metric names and unsigned integer wraparound, negative median absolute error, or maximum residual error.
+Release notes and upcoming changes were searched for the two metric names. The existing note for #33778 is about the quantile reducer's dtype support.
+No matching report or proposed fix was found for the two APIs' subtraction or for the mixed int64/uint64 precision loss.

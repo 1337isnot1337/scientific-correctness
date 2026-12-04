@@ -1,0 +1,25 @@
+..................................................................................................................................................................................................................................................................................................................ssssssssssss........ssssssssssssssss.............................................................................................................................................
+============================= slowest 30 durations =============================
+0.02s call     tests/window/test_ewm.py::test_ewm_pairwise_cov_corr[corr]
+0.02s call     tests/window/test_ewm.py::test_ewm_pairwise_cov_corr[cov]
+0.01s call     tests/window/test_groupby.py::TestExpanding::test_expanding_corr_cov[corr]
+0.01s call     tests/window/test_groupby.py::TestExpanding::test_expanding_corr_cov[cov]
+0.01s call     tests/window/test_ewm.py::test_numeric_only_corr_cov_frame[False-False-corr]
+0.01s call     tests/window/test_ewm.py::test_numeric_only_corr_cov_frame[False-False-cov]
+0.01s call     tests/window/test_groupby.py::TestRolling::test_rolling_corr_cov_other_diff_size_as_groups[corr]
+0.01s call     tests/window/test_groupby.py::TestRolling::test_rolling_corr_cov_other_diff_size_as_groups[cov]
+0.01s call     tests/window/test_ewm.py::test_numeric_only_corr_cov_frame[True-False-corr]
+0.01s call     tests/window/test_groupby.py::TestEWM::test_dont_mutate_obj_after_slicing
+0.01s call     tests/window/test_ewm.py::test_numeric_only_corr_cov_frame[True-False-cov]
+0.01s call     tests/window/test_groupby.py::TestEWM::test_pairwise_methods[cov-expected_data1]
+0.01s call     tests/window/test_groupby.py::TestRolling::test_groupby_rolling_agg_namedagg
+0.01s call     tests/window/test_groupby.py::TestExpanding::test_groupby_expanding_agg_namedagg
+0.01s call     tests/window/test_groupby.py::TestEWM::test_pairwise_methods[corr-expected_data0]
+0.01s call     tests/window/test_groupby.py::TestEWM::test_groupby_ewm_agg_namedagg
+0.01s call     tests/window/test_groupby.py::TestRolling::test_groupby_rolling_center_center
+0.01s call     tests/window/test_groupby.py::TestRolling::test_rolling_corr_cov_unordered[cov-expected_values0]
+
+(12 durations < 0.005s hidden.  Use -vv to show these durations.)
+455 passed, 28 skipped in 1.08s
+
+Exit status: 0

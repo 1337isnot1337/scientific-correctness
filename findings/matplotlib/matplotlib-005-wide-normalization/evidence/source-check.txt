@@ -1,0 +1,8 @@
+2026-12-04T13:40:59-06:00
+8737c377dd8dd665a3ef08c5712cd1889a99b831	HEAD
+8737c377dd8dd665a3ef08c5712cd1889a99b831 2026-12-03T01:55:48-05:00 Merge pull request #32701 from matplotlib/dependabot/pre_commit/pre-commit-21c6a98f3d
+3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]
+Matplotlib 3.12.0.dev997+g8737c377d
+NumPy 2.6.0.dev0+git20261129.61ae52f
+Nightly colors.py and current checkout colors.py are byte-identical.
+Patch applies cleanly at the pinned SHA.

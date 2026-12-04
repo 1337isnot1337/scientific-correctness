@@ -1,0 +1,40 @@
+2026-12-04 05:02:10 UTC
+ref: refs/heads/main	HEAD
+f14ff1a5b61f361633abe7e708e28dd055837b70	HEAD
+{"published_at":"2026-11-15T23:35:10Z","tag_name":"v2.5.5"}
+
+GitHub issue and PR searches, all states
+
+Query: fweights
+[{"number":8581,"state":"open","title":"ENH: Add weights in `np.corrcoeff` and `np.var`","url":"https://github.com/numpy/numpy/issues/8581"},{"number":31292,"state":"open","title":"ENH: memory-efficient `np.cov` for `n_samples >> n_features`","url":"https://github.com/numpy/numpy/issues/31292"},{"number":33023,"state":"closed","title":"ENH: lower np.cov peak memory with column blocks and a checked first-block shift","url":"https://github.com/numpy/numpy/pull/33023"},{"number":8935,"state":"closed","title":"Weighted quantile option in nanpercentile()","url":"https://github.com/numpy/numpy/issues/8935"},{"number":16862,"state":"closed","title":"ENH: Add weights option to numpy.quantile","url":"https://github.com/numpy/numpy/pull/16862"},{"number":9211,"state":"closed","title":"ENH: Weighted quantile","url":"https://github.com/numpy/numpy/pull/9211"},{"number":11078,"state":"closed","title":"ENH: Add fweights and aweights to corrcoef","url":"https://github.com/numpy/numpy/pull/11078"},{"number":23527,"state":"closed","title":"BUG: <Error in the Numpy 'cov()' function: ' prefix>","url":"https://github.com/numpy/numpy/issues/23527"},{"number":5698,"state":"closed","title":"ENH: added functionality nancov to numpy","url":"https://github.com/numpy/numpy/pull/5698"},{"number":4960,"state":"merged","title":"ENH: add a weighted covariance calculation.","url":"https://github.com/numpy/numpy/pull/4960"},{"number":3864,"state":"closed","title":"cov and corrcoef: add support for weights","url":"https://github.com/numpy/numpy/pull/3864"},{"number":6029,"state":"merged","title":"ENH: Automatic number of bins for np.histogram","url":"https://github.com/numpy/numpy/pull/6029"}]
+
+Query: "cov" "fweights" "mutate"
+[]
+
+Query: "cov" "fweights" "modified"
+[]
+
+Query: "cov" "fweights" "inplace"
+[]
+
+Query: "cov" "weights" "in-place"
+[]
+
+Query: "numpy.cov" "mutates"
+[]
+
+Release notes matches
+<audit-root>/checkouts/numpy/doc/source/release/2.5.0-notes.rst:226:case is covariance matrices, which are symmetric and positive definite by
+
+Current head source and executed overlay SHA-256
+5171f34f6bc2f0870a602a8e7566e4b3941afc415cd1f27909f6be136244d654  <audit-root>/checkouts/numpy/numpy/lib/_function_base_impl.py
+5171f34f6bc2f0870a602a8e7566e4b3941afc415cd1f27909f6be136244d654  env/numpy-verified-head/numpy/lib/_function_base_impl.py
+
+Weighted covariance implementation
+2905-        if w is None:
+2906-            w = aweights
+2907-        else:
+2908:            w *= aweights
+2909-
+2910-    avg, w_sum = average(X, axis=1, weights=w, returned=True)
+2911-    w_sum = w_sum[0]

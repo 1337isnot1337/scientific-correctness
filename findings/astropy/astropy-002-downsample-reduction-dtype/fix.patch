@@ -1,0 +1,148 @@
+diff --git a/astropy/timeseries/downsample.py b/astropy/timeseries/downsample.py
+index 0f63ace..a8af981 100644
+--- a/astropy/timeseries/downsample.py
++++ b/astropy/timeseries/downsample.py
+@@ -329,19 +329,26 @@ def aggregate_downsample(
+             )
+             continue
+ 
+-        # TODO: This was written before MaskedQuantity were possible.
+-        # Should we return that by default, instead of using np.nan?
+         if isinstance(values, u.Quantity):
+-            data = np.full_like(values, np.nan, shape=(n_bins,))
+             # Pass ndarray (`values.value`) instead of Quantity (`values`)
+             # reduceat() to avoid significant performance hit for cases
+             # aggregate_func does not have optimized reduceat, e.g., np.nanmean.
++            reduced = reduceat(values.value, groups, aggregate_func)
++            if np.issubdtype(reduced.dtype, np.inexact):
++                data = np.empty_like(values, shape=(n_bins,), dtype=reduced.dtype)
++                data[...] = np.nan
++            else:
++                # Preserve exact integer results and mask any empty bins.
++                data = np.zeros_like(values, shape=(n_bins,), dtype=reduced.dtype)
++                if len(unique_indices) < n_bins and not hasattr(data, "mask"):
++                    data = Masked(data, copy=False)
+             data[unique_indices] = u.Quantity(
+-                reduceat(values.value, groups, aggregate_func), values.unit, copy=False
++                reduced, values.unit, dtype=None, copy=False
+             )
+         else:
+-            data = np.ma.zeros(n_bins, dtype=values.dtype)
+-            data[unique_indices] = reduceat(values, groups, aggregate_func)
++            reduced = reduceat(values, groups, aggregate_func)
++            data = np.ma.zeros(n_bins, dtype=reduced.dtype)
++            data[unique_indices] = reduced
+ 
+         if hasattr(data, "mask"):
+             omitted = np.ones(data.shape, bool)
+diff --git a/astropy/timeseries/tests/test_downsample.py b/astropy/timeseries/tests/test_downsample.py
+index ad03140..58ef8ef 100644
+--- a/astropy/timeseries/tests/test_downsample.py
++++ b/astropy/timeseries/tests/test_downsample.py
+@@ -241,7 +241,7 @@ def test_downsample():
+             ]
+         ),
+     )
+-    assert_equal(down_2["a"].data.data, np.array([1, 3, 5]))
++    assert_equal(down_2["a"].data.data, np.array([1.5, 3.5, 5]))
+ 
+     down_3 = aggregate_downsample(
+         ts, time_bin_size=3 * time_bin_incr, time_bin_start=time_bin_start
+@@ -251,7 +251,7 @@ def test_downsample():
+         down_3.time_bin_start.isot,
+         Time(["2016-03-22T12:30:31.000", "2016-03-22T12:30:34.000"]),
+     )
+-    assert_equal(down_3["a"].data.data, np.array([2, 4]))
++    assert_equal(down_3["a"].data.data, np.array([2, 4.5]))
+ 
+     down_4 = aggregate_downsample(
+         ts, time_bin_size=4 * time_bin_incr, time_bin_start=time_bin_start
+@@ -261,7 +261,7 @@ def test_downsample():
+         down_4.time_bin_start.isot,
+         Time(["2016-03-22T12:30:31.000", "2016-03-22T12:30:35.000"]),
+     )
+-    assert_equal(down_4["a"].data.data, np.array([2, 5]))
++    assert_equal(down_4["a"].data.data, np.array([2.5, 5]))
+ 
+     down_units = aggregate_downsample(
+         ts_units, time_bin_size=4 * time_bin_incr, time_bin_start=time_bin_start
+@@ -289,7 +289,7 @@ def test_downsample():
+             ]
+         ),
+     )
+-    assert_equal(down_uneven_bins["a"].data.data, np.array([1, 3, 4]))
++    assert_equal(down_uneven_bins["a"].data.data, np.array([1.5, 3, 4]))
+ 
+     # Uncontiguous bins with even bin sizes: `time_bin_start` and `time_bin_end` are both arrays
+     down_time_array = aggregate_downsample(
+@@ -302,7 +302,7 @@ def test_downsample():
+         down_time_array.time_bin_start.isot,
+         Time(["2016-03-22T12:30:31.000", "2016-03-22T12:30:34.000"]),
+     )
+-    assert_equal(down_time_array["a"].data.data, np.array([1, 4]))
++    assert_equal(down_time_array["a"].data.data, np.array([1.5, 4.5]))
+ 
+     # Overlapping bins
+     with pytest.warns(
+@@ -317,7 +317,60 @@ def test_downsample():
+             time_bin_start=Time(["2016-03-22T12:30:31.000", "2016-03-22T12:30:33.000"]),
+             time_bin_end=Time(["2016-03-22T12:30:34", "2016-03-22T12:30:36.000"]),
+         )
+-        assert_equal(down_overlap_bins["a"].data, np.array([2, 5]))
++        assert_equal(down_overlap_bins["a"].data, np.array([2.5, 5]))
++
++
++@pytest.mark.parametrize(
++    "aggregate_func, expected",
++    [(None, 100.5), (np.mean, 100.5), (np.add, 201)],
++)
++def test_downsample_preserves_reduction_dtype(aggregate_func, expected):
++    start = Time("2025-01-01", scale="tai")
++    ts = TimeSeries(
++        time=start + [0.25, 1.25, 4.25] * u.s,
++        data={"counts": np.array([100, 101, 7], dtype=np.int8)},
++    )
++    result = aggregate_downsample(
++        ts,
++        time_bin_start=start,
++        time_bin_size=2 * u.s,
++        n_bins=3,
++        aggregate_func=aggregate_func,
++    )["counts"]
++    assert_equal(result.mask, [False, True, False])
++    assert_equal(result[[0, 2]].data.data, [expected, 7])
++
++
++def test_downsample_preserves_reduced_integer_quantity():
++    start = Time("2025-01-01", scale="tai")
++    ts = TimeSeries(
++        time=start + [0.25, 1.25, 4.25] * u.s,
++        data={"counts": u.Quantity([2**53, 1, 7], u.ct, dtype=np.int64)},
++    )
++    result = aggregate_downsample(
++        ts,
++        time_bin_start=start,
++        time_bin_size=2 * u.s,
++        n_bins=3,
++        aggregate_func=np.add,
++    )["counts"]
++    assert_equal(result.mask, [False, True, False])
++    assert result.unit == u.ct
++    assert result.dtype == np.dtype(np.int64)
++    assert_equal(result.unmasked[[0, 2]].value, np.array([2**53 + 1, 7]))
++
++
++def test_downsample_mean_of_integer_quantity():
++    start = Time("2025-01-01", scale="tai")
++    ts = TimeSeries(
++        time=start + [0.25, 1.25, 4.25] * u.s,
++        data={"counts": u.Quantity([1, 2, 5], u.ct, dtype=np.int8)},
++    )
++    result = aggregate_downsample(
++        ts, time_bin_start=start, time_bin_size=2 * u.s, n_bins=3
++    )["counts"]
++    assert result.unit == u.ct
++    assert_equal(result.value, [1.5, np.nan, 5.0])
+ 
+ 
+ @pytest.mark.parametrize(

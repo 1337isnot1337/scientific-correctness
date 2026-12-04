@@ -1,0 +1,9 @@
+2026-12-04 05:17:04 UTC
+ref: refs/heads/main	HEAD
+5f8d767e4c65cf91f55486738ddbed226d71c7db	HEAD
+f157ecf28a6e27b11a40276d332c30a0dcd3e3902597e6d1495722e15b662f97  checkouts/scikit-learn/sklearn/feature_selection/_univariate_selection.py
+f157ecf28a6e27b11a40276d332c30a0dcd3e3902597e6d1495722e15b662f97  env/sklearn-dev/lib/python3.12/site-packages/sklearn/feature_selection/_univariate_selection.py
+58cc91034440b8c09fca3c3da160c8807493be5e818eb62d8bf8597d326ceb7f  checkouts/scikit-learn/sklearn/utils/stats.py
+58cc91034440b8c09fca3c3da160c8807493be5e818eb62d8bf8597d326ceb7f  env/sklearn-dev/lib/python3.12/site-packages/sklearn/utils/stats.py
+adf714224e146ebbb9232795c30b2676c4570bf489dd5f11240837c0be3cb4a4  checkouts/scikit-learn/sklearn/metrics/_regression.py
+adf714224e146ebbb9232795c30b2676c4570bf489dd5f11240837c0be3cb4a4  env/sklearn-dev/lib/python3.12/site-packages/sklearn/metrics/_regression.py

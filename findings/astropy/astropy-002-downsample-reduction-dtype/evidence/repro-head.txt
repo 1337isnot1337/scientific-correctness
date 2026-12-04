@@ -1,0 +1,14 @@
+<audit-root>/env/astropy-verified-dtype-head/astropy/units/quantity.py:1811: RuntimeWarning: invalid value encountered in cast
+  self_dtype_array = np.array(_value, self.dtype, subok=True)
+<audit-root>/env/astropy-dev/lib/python3.12/site-packages/numpy/_core/numeric.py:475: RuntimeWarning: invalid value encountered in cast
+  multiarray.copyto(res, fill_value, casting='unsafe')
+Astropy 9.0.0.dev54+g7957d1010
+None represents a masked value; nan represents an unmasked NaN.
+Default mean of int8 column expected [100.5, None, 7]
+  actual [100, None, 7], dtype int8
+Sum of int8 column expected [201, None, 7]
+  actual [-55, None, 7], dtype int8
+Default mean of integer Quantity expected [100.5, nan, 7]
+  TypeError: cannot convert value type to array type without precision loss
+Sum of integer Quantity expected [9007199254740993, None, 7]
+  actual [9007199254740992, -9223372036854775808, 7], dtype int64

@@ -1,0 +1,42 @@
+2026-12-04 05:00:09 UTC
+ref: refs/heads/main	HEAD
+80a1a3efe377e0f0e68d247353b0cb80f49e3c0f	HEAD
+{"published_at":"2026-08-21T23:52:53Z","tag_name":"v1.18.1"}
+
+GitHub issue and PR searches, all states
+
+Query: circmean circvar
+[{"number":12201,"state":"open","title":"ENH: [feature requests] adding angle difference and modular operation functions","url":"https://github.com/scipy/scipy/issues/12201"},{"number":13673,"state":"open","title":"A function for computing the minimum distance between two dihedral angles","url":"https://github.com/scipy/scipy/issues/13673"},{"number":26020,"state":"merged","title":"ENH: stats.circmedian: add geometric median","url":"https://github.com/scipy/scipy/pull/26020"},{"number":19798,"state":"closed","title":"RFC: Von Mises distribution (circular) moments","url":"https://github.com/scipy/scipy/issues/19798"},{"number":20544,"state":"open","title":"ENH: stats: add array API-support","url":"https://github.com/scipy/scipy/issues/20544"},{"number":22393,"state":"merged","title":"TST: stats: test support for array API compatible masked arrays","url":"https://github.com/scipy/scipy/pull/22393"},{"number":20726,"state":"merged","title":"DOC: stats.{circmean, circvar, circstd}: improve accuracy/clarity","url":"https://github.com/scipy/scipy/pull/20726"},{"number":20766,"state":"merged","title":"MAINT: stats: minor numerical improvements to circular statistics","url":"https://github.com/scipy/scipy/pull/20766"},{"number":20595,"state":"merged","title":"ENH: `stats.circ___`: add array-API support","url":"https://github.com/scipy/scipy/pull/20595"},{"number":23021,"state":"closed","title":"DEV: can we 'scrape' package-wide `make_xp_test_case` info?","url":"https://github.com/scipy/scipy/issues/23021"},{"number":19412,"state":"merged","title":"ENH: stats: add support for masked arrays for circular statistics functions","url":"https://github.com/scipy/scipy/pull/19412"},{"number":21073,"state":"closed","title":"MAINT: `cluster`/`stats`: array API test failures in main","url":"https://github.com/scipy/scipy/issues/21073"},{"number":19336,"state":"merged","title":"ENH: `stats.variation`: add `axis` tuple support and shift to axis nan policy factory","url":"https://github.com/scipy/scipy/pull/19336"},{"number":21227,"state":"closed","title":"BUG: stats/fft/differentiate/optimize: test suite failures with CuPy 13.2.0","url":"https://github.com/scipy/scipy/issues/21227"},{"number":17576,"state":"closed","title":"ENH: override fit method for von mises","url":"https://github.com/scipy/scipy/issues/17576"},{"number":12041,"state":"closed","title":"Spherical mean/variance","url":"https://github.com/scipy/scipy/issues/12041"},{"number":16864,"state":"merged","title":"DOC: stats: Some updates:","url":"https://github.com/scipy/scipy/pull/16864"},{"number":16785,"state":"closed","title":"ENH: directional variance","url":"https://github.com/scipy/scipy/pull/16785"},{"number":17231,"state":"closed","title":"BUG: Scipy.stats.circvar outputs a value greater than 1","url":"https://github.com/scipy/scipy/issues/17231"},{"number":17126,"state":"merged","title":"MAINT, ENH: scipy.stats: Refactor `directionalmean` to return magnitude along with the mean vector","url":"https://github.com/scipy/scipy/pull/17126"},{"number":5747,"state":"merged","title":"[ENH] circvar calculated simply as 1-R","url":"https://github.com/scipy/scipy/pull/5747"},{"number":10710,"state":"merged","title":"ENH: Added nan_policy to circ functions in `stats`","url":"https://github.com/scipy/scipy/pull/10710"},{"number":1554,"state":"closed","title":"untested functions in scipy.stats (Trac #1027)","url":"https://github.com/scipy/scipy/issues/1554"},{"number":7213,"state":"merged","title":"DOC: Added examples to circmean, circvar, circstd","url":"https://github.com/scipy/scipy/pull/7213"},{"number":7255,"state":"closed","title":"Circular statistics functions give wrong results when working with numpy uint8 data type","url":"https://github.com/scipy/scipy/issues/7255"},{"number":5662,"state":"merged","title":"ENH: Circular statistic optimization","url":"https://github.com/scipy/scipy/pull/5662"}]
+
+Query: circmean precision
+[{"number":20766,"state":"merged","title":"MAINT: stats: minor numerical improvements to circular statistics","url":"https://github.com/scipy/scipy/pull/20766"}]
+
+Query: "large offset" "circmean"
+[]
+
+Query: "circvar" "roundoff"
+[]
+
+Query: "circmean" "large angle"
+[]
+
+Query: "circmean" "translation"
+[]
+
+Recent source history
+c709bc06c DOC: stats.directional_stats: fix variance citation mapping (#26598)
+2a1d2db8d ENH: stats.circmedian: add geometric median (#26020)
+2db4435e1 MAINT: stats: improve input validation of circular statistics functions (#26016)
+bec726691 MAINT: stats: migrate circular statistics functions to _circstats.py (#26006)
+888eca960 ENH: stats.circmedian: function for calculating the circular median (#24166)
+
+Release notes, circular statistics matches (1.18.0, 1.18.1, 2.0.0)
+
+Compare head with the unmodified December 1 development wheel
+2.0.0.dev0+git20261201.9542bb9 9542bb9269102777b3498661380d3b7dc3ab591c
+ff768db35aac7a7d8733971bf07e726a95fe68e98aad464cbc668c47cb81c928  <audit-root>/checkouts/scipy/scipy/stats/_circstats.py
+ff768db35aac7a7d8733971bf07e726a95fe68e98aad464cbc668c47cb81c928  env/scipy-dev/lib/python3.12/site-packages/scipy/stats/_circstats.py
+677a944eb98379cb4056092273df1b6c3829fd37432cdf4b9dbb404ea165364d  <audit-root>/checkouts/scipy/scipy/stats/__init__.py
+677a944eb98379cb4056092273df1b6c3829fd37432cdf4b9dbb404ea165364d  env/scipy-dev/lib/python3.12/site-packages/scipy/stats/__init__.py
+33c816ddc84527318ef0d9c1a81e1c6f6d2d99f78bda11ad1e265646d0051edc  <audit-root>/checkouts/scipy/scipy/stats/_axis_nan_policy.py
+33c816ddc84527318ef0d9c1a81e1c6f6d2d99f78bda11ad1e265646d0051edc  env/scipy-dev/lib/python3.12/site-packages/scipy/stats/_axis_nan_policy.py

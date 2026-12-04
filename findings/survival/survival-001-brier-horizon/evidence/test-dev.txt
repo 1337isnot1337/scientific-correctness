@@ -1,0 +1,5 @@
+[1] TRUE
+[1] TRUE
+Error: isTRUE(all.equal(score$brier, expected)) is not TRUE
+Execution halted
+Exit status: 1

@@ -1,0 +1,4 @@
+<audit-root>/checkouts/xarray/xarray/__init__.py
+TypeError: Cannot interpret 'array_api_strict.bool' as a data type
+<audit-root>/env/xarray-patch-source/xarray/__init__.py
+TypeError: Cannot interpret 'array_api_strict.bool' as a data type

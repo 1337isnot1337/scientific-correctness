@@ -1,0 +1,24 @@
+2026-12-04 05:20:36 UTC
+ref: refs/heads/main	HEAD
+4e25e60b8bf6b16f6c871a757c8b6d55f54f8629	HEAD
+"_calculate_deltas" in:title,body,comments	2	false
+"ewm" "nanosecond" in:title,body,comments	4	false
+"ewm" "precision" "times" in:title,body,comments	2	false
+"ewm" "timestamp" "rounding" in:title,body,comments	1	false
+"_calculate_deltas" "overflow" in:title,body,comments	0	false
+"ewm" "halflife" "1ns" in:title,body,comments	1	false
+"ewm" "timestamps" "float64" in:title,body,comments	4	false
+"ewm" "closely spaced" in:title,body,comments	0	false
+
+Window entries in the current development release notes
+checkouts/pandas/doc/source/whatsnew/v3.1.0.rst:553:- Deprecated the ``Groupby`` spellings in ``pandas.api.typing`` (``DatetimeIndexResamplerGroupby``, ``ExpandingGroupby``, ``ExponentialMovingWindowGroupby``, ``PeriodIndexResamplerGroupby``, ``RollingGroupby``, ``TimedeltaIndexResamplerGroupby``); the classes are renamed to the ``GroupBy`` spelling used by :class:`.DataFrameGroupBy` and :class:`.SeriesGroupBy`, e.g. ``RollingGroupBy``, which also changes their ``repr`` (:issue:`49578`)
+checkouts/pandas/doc/source/whatsnew/v3.1.0.rst:1272:- :meth:`DataFrame.ewm` and :meth:`Series.ewm` now raise an informative ``NotImplementedError`` instead of a confusing ``AttributeError`` when ``agg``/``aggregate`` is passed an arbitrary callable (:issue:`41700`)
+checkouts/pandas/doc/source/whatsnew/v3.1.0.rst:1273:- Bug in :class:`.ExponentialMovingWindow` with ``online`` ignoring the decay for a single-column :class:`DataFrame`, returning the unweighted cumulative mean (:issue:`66522`)
+checkouts/pandas/doc/source/whatsnew/v3.1.0.rst:1302:- Bug in ``rolling``, ``expanding`` and ``ewm`` operations on a :class:`ArrowDtype` timestamp or duration dtype silently returning ``float64`` counts instead of raising ``DataError`` like the equivalent NumPy ``datetime64`` or ``timedelta64`` dtype (:issue:`66445`)
+checkouts/pandas/doc/source/whatsnew/v3.2.0.rst:552:- Bug in :meth:`DataFrame.groupby`, :meth:`DataFrame.resample`, :meth:`DataFrame.rolling`, :meth:`DataFrame.expanding`, and :meth:`DataFrame.ewm` raising ``TypeError`` when selecting :class:`MultiIndex` columns with a tuple key (:issue:`13914`)
+
+Provenance of nearby issues and PRs
+{"closed_at":null,"created_at":"2026-07-29T03:35:02Z","state":"open","title":"BUG/API: ewm with equally spaced times disagrees with no-times for adjust=False, ignore_na=False on NaN data","url":"https://github.com/pandas-dev/pandas/issues/66523"}
+{"closed_at":"2021-04-16T18:42:55Z","created_at":"2021-04-14T19:55:40Z","state":"closed","title":"BUG: various groupby ewm times issues","url":"https://github.com/pandas-dev/pandas/pull/40952"}
+{"closed_at":"2023-11-30T23:20:48Z","created_at":"2023-11-30T16:42:10Z","state":"closed","title":"BUG: support non-nano times in ewm","url":"https://github.com/pandas-dev/pandas/pull/56262"}
+{"closed_at":"2026-10-17T20:17:45Z","created_at":"2026-10-10T00:17:35Z","state":"closed","title":"BUG: interpolate precision loss on nanosecond DatetimeIndex (GH#34601)","url":"https://github.com/pandas-dev/pandas/pull/70989"}

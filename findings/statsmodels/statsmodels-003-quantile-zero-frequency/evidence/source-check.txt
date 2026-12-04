@@ -1,0 +1,10 @@
+ref: refs/heads/main	HEAD
+64d1362e2ddc1519d11aad0eb9f17fb6fd00d677	HEAD
+
+Executed current implementation hashes
+91b9ed3d027b28a9d9a930a04c641ae54f3824b0018d2c62f9e00485978c4365  checkouts/statsmodels/statsmodels/stats/weightstats.py
+91b9ed3d027b28a9d9a930a04c641ae54f3824b0018d2c62f9e00485978c4365  env/statsmodels-verified-head/statsmodels/stats/weightstats.py
+
+Executed patched implementation hashes
+2db016afa06e42e85affb92cf4d30b55f59cdb98d054238dcc4148fde6ecb656  env/statsmodels-patch-source/statsmodels/stats/weightstats.py
+2db016afa06e42e85affb92cf4d30b55f59cdb98d054238dcc4148fde6ecb656  env/statsmodels-verified-patched/statsmodels/stats/weightstats.py

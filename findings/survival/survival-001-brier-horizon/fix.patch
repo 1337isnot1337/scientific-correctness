@@ -1,0 +1,68 @@
+diff --git a/R/brier.R b/R/brier.R
+index a531872..8e86b55 100644
+--- a/R/brier.R
++++ b/R/brier.R
+@@ -72,20 +72,25 @@ brier <- function(fit, times, newdata, ties=TRUE, detail =FALSE, timefix=TRUE,
+     ntime <- length(times)
+ 
+     # Censoring distribution
++    c0 <- survfit(Surv(dtime, 1-dstat) ~ 1, weights=casewt,
++                  se.fit=FALSE, timefix=!ties)
+     if (ties) {
+-        # move the censorings just a bit to the right
+-        mindiff <- min(diff(sort(unique(dtime))))
+-        dtime <- dtime + ifelse(dstat==0, mindiff/2, 0)
+-    }       
+-                        
+-    c0 <- survfit0(survfit(Surv(dtime, 1-dstat) ~ 1, weights=casewt))
++        # In the reverse fit, n.event counts censorings. Their risk set
++        # includes those censored here and everyone observed past this time.
++        remaining <- c(c0$n.risk[-1L], 0)
++        G <- cumprod(ifelse(c0$n.event > 0,
++                            remaining/(remaining + c0$n.event), 1))
++    } else G <- c0$surv
++    G <- c(1, G)
++
+     b0 <- b1 <- matrix(0, nrow=n, ncol=ntime)
+     casewt <- casewt/sum(casewt)
+     brier <- matrix(0, ntime, 2)
+     eff.n <- double(ntime)  # the effective n
+     for (i in 1:ntime) {
+-        indx <- findInterval(pmin(dtime, times[i]), c0$time) 
+-        wt <- ifelse(dtime < times[i] & dstat==0, 0, casewt/c0$surv[indx])
++        # For ties=TRUE, use G just before the event or evaluation time.
++        indx <- 1L + findInterval(pmin(dtime, times[i]), c0$time, left.open=ties)
++        wt <- ifelse(dtime < times[i] & dstat==0, 0, casewt/G[indx])
+         eff.n[i] <- 1/sum(wt^2)  # the sum of the weights is always 1
+                      
+         b0[,i] <- ifelse(dtime > times[i], p0[i]^2, (dstat- p0[i])^2)
+diff --git a/tests/brier.R b/tests/brier.R
+index 1493969..5287655 100644
+--- a/tests/brier.R
++++ b/tests/brier.R
+@@ -29,3 +29,25 @@ ss2 <- colSums(wtmat * (y - rep(ybar, each=nrow(y)))^2)
+ 
+ all.equal(unname(1- ss1/ss2), bfit$rsquared)
+ all.equal(unname(ss1), bfit$brier)
++
++# A horizon after censoring must exclude that subject immediately, even
++# when it lies between the censoring time and the next observed time.
++d <- data.frame(time=c(1, 2, 4), status=c(1, 0, 1), x=0:2)
++fixedfit <- function(d) {
++    coxph(Surv(time, status) ~ x, data=d, ties="breslow",
++          init=log(2), control=coxph.control(iter.max=0), model=TRUE)
++}
++fit <- fixedfit(d)
++loss <- (c(1, 0, 0) + expm1(-2^d$x/7))^2
++expected <- c(mean(loss), sum(c(1, 0, 2)*loss)/3)
++score <- brier(fit, times=c(2, 2.25), detail=TRUE)
++stopifnot(isTRUE(all.equal(score$brier, expected)),
++          isTRUE(all.equal(score$eff.n, c(3, 9/5))))
++
++# A death at time 2 is outside the censoring risk set at that time.
++d <- data.frame(time=c(1, 2, 2, 4), status=c(1, 1, 0, 1), x=0:3)
++fit <- fixedfit(d)
++loss <- (c(1, 1, 0, 0) + expm1(-2^d$x*(1/15 + 1/14)))^2
++expected <- c(mean(loss), sum(c(1, 1, 0, 2)*loss)/4)
++score <- brier(fit, times=c(2, 2.25))
++stopifnot(isTRUE(all.equal(score$brier, expected)))

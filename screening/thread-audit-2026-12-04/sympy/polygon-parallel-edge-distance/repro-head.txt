@@ -1,0 +1,9 @@
+SymPy 1.15.0rc2.post231.dev0+g1f573c2.uninstalled
+Offset 1/2
+  expected squared distance 1
+  distance sqrt(5)/2, squared 5/4
+  reverse-order distance sqrt(5)/2
+Offset 9999999999/10000000000
+  expected squared distance 1
+  distance sqrt(100000000000000000001)/10000000000, squared 100000000000000000001/100000000000000000000
+  reverse-order distance sqrt(100000000000000000001)/10000000000

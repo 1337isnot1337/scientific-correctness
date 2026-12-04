@@ -1,0 +1,179 @@
+..........xx............xx...................xxx..xxx................... [ 37%]
+........................................................................ [ 75%]
+FFFFFF...................................s......                         [100%]
+=================================== FAILURES ===================================
+_____ TestCircFuncs.test_circfuncs_large_offset[numpy--4503599627370496.0] _____
+
+self = <test_circstats.TestCircFuncs object at 0x7f75fddd6ff0>
+low = -4503599627370496.0
+xp = <module 'scipy._external.array_api_compat.numpy' from '<audit-root>/env/scipy-dev/lib/python3.12/site-packages/scipy/_external/array_api_compat/numpy/__init__.py'>
+
+    @pytest.mark.parametrize("low", [-2.**52, 2.**52, 2.**52 + 1])
+    def test_circfuncs_large_offset(self, low, xp):
+        # The observations are a quarter turn apart, with mean low + 3.
+        # Reducing the mean to its offset keeps the tolerance independent of low.
+        x = low + xp.asarray([2., 4.], dtype=xp.float64)
+        high = low + 8
+        resultant = math.sqrt(0.5)
+        mean = stats.circmean(x, high=high, low=low) - low
+        variance = stats.circvar(x, high=high, low=low)
+        std = stats.circstd(x, high=high, low=low)
+        xp_assert_close(mean, xp.asarray(3., dtype=xp.float64))
+>       xp_assert_close(variance, xp.asarray(1 - resultant, dtype=xp.float64))
+E       AssertionError: 
+E       Not equal to tolerance rtol=5.96046e-08, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 0.02458209
+E       Max relative difference among violations: 0.0839285
+E        ACTUAL: array(0.268311)
+E        DESIRED: array(0.292893)
+
+test_circstats.py:359: AssertionError
+_____ TestCircFuncs.test_circfuncs_large_offset[numpy-4503599627370496.0] ______
+
+self = <test_circstats.TestCircFuncs object at 0x7f75fddd7290>
+low = 4503599627370496.0
+xp = <module 'scipy._external.array_api_compat.numpy' from '<audit-root>/env/scipy-dev/lib/python3.12/site-packages/scipy/_external/array_api_compat/numpy/__init__.py'>
+
+    @pytest.mark.parametrize("low", [-2.**52, 2.**52, 2.**52 + 1])
+    def test_circfuncs_large_offset(self, low, xp):
+        # The observations are a quarter turn apart, with mean low + 3.
+        # Reducing the mean to its offset keeps the tolerance independent of low.
+        x = low + xp.asarray([2., 4.], dtype=xp.float64)
+        high = low + 8
+        resultant = math.sqrt(0.5)
+        mean = stats.circmean(x, high=high, low=low) - low
+        variance = stats.circvar(x, high=high, low=low)
+        std = stats.circstd(x, high=high, low=low)
+>       xp_assert_close(mean, xp.asarray(3., dtype=xp.float64))
+E       AssertionError: 
+E       Not equal to tolerance rtol=5.96046e-08, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 1.
+E       Max relative difference among violations: 0.33333333
+E        ACTUAL: array(2.)
+E        DESIRED: array(3.)
+
+test_circstats.py:358: AssertionError
+_____ TestCircFuncs.test_circfuncs_large_offset[numpy-4503599627370497.0] ______
+
+self = <test_circstats.TestCircFuncs object at 0x7f75fddd7350>
+low = 4503599627370497.0
+xp = <module 'scipy._external.array_api_compat.numpy' from '<audit-root>/env/scipy-dev/lib/python3.12/site-packages/scipy/_external/array_api_compat/numpy/__init__.py'>
+
+    @pytest.mark.parametrize("low", [-2.**52, 2.**52, 2.**52 + 1])
+    def test_circfuncs_large_offset(self, low, xp):
+        # The observations are a quarter turn apart, with mean low + 3.
+        # Reducing the mean to its offset keeps the tolerance independent of low.
+        x = low + xp.asarray([2., 4.], dtype=xp.float64)
+        high = low + 8
+        resultant = math.sqrt(0.5)
+        mean = stats.circmean(x, high=high, low=low) - low
+        variance = stats.circvar(x, high=high, low=low)
+        std = stats.circstd(x, high=high, low=low)
+        xp_assert_close(mean, xp.asarray(3., dtype=xp.float64))
+>       xp_assert_close(variance, xp.asarray(1 - resultant, dtype=xp.float64))
+E       AssertionError: 
+E       Not equal to tolerance rtol=5.96046e-08, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 0.02458209
+E       Max relative difference among violations: 0.0839285
+E        ACTUAL: array(0.268311)
+E        DESIRED: array(0.292893)
+
+test_circstats.py:359: AssertionError
+_ TestCircFuncs.test_circfuncs_large_offset[array_api_strict--4503599627370496.0] _
+
+self = <test_circstats.TestCircFuncs object at 0x7f75fddd7410>
+low = -4503599627370496.0
+xp = <module 'array_api_strict' from '<audit-root>/env/scipy-dev/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+
+    @pytest.mark.parametrize("low", [-2.**52, 2.**52, 2.**52 + 1])
+    def test_circfuncs_large_offset(self, low, xp):
+        # The observations are a quarter turn apart, with mean low + 3.
+        # Reducing the mean to its offset keeps the tolerance independent of low.
+        x = low + xp.asarray([2., 4.], dtype=xp.float64)
+        high = low + 8
+        resultant = math.sqrt(0.5)
+        mean = stats.circmean(x, high=high, low=low) - low
+        variance = stats.circvar(x, high=high, low=low)
+        std = stats.circstd(x, high=high, low=low)
+        xp_assert_close(mean, xp.asarray(3., dtype=xp.float64))
+>       xp_assert_close(variance, xp.asarray(1 - resultant, dtype=xp.float64))
+E       AssertionError: 
+E       Not equal to tolerance rtol=5.96046e-08, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 0.02458209
+E       Max relative difference among violations: 0.0839285
+E        ACTUAL: array(0.268311)
+E        DESIRED: array(0.292893)
+
+test_circstats.py:359: AssertionError
+_ TestCircFuncs.test_circfuncs_large_offset[array_api_strict-4503599627370496.0] _
+
+self = <test_circstats.TestCircFuncs object at 0x7f75fddd74d0>
+low = 4503599627370496.0
+xp = <module 'array_api_strict' from '<audit-root>/env/scipy-dev/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+
+    @pytest.mark.parametrize("low", [-2.**52, 2.**52, 2.**52 + 1])
+    def test_circfuncs_large_offset(self, low, xp):
+        # The observations are a quarter turn apart, with mean low + 3.
+        # Reducing the mean to its offset keeps the tolerance independent of low.
+        x = low + xp.asarray([2., 4.], dtype=xp.float64)
+        high = low + 8
+        resultant = math.sqrt(0.5)
+        mean = stats.circmean(x, high=high, low=low) - low
+        variance = stats.circvar(x, high=high, low=low)
+        std = stats.circstd(x, high=high, low=low)
+>       xp_assert_close(mean, xp.asarray(3., dtype=xp.float64))
+E       AssertionError: 
+E       Not equal to tolerance rtol=5.96046e-08, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 1.
+E       Max relative difference among violations: 0.33333333
+E        ACTUAL: array(2.)
+E        DESIRED: array(3.)
+
+test_circstats.py:358: AssertionError
+_ TestCircFuncs.test_circfuncs_large_offset[array_api_strict-4503599627370497.0] _
+
+self = <test_circstats.TestCircFuncs object at 0x7f75fddd7590>
+low = 4503599627370497.0
+xp = <module 'array_api_strict' from '<audit-root>/env/scipy-dev/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+
+    @pytest.mark.parametrize("low", [-2.**52, 2.**52, 2.**52 + 1])
+    def test_circfuncs_large_offset(self, low, xp):
+        # The observations are a quarter turn apart, with mean low + 3.
+        # Reducing the mean to its offset keeps the tolerance independent of low.
+        x = low + xp.asarray([2., 4.], dtype=xp.float64)
+        high = low + 8
+        resultant = math.sqrt(0.5)
+        mean = stats.circmean(x, high=high, low=low) - low
+        variance = stats.circvar(x, high=high, low=low)
+        std = stats.circstd(x, high=high, low=low)
+        xp_assert_close(mean, xp.asarray(3., dtype=xp.float64))
+>       xp_assert_close(variance, xp.asarray(1 - resultant, dtype=xp.float64))
+E       AssertionError: 
+E       Not equal to tolerance rtol=5.96046e-08, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 0.02458209
+E       Max relative difference among violations: 0.0839285
+E        ACTUAL: array(0.268311)
+E        DESIRED: array(0.292893)
+
+test_circstats.py:359: AssertionError
+=========================== short test summary info ============================
+FAILED test_circstats.py::TestCircFuncs::test_circfuncs_large_offset[numpy--4503599627370496.0]
+FAILED test_circstats.py::TestCircFuncs::test_circfuncs_large_offset[numpy-4503599627370496.0]
+FAILED test_circstats.py::TestCircFuncs::test_circfuncs_large_offset[numpy-4503599627370497.0]
+FAILED test_circstats.py::TestCircFuncs::test_circfuncs_large_offset[array_api_strict--4503599627370496.0]
+FAILED test_circstats.py::TestCircFuncs::test_circfuncs_large_offset[array_api_strict-4503599627370496.0]
+FAILED test_circstats.py::TestCircFuncs::test_circfuncs_large_offset[array_api_strict-4503599627370497.0]
+6 failed, 175 passed, 1 skipped, 10 xfailed in 1.53s
+Exit status: 1

@@ -30,3 +30,7 @@ SciPy issue #8506 reported Stouffer’s infinite normal score for an endpoint wi
 PR #3109 introduced weighted Stouffer. Later PRs added Array API support, changed axis handling, and updated tests against R. Their changes retained the weighted dot product and did not add a zero-weight endpoint case. The December 3, 2026 tracker search for `stouffer` plus `zero weight` returned just a discussion in the frequency-weighted quantile PR. A search of release notes and the relevant file history found no change that resolves the reported case. [Introduction #3109](https://github.com/scipy/scipy/pull/3109) · [Array API #20900](https://github.com/scipy/scipy/pull/20900) · [Test updates #20934](https://github.com/scipy/scipy/pull/20934) · [Axis fix #21109](https://github.com/scipy/scipy/pull/21109) · [Tracker results](../../../prior-art/tracker-queries.json)
 
 [Review SCIPY-008](https://github.com/1337isnot1337/scientific-correctness/issues/30) · [Default-branch comparison](../../../prior-art/default-branches.md#scipy-008)
+
+## Supplemental investigation
+
+The Stouffer study also tests invariance under a common weight scale and compares the proposed changes across array backends. [Reproduction and draft patch](supplemental/scipy-stouffer-weight-scale/README.md)

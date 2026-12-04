@@ -1,0 +1,5 @@
+Xarray source: <audit-root>/env/xarray-patch-source/xarray/__init__.py
+........................                                                 [100%]
+24 passed, 616 deselected in 0.69s
+
+Exit status: 0

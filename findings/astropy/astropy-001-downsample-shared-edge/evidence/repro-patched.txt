@@ -1,0 +1,4 @@
+Astropy 9.0.0.dev54+g7957d1010
+Reference (None = empty bin) [None, 2.0]
+fixed width [None, 2.0]
+explicit ends [None, 2.0]

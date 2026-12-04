@@ -1,0 +1,67 @@
+diff --git a/sympy/geometry/polygon.py b/sympy/geometry/polygon.py
+index 5ead886..511d704 100644
+--- a/sympy/geometry/polygon.py
++++ b/sympy/geometry/polygon.py
+@@ -1249,10 +1249,7 @@ def _do_poly_distance(self, e2):
+             if (e1_angle < e2_angle) is True:
+                 support_line = Line(e1_current, e1_next)
+                 e1_segment = Segment(e1_current, e1_next)
+-                min_dist_current = e1_segment.distance(e2_current)
+-
+-                if min_dist_current.evalf() < min_dist.evalf():
+-                    min_dist = min_dist_current
++                min_dist = min(min_dist, e1_segment.distance(e2_current))
+ 
+                 if e1_connections[e1_next][0] != e1_current:
+                     e1_current = e1_next
+@@ -1263,10 +1260,7 @@ def _do_poly_distance(self, e2):
+             elif (e1_angle > e2_angle) is True:
+                 support_line = Line(e2_next, e2_current)
+                 e2_segment = Segment(e2_current, e2_next)
+-                min_dist_current = e2_segment.distance(e1_current)
+-
+-                if min_dist_current.evalf() < min_dist.evalf():
+-                    min_dist = min_dist_current
++                min_dist = min(min_dist, e2_segment.distance(e1_current))
+ 
+                 if e2_connections[e2_next][0] != e2_current:
+                     e2_current = e2_next
+@@ -1278,12 +1272,13 @@ def _do_poly_distance(self, e2):
+                 support_line = Line(e1_current, e1_next)
+                 e1_segment = Segment(e1_current, e1_next)
+                 e2_segment = Segment(e2_current, e2_next)
+-                min1 = e1_segment.distance(e2_next)
+-                min2 = e2_segment.distance(e1_next)
+-
+-                min_dist_current = min(min1, min2)
+-                if min_dist_current.evalf() < min_dist.evalf():
+-                    min_dist = min_dist_current
++                min_dist = min(
++                    min_dist,
++                    e1_segment.distance(e2_current),
++                    e1_segment.distance(e2_next),
++                    e2_segment.distance(e1_current),
++                    e2_segment.distance(e1_next),
++                )
+ 
+                 if e1_connections[e1_next][0] != e1_current:
+                     e1_current = e1_next
+diff --git a/sympy/geometry/tests/test_polygon.py b/sympy/geometry/tests/test_polygon.py
+index 906a117..b3a75d7 100644
+--- a/sympy/geometry/tests/test_polygon.py
++++ b/sympy/geometry/tests/test_polygon.py
+@@ -705,6 +705,14 @@ def test_do_poly_distance():
+         assert triangle2._do_poly_distance(square1) == 0
+ 
+ 
++def test_parallel_polygon_distance():
++    square = Polygon((0, 0), (1, 0), (1, 1), (0, 1))
++    for y in (S.Half, 1 - Rational(1, 10**10)):
++        other = Polygon((2, y), (3, y), (3, y + 1), (2, y + 1))
++        assert square.distance(other) == 1
++        assert other.distance(square) == 1
++
++
+ def test_centroid_zero_area():
+     p = Polygon((0, 2), (2, 2), (0, 0), (2, 0))
+     raises(GeometryError, lambda: p.centroid)

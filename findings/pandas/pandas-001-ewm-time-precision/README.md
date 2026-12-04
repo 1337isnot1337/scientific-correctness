@@ -78,3 +78,7 @@ lint and format checks, and it applies to the recorded main commit.
 The draft is local and has received no human review.
 
 [Review PANDAS-001](https://github.com/1337isnot1337/scientific-correctness/issues/16) · [Default-branch comparison](../../../prior-art/default-branches.md#pandas-001)
+
+## Supplemental investigation
+
+The timestamp study includes signed-interval controls and the groupby window suite. [Reproduction and draft patch](supplemental/pandas-ewm-timestamp-precision/README.md)

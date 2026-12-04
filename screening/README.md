@@ -19,3 +19,5 @@ These records preserve earlier reports, known behavior, and leads with outstandi
 | Multiple | Additional known cases include exact Kendall tails, quantile interpolation, survival analysis, unit conversion in SymPy and Pint, hierarchical decisions in limma, and PyTorch distribution methods. | [Second audit index with individual links](../archive/second-index.md) · [First audit index](../archive/first-index.md) |
 
 Four records in the main catalog have particularly direct prior work. [SciPy log-rank](../findings/scipy/scipy-001-logrank-ties/README.md) · [xarray weighted quantiles](../findings/xarray/xarray-001-weighted-quantile-overflow/README.md) · [pandas correlation thresholds](../findings/pandas/pandas-002-corrwith-min-periods/README.md) · [PyTorch interpolation](../findings/pytorch/pytorch-002-quantile-interpolation/README.md)
+
+Additional December 3–4 screening covers Astropy, pandas, scikit-learn, statsmodels, SymPy and xarray. [Screening notes](thread-audit-2026-12-04/README.md)
