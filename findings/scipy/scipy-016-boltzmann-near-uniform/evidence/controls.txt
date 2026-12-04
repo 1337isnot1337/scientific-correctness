@@ -1,0 +1,2 @@
+66 finite-support comparisons passed for PMF, CDF, SF, PPF and four moments.
+Broadcasting passed across three support sizes and three rates.

@@ -1,0 +1,113 @@
+............FFFFF....................................................... [ 14%]
+........................................................................ [ 28%]
+........................................................................ [ 42%]
+........................................................................ [ 57%]
+........................................................................ [ 71%]
+........................................................................ [ 85%]
+.......................................................................  [100%]
+=================================== FAILURES ===================================
+_______________ test_boltzmann_near_uniform_probabilities[1e-17] _______________
+baseline/scipy/stats/tests/test_discrete_distns.py:146: in test_boltzmann_near_uniform_probabilities
+    assert_allclose(d.pmf(k), p, rtol=2e-15)
+E   AssertionError:
+E   Not equal to tolerance rtol=2e-15, atol=0
+E
+E   nan location mismatch:
+E    ACTUAL: array([nan, nan, nan, nan])
+E    DESIRED: array([0.25, 0.25, 0.25, 0.25])
+_______________ test_boltzmann_near_uniform_probabilities[1e-12] _______________
+baseline/scipy/stats/tests/test_discrete_distns.py:146: in test_boltzmann_near_uniform_probabilities
+    assert_allclose(d.pmf(k), p, rtol=2e-15)
+E   AssertionError:
+E   Not equal to tolerance rtol=2e-15, atol=0
+E
+E   Mismatched elements: 4 / 4 (100%)
+E   Mismatch at indices:
+E    [0]: 0.2499930611451886 (ACTUAL), 0.25000000000037503 (DESIRED)
+E    [1]: 0.2499930611449386 (ACTUAL), 0.25000000000012507 (DESIRED)
+E    [2]: 0.2499930611446886 (ACTUAL), 0.24999999999987504 (DESIRED)
+E    [3]: 0.24999306114443862 (ACTUAL), 0.24999999999962502 (DESIRED)
+E   Max absolute difference among violations: 6.93885519e-06
+E   Max relative difference among violations: 2.77554207e-05
+E    ACTUAL: array([0.249993, 0.249993, 0.249993, 0.249993])
+E    DESIRED: array([0.25, 0.25, 0.25, 0.25])
+_____________________ test_boltzmann_near_uniform_moments ______________________
+baseline/scipy/stats/tests/test_discrete_distns.py:158: in test_boltzmann_near_uniform_moments
+    assert_allclose(boltzmann.stats(rate, 4, moments="mvsk"), expected, rtol=5e-15)
+E   AssertionError:
+E   Not equal to tolerance rtol=5e-15, atol=0
+E
+E   nan location mismatch:
+E    ACTUAL: array([[          nan,  2.775604e+07,  1.192905e+00],
+E          [          nan,  5.551253e+19,  1.186149e+00],
+E          [          nan,  4.026515e+02,  3.801258e-01],
+E          [          nan,  2.161710e+05, -1.179194e+00]])
+E    DESIRED: array([[ 1.500000e+00,  1.500000e+00,  1.192905e+00],
+E          [ 1.250000e+00,  1.250000e+00,  1.186149e+00],
+E          [ 1.520526e-17,  1.520526e-12,  3.801258e-01],
+E          [-1.360000e+00, -1.360000e+00, -1.179194e+00]])
+________________________ test_boltzmann_upper_quantile _________________________
+baseline/scipy/stats/tests/test_discrete_distns.py:164: in test_boltzmann_upper_quantile
+    assert_equal(boltzmann.ppf(q, 1., 100), 36)
+E   AssertionError:
+E   Items are not equal:
+E    ACTUAL: np.float64(35.0)
+E    DESIRED: 36
+_____________________ test_boltzmann_near_uniform_sampling _____________________
+baseline/scipy/stats/tests/test_discrete_distns.py:171: in test_boltzmann_near_uniform_sampling
+    assert_equal(samples, np.floor(q * [2, 4]))
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 20 / 20 (100%)
+E   First 5 mismatches are at indices:
+E    [0, 0]: -1 (ACTUAL), 0.0 (DESIRED)
+E    [0, 1]: -1 (ACTUAL), 0.0 (DESIRED)
+E    [1, 0]: -1 (ACTUAL), 0.0 (DESIRED)
+E    [1, 1]: -1 (ACTUAL), 0.0 (DESIRED)
+E    [2, 0]: -1 (ACTUAL), 0.0 (DESIRED)
+E   Max absolute difference among violations: 4.
+E   Max relative difference among violations: 2.
+E    ACTUAL: array([[-1, -1],
+E          [-1, -1],
+E          [-1, -1],...
+E    DESIRED: array([[0., 0.],
+E          [0., 0.],
+E          [0., 1.],...
+=============================== warnings summary ===============================
+::test_boltzmann_near_uniform_probabilities[1e-17]
+  /home/cinna/bugs/scipy-boltzmann-near-uniform/baseline/scipy/stats/_discrete_distns.py:1151: RuntimeWarning: invalid value encountered in divide
+    fact = (1-exp(-lambda_))/(1-exp(-lambda_*N))
+
+::test_boltzmann_near_uniform_moments
+  /home/cinna/bugs/scipy-boltzmann-near-uniform/baseline/scipy/stats/_discrete_distns.py:1168: RuntimeWarning: divide by zero encountered in divide
+    mu = z/(1.0-z)-N*zN/(1-zN)
+
+::test_boltzmann_near_uniform_moments
+  /home/cinna/bugs/scipy-boltzmann-near-uniform/baseline/scipy/stats/_discrete_distns.py:1168: RuntimeWarning: invalid value encountered in subtract
+    mu = z/(1.0-z)-N*zN/(1-zN)
+
+::test_boltzmann_near_uniform_moments
+  /home/cinna/bugs/scipy-boltzmann-near-uniform/baseline/scipy/stats/_discrete_distns.py:1169: RuntimeWarning: divide by zero encountered in divide
+    var = z/(1.0-z)**2 - N*N*zN/(1-zN)**2
+
+::test_boltzmann_near_uniform_moments
+  /home/cinna/bugs/scipy-boltzmann-near-uniform/baseline/scipy/stats/_discrete_distns.py:1169: RuntimeWarning: invalid value encountered in subtract
+    var = z/(1.0-z)**2 - N*N*zN/(1-zN)**2
+
+::test_boltzmann_near_uniform_moments
+  /home/cinna/bugs/scipy-boltzmann-near-uniform/baseline/scipy/stats/_discrete_distns.py:1170: RuntimeWarning: invalid value encountered in divide
+    trm = (1-zN)/(1-z)
+
+::test_boltzmann_near_uniform_sampling
+  /home/cinna/bugs/scipy-boltzmann-near-uniform/baseline/scipy/stats/_discrete_distns.py:1156: RuntimeWarning: invalid value encountered in divide
+    return (1-exp(-lambda_*(k+1)))/(1-exp(-lambda_*N))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED source::test_boltzmann_near_uniform_probabilities[1e-17] - AssertionEr...
+FAILED source::test_boltzmann_near_uniform_probabilities[1e-12] - AssertionEr...
+FAILED source::test_boltzmann_near_uniform_moments - AssertionError:
+FAILED source::test_boltzmann_upper_quantile - AssertionError:
+FAILED source::test_boltzmann_near_uniform_sampling - AssertionError:
+5 failed, 498 passed, 7 warnings in 7.00s

@@ -1,0 +1,301 @@
+{
+  "date": "2026-12-04",
+  "revision": "9ab5b97f7ac7fa68a509d511010999a590abf2ef",
+  "searches": [
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy boltzmann in:title",
+      "count": 4,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/16752",
+          "title": "MAINT: stats.boltzmann: correct _shape_info typo"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/16751",
+          "title": "BUG: `stats.fit` on `boltzmann` expects `bound` for `lambda`, not `lambda_`"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/8760",
+          "title": "BUG: stats:  boltzmann wasn't setting the upper bound. "
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/1942",
+          "title": "Boltzmann is misstyped \"Bolzmann\" in scipy.constants.constants (Trac #1417)"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"boltzmann\" \"expm1\" in:title,body,comments",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/issues/3802",
+          "title": "0.14.0 API breakage:  _gen generators are missing from scipy.stats.distributions API"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"boltzmann\" \"out of bounds\" in:title,body,comments",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/15436",
+          "title": "ENH: stats: fit: function for fitting discrete and continuous distributions"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"boltzmann\" \"near zero\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"boltzmann\" \"cancellation\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"boltzmann\" \"negative variance\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"boltzmann\" \"small lambda\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"stats.boltzmann\" \"quantile\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"stats.boltzmann\" \"overflow\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"boltzmann\" \"roundoff\" in:title,body,comments",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/2821",
+          "title": "[WIP] stats distributions higher moments"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"truncated geometric\" \"precision\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"truncated discrete exponential\" \"variance\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"scipy.stats.boltzmann\" \"small lambda\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"stats.boltzmann\" \"negative variance\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scipy/scipy stats boltzmann",
+      "count": 4,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/commit/8ed2b2f8cb1f91a10efaca731ffc97ad4b12fb4a",
+          "title": "MAINT: stats.boltzmann: correct _shape_info typo (#16752)"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/97011d93de165f607eec7c9f6eb18499a711e7bf",
+          "title": "Merge pull request #8760 from WarrenWeckesser/boltzmann-bug"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/59208d5aca8e29509e76ad99a1480caf9dd67a4e",
+          "title": "BUG: stats: boltzmann wasn't setting the upper bound."
+        },
+        {
+          "url": "https://github.com/scipy/scipy/commit/06c2e5a5dc9af72c5c2487e8b6757ba44eb31afb",
+          "title": "TST: stats: Test that the distribution methods accept lists."
+        }
+      ]
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scipy/scipy boltzmann expm1",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scipy/scipy boltzmann variance",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scipy/scipy boltzmann numerical stability",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    }
+  ],
+  "threads": [
+    {
+      "title": "BUG: stats:  boltzmann wasn't setting the upper bound. ",
+      "number": 8760,
+      "url": "https://github.com/scipy/scipy/pull/8760",
+      "author": "WarrenWeckesser",
+      "state": "closed",
+      "discussion_entries": 1
+    },
+    {
+      "title": "BUG: `stats.fit` on `boltzmann` expects `bound` for `lambda`, not `lambda_`",
+      "number": 16751,
+      "url": "https://github.com/scipy/scipy/issues/16751",
+      "author": "davidgilbertson",
+      "state": "closed",
+      "discussion_entries": 3
+    },
+    {
+      "title": "MAINT: stats.boltzmann: correct _shape_info typo",
+      "number": 16752,
+      "url": "https://github.com/scipy/scipy/pull/16752",
+      "author": "mdhaber",
+      "state": "closed",
+      "discussion_entries": 5
+    },
+    {
+      "title": "[WIP] stats distributions higher moments",
+      "number": 2821,
+      "url": "https://github.com/scipy/scipy/pull/2821",
+      "author": "ev-br",
+      "state": "closed",
+      "discussion_entries": 4
+    },
+    {
+      "title": "BUG: numerical differences in stats module on osx build (1.12.0)",
+      "number": 20110,
+      "url": "https://github.com/scipy/scipy/issues/20110",
+      "author": "bmcfee",
+      "state": "closed",
+      "discussion_entries": 11
+    },
+    {
+      "title": "Make distribution infrastructure support non-real parameters",
+      "number": 7311,
+      "url": "https://github.com/scipy/scipy/issues/7311",
+      "author": "NeilGirdhar",
+      "state": "open",
+      "discussion_entries": 3
+    },
+    {
+      "title": "0.14.0 API breakage:  _gen generators are missing from scipy.stats.distributions API",
+      "number": 3802,
+      "url": "https://github.com/scipy/scipy/issues/3802",
+      "author": "yarikoptic",
+      "state": "closed",
+      "discussion_entries": 3
+    },
+    {
+      "title": "Boltzmann is misstyped \"Bolzmann\" in scipy.constants.constants (Trac #1417)",
+      "number": 1942,
+      "url": "https://github.com/scipy/scipy/issues/1942",
+      "author": "scipy-gitbot",
+      "state": "closed",
+      "discussion_entries": 3
+    },
+    {
+      "title": "ENH: stats: fit: function for fitting discrete and continuous distributions",
+      "number": 15436,
+      "url": "https://github.com/scipy/scipy/pull/15436",
+      "author": "mdhaber",
+      "state": "closed",
+      "discussion_entries": 209
+    },
+    {
+      "title": "fitting discrete distributions",
+      "number": 11948,
+      "url": "https://github.com/scipy/scipy/issues/11948",
+      "author": "manuelsmendoza",
+      "state": "closed",
+      "discussion_entries": 28
+    },
+    {
+      "title": "problems with skew and kurtosis for some distributions (Trac #802)",
+      "number": 1329,
+      "url": "https://github.com/scipy/scipy/issues/1329",
+      "author": "scipy-gitbot",
+      "state": "closed",
+      "discussion_entries": 2
+    },
+    {
+      "title": "stats for invgamma (Trac #1340)",
+      "number": 1866,
+      "url": "https://github.com/scipy/scipy/issues/1866",
+      "author": "scipy-gitbot",
+      "state": "closed",
+      "discussion_entries": 4
+    }
+  ],
+  "web_queries": [
+    "\"stats.boltzmann\" SciPy PMF close to zero roundoff variance negative truncated geometric distributions precision wrong quantile GitHub",
+    "numerically stable truncated geometric distribution mean variance small parameter Bernoulli function cumulants implementation scipy boltzmann"
+  ],
+  "release_notes": "Search at the pinned tip for boltzmann or truncated geometric in doc/source/release*. The 1.2.0 notes list #8760 and the 1.9.3 notes list #16751 and #16752.",
+  "implementation_history": [
+    {
+      "sha": "8ed2b2f8cb1f91a10efaca731ffc97ad4b12fb4a",
+      "title": "MAINT: stats.boltzmann: correct _shape_info typo (#16752)",
+      "url": "https://github.com/scipy/scipy/commit/8ed2b2f8cb1f91a10efaca731ffc97ad4b12fb4a"
+    },
+    {
+      "sha": "31493443efbe2912ff75a1e9e2fc6af8fd032b44",
+      "title": "BUG: Restrict rv_generic._argcheck() and its overrides from setting members.",
+      "url": "https://github.com/scipy/scipy/commit/31493443efbe2912ff75a1e9e2fc6af8fd032b44"
+    },
+    {
+      "sha": "59208d5aca8e29509e76ad99a1480caf9dd67a4e",
+      "title": "BUG: stats: boltzmann wasn't setting the upper bound.",
+      "url": "https://github.com/scipy/scipy/commit/59208d5aca8e29509e76ad99a1480caf9dd67a4e"
+    }
+  ]
+}

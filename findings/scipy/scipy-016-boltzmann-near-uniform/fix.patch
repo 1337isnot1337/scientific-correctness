@@ -1,0 +1,158 @@
+diff --git a/scipy/stats/_discrete_distns.py b/scipy/stats/_discrete_distns.py
+index 32f01e3..812149e 100644
+--- a/scipy/stats/_discrete_distns.py
++++ b/scipy/stats/_discrete_distns.py
+@@ -1146,35 +1146,85 @@ class boltzmann_gen(rv_discrete):
+         return self.a, N - 1
+ 
+     def _pmf(self, k, lambda_, N):
+-        # boltzmann.pmf(k) =
+-        #               (1-exp(-lambda_)*exp(-lambda_*k)/(1-exp(-lambda_*N))
+-        fact = (1-exp(-lambda_))/(1-exp(-lambda_*N))
+-        return fact*exp(-lambda_*k)
++        a = np.asarray(lambda_, dtype=np.result_type(lambda_, np.float64))
++        return expm1(-a) / expm1(-a*N) * exp(-a*k)
+ 
+     def _cdf(self, x, lambda_, N):
+-        k = floor(x)
+-        return (1-exp(-lambda_*(k+1)))/(1-exp(-lambda_*N))
++        a = np.asarray(lambda_, dtype=np.result_type(lambda_, np.float64))
++        return expm1(-a*(floor(x) + 1)) / expm1(-a*N)
++
++    def _sf(self, x, lambda_, N):
++        a = np.asarray(lambda_, dtype=np.result_type(lambda_, np.float64))
++        j = floor(x) + 1
++        return exp(-a*j) * (expm1(-a*(N-j)) / expm1(-a*N))
+ 
+     def _ppf(self, q, lambda_, N):
+-        qnew = q*(1-exp(-lambda_*N))
+-        vals = ceil(-1.0/lambda_ * log(1-qnew)-1)
+-        vals1 = (vals-1).clip(0.0, np.inf)
+-        temp = self._cdf(vals1, lambda_, N)
+-        return np.where(temp >= q, vals1, vals)
++        a = np.asarray(lambda_, dtype=np.result_type(lambda_, np.float64))
++        t = a*N
++        # Invert 1 - q + q*exp(-t). Preserve the smaller upper tail.
++        with np.errstate(divide='ignore'):
++            x = -np.where((q > 0.5) & (t > 1),
++                          np.logaddexp(log1p(-q), log(q) - t),
++                          log1p(q*expm1(-t))) / a
++        # When t is subnormal, multiplication by q can discard significant bits.
++        x = np.where(t < np.finfo(a.dtype).tiny, q*N, x)
++        k = np.clip(ceil(x) - 1, 0, N-1)
++        prev = np.maximum(k-1, 0)
++        left = np.where(q > 0.5, self._sf(prev, a, N) <= 1-q,
++                        self._cdf(prev, a, N) >= q)
++        return np.where(left, prev, k)
+ 
+     def _stats(self, lambda_, N):
+-        z = exp(-lambda_)
+-        zN = exp(-lambda_*N)
+-        mu = z/(1.0-z)-N*zN/(1-zN)
+-        var = z/(1.0-z)**2 - N*N*zN/(1-zN)**2
+-        trm = (1-zN)/(1-z)
+-        trm2 = (z*trm**2 - N*N*zN)
+-        g1 = z*(1+z)*trm**3 - N**3*zN*(1+zN)
+-        g1 = g1 / trm2**(1.5)
+-        g2 = z*(1+4*z+z*z)*trm**4 - N**4 * zN*(1+4*zN+zN*zN)
+-        g2 = g2 / trm2 / trm2
+-        return mu, var, g1, g2
+-
++        a, n = np.broadcast_arrays(lambda_, N)
++        dtype = np.result_type(a, n, np.float64)
++        a, n = a.astype(dtype), n.astype(dtype)
++        out = np.empty((4,) + a.shape, dtype=dtype)
++        near = a*n <= 1
++        single = n == 1
++        out[:, single] = np.array([0, 0, np.nan, np.nan])[:, None]
++
++        if np.any(near & ~single):
++            # log Z = log(n) + f(n*a) - f(a), f(x) = log((1-exp(-x))/x).
++            # Its r-th derivative times (-1)**r is the r-th cumulant.
++            # The Taylor series converges for |x| < 2*pi.
++            sel = near & ~single
++            b, inv_n, t = a[sel], 1/n[sel], a[sel]*n[sel]
++            j = np.arange(1, 17)
++            c = np.zeros(2*j.size + 1)
++            c[1] = -0.5
++            c[2::2] = (-1.)**(j+1)*special.zeta(2*j) / (j*(2*np.pi)**(2*j))
++            poly = np.polynomial.polynomial
++            cumulants = []
++            for r in range(1, 5):
++                c = poly.polyder(c)
++                if r == 3:
++                    # Factor out t to retain a small, nonzero skewness.
++                    value = poly.polyval(t, c[1:]) - inv_n**4*poly.polyval(b, c[1:])
++                else:
++                    value = poly.polyval(t, c) - inv_n**r*poly.polyval(b, c)
++                cumulants.append((-1)**r * value)
++            m, v, s, k = cumulants
++            out[:, sel] = (m*n[sel], (v*n[sel])*n[sel],
++                           s/(v*sqrt(v))*t, k/v**2)
++
++        if np.any(~near & ~single):
++            sel = ~near & ~single
++            b, size = a[sel], n[sel]
++            z, zn = exp(-b), exp(-b*size)
++            den = -expm1(-b)
++            u = size*den / -expm1(-b*size)
++            delta = (size-1)*b
++
++            def correction(r):
++                return (exp(-delta/r)*u)**r
++
++            v = 1 - correction(2)
++            with np.errstate(divide='ignore', over='ignore'):
++                out[:, sel] = (
++                    z*(1-correction(1))/den, (z/den)*(v/den),
++                    (1+z - correction(3)*(1+zn)) / (exp(-b/2)*v*sqrt(v)),
++                    (1+4*z+z*z - correction(4)*(1+4*zn+zn*zn)) / (z*v*v))
++        return tuple(out)
+ 
+ boltzmann = boltzmann_gen(name='boltzmann', a=0,
+                           longname='A truncated discrete exponential ')
+diff --git a/scipy/stats/tests/test_discrete_distns.py b/scipy/stats/tests/test_discrete_distns.py
+index 8ba8da8..fa46ebc 100644
+--- a/scipy/stats/tests/test_discrete_distns.py
++++ b/scipy/stats/tests/test_discrete_distns.py
+@@ -137,6 +137,40 @@ def test_boltzmann_upper_bound():
+     assert_allclose(c, expected, rtol=1e-13)
+ 
+ 
++@pytest.mark.parametrize("rate", [1e-17, 1e-12])
++def test_boltzmann_near_uniform_probabilities(rate):
++    k = np.arange(4)
++    weights = np.exp(-rate*k)
++    p = weights / weights.sum()
++    d = boltzmann(rate, 4)
++    assert_allclose(d.pmf(k), p, rtol=2e-15)
++    assert_allclose(d.cdf(k), p.cumsum(), rtol=2e-15)
++    assert_equal(d.ppf([0.1, 0.4, 0.6, 0.9]), k)
++
++
++def test_boltzmann_near_uniform_moments():
++    # Direct 100-digit summation of exp(-rate*k) over k=0,1,2,3.
++    rate = np.array([1e-17, 1e-12, 0.25])
++    expected = [[1.5, 1.49999999999875, 1.1929048367104929],
++                [1.25, 1.25, 1.1861489315439764],
++                [1.520526224699857e-17, 1.520526224699857e-12, 0.3801258297007269],
++                [-1.36, -1.36, -1.1791938432955293]]
++    assert_allclose(boltzmann.stats(rate, 4, moments="mvsk"), expected, rtol=5e-15)
++
++
++def test_boltzmann_upper_quantile():
++    # Direct enumeration at 100-digit precision gives F(35) < q < F(36).
++    q = 1 - 2.**-52
++    assert_equal(boltzmann.ppf(q, 1., 100), 36)
++
++
++def test_boltzmann_near_uniform_sampling():
++    q = np.random.RandomState(136).uniform(size=(10, 2))
++    # Each of these draws is well away from the CDF jumps.
++    samples = boltzmann.rvs(1e-17, [2, 4], size=q.shape, random_state=136)
++    assert_equal(samples, np.floor(q * [2, 4]))
++
++
+ def test_betabinom_a_and_b_unity():
+     # test limiting case that betabinom(n, 1, 1) is a discrete uniform
+     # distribution from 0 to n

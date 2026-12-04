@@ -2,7 +2,7 @@
 
 A public review registry for numerical and statistical results in scientific software. Each finding links a small example, its expected result, the upstream revision examined, and the evidence gathered so far. The original investigations used AI assistance. The issues track independent review.
 
-**67 records across 14 projects.** 65 have draft fixes and regression tests. The pandas `corrwith` record has a regression test and earlier implementation proposals. The PyTorch interpolation record has a reproducer and an earlier report. Two investigations of xarray weighted quantiles share one record.
+**68 records across 14 projects.** 66 have draft fixes and regression tests. The pandas `corrwith` record has a regression test and earlier implementation proposals. The PyTorch interpolation record has a reproducer and an earlier report. Two investigations of xarray weighted quantiles share one record.
 
 [Open review queue](https://github.com/1337isnot1337/scientific-correctness/issues) · [Pilot reviews](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+label%3Apilot) · [Reviewer guide](REVIEWING.md) · [Screening and known cases](screening/README.md) · [Default-branch comparison](prior-art/default-branches.md) · [Fresh-clone verification](archive/clone-verification/README.md) · [Audit, December 4](archive/audit-2026-12-04/README.md)
 
@@ -63,6 +63,7 @@ The patch column describes the material in this repository. Review issues carry 
 | SCIPY-013 | [SciPy power divergence gives incorrect p-values near its logarithmic limits](findings/scipy/scipy-013-power-divergence-limits/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/60) | Pending |
 | SCIPY-014 | [SciPy expectiles can return an endpoint or NaN for two finite observations](findings/scipy/scipy-014-expectile-coordinate-scale/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/62) | Pending |
 | SCIPY-015 | [SciPy’s discrete Laplace distribution can return impossible excess kurtosis](findings/scipy/scipy-015-discrete-laplace-moments/README.md) | Draft fix · related prior work | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/68) | Pending |
+| SCIPY-016 | [SciPy can report a mean above 27 million for a distribution on 0 through 3](findings/scipy/scipy-016-boltzmann-near-uniform/README.md) | Draft fix · related prior work | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/69) | Pending |
 | SKLEARN-001 | [scikit-learn F-beta overflows when it squares beta](findings/scikit-learn/sklearn-001-fbeta-narrow-scalar/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/31) | [✅](archive/audit-2026-12-04/README.md) |
 | SKLEARN-002 | [Scikit-learn max_error wraps integer residuals](findings/scikit-learn/sklearn-002-max-error-integers/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/32) | [✅](archive/audit-2026-12-04/README.md) |
 | SKLEARN-003 | [scikit-learn likelihood ratios can reverse direction after rescaling integer weights](findings/scikit-learn/sklearn-003-likelihood-ratio-overflow/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/33) | [✅](archive/audit-2026-12-04/README.md) |
