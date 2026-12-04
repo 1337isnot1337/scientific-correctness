@@ -1,0 +1,68 @@
+diff --git a/numpy/lib/_function_base_impl.py b/numpy/lib/_function_base_impl.py
+index 893728c..2735e7c 100644
+--- a/numpy/lib/_function_base_impl.py
++++ b/numpy/lib/_function_base_impl.py
+@@ -4898,16 +4898,20 @@ def _quantile(
+         # returns 2 instead of 1 because 0.4 is not binary representable.
+         if quantiles.dtype.kind == "f":
+             cdf = cdf.astype(quantiles.dtype)
+-        # Weights must be non-negative, so we might have zero weights at the
+-        # beginning leading to some leading zeros in cdf. The call to
+-        # np.searchsorted for quantiles=0 will then pick the first element,
+-        # but should pick the first one larger than zero. We
+-        # therefore simply set 0 values in cdf to -1.
+-        if np.any(cdf[0, ...] == 0):
+-            cdf[cdf == 0] = -1
+-
+-        def find_cdf_1d(arr, cdf):
++        # Rounding can put a positive weight on a CDF plateau at 0 or 1.
++        # Determine the support endpoints from the sorted weights themselves.
++        at_min = quantiles == 0
++        at_max = quantiles == 1
++        first = np.argmax(weights != 0, axis=0) if np.any(at_min) else None
++        last = (values_count - 1 - np.argmax(weights[::-1] != 0, axis=0)
++                if np.any(at_max) else None)
++
++        def find_cdf_1d(arr, cdf, kk):
+             indices = np.searchsorted(cdf, quantiles, side="left")
++            if first is not None:
++                indices = np.where(at_min, first[kk], indices)
++            if last is not None:
++                indices = np.where(at_max, last[kk], indices)
+             # We might have reached the maximum with i = len(arr), e.g. for
+             # quantiles = 1, and need to cut it to len(arr) - 1.
+             indices = minimum(indices, values_count - 1)
+@@ -4931,7 +4935,7 @@ def find_cdf_1d(arr, cdf):
+         Nk = arr.shape[1:]
+         for kk in np.ndindex(Nk):
+             result[(...,) + kk] = find_cdf_1d(
+-                arr[np.s_[:, ] + kk], cdf[np.s_[:, ] + kk]
++                arr[np.s_[:, ] + kk], cdf[np.s_[:, ] + kk], kk
+             )
+ 
+         # Make result the same as in unweighted inverted_cdf.
+diff --git a/numpy/lib/tests/test_function_base.py b/numpy/lib/tests/test_function_base.py
+index b0a62b8..3a31878 100644
+--- a/numpy/lib/tests/test_function_base.py
++++ b/numpy/lib/tests/test_function_base.py
+@@ -4717,6 +4717,20 @@ def test_quantile_weights_min_max(self, method):
+         assert y_min == y[2]  # == 2
+         assert y_max == y[4]  # == 4
+ 
++    @pytest.mark.parametrize("func, stop", [
++        (np.quantile, 1), (np.nanquantile, 1),
++        (np.percentile, 100), (np.nanpercentile, 100),
++    ])
++    @pytest.mark.parametrize("dtype, low, high", [
++        (np.float16, 1, 2**26),
++        (np.float64, 2.0**-600, 2.0**600),
++    ])
++    def test_weighted_endpoints_positive_support(self, func, stop, dtype, low, high):
++        q = np.array([stop, stop / 2, 0], dtype=dtype)
++        weights = [0, low, high, low, 0]
++        result = func(np.arange(5), q, weights=weights, method="inverted_cdf")
++        assert_array_equal(result, [3, 2, 1])
++
+     def test_quantile_weights_raises_negative_weights(self):
+         y = [1, 2]
+         w = [-0.5, 1]

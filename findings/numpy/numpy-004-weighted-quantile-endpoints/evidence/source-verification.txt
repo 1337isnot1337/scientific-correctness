@@ -1,0 +1,10 @@
+2026-12-04 UTC
+GitHub default branch and clean baseline checkout: a595280102bbf157cd583a72df75d3ac9bfc7181
+Runtime build: 2.7.0.dev0+git20261204.a595280 (same revision)
+CPython 3.14.10, Linux x86-64, CPU
+Wheel: numpy-2.7.0.dev0-cp314-cp314-linux_x86_64.whl
+Wheel SHA256: 116b7babe12a71302f82c286e740f7f5d44a2e9556d24fc85a69b0c8726ac366
+Matching tracked blob / installed baseline file:
+893728cb9c0bf92e2e4b8ff51d18a843370d7adf  numpy/lib/_function_base_impl.py
+9c6137462690d2c3d33b1e17ead1097dd1bb9430  numpy/lib/_nanfunctions_impl.py
+ee9091f06e6fe62cea551a6dcf20a8e24f892bc7  numpy/lib/tests/test_nanfunctions.py

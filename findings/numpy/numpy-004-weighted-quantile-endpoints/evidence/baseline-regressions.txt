@@ -1,0 +1,272 @@
+FFFFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+_ TestQuantile.test_weighted_endpoints_positive_support[float16-1-67108864-quantile-1] _
+
+self = <numpy.lib.tests.test_function_base.TestQuantile object at 0x7f452d288f50>
+func = <function quantile at 0x7f452fbfe260>, stop = 1
+dtype = <class 'numpy.float16'>, low = 1, high = 67108864
+
+    @pytest.mark.parametrize("func, stop", [
+        (np.quantile, 1), (np.nanquantile, 1),
+        (np.percentile, 100), (np.nanpercentile, 100),
+    ])
+    @pytest.mark.parametrize("dtype, low, high", [
+        (np.float16, 1, 2**26),
+        (np.float64, 2.0**-600, 2.0**600),
+    ])
+    def test_weighted_endpoints_positive_support(self, func, stop, dtype, low, high):
+        q = np.array([stop, stop / 2, 0], dtype=dtype)
+        weights = [0, low, high, low, 0]
+        result = func(np.arange(5), q, weights=weights, method="inverted_cdf")
+>       assert_array_equal(result, [3, 2, 1])
+E       AssertionError:
+E       Arrays are not equal
+E
+E       Mismatched elements: 2 / 3 (66.7%)
+E       Mismatch at indices:
+E        [0]: 2 (ACTUAL), 3 (DESIRED)
+E        [2]: 2 (ACTUAL), 1 (DESIRED)
+E       Max absolute difference among violations: 1
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([2, 2, 2])
+E        DESIRED: array([3, 2, 1])
+
+baseline/numpy/lib/tests/test_function_base.py:4732: AssertionError
+_ TestQuantile.test_weighted_endpoints_positive_support[float16-1-67108864-nanquantile-1] _
+
+self = <numpy.lib.tests.test_function_base.TestQuantile object at 0x7f452d289040>
+func = <function nanquantile at 0x7f452eb34a00>, stop = 1
+dtype = <class 'numpy.float16'>, low = 1, high = 67108864
+
+    @pytest.mark.parametrize("func, stop", [
+        (np.quantile, 1), (np.nanquantile, 1),
+        (np.percentile, 100), (np.nanpercentile, 100),
+    ])
+    @pytest.mark.parametrize("dtype, low, high", [
+        (np.float16, 1, 2**26),
+        (np.float64, 2.0**-600, 2.0**600),
+    ])
+    def test_weighted_endpoints_positive_support(self, func, stop, dtype, low, high):
+        q = np.array([stop, stop / 2, 0], dtype=dtype)
+        weights = [0, low, high, low, 0]
+        result = func(np.arange(5), q, weights=weights, method="inverted_cdf")
+>       assert_array_equal(result, [3, 2, 1])
+E       AssertionError:
+E       Arrays are not equal
+E
+E       Mismatched elements: 2 / 3 (66.7%)
+E       Mismatch at indices:
+E        [0]: 2 (ACTUAL), 3 (DESIRED)
+E        [2]: 2 (ACTUAL), 1 (DESIRED)
+E       Max absolute difference among violations: 1
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([2, 2, 2])
+E        DESIRED: array([3, 2, 1])
+
+baseline/numpy/lib/tests/test_function_base.py:4732: AssertionError
+_ TestQuantile.test_weighted_endpoints_positive_support[float16-1-67108864-percentile-100] _
+
+self = <numpy.lib.tests.test_function_base.TestQuantile object at 0x7f452d289130>
+func = <function percentile at 0x7f452fbfe200>, stop = 100
+dtype = <class 'numpy.float16'>, low = 1, high = 67108864
+
+    @pytest.mark.parametrize("func, stop", [
+        (np.quantile, 1), (np.nanquantile, 1),
+        (np.percentile, 100), (np.nanpercentile, 100),
+    ])
+    @pytest.mark.parametrize("dtype, low, high", [
+        (np.float16, 1, 2**26),
+        (np.float64, 2.0**-600, 2.0**600),
+    ])
+    def test_weighted_endpoints_positive_support(self, func, stop, dtype, low, high):
+        q = np.array([stop, stop / 2, 0], dtype=dtype)
+        weights = [0, low, high, low, 0]
+        result = func(np.arange(5), q, weights=weights, method="inverted_cdf")
+>       assert_array_equal(result, [3, 2, 1])
+E       AssertionError:
+E       Arrays are not equal
+E
+E       Mismatched elements: 2 / 3 (66.7%)
+E       Mismatch at indices:
+E        [0]: 2 (ACTUAL), 3 (DESIRED)
+E        [2]: 2 (ACTUAL), 1 (DESIRED)
+E       Max absolute difference among violations: 1
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([2, 2, 2])
+E        DESIRED: array([3, 2, 1])
+
+baseline/numpy/lib/tests/test_function_base.py:4732: AssertionError
+_ TestQuantile.test_weighted_endpoints_positive_support[float16-1-67108864-nanpercentile-100] _
+
+self = <numpy.lib.tests.test_function_base.TestQuantile object at 0x7f452d289220>
+func = <function nanpercentile at 0x7f452eb349a0>, stop = 100
+dtype = <class 'numpy.float16'>, low = 1, high = 67108864
+
+    @pytest.mark.parametrize("func, stop", [
+        (np.quantile, 1), (np.nanquantile, 1),
+        (np.percentile, 100), (np.nanpercentile, 100),
+    ])
+    @pytest.mark.parametrize("dtype, low, high", [
+        (np.float16, 1, 2**26),
+        (np.float64, 2.0**-600, 2.0**600),
+    ])
+    def test_weighted_endpoints_positive_support(self, func, stop, dtype, low, high):
+        q = np.array([stop, stop / 2, 0], dtype=dtype)
+        weights = [0, low, high, low, 0]
+        result = func(np.arange(5), q, weights=weights, method="inverted_cdf")
+>       assert_array_equal(result, [3, 2, 1])
+E       AssertionError:
+E       Arrays are not equal
+E
+E       Mismatched elements: 2 / 3 (66.7%)
+E       Mismatch at indices:
+E        [0]: 2 (ACTUAL), 3 (DESIRED)
+E        [2]: 2 (ACTUAL), 1 (DESIRED)
+E       Max absolute difference among violations: 1
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([2, 2, 2])
+E        DESIRED: array([3, 2, 1])
+
+baseline/numpy/lib/tests/test_function_base.py:4732: AssertionError
+_ TestQuantile.test_weighted_endpoints_positive_support[float64-2.409919865102884e-181-4.149515568880993e+180-quantile-1] _
+
+self = <numpy.lib.tests.test_function_base.TestQuantile object at 0x7f452d289270>
+func = <function quantile at 0x7f452fbfe260>, stop = 1
+dtype = <class 'numpy.float64'>, low = 2.409919865102884e-181
+high = 4.149515568880993e+180
+
+    @pytest.mark.parametrize("func, stop", [
+        (np.quantile, 1), (np.nanquantile, 1),
+        (np.percentile, 100), (np.nanpercentile, 100),
+    ])
+    @pytest.mark.parametrize("dtype, low, high", [
+        (np.float16, 1, 2**26),
+        (np.float64, 2.0**-600, 2.0**600),
+    ])
+    def test_weighted_endpoints_positive_support(self, func, stop, dtype, low, high):
+        q = np.array([stop, stop / 2, 0], dtype=dtype)
+        weights = [0, low, high, low, 0]
+        result = func(np.arange(5), q, weights=weights, method="inverted_cdf")
+>       assert_array_equal(result, [3, 2, 1])
+E       AssertionError:
+E       Arrays are not equal
+E
+E       Mismatched elements: 2 / 3 (66.7%)
+E       Mismatch at indices:
+E        [0]: 2 (ACTUAL), 3 (DESIRED)
+E        [2]: 2 (ACTUAL), 1 (DESIRED)
+E       Max absolute difference among violations: 1
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([2, 2, 2])
+E        DESIRED: array([3, 2, 1])
+
+baseline/numpy/lib/tests/test_function_base.py:4732: AssertionError
+_ TestQuantile.test_weighted_endpoints_positive_support[float64-2.409919865102884e-181-4.149515568880993e+180-nanquantile-1] _
+
+self = <numpy.lib.tests.test_function_base.TestQuantile object at 0x7f452d2892c0>
+func = <function nanquantile at 0x7f452eb34a00>, stop = 1
+dtype = <class 'numpy.float64'>, low = 2.409919865102884e-181
+high = 4.149515568880993e+180
+
+    @pytest.mark.parametrize("func, stop", [
+        (np.quantile, 1), (np.nanquantile, 1),
+        (np.percentile, 100), (np.nanpercentile, 100),
+    ])
+    @pytest.mark.parametrize("dtype, low, high", [
+        (np.float16, 1, 2**26),
+        (np.float64, 2.0**-600, 2.0**600),
+    ])
+    def test_weighted_endpoints_positive_support(self, func, stop, dtype, low, high):
+        q = np.array([stop, stop / 2, 0], dtype=dtype)
+        weights = [0, low, high, low, 0]
+        result = func(np.arange(5), q, weights=weights, method="inverted_cdf")
+>       assert_array_equal(result, [3, 2, 1])
+E       AssertionError:
+E       Arrays are not equal
+E
+E       Mismatched elements: 2 / 3 (66.7%)
+E       Mismatch at indices:
+E        [0]: 2 (ACTUAL), 3 (DESIRED)
+E        [2]: 2 (ACTUAL), 1 (DESIRED)
+E       Max absolute difference among violations: 1
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([2, 2, 2])
+E        DESIRED: array([3, 2, 1])
+
+baseline/numpy/lib/tests/test_function_base.py:4732: AssertionError
+_ TestQuantile.test_weighted_endpoints_positive_support[float64-2.409919865102884e-181-4.149515568880993e+180-percentile-100] _
+
+self = <numpy.lib.tests.test_function_base.TestQuantile object at 0x7f452d289310>
+func = <function percentile at 0x7f452fbfe200>, stop = 100
+dtype = <class 'numpy.float64'>, low = 2.409919865102884e-181
+high = 4.149515568880993e+180
+
+    @pytest.mark.parametrize("func, stop", [
+        (np.quantile, 1), (np.nanquantile, 1),
+        (np.percentile, 100), (np.nanpercentile, 100),
+    ])
+    @pytest.mark.parametrize("dtype, low, high", [
+        (np.float16, 1, 2**26),
+        (np.float64, 2.0**-600, 2.0**600),
+    ])
+    def test_weighted_endpoints_positive_support(self, func, stop, dtype, low, high):
+        q = np.array([stop, stop / 2, 0], dtype=dtype)
+        weights = [0, low, high, low, 0]
+        result = func(np.arange(5), q, weights=weights, method="inverted_cdf")
+>       assert_array_equal(result, [3, 2, 1])
+E       AssertionError:
+E       Arrays are not equal
+E
+E       Mismatched elements: 2 / 3 (66.7%)
+E       Mismatch at indices:
+E        [0]: 2 (ACTUAL), 3 (DESIRED)
+E        [2]: 2 (ACTUAL), 1 (DESIRED)
+E       Max absolute difference among violations: 1
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([2, 2, 2])
+E        DESIRED: array([3, 2, 1])
+
+baseline/numpy/lib/tests/test_function_base.py:4732: AssertionError
+_ TestQuantile.test_weighted_endpoints_positive_support[float64-2.409919865102884e-181-4.149515568880993e+180-nanpercentile-100] _
+
+self = <numpy.lib.tests.test_function_base.TestQuantile object at 0x7f452d289360>
+func = <function nanpercentile at 0x7f452eb349a0>, stop = 100
+dtype = <class 'numpy.float64'>, low = 2.409919865102884e-181
+high = 4.149515568880993e+180
+
+    @pytest.mark.parametrize("func, stop", [
+        (np.quantile, 1), (np.nanquantile, 1),
+        (np.percentile, 100), (np.nanpercentile, 100),
+    ])
+    @pytest.mark.parametrize("dtype, low, high", [
+        (np.float16, 1, 2**26),
+        (np.float64, 2.0**-600, 2.0**600),
+    ])
+    def test_weighted_endpoints_positive_support(self, func, stop, dtype, low, high):
+        q = np.array([stop, stop / 2, 0], dtype=dtype)
+        weights = [0, low, high, low, 0]
+        result = func(np.arange(5), q, weights=weights, method="inverted_cdf")
+>       assert_array_equal(result, [3, 2, 1])
+E       AssertionError:
+E       Arrays are not equal
+E
+E       Mismatched elements: 2 / 3 (66.7%)
+E       Mismatch at indices:
+E        [0]: 2 (ACTUAL), 3 (DESIRED)
+E        [2]: 2 (ACTUAL), 1 (DESIRED)
+E       Max absolute difference among violations: 1
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([2, 2, 2])
+E        DESIRED: array([3, 2, 1])
+
+baseline/numpy/lib/tests/test_function_base.py:4732: AssertionError
+=========================== short test summary info ============================
+FAILED baseline/numpy/lib/tests/test_function_base.py::TestQuantile::test_weighted_endpoints_positive_support[float16-1-67108864-quantile-1]
+FAILED baseline/numpy/lib/tests/test_function_base.py::TestQuantile::test_weighted_endpoints_positive_support[float16-1-67108864-nanquantile-1]
+FAILED baseline/numpy/lib/tests/test_function_base.py::TestQuantile::test_weighted_endpoints_positive_support[float16-1-67108864-percentile-100]
+FAILED baseline/numpy/lib/tests/test_function_base.py::TestQuantile::test_weighted_endpoints_positive_support[float16-1-67108864-nanpercentile-100]
+FAILED baseline/numpy/lib/tests/test_function_base.py::TestQuantile::test_weighted_endpoints_positive_support[float64-2.409919865102884e-181-4.149515568880993e+180-quantile-1]
+FAILED baseline/numpy/lib/tests/test_function_base.py::TestQuantile::test_weighted_endpoints_positive_support[float64-2.409919865102884e-181-4.149515568880993e+180-nanquantile-1]
+FAILED baseline/numpy/lib/tests/test_function_base.py::TestQuantile::test_weighted_endpoints_positive_support[float64-2.409919865102884e-181-4.149515568880993e+180-percentile-100]
+FAILED baseline/numpy/lib/tests/test_function_base.py::TestQuantile::test_weighted_endpoints_positive_support[float64-2.409919865102884e-181-4.149515568880993e+180-nanpercentile-100]
+8 failed, 1602 deselected in 3.60s

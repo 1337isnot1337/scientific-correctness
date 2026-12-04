@@ -1,0 +1,13 @@
+NumPy 2.7.0.dev0+git20261204.a595280 a595280102bbf157cd583a72df75d3ac9bfc7181
+float16 weighted 10 expanded 20 exact 20
+float64 weighted 20 expanded 20 exact 20
+default float64 maximum 10 exact 20
+4096 unit weights, float16 maximum 4094 sample maximum 4095
+quantile float16 [2, 2, 2] exact [3, 2, 1]
+nanquantile float16 [2, 2, 2] exact [3, 2, 1]
+percentile float16 [2, 2, 2] exact [3, 2, 1]
+nanpercentile float16 [2, 2, 2] exact [3, 2, 1]
+quantile float64 [2, 2, 2] exact [3, 2, 1]
+nanquantile float64 [2, 2, 2] exact [3, 2, 1]
+percentile float64 [2, 2, 2] exact [3, 2, 1]
+nanpercentile float64 [2, 2, 2] exact [3, 2, 1]

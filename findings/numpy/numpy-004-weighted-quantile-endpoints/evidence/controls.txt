@@ -1,0 +1,5 @@
+axis, keepdims, strided data, and out: 288 exact comparisons
+integer frequency expansion with ties and permutations: 288 comparisons
+NaN propagation and omission, object-valued scalar endpoints: passed
+5 upstream weight-validation cases: passed
+aliased query/output and tuple-axis endpoints: passed

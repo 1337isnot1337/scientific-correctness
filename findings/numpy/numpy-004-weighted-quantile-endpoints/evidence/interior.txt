@@ -1,0 +1,2 @@
+baseline p=0.5, float16; counts 4095 and 4097; observed: 10 exact: 20
+patched p=0.5, float16; counts 4095 and 4097; observed: 10 exact: 20

@@ -1,0 +1,448 @@
+{
+  "checked": "2026-12-04T18:16:54.477950+00:00",
+  "searches": [
+    {
+      "query": "repo:numpy/numpy \"weighted quantile\" \"rounding\" in:title,body,comments",
+      "total": 3,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/24443",
+          "title": "BUG: Cumsum for float16 gives the wrong result"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/27670",
+          "title": "BUG: `test_linear_interpolation` partially fails on OpenIndiana"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/10736",
+          "title": "Restructure percentile methods"
+        }
+      ]
+    },
+    {
+      "query": "repo:numpy/numpy \"quantile\" \"float16\" \"weights\" in:title,body,comments",
+      "total": 4,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/numpy/numpy/pull/33183",
+          "title": "PERF: group slices by NaN count in nanquantile along an axis"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/32833",
+          "title": "BUG: nanquantile dtype depends on first slice NaN pattern"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/24443",
+          "title": "BUG: Cumsum for float16 gives the wrong result"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/27670",
+          "title": "BUG: `test_linear_interpolation` partially fails on OpenIndiana"
+        }
+      ]
+    },
+    {
+      "query": "repo:numpy/numpy \"inverted_cdf\" \"weight\" \"precision\" in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/27670",
+          "title": "BUG: `test_linear_interpolation` partially fails on OpenIndiana"
+        }
+      ]
+    },
+    {
+      "query": "repo:numpy/numpy \"quantile\" \"tiny weights\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "hits": []
+    },
+    {
+      "query": "repo:numpy/numpy \"quantile\" \"maximum\" \"weighted\" \"rounding\" in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/10736",
+          "title": "Restructure percentile methods"
+        }
+      ]
+    },
+    {
+      "query": "repo:numpy/numpy \"inverted_cdf\" \"endpoint\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "hits": []
+    },
+    {
+      "query": "repo:numpy/numpy \"weighted percentile\" \"maximum\" in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/numpy/numpy/pull/6288",
+          "title": "MAINT/ENH: Support for weights and range when estimating optimal number of bins"
+        }
+      ]
+    },
+    {
+      "query": "repo:numpy/numpy \"quantile\" \"weights\" \"overflow\" in:title,body,comments",
+      "total": 2,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/numpy/numpy/pull/16862",
+          "title": "ENH: Add weights option to numpy.quantile"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/16273",
+          "title": "BUG: Order percentile monotonically"
+        }
+      ]
+    },
+    {
+      "query": "repo:numpy/numpy \"weighted quantile\" \"zero weights\" in:title,body,comments",
+      "total": 5,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/numpy/numpy/pull/30066",
+          "title": "BUG: fix weighted-nanquantile broadcasting issue."
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/28589",
+          "title": "BUG: `quantile` should error when `weights` are all zeros"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/27549",
+          "title": "BUG: weighted quantile for some zero weights"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/27563",
+          "title": "BUG: weighted quantile for some zero weights (#27549)"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/9211",
+          "title": "ENH: Weighted quantile"
+        }
+      ]
+    },
+    {
+      "query": "repo:numpy/numpy \"inverted_cdf\" \"weights\" in:title,body,comments",
+      "total": 14,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/29709",
+          "title": "BUG: nanpercentile/nanquantile does not broadcast weights as the doc suggested"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/30066",
+          "title": "BUG: fix weighted-nanquantile broadcasting issue."
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/25704",
+          "title": "DOC: quantile: correct/simplify documentation"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/30069",
+          "title": "BUG: weighted quantile returns incorrect result when reducing over multiple axes"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/28589",
+          "title": "BUG: `quantile` should error when `weights` are all zeros"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/29837",
+          "title": "ENH: speedup numpy.quantile when weights are provided"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/27670",
+          "title": "BUG: `test_linear_interpolation` partially fails on OpenIndiana"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/27549",
+          "title": "BUG: weighted quantile for some zero weights"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/27563",
+          "title": "BUG: weighted quantile for some zero weights (#27549)"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/26455",
+          "title": "Unexpected behavior of `nanpercentile` with weighted missing values"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/26582",
+          "title": "BUG: weighted nanpercentile, nanquantile and  multi-dim q"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/24588",
+          "title": "DOC: interpretation of terms in ``quantile`` documentation"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/24254",
+          "title": "ENH: add weighted quantile for inverted_cdf"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/8935",
+          "title": "Weighted quantile option in nanpercentile()"
+        }
+      ]
+    },
+    {
+      "query": "\"inverted_cdf\" \"float16\" \"weights\" \"maximum\" in:title,body,comments",
+      "total": 12,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/HangJung97/PhiJAX/pull/105",
+          "title": "fix(deps): update jax"
+        },
+        {
+          "url": "https://github.com/34j/array-api-jit/pull/462",
+          "title": "chore(deps): update dependency jax to v0.12.1"
+        },
+        {
+          "url": "https://github.com/34j/mandelbrot-benchmark/pull/410",
+          "title": "chore(deps): update dependency jax to v0.12.1"
+        },
+        {
+          "url": "https://github.com/liblaf/apple/pull/109",
+          "title": "fix(deps): update dependency jax to v0.12.1"
+        },
+        {
+          "url": "https://github.com/data-apis/array-api-extra/pull/1129",
+          "title": "deps: Update dependency jax to >=0.12.1"
+        },
+        {
+          "url": "https://github.com/SciSharp/NumSharp/pull/633",
+          "title": "[0.80.0] Text dtypes, numpy.strings / numpy.char, numpy.polynomial, numpy.ma, np.emath, np.random parity, 48 new np.* functions, ONNX Runtime / ML.NET / System.Numerics.Tensors interop, NumPy-parity fixes"
+        },
+        {
+          "url": "https://github.com/darosio/ClopHfit/pull/1475",
+          "title": "chore(dep): bump jax from 0.12.0.1 to 0.12.1"
+        },
+        {
+          "url": "https://github.com/Leuven-Gravity-Institute/gwmock-data/pull/87",
+          "title": "chore(deps): update dependency jax to >=0.12.1"
+        },
+        {
+          "url": "https://github.com/edithatogo/tobac/pull/192",
+          "title": "Update dependency jaxlib to v0.12.1 - autoclosed"
+        },
+        {
+          "url": "https://github.com/edithatogo/tobac/pull/188",
+          "title": "Update dependency jax to v0.12.1 - autoclosed"
+        },
+        {
+          "url": "https://github.com/Smartappli/AIMER2/pull/1013",
+          "title": "Update dependency jax to v0.12.1"
+        },
+        {
+          "url": "https://github.com/merylldindin/topologyx/pull/155",
+          "title": "build(deps): update minor python dependencies"
+        }
+      ]
+    },
+    {
+      "query": "\"inverted_cdf\" \"tiny weights\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "hits": []
+    },
+    {
+      "query": "\"weighted quantile\" \"rounds to one\" in:title,body,comments",
+      "total": 8,
+      "incomplete": false,
+      "hits": [
+        {
+          "url": "https://github.com/libmir/mir-stat/pull/209",
+          "title": "Preserve small contributions in weighted Harrell\u2013Davis and type7 quantiles"
+        },
+        {
+          "url": "https://github.com/StrudelDoodleS/superglm/pull/837",
+          "title": "Add crps_by_threshold, GLM law scoring, and Splice evaluation methods"
+        },
+        {
+          "url": "https://github.com/xu-hao/howhard/issues/66",
+          "title": "Learn capability-fit bands over unbounded candidate inventories"
+        },
+        {
+          "url": "https://github.com/opengeos/terrio/pull/561",
+          "title": "feat(zonal)!: datacube-scale zonal statistics engine"
+        },
+        {
+          "url": "https://github.com/PolicyEngine/microcosm-dynamics/issues/42",
+          "title": "Candidate 2 design: latent-permanent conditioned chained QRF (research memo)"
+        },
+        {
+          "url": "https://github.com/harbor-framework/terminal-bench-science/pull/361",
+          "title": "[TASK: Biology] Single-Cell Multiomics Integration of Transcriptomics and Proteomics data with imbalanced unpaired cells"
+        },
+        {
+          "url": "https://github.com/dcelisgarza/PortfolioOptimisers.jl/issues/50",
+          "title": "JuliaRegistrator"
+        }
+      ]
+    }
+  ],
+  "discussions": [
+    {
+      "url": "https://github.com/numpy/numpy/pull/24254",
+      "title": "ENH: add weighted quantile for inverted_cdf",
+      "state": "closed",
+      "review": [
+        {
+          "endpoint": "issues/24254/comments",
+          "count": 19,
+          "relevant": [
+            "https://github.com/numpy/numpy/pull/24254#issuecomment-1887778254"
+          ]
+        },
+        {
+          "endpoint": "pulls/24254/comments",
+          "count": 40,
+          "relevant": [
+            "https://github.com/numpy/numpy/pull/24254#discussion_r1449189036",
+            "https://github.com/numpy/numpy/pull/24254#discussion_r1449195242",
+            "https://github.com/numpy/numpy/pull/24254#discussion_r1449244027",
+            "https://github.com/numpy/numpy/pull/24254#discussion_r1449270613",
+            "https://github.com/numpy/numpy/pull/24254#discussion_r1451720073"
+          ]
+        },
+        {
+          "endpoint": "pulls/24254/reviews",
+          "count": 24,
+          "relevant": [
+            "https://github.com/numpy/numpy/pull/24254#pullrequestreview-1560881628",
+            "https://github.com/numpy/numpy/pull/24254#pullrequestreview-1684596565"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/numpy/numpy/pull/27549",
+      "title": "BUG: weighted quantile for some zero weights",
+      "state": "closed",
+      "review": [
+        {
+          "endpoint": "issues/27549/comments",
+          "count": 4,
+          "relevant": []
+        },
+        {
+          "endpoint": "pulls/27549/comments",
+          "count": 0,
+          "relevant": []
+        },
+        {
+          "endpoint": "pulls/27549/reviews",
+          "count": 0,
+          "relevant": []
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/numpy/numpy/pull/27563",
+      "title": "BUG: weighted quantile for some zero weights (#27549)",
+      "state": "closed",
+      "review": [
+        {
+          "endpoint": "issues/27563/comments",
+          "count": 0,
+          "relevant": []
+        },
+        {
+          "endpoint": "pulls/27563/comments",
+          "count": 0,
+          "relevant": []
+        },
+        {
+          "endpoint": "pulls/27563/reviews",
+          "count": 0,
+          "relevant": []
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/numpy/numpy/issues/28589",
+      "title": "BUG: `quantile` should error when `weights` are all zeros",
+      "state": "closed",
+      "review": [
+        {
+          "endpoint": "issues/28589/comments",
+          "count": 13,
+          "relevant": [
+            "https://github.com/numpy/numpy/issues/28589#issuecomment-2758756326",
+            "https://github.com/numpy/numpy/issues/28589#issuecomment-2762168414",
+            "https://github.com/numpy/numpy/issues/28589#issuecomment-2769019496"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/numpy/numpy/pull/29837",
+      "title": "ENH: speedup numpy.quantile when weights are provided",
+      "state": "closed",
+      "review": [
+        {
+          "endpoint": "issues/29837/comments",
+          "count": 1,
+          "relevant": []
+        },
+        {
+          "endpoint": "pulls/29837/comments",
+          "count": 0,
+          "relevant": []
+        },
+        {
+          "endpoint": "pulls/29837/reviews",
+          "count": 1,
+          "relevant": []
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/numpy/numpy/issues/24443",
+      "title": "BUG: Cumsum for float16 gives the wrong result",
+      "state": "closed",
+      "review": [
+        {
+          "endpoint": "issues/24443/comments",
+          "count": 6,
+          "relevant": [
+            "https://github.com/numpy/numpy/issues/24443#issuecomment-1683336768",
+            "https://github.com/numpy/numpy/issues/24443#issuecomment-2576428134",
+            "https://github.com/numpy/numpy/issues/24443#issuecomment-2576525661"
+          ]
+        }
+      ]
+    }
+  ],
+  "related_reports": [
+    {
+      "url": "https://github.com/numpy/numpy/pull/27549",
+      "scope": "Endpoint with leading zero weights, merged in October 2024."
+    },
+    {
+      "url": "https://github.com/numpy/numpy/issues/24443#issuecomment-2576368885",
+      "scope": "Downstream weighted quantiles affected by limited-precision cumulative sums."
+    },
+    {
+      "url": "https://github.com/numpy/numpy/issues/9329#issuecomment-320894988",
+      "scope": "Differences between a final cumulative sum and a separate sum used in weighted percentiles."
+    },
+    {
+      "url": "https://github.com/libmir/mir-stat/pull/209",
+      "scope": "Small masses near rounded probability boundaries for a different quantile estimator."
+    },
+    {
+      "url": "https://github.com/numpy/numpy/pull/28595",
+      "scope": "Existing weight validation including nonfinite cumulative totals."
+    }
+  ]
+}

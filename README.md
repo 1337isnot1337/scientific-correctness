@@ -2,7 +2,7 @@
 
 A public review registry for numerical and statistical results in scientific software. Each finding links a small example, its expected result, the upstream revision examined, and the evidence gathered so far. The original investigations used AI assistance. The issues track independent review.
 
-**40 records across 12 projects.** 38 have draft fixes and regression tests. The pandas `corrwith` record has a regression test and earlier implementation proposals. The PyTorch interpolation record has a reproducer and an earlier report. Two investigations of xarray weighted quantiles share one record.
+**41 records across 12 projects.** 39 have draft fixes and regression tests. The pandas `corrwith` record has a regression test and earlier implementation proposals. The PyTorch interpolation record has a reproducer and an earlier report. Two investigations of xarray weighted quantiles share one record.
 
 [Open review queue](https://github.com/1337isnot1337/scientific-correctness/issues) · [Pilot reviews](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+label%3Apilot) · [Reviewer guide](REVIEWING.md) · [Screening and known cases](screening/README.md) · [Default-branch comparison](prior-art/default-branches.md) · [Fresh-clone verification](archive/clone-verification/README.md)
 
@@ -24,6 +24,7 @@ The patch column describes the material in this repository. Review issues carry 
 | NUMPY-001 | [NumPy MaskedArray.std ignores the supplied mean](findings/numpy/numpy-001-masked-std-mean/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/13) |
 | NUMPY-002 | [NumPy covariance changes when analytical weights are rescaled](findings/numpy/numpy-002-cov-weight-scaling/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/14) |
 | NUMPY-003 | [NumPy’s masked average returns an incorrect count](findings/numpy/numpy-003-masked-average-count/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/15) |
+| NUMPY-004 | [NumPy weighted quantiles can drop the positive-weight minimum or maximum](findings/numpy/numpy-004-weighted-quantile-endpoints/README.md) | Draft fix · related prior work | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/42) |
 | PANDAS-001 | [pandas time-based EWM loses short intervals and fractional half-lives](findings/pandas/pandas-001-ewm-time-precision/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/16) |
 | PANDAS-002 | [pandas `DataFrame.corrwith` ignores `min_periods` when both inputs are frames](findings/pandas/pandas-002-corrwith-min-periods/README.md) | Test only · prior work | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/17) |
 | PANDAS-003 | [pandas rank correlation loses the order of large integers](findings/pandas/pandas-003-rank-correlation-int64/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/18) |
