@@ -1,0 +1,12 @@
+# SciPy power means at large magnitudes
+
+On December 5, 2026 UTC, SciPy 1.18.1 and development revision `79534f609a31941fc6076542cf0916400f4ac44d` both returned infinity for the quadratic mean of two identical values `1e200`. Any power mean of two equal positive values equals that value. For `[1, 2, 4]` and order 600, the observed result was also infinity, versus 3.992682619256926 from 100-digit decimal arithmetic. LolPanda2004 reported both the overflow and underflow mechanism in November. The proposed patch by gr-0x076 scales the inputs before exponentiation. [Original issue](https://github.com/scipy/scipy/issues/26854) · [Open proposal](https://github.com/scipy/scipy/pull/26868) · [Pinned development implementation](https://github.com/scipy/scipy/blob/79534f609a31941fc6076542cf0916400f4ac44d/scipy/stats/_stats_py.py)
+
+I applied the proposal’s implementation hunk from revision `a967aaadf933945add10d4a4f2ffa2f9400067df` to the tested development sources. All five unweighted examples then matched their references to the 16 significant digits printed. Two weighted controls exposed a limitation of that revision. If the second observation has zero weight, only the first observation contributes. Including the discarded observation when selecting the scale can still push the intermediate values out of range. [Proposal at the tested revision](https://github.com/scipy/scipy/blob/a967aaadf933945add10d4a4f2ffa2f9400067df/scipy/stats/_stats_py.py) · [Docstring and weighted definition](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pmean.html)
+
+| Inputs and order, weights `[1, 0]` | Exact mean | Release and development | Open proposal |
+| --- | ---: | ---: | ---: |
+| `[1e-100, 1e100]`, order 2 | 1e−100 | 1e−100 | 0 |
+| `[1e100, 1e-100]`, order −2 | 1e100 | 1e100 | infinity |
+
+Run `python reproduce.py` in the relevant environment. The test uses Python’s standard-library decimal arithmetic on the exact binary64 inputs for unweighted means, and the sole positive-weight observation for the weighted reference. The development and proposal runs used the current Python implementation with an earlier native SciPy development build on Linux x86-64. The source SHA-256 of `scipy/stats/_stats_py.py` was `630ab5cf87fea8e8a46df50e40c97ebee6917b48121875ab89f1b6cb67b56973` on the development revision and `515a6fd7564b6968ae9f0f634591ba762c9e916ec20343d75f9e851b7da0feb1` after applying the proposed change. [Reproducer](reproduce.py) · [Release output](release.txt) · [Development output](head.txt) · [Proposal output](proposal.txt)
