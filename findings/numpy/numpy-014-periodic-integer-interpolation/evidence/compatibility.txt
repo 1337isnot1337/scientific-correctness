@@ -1,0 +1,2 @@
+189 serializations of values or errors and warnings matched byte for byte.
+SHA-256 of each JSON file: 85b1a5db1406e61981e82b090fd443132e9aa1e083666f1f09e74f280df70a38

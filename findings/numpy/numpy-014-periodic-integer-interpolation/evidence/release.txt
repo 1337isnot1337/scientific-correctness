@@ -1,0 +1,20 @@
+NumPy 2.5.5 afcbc6d21a88a7b59c5bfe115198e24ed51b3dae
+Translated integer queries
+  expected [0.0, 1.0, 2.0, 3.0]
+  actual   [0.0, 0.0, 0.0, 0.0]
+Translated integer knots
+  expected [0.0, 1.0, 2.0, 3.0]
+  actual   [3.0, 2.25, 1.5, 0.75]
+Fractional period
+  expected [0.0, 2.0, 4.0, 1.0, 3.0]
+  actual   [0.0, 0.0, 0.0, 0.0, 0.0]
+Nanosecond queries in a one-second cycle
+  expected [0.0, 0.25, 0.5, 0.75, 1.0]
+  actual   [0.0, 0.0, 0.0, 1.0, 1.0]
+Most-negative int8 period
+  expected [0.0, 0.5, 1.0, 2.0, 3.0, 1.5]
+  actual   [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  warning  overflow encountered in scalar absolute
+Large phases even after reduction
+  expected [0.0, 1.0, 2.0, 3.0]
+  actual   [3.0, 3.0, 3.0, 3.0]

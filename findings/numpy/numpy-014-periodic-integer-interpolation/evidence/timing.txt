@@ -1,0 +1,11 @@
+100,000 queries, median of seven repeats of three calls per repeat.
+
+Before
+integer period 2.387 ms
+fractional period 2.484 ms
+float query 5.758 ms
+
+After
+integer period 1.289 ms
+fractional period 4.163 ms
+float query 2.094 ms

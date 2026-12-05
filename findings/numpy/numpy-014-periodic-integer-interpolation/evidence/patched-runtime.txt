@@ -1,0 +1,4 @@
+NumPy 2.7.0.dev0+git20261204.c8fa8d8 c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf Python 3.14.10 x86_64
+numpy/__init__.py da15041cceb1f6f5abf9bae3140a5f3d95773221980ba60efe48780af4725483
+numpy/lib/_function_base_impl.py 529cd49dd48cfabd823dbb13b41201d2104a0a6fb4b558facc97eb86c33c01f1
+numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so f0b6e0ef21b28e3332974a82bb61007776506cec20bd258f2d759186ed37f363

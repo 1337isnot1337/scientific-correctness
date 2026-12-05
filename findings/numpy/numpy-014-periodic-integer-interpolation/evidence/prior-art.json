@@ -1,0 +1,561 @@
+{
+  "date": "2026-12-04",
+  "revision": "c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf",
+  "package_release": "2.5.5",
+  "github_searches": [
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy interp in:title",
+      "total": 59,
+      "incomplete": false,
+      "items": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/24898",
+          "title": "ENH: Check for increasing monotonicity in interp"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/10448",
+          "title": "BUG interp wrong if input xp isn't sorted"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/15008",
+          "title": "BUG: np.interp casts strings to floats"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/14941",
+          "title": "interp can not handle datetime64, while fix seems easy"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/24632",
+          "title": "BUG: Inconsistent behavior of np.interp between Windows and Linux with period"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/20028",
+          "title": "DOC: Clarify behavior of interp in presence of duplicated x's (= discontinuities)"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/8817",
+          "title": "ENH: Allow left and right arguments to numpy.interp to be functions"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/11214",
+          "title": "np.interp always returns 64 bit data. Add ability to return 32 bit data?"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/13555",
+          "title": "BUG: np.interp(nan, x, y) doesn't return nan when len(x)=1"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/33584",
+          "title": "BUG: np.interp returns wrong endpoints, +inf, or NaN on finite inputs when xp or fp span overflows float64"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/31339",
+          "title": "BUG: interp returns empty array for empty x input"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/31341",
+          "title": "BUG: fix np.interp with empty arrays to return empty array"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/31327",
+          "title": "BUG: np.interp([], [], []) should return empty array instead of raising ValueError"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/30316",
+          "title": "BUG: np.interp([], [], []) fails, when it could return an empty array"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/30794",
+          "title": "BUG: Handle empty x array in np.interp"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/30451",
+          "title": "MAINT: Fix np.interp to handle empty arrays"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/30468",
+          "title": "BUG: handle fully empty inputs in np.interp"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/30334",
+          "title": "BUG: Allow np.interp([], [], []) to return an empty array instead of error (GH-30316)"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/14990",
+          "title": "ENH: Add datatime64 support in np.interp"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/26433",
+          "title": "ENH: Allow interp to process multiple signals by passing multidimensional fp"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/27811",
+          "title": "TYP: Wrong type hint for `interp`"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/28132",
+          "title": "TYP: Fix ``interp`` to accept and return scalars"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/27869",
+          "title": "TYP: Fix ``np.interp`` signature for scalar types"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/25070",
+          "title": "ENH: Fast interp function"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/9666",
+          "title": "BUG: Make digitize, bincount, interp support all floating point types"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/17862",
+          "title": "Make it clearer that np.interp input must be monotonically increasing"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/16332",
+          "title": "DOC: link np.interp to SciPy's interpolation functions (closes #14154)"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/14598",
+          "title": "DOC: Add to doc that interp cannot contain NaN"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/13919",
+          "title": "DOC: mention that nan in an interp input is invalid"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/13975",
+          "title": "DEP: Add deprecation for NaN in xp in np.interp"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/14315",
+          "title": "RFE: faster np.interp function for increasing x"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/13058",
+          "title": "DOC: update docstring in numpy.interp docstring"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/12989",
+          "title": "ENH: Correct handling of infinities in np.interp (option B)"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/12978",
+          "title": "BUG: Correct handling of infinities in np.interp (option A)"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/12951",
+          "title": "numpy.interp inconsistent behavior for left and right when inf is present."
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/12996",
+          "title": "MAINT: Use the same multiplication order in interp for cached and uncached slopes"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/11439",
+          "title": "Handle neighboring NaN/inf in interp"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/11280",
+          "title": "DOC: make docstring of np.interp clearer"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/9708",
+          "title": "DOC: doc unclear for np.interp"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/10476",
+          "title": "DOC: fix formatting in interp example"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/10660",
+          "title": "BUG/MAINT: Remove special cases for 0d arrays in interp"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/10419",
+          "title": "broken links in numpy.interp() documentation"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/8798",
+          "title": "np.interp is broken when interpolating complex values"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/6872",
+          "title": "ENH: linear interpolation of complex values in lib.interp"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/6785",
+          "title": "BUG: Quick and dirty fix for interp."
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/6468",
+          "title": "numpy.interp uses 'left' value even when x[0]==xp[0]"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/5843",
+          "title": "BUG: Fix interp issues with small arrays"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/5593",
+          "title": "numpy.interp always uses a binary search of entire array -- may be slower than necessary."
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/5594",
+          "title": "interp(): add storage of previous value for next index lookup"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/5109",
+          "title": "added interp_polar function"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/4302",
+          "title": "BUG: Make interp return NaN at NaN interpolation points."
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/180",
+          "title": "ENH: improve interp() speed for case of more data than interpolation poi..."
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/605",
+          "title": "interp(nan, ...) should yield nan (Trac #2149)"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/598",
+          "title": "numpy.interp does not release the GIL (Trac #2138)"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/4111",
+          "title": "Correct typo in interp() docstring."
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/1662",
+          "title": "numpy.interp bug (Trac #1064)"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/2513",
+          "title": "Improve numpy.interp running time (Trac #1920)"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/1775",
+          "title": "Using interp with numpy scalar raises ValueError (Trac #1177)"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/1208",
+          "title": "Let numpy.interp accept scalar values as first argument (Trac #610)"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"np.interp\" \"precision\" in:title,body",
+      "total": 0,
+      "incomplete": false,
+      "items": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"np.interp\" \"large integers\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "items": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"np.interp\" \"timestamp\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "items": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"np.interp\" \"period\" \"precision\" in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "items": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/24632",
+          "title": "BUG: Inconsistent behavior of np.interp between Windows and Linux with period"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"interp\" \"modulo\" \"period\" in:title,body,comments",
+      "total": 2,
+      "incomplete": false,
+      "items": [
+        {
+          "url": "https://github.com/numpy/numpy/pull/16987",
+          "title": "ENH: Phase unwrapping generalized to arbitrary interval size"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/pull/5117",
+          "title": "ENH: added parameter to use periodic x-coordinates"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"np.interp\" \"periodic\" \"float64\" in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "items": [
+        {
+          "url": "https://github.com/numpy/numpy/pull/30794",
+          "title": "BUG: Handle empty x array in np.interp"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"interpolation\" \"period\" \"integer\" in:title,body",
+      "total": 0,
+      "incomplete": false,
+      "items": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"interp\" \"2**53\" in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "items": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/8627",
+          "title": "Bug in np.histogram when min == max and values are >= 2**53"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"np.interp\" \"large values\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "items": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"interp\" \"period\" in:title",
+      "total": 1,
+      "incomplete": false,
+      "items": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/24632",
+          "title": "BUG: Inconsistent behavior of np.interp between Windows and Linux with period"
+        }
+      ]
+    },
+    {
+      "kind": "commits",
+      "query": "repo:numpy/numpy interp period",
+      "total": 3,
+      "incomplete": false,
+      "items": [
+        {
+          "url": "https://github.com/numpy/numpy/commit/673ca72af2bf312ce86e6511483c950578cb20d2",
+          "title": "Merge branch 'master' of https://github.com/numpy/numpy into interp_with_period"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/commit/5505dc9cdfa54fa5a45c8e69f3f82874c5aee9a6",
+          "title": "Merge pull request #5117 from saullocastro/interp_with_period"
+        },
+        {
+          "url": "https://github.com/numpy/numpy/commit/8eccbf7df2f564e23c1bf7c9f5ee08e4b0dc6a36",
+          "title": "BUG/MAINT: Remove special handling of 0d arrays and scalars in interp"
+        }
+      ]
+    },
+    {
+      "kind": "commits",
+      "query": "repo:numpy/numpy interp precision",
+      "total": 1,
+      "incomplete": false,
+      "items": [
+        {
+          "url": "https://github.com/numpy/numpy/commit/6aa21ad951e8334ba3d3ac677390f7afe76cd242",
+          "title": "ENH: linear interpolation of complex values in lib.interp"
+        }
+      ]
+    },
+    {
+      "kind": "commits",
+      "query": "repo:numpy/numpy interp integer",
+      "total": 0,
+      "incomplete": false,
+      "items": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"interp\" \"negative period\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "items": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"interp\" \"integer period\" in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "items": [
+        {
+          "url": "https://github.com/numpy/numpy/pull/16987",
+          "title": "ENH: Phase unwrapping generalized to arbitrary interval size"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"interp\" \"int8\" \"period\" in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "items": [
+        {
+          "url": "https://github.com/numpy/numpy/issues/24306",
+          "title": "ENH: Overhaul of NumPy main namespace [NEP 52]"
+        }
+      ]
+    },
+    {
+      "kind": "commits",
+      "query": "repo:numpy/numpy period absolute overflow interp",
+      "total": 0,
+      "incomplete": false,
+      "items": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:numpy/numpy \"np.interp\" \"phase\" \"integer\" in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "items": [
+        {
+          "url": "https://github.com/numpy/numpy/pull/16987",
+          "title": "ENH: Phase unwrapping generalized to arbitrary interval size"
+        }
+      ]
+    }
+  ],
+  "threads": [
+    {
+      "number": 5117,
+      "url": "https://github.com/numpy/numpy/pull/5117",
+      "author": "saullocastro",
+      "title": "ENH: added parameter to use periodic x-coordinates",
+      "state": "closed",
+      "merged_at": "2014-10-17T13:51:30Z",
+      "files": [
+        "doc/release/1.10.0-notes.rst",
+        "numpy/lib/function_base.py",
+        "numpy/lib/tests/test_function_base.py"
+      ],
+      "comments_read": 6,
+      "inline_review_comments_read": 18
+    },
+    {
+      "number": 24632,
+      "url": "https://github.com/numpy/numpy/issues/24632",
+      "author": "Holt59",
+      "title": "BUG: Inconsistent behavior of np.interp between Windows and Linux with period",
+      "state": "open",
+      "comments_read": 2,
+      "inline_review_comments_read": 0
+    },
+    {
+      "number": 33584,
+      "url": "https://github.com/numpy/numpy/issues/33584",
+      "author": "wrong-nebula",
+      "title": "BUG: np.interp returns wrong endpoints, +inf, or NaN on finite inputs when xp or fp span overflows float64",
+      "state": "closed",
+      "comments_read": 3,
+      "inline_review_comments_read": 0
+    },
+    {
+      "number": 33173,
+      "url": "https://github.com/numpy/numpy/issues/33173",
+      "author": "sauravsingla",
+      "title": "BUG: np.gradient loses precision with integer timestamps",
+      "state": "closed",
+      "comments_read": 1,
+      "inline_review_comments_read": 0
+    },
+    {
+      "number": 33255,
+      "url": "https://github.com/numpy/numpy/pull/33255",
+      "author": "2Zest",
+      "title": "BUG: preserve precision for integer gradient coordinates",
+      "state": "closed",
+      "merged_at": null,
+      "files": [
+        "numpy/lib/_function_base_impl.py",
+        "numpy/lib/tests/test_function_base.py"
+      ],
+      "comments_read": 1,
+      "inline_review_comments_read": 0
+    },
+    {
+      "number": 10448,
+      "url": "https://github.com/numpy/numpy/issues/10448",
+      "author": "nschloe",
+      "title": "BUG interp wrong if input xp isn't sorted",
+      "state": "open",
+      "comments_read": 21,
+      "inline_review_comments_read": 0
+    },
+    {
+      "number": 30794,
+      "url": "https://github.com/numpy/numpy/pull/30794",
+      "author": "Mr-Neutr0n",
+      "title": "BUG: Handle empty x array in np.interp",
+      "state": "closed",
+      "merged_at": null,
+      "files": [
+        "numpy/lib/_function_base_impl.py"
+      ],
+      "comments_read": 13,
+      "inline_review_comments_read": 0
+    },
+    {
+      "number": 15008,
+      "url": "https://github.com/numpy/numpy/issues/15008",
+      "author": "eric-wieser",
+      "title": "BUG: np.interp casts strings to floats",
+      "state": "open",
+      "comments_read": 4,
+      "inline_review_comments_read": 0
+    },
+    {
+      "number": 16987,
+      "url": "https://github.com/numpy/numpy/pull/16987",
+      "author": "scimax",
+      "title": "ENH: Phase unwrapping generalized to arbitrary interval size",
+      "state": "closed",
+      "merged_at": "2021-05-19T20:51:04Z"
+    }
+  ],
+  "feature_history": {
+    "path": "numpy/lib/_function_base_impl.py",
+    "most_recent_file_commits_checked": 100,
+    "interpolation_titles": [
+      {
+        "sha": "aedb6922d33fcb62c715e438234732b9798b352d",
+        "url": "https://github.com/numpy/numpy/commit/aedb6922d33fcb62c715e438234732b9798b352d",
+        "title": "DEP: Remove expired ``interpolation`` kwarg from ``percentile`` and ``quantile``"
+      }
+    ],
+    "introduction": "https://github.com/numpy/numpy/pull/5117/files"
+  },
+  "release_notes": [
+    "https://github.com/numpy/numpy/blob/c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf/doc/source/release/1.10.0-notes.rst",
+    "https://github.com/numpy/numpy/blob/c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf/doc/source/release/2.5.0-notes.rst",
+    "https://github.com/numpy/numpy/blob/c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf/doc/source/release/2.5.5-notes.rst",
+    "https://github.com/numpy/numpy/blob/c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf/doc/source/release/2.6.0-notes.rst",
+    "https://github.com/numpy/numpy/blob/c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf/doc/source/release/2.7.0-notes.rst"
+  ],
+  "web_queries": [
+    "numpy.interp period periodic interpolation large integers wrong modulo 2^53 issue timestamps numpy interp GitHub",
+    "site:github.com/numpy/numpy interp period modulo large integer coordinates precision large timestamps numpy periodic interpolation wrong",
+    "\"np.interp\" nanosecond timestamps same value interpolation integers pandas numpy precision issue interpolation epoch nanoseconds",
+    "\"np.interp\" \"period\" \"int8\" negative period wrong numpy minimum signed integer"
+  ]
+}

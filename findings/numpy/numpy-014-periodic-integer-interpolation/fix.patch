@@ -1,0 +1,91 @@
+diff --git a/numpy/lib/_function_base_impl.py b/numpy/lib/_function_base_impl.py
+index 893728cb9c0bf92e2e4b8ff51d18a843370d7adf..9c7e753048513a7a06beb4dea65be2d2356d3350 100644
+--- a/numpy/lib/_function_base_impl.py
++++ b/numpy/lib/_function_base_impl.py
+@@ -1553,6 +1553,25 @@ def diff(a, n=1, axis=-1, prepend=np._NoValue, append=np._NoValue):
+     return a
+ 
+ 
++def _interp_phase(values, period):
++    coords = np.asarray(values)
++    if coords.dtype.kind in 'iu' and (
++        isinstance(period, int) or isinstance(period, float) and math.isfinite(period)
++    ):
++        # For a period p/q, removing a multiple of p removes whole periods.
++        # For a non-integral binary64 period, p has at most 53 bits, so the
++        # remaining integer can be converted to double exactly.
++        numerator, denominator = period.as_integer_ratio()
++        dtype = np.uint64 if coords.dtype.kind == 'u' else np.int64
++        if numerator > np.iinfo(dtype).max:
++            dtype = object
++        reduced = coords.astype(dtype, copy=False) % numerator
++        values = np.asarray(reduced, dtype=np.float64)
++        if denominator == 1:
++            return values
++    return np.asarray(values, dtype=np.float64) % period
++
++
+ def _interp_dispatcher(x, xp, fp, left=None, right=None, period=None):
+     return (x, xp, fp)
+ 
+@@ -1673,21 +1692,21 @@ def interp(x, xp, fp, left=None, right=None, period=None):
+     if period is not None:
+         if period == 0:
+             raise ValueError("period must be a non-zero value")
++        scalar_period = np.asarray(period)
++        if scalar_period.ndim == 0 and scalar_period.dtype.kind in 'iuf':
++            period = scalar_period.item()
+         period = abs(period)
+         left = None
+         right = None
+ 
+-        x = np.asarray(x, dtype=np.float64)
+-        xp = np.asarray(xp, dtype=np.float64)
++        x = _interp_phase(x, period)
++        xp = _interp_phase(xp, period)
+         fp = np.asarray(fp, dtype=input_dtype)
+ 
+         if xp.ndim != 1 or fp.ndim != 1:
+             raise ValueError("Data points must be 1-D sequences")
+         if xp.shape[0] != fp.shape[0]:
+             raise ValueError("fp and xp are not of the same length")
+-        # normalizing periodic boundaries
+-        x = x % period
+-        xp = xp % period
+         asort_xp = np.argsort(xp)
+         xp = xp[asort_xp]
+         fp = fp[asort_xp]
+diff --git a/numpy/lib/tests/test_function_base.py b/numpy/lib/tests/test_function_base.py
+index 18826ad428436228cd97f588d51c045607d56bf1..dab1e83708b9be86bfbae1ac96dda1f2a2fe0b09 100644
+--- a/numpy/lib/tests/test_function_base.py
++++ b/numpy/lib/tests/test_function_base.py
+@@ -3514,6 +3514,29 @@ def test_exceptions(self):
+         assert_raises(ValueError, interp, 0, [0], [1, 2], period=360)
+         assert_raises(ValueError, interp, [], [], [3, 4, 5])
+ 
++    @pytest.mark.parametrize("offset_axis", ["query", "knots", "both"])
++    @pytest.mark.parametrize("dtype, offset", [
++        (np.int64, -10**18), (np.uint64, 2**64 - 8)])
++    def test_periodic_integer_coordinates(self, offset_axis, dtype, offset):
++        t = np.arange(4, dtype=dtype)
++        x = t + offset if offset_axis in ("query", "both") else t
++        xp = t + offset if offset_axis in ("knots", "both") else t
++        fp = [0., 1., 2., 3.]
++        assert_array_equal(np.interp(x, xp, fp, period=4.), fp)
++
++    def test_fractional_period_integer_query(self):
++        # 10**18 is a multiple of 5/2. The fourth query has phase 0.5.
++        x = 10**18 + np.arange(5, dtype=np.int64)
++        actual = np.interp(x, [0., 1., 2.], [0., 2., 4.], period=2.5)
++        assert_array_equal(actual, [0., 2., 4., 1., 3.])
++
++    def test_negative_integer_period(self):
++        period = np.int8(-128)
++        x = [0., 16., 32., 64., 96., 112.]
++        actual = np.interp(x, [0., 32., 64., 96.], [0., 1., 2., 3.],
++                           period=period)
++        assert_array_equal(actual, [0., .5, 1., 2., 3., 1.5])
++
+     def test_empty_x(self):
+         # gh-30316
+         assert_array_equal(interp([], [], []), np.array([], dtype=np.float64))

@@ -1,0 +1,20 @@
+New cases on unmodified main
+FAILED TestInterp::test_periodic_integer_coordinates[int64--1000000000000000000-query]
+FAILED TestInterp::test_periodic_integer_coordinates[int64--1000000000000000000-knots]
+FAILED TestInterp::test_periodic_integer_coordinates[int64--1000000000000000000-both]
+FAILED TestInterp::test_periodic_integer_coordinates[uint64-18446744073709551608-query]
+FAILED TestInterp::test_periodic_integer_coordinates[uint64-18446744073709551608-knots]
+FAILED TestInterp::test_periodic_integer_coordinates[uint64-18446744073709551608-both]
+FAILED TestInterp::test_fractional_period_integer_query - AssertionEr...
+FAILED TestInterp::test_negative_integer_period - RuntimeWarning: ove...
+8 failed, 1608 deselected in 3.42s
+
+New cases with patch
+8 passed, 1608 deselected in 0.81s
+
+Full numpy/lib/tests with patch
+5091 passed, 193 skipped, 3 xfailed, 1 xpassed in 76.28s (0:01:16)
+
+Array-padding control on unmodified main
+XPASS source::TestLinearRamp::test_object_array
+649 deselected, 1 xpassed in 0.15s
