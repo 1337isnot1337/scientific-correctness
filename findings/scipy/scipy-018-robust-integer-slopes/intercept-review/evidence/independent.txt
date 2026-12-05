@@ -1,0 +1,4 @@
+1172 intercepts on 293 samples matched the rational reference.
+Maximum relative error on nonzero references 8.84e-16; zeros checked exactly.
+Masked outliers, all-masked rows and keepdims passed on NumPy and array-api-strict.
+Mixed finite, infinite and NaN rows matched individual calls for all four methods.

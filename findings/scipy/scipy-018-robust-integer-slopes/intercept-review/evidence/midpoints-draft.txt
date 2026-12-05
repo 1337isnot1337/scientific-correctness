@@ -1,0 +1,20 @@
+3 observations, 27 data sets
+theilslopes separate: 0 mismatches
+theilslopes joint: 0 mismatches
+siegelslopes separate: 4 mismatches
+siegelslopes hierarchical: 4 mismatches
+4 observations, 81 data sets
+theilslopes separate: 0 mismatches
+theilslopes joint: 0 mismatches
+siegelslopes separate: 0 mismatches
+siegelslopes hierarchical: 0 mismatches
+Response offsets [0, 1, 0]
+theilslopes separate expected 1 actual 1.0
+theilslopes joint expected 0 actual 0.0
+siegelslopes separate expected 1 actual 0.0
+siegelslopes hierarchical expected 0 actual 0.0
+Response offsets [1, 0, 1]
+theilslopes separate expected 0 actual 0.0
+theilslopes joint expected 1 actual 1.0
+siegelslopes separate expected 0 actual 0.0
+siegelslopes hierarchical expected 1 actual 0.0

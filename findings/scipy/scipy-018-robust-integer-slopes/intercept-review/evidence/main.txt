@@ -1,0 +1,19 @@
+SciPy 2.0.0.dev0+git20261204.6f9fede NumPy 2.5.5
+
+unit intercept: exact slope 1, exact intercept 1
+theilslopes  separate     slope 1.0 intercept 0.0
+theilslopes  joint        slope 1.0 intercept 0.0
+siegelslopes separate     slope 1.0 intercept 0.0
+siegelslopes hierarchical slope 1.0 intercept 0.0
+
+one-third slope: exact slope 1/3, exact intercept 5/3
+theilslopes  separate     slope 0.3333333333333333 intercept 0.0
+theilslopes  joint        slope 0.3333333333333333 intercept 0.0
+siegelslopes separate     slope 0.3333333333333333 intercept 0.0
+siegelslopes hierarchical slope 0.3333333333333333 intercept 0.0
+
+unit determinant: exact slope 160500643816367088/259695496911122585, exact intercept 1/259695496911122585
+theilslopes  separate     slope 0.6180339887498948 intercept 0.0
+theilslopes  joint        slope 0.6180339887498948 intercept 48.0
+siegelslopes separate     slope 0.6180339887498948 intercept 48.0
+siegelslopes hierarchical slope 0.6180339887498948 intercept 48.0

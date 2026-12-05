@@ -1,0 +1,332 @@
+{
+  "date": "2026-12-04",
+  "revision": "6f9fede65849b39db0dc2526a640e44b2fa08e2c",
+  "searches": [
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy theilslopes intercept in:title",
+      "count": 2,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/14380",
+          "title": "ENH: Fixed intercept computation in theilslopes"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/14324",
+          "title": "BUG: scipy.stats.theilslopes intercept calculation can produce incorrect results."
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy siegelslopes intercept in:title",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy theilslopes \"intercept\" \"precision\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy siegelslopes \"intercept\" \"precision\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy theilslopes \"intercept\" \"rounding\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy siegelslopes \"intercept\" \"overflow\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"robust regression\" \"intercept\" \"timestamp\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"theilslopes\" \"loss of precision\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"siegelslopes\" \"cancellation\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"theilslopes\" \"intercept\" \"joint\" in:title,body,comments",
+      "count": 5,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/24443",
+          "title": "ENH: stats.theilslopes/siegelslopes: add array API support"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/24283",
+          "title": "ENH: stats.siegelslopes: vectorize implementation"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/23830",
+          "title": "ENH: stats.theilslopes: vectorize implementation"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/14380",
+          "title": "ENH: Fixed intercept computation in theilslopes"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/14324",
+          "title": "BUG: scipy.stats.theilslopes intercept calculation can produce incorrect results."
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:scipy/scipy \"siegelslopes\" \"intercepts\" \"separate\" in:title,body,comments",
+      "count": 3,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/24443",
+          "title": "ENH: stats.theilslopes/siegelslopes: add array API support"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/24283",
+          "title": "ENH: stats.siegelslopes: vectorize implementation"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/14324",
+          "title": "BUG: scipy.stats.theilslopes intercept calculation can produce incorrect results."
+        }
+      ]
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scipy/scipy theilslopes intercept",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/commit/ee1fb3946113b200d53ae83d25f69455c897fce3",
+          "title": "ENH: Fixed intercept computation in theilslopes (#14380)"
+        }
+      ]
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scipy/scipy siegelslopes intercept",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:scipy/scipy robust slope precision intercept",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    }
+  ],
+  "threads": [
+    {
+      "url": "https://github.com/scipy/scipy/issues/14324",
+      "title": "BUG: scipy.stats.theilslopes intercept calculation can produce incorrect results.",
+      "author": "atrevisan21",
+      "state": "closed",
+      "discussion_entries_checked": 7
+    },
+    {
+      "url": "https://github.com/scipy/scipy/pull/14380",
+      "title": "ENH: Fixed intercept computation in theilslopes",
+      "author": "czgdp1807",
+      "state": "closed",
+      "discussion_entries_checked": 19,
+      "merged_at": "2021-08-09T10:36:08Z",
+      "paths": [
+        "scipy/stats/_stats_mstats_common.py",
+        "scipy/stats/mstats_basic.py",
+        "scipy/stats/tests/test_mstats_basic.py",
+        "scipy/stats/tests/test_stats.py"
+      ]
+    },
+    {
+      "url": "https://github.com/scipy/scipy/pull/24443",
+      "title": "ENH: stats.theilslopes/siegelslopes: add array API support",
+      "author": "mdhaber",
+      "state": "closed",
+      "discussion_entries_checked": 46,
+      "merged_at": "2026-03-05T08:50:14Z",
+      "paths": [
+        "scipy/stats/_correlation.py",
+        "scipy/stats/tests/test_correlation.py",
+        "scipy/stats/tests/test_marray.py"
+      ]
+    },
+    {
+      "url": "https://github.com/scipy/scipy/pull/24283",
+      "title": "ENH: stats.siegelslopes: vectorize implementation",
+      "author": "mdhaber",
+      "state": "closed",
+      "discussion_entries_checked": 17,
+      "merged_at": "2026-01-25T18:42:01Z",
+      "paths": [
+        "scipy/stats/__init__.py",
+        "scipy/stats/_correlation.py",
+        "scipy/stats/_mstats_basic.py",
+        "scipy/stats/_stats_mstats_common.py",
+        "scipy/stats/_stats_py.py",
+        "scipy/stats/tests/test_axis_nan_policy.py",
+        "scipy/stats/tests/test_correlation.py"
+      ]
+    },
+    {
+      "url": "https://github.com/scipy/scipy/pull/23830",
+      "title": "ENH: stats.theilslopes: vectorize implementation",
+      "author": "mdhaber",
+      "state": "closed",
+      "discussion_entries_checked": 26,
+      "merged_at": "2026-01-03T19:18:42Z",
+      "paths": [
+        "scipy/stats/__init__.py",
+        "scipy/stats/_correlation.py",
+        "scipy/stats/_mstats_basic.py",
+        "scipy/stats/_stats_mstats_common.py",
+        "scipy/stats/_stats_py.py",
+        "scipy/stats/stats.py",
+        "scipy/stats/tests/test_axis_nan_policy.py",
+        "scipy/stats/tests/test_correlation.py",
+        "scipy/stats/tests/test_mstats_basic.py",
+        "scipy/stats/tests/test_stats.py"
+      ]
+    },
+    {
+      "url": "https://github.com/scipy/scipy/issues/19678",
+      "title": "BUG: scipy.stats.theilslopes returns invalid data when input data is np.uint8",
+      "author": "korypostma",
+      "state": "closed",
+      "discussion_entries_checked": 0
+    },
+    {
+      "url": "https://github.com/scipy/scipy/pull/19679",
+      "title": "MAINT: stats.theilslopes: consistent promotion of `x` and `y`",
+      "author": "mdhaber",
+      "state": "closed",
+      "discussion_entries_checked": 4,
+      "merged_at": "2023-12-12T07:48:33Z",
+      "paths": [
+        "scipy/stats/_stats_mstats_common.py",
+        "scipy/stats/tests/test_mstats_basic.py"
+      ]
+    },
+    {
+      "url": "https://github.com/scipy/scipy/pull/14430",
+      "title": "ENH: improve siegelslopes via pythran",
+      "author": "charlotte12l",
+      "state": "closed",
+      "discussion_entries_checked": 11,
+      "merged_at": "2022-10-03T00:09:11Z",
+      "paths": [
+        "scipy/stats/_hypotests.py",
+        "scipy/stats/_stats_mstats_common.py",
+        "scipy/stats/_stats_py.py",
+        "scipy/stats/_stats_pythran.py",
+        "scipy/stats/meson.build",
+        "scipy/stats/setup.py"
+      ]
+    }
+  ],
+  "release_notes": [
+    "https://github.com/scipy/scipy/blob/6f9fede65849b39db0dc2526a640e44b2fa08e2c/doc/source/release/1.8.0-notes.rst",
+    "https://github.com/scipy/scipy/blob/6f9fede65849b39db0dc2526a640e44b2fa08e2c/doc/source/release/1.13.0-notes.rst",
+    "https://github.com/scipy/scipy/blob/6f9fede65849b39db0dc2526a640e44b2fa08e2c/doc/source/release/1.18.0-notes.rst",
+    "https://github.com/scipy/scipy/blob/6f9fede65849b39db0dc2526a640e44b2fa08e2c/doc/source/release/1.18.1-notes.rst",
+    "https://github.com/scipy/scipy/blob/6f9fede65849b39db0dc2526a640e44b2fa08e2c/doc/source/release/2.0.0-notes.rst"
+  ],
+  "history": {
+    "scipy/stats/_correlation.py": {
+      "commits_examined": 25,
+      "matches": [
+        {
+          "title": "ENH: stats.theilslopes/siegelslopes: add array API support (#24443)",
+          "url": "https://github.com/scipy/scipy/commit/0d8d8f7029bdac9ec573edec0bd93e444a21c2b0"
+        },
+        {
+          "title": "ENH: stats.siegelslopes: vectorize implementation (#24283)",
+          "url": "https://github.com/scipy/scipy/commit/e483bf00c6c81b6ebde17963a5bd63be6be2c0b7"
+        },
+        {
+          "title": "ENH: stats.theilslopes: vectorize implementation (#23830)",
+          "url": "https://github.com/scipy/scipy/commit/ac1b108ab6e9cdc4a9b7565b38fdb07fefaedc15"
+        }
+      ]
+    },
+    "scipy/stats/_stats_mstats_common.py": {
+      "commits_examined": 51,
+      "matches": [
+        {
+          "title": "ENH: stats.siegelslopes: vectorize implementation (#24283)",
+          "url": "https://github.com/scipy/scipy/commit/e483bf00c6c81b6ebde17963a5bd63be6be2c0b7"
+        },
+        {
+          "title": "ENH: stats.theilslopes: vectorize implementation (#23830)",
+          "url": "https://github.com/scipy/scipy/commit/ac1b108ab6e9cdc4a9b7565b38fdb07fefaedc15"
+        },
+        {
+          "title": "MAINT: stats.theilslopes: consistent promotion of `x` and `y` (#19679)",
+          "url": "https://github.com/scipy/scipy/commit/d41a74b73691bf1188f45d73322f4a9c60e3c4b9"
+        },
+        {
+          "title": "ENH: stats.siegelslopes: speed up with pythran (#14430)",
+          "url": "https://github.com/scipy/scipy/commit/ff36bdcfa435ff59350e57f349807ee8bd81ca8d"
+        },
+        {
+          "title": "ENH: Simplify return names in stats.theil/siegelslopes (and fix bug where mstats.siegelslopes was ignoring the method parameter) (#16183)",
+          "url": "https://github.com/scipy/scipy/commit/7076a90ff42a2349c621e1a081fbf5f715c421c0"
+        },
+        {
+          "title": "ENH: Tweak theilslopes and siegelslopes to return a tuple_bunch (#16167)",
+          "url": "https://github.com/scipy/scipy/commit/97f6127299bb84e5bb67a62d272b9fa1a36832f2"
+        },
+        {
+          "title": "MAINT: stats.theilslopes: warn and return nan for degenerate input (#16056)",
+          "url": "https://github.com/scipy/scipy/commit/2204e3a39c0d6c2d5292eaeae1a752e5565d9eb9"
+        },
+        {
+          "title": "ENH: Fixed intercept computation in theilslopes (#14380)",
+          "url": "https://github.com/scipy/scipy/commit/ee1fb3946113b200d53ae83d25f69455c897fce3"
+        },
+        {
+          "title": "ENH: add Siegel slopes (robust regression) to scipy.stats (#9101)",
+          "url": "https://github.com/scipy/scipy/commit/8a8fec9cde6b444702afc27658288480560ed5eb"
+        }
+      ]
+    }
+  },
+  "web_queries": [
+    "SciPy theilslopes siegelslopes intercept precision integer timestamps rounding",
+    "siegelslopes intercept large values numerical stability determinant overflow",
+    "theilslopes intercept precision epoch timestamps subtraction"
+  ]
+}

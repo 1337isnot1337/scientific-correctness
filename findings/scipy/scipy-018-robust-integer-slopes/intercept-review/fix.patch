@@ -1,0 +1,738 @@
+diff --git a/scipy/stats/_axis_nan_policy.py b/scipy/stats/_axis_nan_policy.py
+index e761b7256d994c608ad3a5b7601efacfaa7fc415..69b83b186642936309d2fb57857f919178d022dd 100644
+--- a/scipy/stats/_axis_nan_policy.py
++++ b/scipy/stats/_axis_nan_policy.py
+@@ -13,7 +13,7 @@ from scipy._lib._docscrape import FunctionDoc, Parameter
+ from scipy._lib._util import _contains_nan, AxisError, _get_nan
+ from scipy._lib._array_api import (array_namespace, is_numpy, xp_size, xp_copy,
+                                    xp_promote, is_dask, is_jax, xp_capabilities,
+-                                   is_lazy_array, xp_device)
++                                   is_lazy_array, xp_device, _asarray, _xp_result_devices)
+ import scipy._external.array_api_extra as xpx
+ 
+ import inspect
+@@ -192,6 +192,12 @@ def _remove_sentinel(samples, paired, sentinel):
+     # could consolidate with `_remove_nans`, but it's not quite as simple as
+     # passing `sentinel=np.nan` because `(np.nan == np.nan) is False`
+ 
++    if isinstance(sentinel, tuple):
++        # Different input dtypes have independent sentinel values.
++        masks = [s == v for s, v in zip(samples, sentinel) if v is not None]
++        keep = ~np.logical_or.reduce(masks)
++        return [s[keep] for s in samples]
++
+     # potential optimization: don't copy arrays that don't contain sentinel
+     if not paired:
+         return [sample[sample != sentinel] for sample in samples]
+@@ -415,16 +421,19 @@ def _axis_nan_policy_factory(tuple_to_result, default_axis=0,
+         example, `gmean` accepts as its first argument a sample `a` but
+         also `weights` as a fourth, optional keyword argument. In this case, we
+         use `n_samples=1` and kwd_samples=['weights'].
+-    override : dict, default: {'vectorization': False, 'nan_propagation': True}
++    override : dict, optional
+         Pass a dictionary with ``'vectorization': True`` to ensure that the
+         decorator overrides the function's behavior for multimensional input.
+         Use ``'nan_propagation': False`` to ensure that the decorator does not
+         override the function's behavior for ``nan_policy='propagate'``.
++        For paired samples, set ``'dtype_promotion': False`` to preserve each
++        sample's dtype through masking and row selection.
+     """
+     # Specify which existing behaviors the decorator must override
+     temp = override or {}
+     override = {'vectorization': False,
+-                'nan_propagation': True}
++                'nan_propagation': True,
++                'dtype_promotion': True}
+     override.update(temp)
+ 
+     if result_to_tuple is None:
+@@ -526,8 +535,14 @@ def _axis_nan_policy_factory(tuple_to_result, default_axis=0,
+             try:  # if something is missing
+                 samples = [kwds.pop(param) for param in (params[:n_samp] + kwd_samp)]
+                 xp = array_namespace(*samples, masked_ok=True)
+-                samples = xp_promote(*samples, xp=xp)
+-                samples = (samples,) if not isinstance(samples, tuple) else samples
++                if override['dtype_promotion']:
++                    samples = xp_promote(*samples, xp=xp)
++                    samples = (samples,) if not isinstance(samples, tuple) else samples
++                else:
++                    _, devices = _xp_result_devices(*samples)
++                    samples = [_asarray(s, subok=True, device=d, xp=xp)
++                               for s, d in zip(samples, devices)]
++                mixed = not override['dtype_promotion'] and len({s.dtype for s in samples}) > 1
+                 samples = [xpx.atleast_nd(sample, ndim=1, xp=xp) for sample in samples]
+             except KeyError:  # let the function raise the right error
+                 # might need to revisit this if required arg is not a "sample"
+@@ -541,7 +556,12 @@ def _axis_nan_policy_factory(tuple_to_result, default_axis=0,
+ 
+             # convert masked arrays to regular arrays with sentinel values
+             sentinel = None
+-            if is_numpy(xp):
++            if is_numpy(xp) and mixed:
++                converted = [_masked_arrays_2_sentinel_arrays([s]) for s in samples]
++                samples = [arr[0] for arr, _ in converted]
++                values = tuple(v for _, v in converted)
++                sentinel = values if any(v is not None for v in values) else None
++            elif is_numpy(xp):
+                 samples, sentinel = _masked_arrays_2_sentinel_arrays(samples)
+ 
+             # standardize to always work along last axis
+@@ -644,7 +664,10 @@ def _axis_nan_policy_factory(tuple_to_result, default_axis=0,
+ 
+             if not is_numpy(xp):
+                 # At this point, we know axis=-1 unconditionally
+-                x = _broadcast_concatenate(samples, axis=-1, paired=paired)
++                # Concatenation here is only for checking NaNs.
++                nan_samples = (xp_promote(*samples, force_floating=True, xp=xp)
++                               if mixed else samples)
++                x = _broadcast_concatenate(nan_samples, axis=-1, paired=paired)
+                 contains_nan = _contains_nan(x, nan_policy)
+                 res = hypotest_fun_out(*samples, axis=-1, **kwds)
+                 res = result_to_tuple(res, n_out)
+@@ -685,8 +708,7 @@ def _axis_nan_policy_factory(tuple_to_result, default_axis=0,
+ 
+             # Addresses nan_policy == "omit"
+             if contains_nan and nan_policy == 'omit':
+-                def hypotest_fun(x):
+-                    samples = np.split(x, split_indices)[:n_samp+n_kwd_samp]
++                def hypotest_fun(samples):
+                     samples = _remove_nans(samples, paired)
+                     if sentinel:
+                         samples = _remove_sentinel(samples, paired, sentinel)
+@@ -699,11 +721,10 @@ def _axis_nan_policy_factory(tuple_to_result, default_axis=0,
+             # Addresses nan_policy == "propagate"
+             elif (contains_nan and nan_policy == 'propagate'
+                   and override['nan_propagation']):
+-                def hypotest_fun(x):
+-                    if np.isnan(x).any():
++                def hypotest_fun(samples):
++                    if any(np.isnan(s).any() for s in samples):
+                         return np.full(n_out, NaN)
+ 
+-                    samples = np.split(x, split_indices)[:n_samp+n_kwd_samp]
+                     if sentinel:
+                         samples = _remove_sentinel(samples, paired, sentinel)
+                     if is_too_small(samples, kwds):
+@@ -711,16 +732,23 @@ def _axis_nan_policy_factory(tuple_to_result, default_axis=0,
+                     return result_to_tuple(hypotest_fun_out(*samples, **kwds), n_out)
+ 
+             else:
+-                def hypotest_fun(x):
+-                    samples = np.split(x, split_indices)[:n_samp+n_kwd_samp]
++                def hypotest_fun(samples):
+                     if sentinel:
+                         samples = _remove_sentinel(samples, paired, sentinel)
+                     if is_too_small(samples, kwds):
+                         return np.full(n_out, NaN)
+                     return result_to_tuple(hypotest_fun_out(*samples, **kwds), n_out)
+ 
+-            x = np.moveaxis(x, axis, 0)
+-            res = np.apply_along_axis(hypotest_fun, axis=0, arr=x)
++            if mixed:
++                # Preserve exact values when taking paired rows with different dtypes.
++                shape = samples[0].shape[:-1]
++                rows = [hypotest_fun([s[i] for s in samples]) for i in np.ndindex(shape)]
++                res = np.moveaxis(np.asarray(rows).reshape(*shape, n_out), -1, 0)
++            else:
++                def evaluate(row):
++                    return hypotest_fun(np.split(row, split_indices)[:n_samp+n_kwd_samp])
++                x = np.moveaxis(x, axis, 0)
++                res = np.apply_along_axis(evaluate, axis=0, arr=x)
+             res = _add_reduced_axes(res, reduced_axes, keepdims)
+             return tuple_to_result(*res)
+ 
+diff --git a/scipy/stats/_correlation.py b/scipy/stats/_correlation.py
+index 9a8e513b6edb0d2f760e11ebe1a5555b0c729c73..174720244eef8743257f95cca90242624e34cb7b 100644
+--- a/scipy/stats/_correlation.py
++++ b/scipy/stats/_correlation.py
+@@ -4,12 +4,13 @@ from scipy import stats, special
+ from scipy._external import array_api_extra as xpx
+ from scipy._lib._array_api import (xp_capabilities, array_namespace, xp_promote,
+                                    is_numpy, _share_masks, _count_nonmasked, is_marray,
+-                                   xp_device)
++                                   xp_device, xp_result_type)
+ from scipy.stats._stats_py import (_SimpleNormal, SignificanceResult, _get_pvalue,
+                                    _rankdata)
+ from scipy.stats._axis_nan_policy import _axis_nan_policy_factory
+ from scipy.stats._stats_mstats_common import (TheilslopesResult, _n_samples_optional_x,
+-                                              SiegelslopesResult)
++                                              SiegelslopesResult, _slope_differences,
++                                              _integer_intercept, _integer_intercept_rows)
+ 
+ 
+ __all__ = ['chatterjeexi', 'spearmanrho', 'theilslopes', 'siegelslopes']
+@@ -394,7 +395,7 @@ def spearmanrho(x, y, /, *, alternative='two-sided', method=None, axis=0):
+ @_axis_nan_policy_factory(TheilslopesResult, default_axis=None, n_outputs=4,
+                           n_samples=_n_samples_optional_x,
+                           result_to_tuple=lambda x, _: tuple(x), paired=True,
+-                          too_small=1)
++                          too_small=1, override={"dtype_promotion": False})
+ def theilslopes(y, x=None, alpha=0.95, method='separate', *, axis=None):
+     r"""
+     Computes the Theil-Sen estimator for a set of points (x, y).
+@@ -517,7 +518,7 @@ def theilslopes(y, x=None, alpha=0.95, method='separate', *, axis=None):
+ @_axis_nan_policy_factory(SiegelslopesResult, default_axis=None, n_outputs=2,
+                           n_samples=_n_samples_optional_x,
+                           result_to_tuple=lambda x, _: tuple(x), paired=True,
+-                          too_small=1)
++                          too_small=1, override={"dtype_promotion": False})
+ def siegelslopes(y, x=None, method='hierarchical', *, axis=None):
+     r"""
+     Computes the Siegel estimator for a set of points (x, y).
+@@ -629,9 +630,10 @@ def _robust_slopes(y, *, x, alpha=None, method, pfun):
+                          f"'{method}' is invalid.")
+ 
+     xp = array_namespace(y, x, masked_ok=True)
+-    y, x = xp_promote(y, x, force_floating=True, xp=xp)
+-    x = (xp.arange(y.shape[-1], dtype=y.dtype, device=xp_device(y))
+-         if x is None else x)
++    dtype = xp_result_type(y, x, force_floating=True, xp=xp)
++    y = xp.asarray(y)
++    x = (xp.arange(y.shape[-1], dtype=dtype, device=xp_device(y))
++         if x is None else xp.asarray(x))
+     y, x = xp.broadcast_arrays(y, x)
+     x, y = _share_masks(x, y, xp=xp)
+ 
+@@ -639,8 +641,8 @@ def _robust_slopes(y, *, x, alpha=None, method, pfun):
+         raise ValueError("`x` and `y` must have length at least 2.")
+ 
+     # Compute sorted slopes only when deltax > 0
+-    deltax = x[..., :, xp.newaxis] - x[..., xp.newaxis, :]
+-    deltay = y[..., :, xp.newaxis] - y[..., xp.newaxis, :]
++    deltax = _slope_differences(x, dtype, xp)
++    deltay = _slope_differences(y, dtype, xp)
+ 
+     if pfun == 'theilslopes':
+         i = xp.astype(
+@@ -683,18 +685,38 @@ def _robust_slopes(y, *, x, alpha=None, method, pfun):
+     medslope = (median(nanmedian(slopes, axis=-1), axis=-1) if pfun == 'siegelslopes'
+                 else nanmedian(slopes, axis=-1))
+ 
+-    if method in {'joint', 'hierarchical'}:
+-        medinter = median(y - medslope[..., np.newaxis] * x, axis=-1)
+-    elif pfun == 'theilslopes':
+-        medinter = median(y, axis=-1) - medslope * median(x, axis=-1)
+-    else:
+-        # Calculate pairwise intercepts given each point (row i) and the slope to each
+-        # other point (column j). Then calculate the median of (row) medians.
+-        intercepts = y[..., :, xp.newaxis] - slopes*x[..., :, xp.newaxis]
+-        medinter = median(nanmedian(intercepts, axis=-1), axis=-1)
++    # Keep the original coordinates for exact ties in the confidence limits.
++    x_orig, y_orig = x, y
++    x, y = xp.astype(x, dtype, copy=False), xp.astype(y, dtype, copy=False)
++    rows = _integer_intercept_rows(x_orig, y_orig, dtype, xp)
++    all_selected = rows is not None and bool(array_namespace(rows).all(rows))
++    if not all_selected:
++        if method in {'joint', 'hierarchical'}:
++            medinter = median(y - medslope[..., np.newaxis] * x, axis=-1)
++        elif pfun == 'theilslopes':
++            medinter = median(y, axis=-1) - medslope * median(x, axis=-1)
++        else:
++            intercepts = y[..., :, xp.newaxis] - slopes*x[..., :, xp.newaxis]
++            medinter = median(nanmedian(intercepts, axis=-1), axis=-1)
++
++    if rows is not None:
++        selected_x, selected_y, selected_slope = x_orig, y_orig, medslope
++        if not all_selected:
++            # Keep nonfinite slices on their existing path, including when
++            # a neighboring slice needs the integer calculation.
++            rows = xp.asarray(rows)
++            dummy = xp.arange(x.shape[-1], device=xp_device(x)) > 0
++            selected_x = xp.where(rows[..., None], x_orig, xp.astype(dummy, x_orig.dtype))
++            selected_y = xp.where(rows[..., None], y_orig, 0)
++            selected_slope = xp.where(rows, medslope, 0.)
++        refined = _integer_intercept(selected_x, selected_y, selected_slope, pfun,
++                                     method, median, nanmedian, xp)
++        medinter = refined if all_selected else xp.where(rows, refined, medinter)
+ 
++    slope = medslope[()] if medslope.ndim == 0 else medslope
++    intercept = medinter[()] if medinter.ndim == 0 else medinter
+     if pfun == 'siegelslopes':
+-        return SiegelslopesResult(slope=medslope[()], intercept=medinter[()])
++        return SiegelslopesResult(slope=slope, intercept=intercept)
+ 
+     # Now compute confidence intervals
+     if alpha > 0.5:
+@@ -705,8 +727,20 @@ def _robust_slopes(y, *, x, alpha=None, method, pfun):
+     # we don't actually need ranks, so an enhancement could be to have
+     # `rankdata` return only the third output. In the meantime, use the
+     # least expensive `method`.
+-    _, _, nxreps = _rankdata(x, method='min', return_ties=True)
+-    _, _, nyreps = _rankdata(y, method='min', return_ties=True)
++    def tie_counts(coordinate):
++        if is_marray(xp) and xp.isdtype(coordinate.dtype, 'integral'):
++            # rankdata uses NaN as a masked sentinel. Label exact integer
++            # groups first, then give rankdata representable floating labels.
++            ordered = xp.sort(coordinate, axis=-1)
++            values = ordered.data
++            ns = array_namespace(values)
++            change = values[..., 1:] != values[..., :-1]
++            labels = ns.cumulative_sum(ns.astype(change, xp.int64),
++                                       axis=-1, include_initial=True)
++            coordinate = xp.asarray(ns.astype(labels, xp.float64), mask=ordered.mask)
++        return _rankdata(coordinate, method='min', return_ties=True)[2]
++
++    nxreps, nyreps = tie_counts(x_orig), tie_counts(y_orig)
+     nt = xp.count_nonzero(xp.isfinite(slopes), axis=-1, keepdims=True)  # N in Sen 1968
+     nt = xp.asarray(nt, dtype=y.dtype)
+     ny = _count_nonmasked(y, keepdims=True, axis=-1)                    # n in Sen 1968
+@@ -728,8 +762,6 @@ def _robust_slopes(y, *, x, alpha=None, method, pfun):
+     i_nan = i_nan.data if is_marray(xp) else i_nan
+     delta = xpx.at(delta)[i_nan].set(xp.nan)
+ 
+-    slope = medslope[()] if medslope.ndim == 0 else medslope
+-    intercept = medinter[()] if medinter.ndim == 0 else medinter
+     low_slope = delta[..., 0]
+     high_slope = delta[..., 1]
+     low_slope = low_slope[()] if low_slope.ndim == 0 else low_slope
+diff --git a/scipy/stats/_mstats_basic.py b/scipy/stats/_mstats_basic.py
+index 65fbd7107e05e7c15fb1f98c0043fb9554bb0e6a..a137fc4fc62751cea1a8b6b0b8f87d683fd83830 100644
+--- a/scipy/stats/_mstats_basic.py
++++ b/scipy/stats/_mstats_basic.py
+@@ -47,7 +47,9 @@ import scipy.special as special
+ import scipy.stats._stats_py
+ import scipy.stats._stats_py as _stats_py
+ from scipy.stats._stats_pythran import siegelslopes as siegelslopes_pythran
+-from ._stats_mstats_common import _find_repeats, TheilslopesResult, SiegelslopesResult
++from ._stats_mstats_common import (_find_repeats, _slope_differences,
++                                  _integer_intercept, _integer_intercept_rows,
++                                  TheilslopesResult, SiegelslopesResult)
+ 
+ 
+ def _chk_asarray(a, axis):
+@@ -1290,38 +1292,45 @@ def _theilslopes(y, x=None, alpha=0.95, method='separate'):
+     if method not in ['joint', 'separate']:
+         raise ValueError("method must be either 'joint' or 'separate'."
+                          f"'{method}' is invalid.")
+-    # We copy both x and y so we can use _find_repeats.
+-    y = np.array(y, dtype=float, copy=True).ravel()
++    y = np.asarray(y).ravel()
+     if x is None:
+         x = np.arange(len(y), dtype=float)
+     else:
+-        x = np.array(x, dtype=float, copy=True).ravel()
++        x = np.asarray(x).ravel()
+         if len(x) != len(y):
+             raise ValueError("Array shapes are incompatible for broadcasting.")
+     if len(x) < 2:
+         raise ValueError("`x` and `y` must have length at least 2.")
+ 
+     # Compute sorted slopes only when deltax > 0
+-    deltax = x[:, np.newaxis] - x
+-    deltay = y[:, np.newaxis] - y
++    x = x if x.dtype.kind in "iu" else x.astype(float, copy=False)
++    y = y if y.dtype.kind in "iu" else y.astype(float, copy=False)
++    deltax = _slope_differences(x, np.dtype(float), np)
++    deltay = _slope_differences(y, np.dtype(float), np)
++    # Count ties before the floating conversion used for intercepts.
++    _, nxreps = np.unique(x, return_counts=True, equal_nan=False)
++    _, nyreps = np.unique(y, return_counts=True, equal_nan=False)
+     slopes = deltay[deltax > 0] / deltax[deltax > 0]
+     if not slopes.size:
+         msg = "All `x` coordinates are identical."
+         warnings.warn(msg, RuntimeWarning, stacklevel=2)
+     slopes.sort()
+     medslope = np.median(slopes)
+-    if method == 'joint':
+-        medinter = np.median(y - medslope * x)
++    if _integer_intercept_rows(x, y, np.dtype(float), np) is not None:
++        medinter = _integer_intercept(x, y, medslope, 'theilslopes', method,
++                                      np.median, np.nanmedian, np)
+     else:
+-        medinter = np.median(y) - medslope * np.median(x)
++        x, y = x.astype(float, copy=False), y.astype(float, copy=False)
++        if method == 'joint':
++            medinter = np.median(y - medslope * x)
++        else:
++            medinter = np.median(y) - medslope * np.median(x)
+     # Now compute confidence intervals
+     if alpha > 0.5:
+         alpha = 1. - alpha
+ 
+     z = distributions.norm.ppf(alpha / 2.)
+     # This implements (2.6) from Sen (1968)
+-    _, nxreps = _find_repeats(x)
+-    _, nyreps = _find_repeats(y)
+     nt = len(slopes)       # N in Sen (1968)
+     ny = len(y)            # n in Sen (1968)
+     # Equation 2.6 in Sen (1968):
+@@ -1406,7 +1415,7 @@ def theilslopes(y, x=None, alpha=0.95, method='separate'):
+     y._mask = x._mask = m
+     # Disregard any masked elements of x or y
+     y = y.compressed()
+-    x = x.compressed().astype(float)
++    x = x.compressed()
+     # We now have unmasked arrays so can use `scipy.stats.theilslopes`
+     return _theilslopes(y, x, alpha=alpha, method=method)
+ 
+@@ -1418,13 +1427,20 @@ def _siegelslopes(y, x=None, method="hierarchical"):
+     if x is None:
+         x = np.arange(len(y), dtype=float)
+     else:
+-        x = np.asarray(x, dtype=float).ravel()
++        x = np.asarray(x).ravel()
+         if len(x) != len(y):
+             raise ValueError("Array shapes are incompatible for broadcasting.")
+     if len(x) < 2:
+         raise ValueError("`x` and `y` must have length at least 2.")
+ 
+-    dtype = np.result_type(x, y, np.float32)  # use at least float32
++    for a in (x, y):
++        if (a.dtype.kind in "iu" and a.dtype.itemsize >= 8
++                and (int(a.min()) <= -2**53 or int(a.max()) >= 2**53)):
++            # The compiled float-only path would round integer coordinates
++            # before subtracting. The common estimator preserves their gaps.
++            return scipy.stats.siegelslopes(y, x, method=method)
++
++    dtype = np.result_type(np.float64, y)
+     y, x = y.astype(dtype), x.astype(dtype)
+     medslope, medinter = siegelslopes_pythran(y, x, method)
+     medslope, medinter = np.asarray(medslope)[()], np.asarray(medinter)[()]
+@@ -1483,7 +1499,7 @@ def siegelslopes(y, x=None, method="hierarchical"):
+     y._mask = x._mask = m
+     # Disregard any masked elements of x or y
+     y = y.compressed()
+-    x = x.compressed().astype(float)
++    x = x.compressed()
+     # We now have unmasked arrays so can use `scipy.stats.siegelslopes`
+     return _siegelslopes(y, x, method=method)
+ 
+diff --git a/scipy/stats/_stats_mstats_common.py b/scipy/stats/_stats_mstats_common.py
+index 9f857a535cc2c8ac108283f6410035850a1adbbf..d29ea41c4a6edebe3bd1fdd61d854a4a32f5b375 100644
+--- a/scipy/stats/_stats_mstats_common.py
++++ b/scipy/stats/_stats_mstats_common.py
+@@ -1,4 +1,7 @@
++import math
++
+ import numpy as np
++from scipy._lib._array_api import array_namespace, is_marray
+ from .._lib._bunch import _make_tuple_bunch
+ 
+ 
+@@ -33,3 +36,198 @@ def _find_repeats(arr):
+     freq = np.diff(change_idx)
+     atleast2 = freq > 1
+     return unique[atleast2], freq[atleast2]
++
++
++def _slope_differences(a, dtype, xp):
++    """Pairwise coordinate differences for robust regression."""
++    def differences(v):
++        return v[..., :, xp.newaxis] - v[..., xp.newaxis, :]
++
++    if not xp.isdtype(a.dtype, "integral") or not xp.isdtype(dtype, "real floating"):
++        return differences(xp.astype(a, dtype, copy=False))
++
++    exact_limit = 2 / float(xp.finfo(dtype).eps)
++    if xp.iinfo(a.dtype).max <= exact_limit:
++        return differences(xp.astype(a, dtype, copy=False))
++
++    radix = 1 << (xp.iinfo(a.dtype).bits // 2)
++    if radix <= exact_limit:
++        # Each limb and its pairwise differences are exactly representable.
++        upper = xp.astype(a // radix, dtype)
++        lower = xp.astype(a % radix, dtype)
++        return differences(upper) * radix + differences(lower)
++
++    # The difference between the halves of any two 64-bit integers fits in
++    # int64, including uint64 coordinates and opposite signed extremes.
++    halves = xp.astype(a // 2, xp.int64, copy=False)
++    remainder = differences(xp.astype(a % 2, xp.int64, copy=False))
++    half = differences(halves) - xp.astype(remainder < 0, xp.int64)
++    odd = xp.astype(remainder != 0, xp.int64)
++
++    # The true difference is 2*half + odd. Convert in one rounding whenever
++    # this fits in int64. For a wider gap, keep the dropped bit as a sticky
++    # bit before rounding to float (all binary64 gaps here are >= 1024).
++    wide = (half < -(2**62)) | (half >= 2**62)
++    narrow_gap = 2 * xp.where(wide, 0, half) + odd
++    wide_gap = 2 * xp.astype(half | odd, dtype)
++    return xp.where(wide, wide_gap, xp.astype(narrow_gap, dtype))
++
++
++def _integer_intercept_rows(x, y, dtype, xp):
++    """Select finite slices whose integer coordinates may lose low bits."""
++    if not xp.isdtype(dtype, "real floating"):
++        return None
++    limit = int(2 / float(xp.finfo(dtype).eps))
++    selected = None
++    for coordinate in (x, y):
++        if (not xp.isdtype(coordinate.dtype, 'integral')
++                or xp.iinfo(coordinate.dtype).max < limit):
++            continue
++        values = coordinate.data if is_marray(xp) else coordinate
++        namespace = array_namespace(values)
++        large = values >= limit
++        if namespace.isdtype(values.dtype, 'signed integer'):
++            large = large | (values <= -limit)
++        if is_marray(xp):
++            large = large & ~coordinate.mask
++        large = namespace.any(large, axis=-1)
++        selected = large if selected is None else selected | large
++    if selected is None or not namespace.any(selected):
++        return None
++    for coordinate in (x, y):
++        if xp.isdtype(coordinate.dtype, 'real floating'):
++            values = coordinate.data if is_marray(xp) else coordinate
++            finite = namespace.isfinite(values)
++            if is_marray(xp):
++                finite = finite | coordinate.mask
++            selected = selected & namespace.all(finite, axis=-1)
++    return selected if namespace.any(selected) else None
++
++
++def _integer_intercept(x, y, slope, estimator, method, median, nanmedian, xp):
++    """Evaluate the intercept with the original coordinates and pairwise slopes."""
++    dtype = xp.float32 if xp.finfo(slope.dtype).bits < 32 else slope.dtype
++    word_bits = 16 if xp.finfo(dtype).bits >= 64 else 8
++    radix = 1 << word_bits
++    nwords = 64 // word_bits
++
++    def normalize(a):
++        if xp.isdtype(a.dtype, 'integral'):
++            return a, 1.
++        # Bring the floating partner into the same range as a 64-bit integer.
++        # Division by a power of two is exact throughout the normal range.
++        a = xp.astype(a, dtype, copy=False)
++        peak = xp.max(xp.abs(a), axis=-1, keepdims=True)
++        peak = xp.where((peak > 0) & xp.isfinite(peak), peak, 1.)
++        exponent = xp.maximum(xp.floor(xp.log2(peak))-61,
++                              math.log2(float(xp.finfo(a.dtype).smallest_normal)))
++        scale = 2.**exponent
++        return a / scale, scale[..., 0]
++
++    def digits(a):
++        integer = xp.isdtype(a.dtype, 'integral')
++        if integer and xp.iinfo(a.dtype).bits < 64:
++            a = xp.astype(a, xp.int64)
++        out = []
++        for _ in range(nwords-1):
++            if integer:
++                digit = a % radix
++                a = a // radix
++                if xp.isdtype(a.dtype, 'signed integer'):
++                    carry = xp.astype((a < 0) & (digit != 0), a.dtype)
++                    a = a + carry
++                    digit = digit - carry*radix
++            else:
++                digit = xp.sign(a) * (xp.abs(a) % radix)
++                a = xp.trunc(a / radix)
++            out.append(xp.astype(digit, dtype, copy=False))
++        out.append(xp.astype(a, dtype, copy=False))
++        return out
++
++    def determinant(a, b, c, d):
++        # Collect contributions to each power of radix before rescaling them.
++        # Products of integer digits and their signed sums are exact here.
++        for degree in reversed(range(2*nwords-1)):
++            terms = (a[k]*b[degree-k] - c[k]*d[degree-k]
++                     for k in range(max(0, degree-nwords+1), min(degree+1, nwords)))
++            yield sum(terms) / radix
++
++    def differences(a):
++        return a[..., :, None] - a[..., None, :]
++
++    def middle_digits(a, order):
++        a = xp.take_along_axis(a, order, axis=-1)
++        if is_marray(xp):
++            n = xp.astype(xp.count(a, axis=-1, keepdims=True), xp.int64)
++            lower = xp.take_along_axis(a, xp.maximum(n-1, 0)//2, axis=-1)
++            upper = xp.take_along_axis(a, n//2, axis=-1)
++        else:
++            n = a.shape[-1]
++            lower, upper = a[..., (n-1)//2, None], a[..., n//2, None]
++        return [(u+v)*0.5 for u, v in zip(digits(lower), digits(upper))]
++
++    x, x_scale = normalize(x)
++    y, y_scale = normalize(y)
++    x_words, y_words = digits(x), digits(y)
++    dx = _slope_differences(x, dtype, xp)
++    dx = xp.where(dx == 0, xp.nan, dx)
++
++    if estimator == 'siegelslopes' and method == 'separate':
++        # Each two-point line has intercept (x_i*y_j - x_j*y_i)/(x_i-x_j).
++        xi, yi = ([w[..., :, None] for w in words] for words in (x_words, y_words))
++        xj, yj = ([w[..., None, :] for w in words] for words in (x_words, y_words))
++        numerator = 0.
++        for word in determinant(xi, yj, xj, yi):
++            numerator = numerator*radix + word
++        result = median(nanmedian(numerator/dx, axis=-1), axis=-1)
++        return xp.astype((result*radix)*y_scale, slope.dtype, copy=False)
++
++    def take(a, index):
++        return xp.take_along_axis(a, index, axis=-1)
++
++    def residual_at(pivot_x, pivot_y, origin=None):
++        # For P_i = pivot_y*x_i - pivot_x*y_i, (P_i-P_j)/(x_i-x_j)
++        # is pivot_y - pivot_x*m_ij. Medians commute with this affine map.
++        dp = 0.
++        ordinates = 0.
++        for word in determinant(x_words, pivot_y, y_words, pivot_x):
++            dp = dp*radix + differences(word)
++            if origin is not None:
++                ordinates = ordinates*radix + (word - take(word, origin))
++        residuals = dp/dx
++        if estimator == 'theilslopes':
++            result = nanmedian(xp.reshape(residuals, (*x.shape[:-1], -1)), axis=-1)
++        else:
++            result = median(nanmedian(residuals, axis=-1), axis=-1)
++        return result, ordinates
++
++    if method == 'separate':
++        order_x, order_y = xp.argsort(x, axis=-1), xp.argsort(y, axis=-1)
++    else:
++        # Center the slope at an actual pair near the fitted slope. Among
++        # equally close pairs use the widest span. Subtract the first point
++        # before ordering residuals so a common timestamp offset drops out.
++        dy = _slope_differences(y, dtype, xp)
++        distance = xp.abs(dy/dx - (xp.astype(slope, dtype, copy=False)*x_scale/y_scale)[..., None, None])
++        distance = xp.where(dx > 0, distance, xp.inf)
++        closest = xp.min(distance, axis=(-2, -1), keepdims=True)
++        span = xp.where((dx > 0) & (distance == closest), dx, -xp.inf)
++        pair = xp.argmax(xp.reshape(span, (*x.shape[:-1], -1)), axis=-1)
++        del dy, distance, span
++        first, second = (pair // x.shape[-1])[..., None], (pair % x.shape[-1])[..., None]
++
++        def chord(words):
++            return [take(w, first) - take(w, second) for w in words]
++
++        correction, ordinates = residual_at(chord(x_words), chord(y_words), origin=first)
++        from_first = 0.
++        for word in reversed(x_words):
++            from_first = from_first*radix + (word - take(word, first))
++        residuals = from_first*correction[..., None] - ordinates
++        order_x = order_y = xp.argsort(residuals, axis=-1)
++
++    # Average the central points before taking the (possibly nested) median
++    # over pair slopes. This retains a non-representable fitted slope until
++    # its use in the intercept and avoids cancellation at the selected points.
++    result, _ = residual_at(middle_digits(x, order_x), middle_digits(y, order_y))
++    return xp.astype((result*radix)*y_scale, slope.dtype, copy=False)
+diff --git a/scipy/stats/tests/test_correlation.py b/scipy/stats/tests/test_correlation.py
+index ed2fca34c85871acc33ed26ddab9c459a266a0cb..8eff6dd895a474ec72d602fb6fc6dcaf1c55eb6d 100644
+--- a/scipy/stats/tests/test_correlation.py
++++ b/scipy/stats/tests/test_correlation.py
+@@ -286,6 +286,50 @@ class RobustSlopesTest:
+             xp_assert_equal(result[2], result.low_slope)
+             xp_assert_equal(result[3], result.high_slope)
+ 
++    @pytest.mark.parametrize("offset_axis", ["x", "y"])
++    def test_integer_translation(self, xp, offset_axis):
++        x = xp.arange(4, dtype=xp.int64)
++        y = 7 * x
++        if offset_axis == "x":
++            x = x + 2**53
++        else:
++            y = y + 2**60
++        result = getattr(stats, self.pfun)(y, x)
++        expected = xp.asarray(7., dtype=result.slope.dtype)
++        xp_assert_equal(result.slope, expected)
++        if self.pfun == "theilslopes":
++            xp_assert_equal(result.low_slope, expected)
++            xp_assert_equal(result.high_slope, expected)
++
++    @pytest.mark.parametrize("method", ['separate', 'other'])
++    @pytest.mark.parametrize("sample", ['unit', 'third', 'determinant'])
++    def test_integer_coordinate_intercept(self, xp, method, sample):
++        if method == 'other':
++            method = 'joint' if self.pfun == 'theilslopes' else 'hierarchical'
++        if sample == 'unit':
++            x = [10**18 + 128*i for i in range(4)]
++            y = [t + 1 for t in x]
++            expected = 1.
++        elif sample == 'third':
++            x = [10**18 + 384*i for i in range(4)]
++            y = [(t + 5)//3 for t in x]
++            expected = 5/3
++        else:
++            # Consecutive Fibonacci numbers give a determinant of one.
++            x = [420196140727489673, 679891637638612258]
++            y = [259695496911122585, 420196140727489673]
++            expected = 1 / (x[1] - x[0])
++        x, y = xp.asarray(x, dtype=xp.int64), xp.asarray(y, dtype=xp.int64)
++        result = getattr(stats, self.pfun)(y, x, method=method)
++        xp_assert_close(result.intercept, xp.asarray(expected, dtype=result.intercept.dtype),
++                        rtol=8*xp.finfo(result.intercept.dtype).eps, atol=0.)
++
++    def test_integer_timestamps_float_response(self):
++        x = 2**60 + np.arange(5, dtype=np.int64)
++        y = np.array([[0., 0.5, np.nan, 1.5, 2.], [0., -2., -4., -6., -8.]])
++        result = getattr(stats, self.pfun)(y, x, axis=-1, nan_policy='omit')
++        np.testing.assert_array_equal(result.slope, [0.5, -2.0])
++
+     def test_gh19678_uint8(self, xp):
+         # `theilslopes` returned unexpected results when `y` was an unsigned type.
+         # Check that this is resolved.
+@@ -340,6 +384,15 @@ class RobustSlopesTest:
+ @make_xp_test_case(stats.theilslopes)
+ class TestTheilslopes(RobustSlopesTest):
+     pfun = 'theilslopes'
++
++    def test_confidence_limits_integer_ties(self, xp):
++        x = 10**18 + xp.arange(6, dtype=xp.int64)
++        y = xp.asarray([0, 9, 1, 8, 3, 5])
++        result = stats.theilslopes(y, x)
++        # Fifteen distinct pairs. Sen's 95% limits are slopes 2 and 14.
++        xp_assert_equal(result.low_slope, xp.asarray(-5., dtype=result.slope.dtype))
++        xp_assert_equal(result.high_slope, xp.asarray(7., dtype=result.slope.dtype))
++
+     def test_theilslopes(self, xp):
+         # Test for basic slope and intercept.
+         y = xp.asarray([0, 1, 1])
+diff --git a/scipy/stats/tests/test_marray.py b/scipy/stats/tests/test_marray.py
+index 5ade227a590420cdf5090b368f5fdf355a23249b..92daa6292660b288fb48f3386db9dea2bab0bcdd 100644
+--- a/scipy/stats/tests/test_marray.py
++++ b/scipy/stats/tests/test_marray.py
+@@ -633,6 +633,23 @@ def test_correlation(f, alternative, axis, masked_slice, xp):
+             mxp_assert_close(res_ci_high[i], ref_ci_high[()])
+ 
+ 
++@pytest.mark.parametrize('f, method', [
++    make_xp_pytest_param(stats.theilslopes, 'joint'),
++    make_xp_pytest_param(stats.siegelslopes, 'hierarchical'),
++])
++def test_masked_integer_coordinate_intercept(f, method, xp):
++    mxp = marray._get_namespace(xp)
++    ticks = (10**18 + 128*np.arange(4, dtype=np.int64)).tolist()
++    x = mxp.asarray([ticks, ticks], mask=[[False]*4, [True]*4])
++    y = mxp.asarray([[ticks[0]+1, -2, ticks[2]+1, ticks[3]+1]]*2,
++                    mask=[[False, True, False, False]]*2)
++    res = f(y, x, method=method, axis=-1, keepdims=True)
++    mxp_assert_close(res.intercept, np.array([[1.], [np.nan]]))
++    if f == stats.theilslopes:
++        mxp_assert_close(res.low_slope, np.array([[1.], [np.nan]]))
++        mxp_assert_close(res.high_slope, np.array([[1.], [np.nan]]))
++
++
+ @skip_backend('jax.numpy', reason="JAX doesn't allow item assignment.")
+ @skip_backend('array_api_strict', reason="issue with clip.")
+ @pytest.mark.parametrize('f, method', [
+diff --git a/scipy/stats/tests/test_mstats_basic.py b/scipy/stats/tests/test_mstats_basic.py
+index c842083341bbff62df7e4f7b9ecde1d0b76f0bdb..edf697e1e0996836bb48b57d2569ab0ccfbc831c 100644
+--- a/scipy/stats/tests/test_mstats_basic.py
++++ b/scipy/stats/tests/test_mstats_basic.py
+@@ -1080,6 +1080,24 @@ class TestTheilslopes:
+         np.testing.assert_allclose(res.slope, 1)
+ 
+ 
++@pytest.mark.parametrize("estimator", [mstats.theilslopes, mstats.siegelslopes])
++def test_integer_timestamp_slope(estimator):
++    x = ma.array(np.arange(5, dtype=np.int64) + 2**60,
++                 mask=[False, False, True, False, False])
++    y = np.array([0, 7, -100, 21, 28])
++    assert_equal(estimator(y, x).slope, 7.)
++
++
++@pytest.mark.parametrize("estimator, method", [
++    (mstats.theilslopes, 'separate'), (mstats.theilslopes, 'joint'),
++    (mstats.siegelslopes, 'separate'), (mstats.siegelslopes, 'hierarchical')])
++def test_masked_integer_coordinate_intercept(estimator, method):
++    x = ma.array(10**18 + 128*np.arange(3, dtype=np.int64), mask=[False, True, False])
++    y = x.data + 1
++    y[1] = -2
++    assert_equal(estimator(y, x, method=method).intercept, 1.)
++
++
+ def test_siegelslopes():
+     # method should be exact for straight line
+     y = 2 * np.arange(10) + 0.5

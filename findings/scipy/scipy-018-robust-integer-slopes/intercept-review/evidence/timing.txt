@@ -1,0 +1,27 @@
+Earlier slope draft (n, estimator, method, milliseconds)
+64 theilslopes separate 1.224
+64 theilslopes joint 0.997
+64 siegelslopes separate 1.214
+64 siegelslopes hierarchical 0.924
+256 theilslopes separate 4.998
+256 theilslopes joint 4.417
+256 siegelslopes separate 3.297
+256 siegelslopes hierarchical 2.289
+768 theilslopes separate 39.908
+768 theilslopes joint 36.114
+768 siegelslopes separate 34.119
+768 siegelslopes hierarchical 17.768
+
+Combined prototype
+64 theilslopes separate 1.565
+64 theilslopes joint 2.183
+64 siegelslopes separate 1.653
+64 siegelslopes hierarchical 2.437
+256 theilslopes separate 5.899
+256 theilslopes joint 8.348
+256 siegelslopes separate 8.752
+256 siegelslopes hierarchical 7.996
+768 theilslopes separate 46.137
+768 theilslopes joint 84.553
+768 siegelslopes separate 94.792
+768 siegelslopes hierarchical 67.228

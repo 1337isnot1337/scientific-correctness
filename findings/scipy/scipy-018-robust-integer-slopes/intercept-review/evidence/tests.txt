@@ -1,0 +1,80 @@
+Unmodified development build, new tests only
+32 failed, 2859 deselected in 3.76s
+
+FAILED TestTheilslopes::test_integer_coordinate_intercept[numpy-unit-separate]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[numpy-unit-other]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[numpy-third-separate]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[numpy-third-other]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[numpy-determinant-separate]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[numpy-determinant-other]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[array_api_strict-unit-separate]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[array_api_strict-unit-other]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[array_api_strict-third-separate]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[array_api_strict-third-other]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[array_api_strict-determinant-separate]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[array_api_strict-determinant-other]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[numpy-unit-separate]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[numpy-unit-other]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[numpy-third-separate]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[numpy-third-other]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[numpy-determinant-separate]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[numpy-determinant-other]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[array_api_strict-unit-separate]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[array_api_strict-unit-other]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[array_api_strict-third-separate]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[array_api_strict-third-other]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[array_api_strict-determinant-separate]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[array_api_strict-determinant-other]
+FAILED test_masked_integer_coordinate_intercept[theilslopes-separate]
+FAILED test_masked_integer_coordinate_intercept[theilslopes-joint] - ...
+FAILED test_masked_integer_coordinate_intercept[siegelslopes-separate]
+FAILED test_masked_integer_coordinate_intercept[siegelslopes-hierarchical]
+FAILED test_masked_integer_coordinate_intercept[numpy-theilslopes] - ...
+FAILED test_masked_integer_coordinate_intercept[numpy-siegelslopes]
+FAILED test_masked_integer_coordinate_intercept[array_api_strict-theilslopes]
+FAILED test_masked_integer_coordinate_intercept[array_api_strict-siegelslopes]
+
+Earlier slope draft, new tests only
+32 failed, 2859 deselected in 2.48s
+
+FAILED TestTheilslopes::test_integer_coordinate_intercept[numpy-unit-separate]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[numpy-unit-other]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[numpy-third-separate]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[numpy-third-other]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[numpy-determinant-separate]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[numpy-determinant-other]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[array_api_strict-unit-separate]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[array_api_strict-unit-other]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[array_api_strict-third-separate]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[array_api_strict-third-other]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[array_api_strict-determinant-separate]
+FAILED TestTheilslopes::test_integer_coordinate_intercept[array_api_strict-determinant-other]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[numpy-unit-separate]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[numpy-unit-other]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[numpy-third-separate]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[numpy-third-other]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[numpy-determinant-separate]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[numpy-determinant-other]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[array_api_strict-unit-separate]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[array_api_strict-unit-other]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[array_api_strict-third-separate]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[array_api_strict-third-other]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[array_api_strict-determinant-separate]
+FAILED TestSiegelslopes::test_integer_coordinate_intercept[array_api_strict-determinant-other]
+FAILED test_masked_integer_coordinate_intercept[theilslopes-separate]
+FAILED test_masked_integer_coordinate_intercept[theilslopes-joint] - ...
+FAILED test_masked_integer_coordinate_intercept[siegelslopes-separate]
+FAILED test_masked_integer_coordinate_intercept[siegelslopes-hierarchical]
+FAILED test_masked_integer_coordinate_intercept[numpy-theilslopes] - ...
+FAILED test_masked_integer_coordinate_intercept[numpy-siegelslopes]
+FAILED test_masked_integer_coordinate_intercept[array_api_strict-theilslopes]
+FAILED test_masked_integer_coordinate_intercept[array_api_strict-siegelslopes]
+
+Combined prototype, correlation and mstats modules
+311 passed, 3 skipped in 5.40s
+
+Combined prototype, masked slope/intercept cases
+46 passed, 42 skipped, 2489 deselected in 3.30s
+
+Combined prototype, axis and missing-value wrapper
+2319 passed, 29 skipped in 83.42s (0:01:23)
