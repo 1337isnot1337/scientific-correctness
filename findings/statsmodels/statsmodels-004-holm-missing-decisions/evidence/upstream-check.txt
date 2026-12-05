@@ -1,0 +1,101 @@
+2026-12-04T22:06:28-06:00
+
+Query "Sidak" "precision"
+4
+11128	pr	closed	Preserve Sidak thresholds at small alpha
+7466	pr	closed	handle multitests floating point precision issue #7465
+7668	pr	closed	BUG: improve sidak multipletest precision close to zero
+7465	issue	closed	BUG: lots of p values are zeros after mulitple correction using default parameters
+
+Query "Sidak" "log1p"
+3
+11128	pr	closed	Preserve Sidak thresholds at small alpha
+11237	pr	closed	MAINT: Remove the unneeded errstate blocks of the Sidak thresholds
+7465	issue	closed	BUG: lots of p values are zeros after mulitple correction using default parameters
+
+Query "Sidak" "alpha" "small"
+5
+11128	pr	closed	Preserve Sidak thresholds at small alpha
+11237	pr	closed	MAINT: Remove the unneeded errstate blocks of the Sidak thresholds
+11236	pr	closed	DOC: Add the missing release notes of #11128 and #11191, file #11195 as behavior
+8627	issue	open	ENH/REF: refactor multitest to focus on pvalue correction
+9472	issue	closed	ENH: studentized maximum modulus distribution for multiple comparison
+
+Query "multipletests" "expm1"
+2
+11237	pr	closed	MAINT: Remove the unneeded errstate blocks of the Sidak thresholds
+7465	issue	closed	BUG: lots of p values are zeros after mulitple correction using default parameters
+
+Query "alphacSidak"
+5
+8396	issue	open	SUMM/ENH/REF  multiple comparison - overview, open, roadmap
+10013	pr	closed	BUG: multipletests raises ZeroDivisionError on an empty p-value array
+9487	pr	closed	BUG/ENH: Tukeyhsd, fix unused variance, add Games-Howell 
+7466	pr	closed	handle multitests floating point precision issue #7465
+5974	issue	closed	multicomp.py: all tests with alpha != 0.05 that use allpairtests are wrong, as multipletests in allpairtests is called with wrong argument
+
+Query "holm-sidak" "rounding"
+1
+11128	pr	closed	Preserve Sidak thresholds at small alpha
+2026-12-04T22:07:03-06:00
+
+Query "multipletests" "NaN" "Holm"
+4
+10251	pr	open	ENH: Add Dunn's multiple comparison test after Kruskal-Wallis (closes #852)
+11411	pr	closed	ENH: Validate the arguments of runstest_2samp, multipletests, iqr, powerdiscrepancy and test_mvmean
+852	issue	open	Multiple Comparisons
+10013	pr	closed	BUG: multipletests raises ZeroDivisionError on an empty p-value array
+
+Query "holm-sidak" "NaN" "reject"
+2
+10251	pr	open	ENH: Add Dunn's multiple comparison test after Kruskal-Wallis (closes #852)
+11411	pr	closed	ENH: Validate the arguments of runstest_2samp, multipletests, iqr, powerdiscrepancy and test_mvmean
+
+Query "multipletests" "nan" "rejected"
+4
+2899	issue	open	FAQ: multipletests/fdrcorrection0 returning corrected array of nans
+11411	pr	closed	ENH: Validate the arguments of runstest_2samp, multipletests, iqr, powerdiscrepancy and test_mvmean
+4323	issue	open	FAQ/ENH: two-way Tukey HSD
+10433	pr	closed	BUG: Validate scalar arguments with float_like and int_like
+
+Query "Holm" "NaN" "true"
+6
+10251	pr	open	ENH: Add Dunn's multiple comparison test after Kruskal-Wallis (closes #852)
+11411	pr	closed	ENH: Validate the arguments of runstest_2samp, multipletests, iqr, powerdiscrepancy and test_mvmean
+4387	issue	open	ENH/FAQ: Fleiss Kappa giving nan results, randolph's kappa
+8396	issue	open	SUMM/ENH/REF  multiple comparison - overview, open, roadmap
+852	issue	open	Multiple Comparisons
+9487	pr	closed	BUG/ENH: Tukeyhsd, fix unused variance, add Games-Howell 
+
+Query "multipletests" "NaN" "reject" in:comments
+4
+2899	issue	open	FAQ: multipletests/fdrcorrection0 returning corrected array of nans
+4323	issue	open	FAQ/ENH: two-way Tukey HSD
+852	issue	open	Multiple Comparisons
+10013	pr	closed	BUG: multipletests raises ZeroDivisionError on an empty p-value array
+
+Query "multipletests" "missing p-values"
+2
+2899	issue	open	FAQ: multipletests/fdrcorrection0 returning corrected array of nans
+852	issue	open	Multiple Comparisons
+
+Related tracker records and implementation history
+https://github.com/statsmodels/statsmodels/issues/2899	open	FAQ: multipletests/fdrcorrection0 returning corrected array of nans
+https://github.com/statsmodels/statsmodels/issues/764	closed	BUG: multipletests incorrect reject for Holm-Sidak
+https://github.com/statsmodels/statsmodels/pull/11128	closed	Preserve Sidak thresholds at small alpha
+https://github.com/statsmodels/statsmodels/pull/11411	closed	ENH: Validate the arguments of runstest_2samp, multipletests, iqr, powerdiscrepancy and test_mvmean
+6d3f60d8 ENH: Validate the arguments of multipletests
+3152bc74 BUG: Avoid division warning in fdr_gbs at p=1
+a3913590 MAINT: Remove compatibility code for SciPy < 1.14
+40f0660c MAINT: Remove the unneeded errstate blocks of the Sidak thresholds
+a56a60f3 Preserve Sidak thresholds at small alpha
+edb4aa1a BUG: Validate scalar arguments with float_like and int_like
+4d6984a7 DOC: Document the alpha ranges of the multiple testing functions
+2a22c1fa Merge branch 'main' into sq/multitest-alpha-range
+
+Related release notes
+docs/upcoming_changes/11128.behavior.rst:5:  is now computed without the cancellation. :pr:`11128`
+docs/upcoming_changes/11411.behavior.rst:3:  integer array with the same values. :pr:`11411`
+docs/upcoming_changes/11411.deprecation.rst:6:  :pr:`11411`
+docs/upcoming_changes/11411.stats.rst:3:  raised a ``TypeError``. :pr:`11411`
+docs/upcoming_changes/11411.validation-intervals.rst:11:  accepts a tuple of integers). :pr:`11411`

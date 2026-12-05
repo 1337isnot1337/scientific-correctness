@@ -1,0 +1,8 @@
+statsmodels 0.16.0.dev4056+g64d1362e2, NumPy 2.5.5
+p-values from three one-sample t-tests [0.0003684161691238512, nan, 0.0001865117243073773]
+holm
+  reject [True, False, True] expected [True, False, True]
+  adjusted [0.0007368323382477024, nan, 0.0005595351729221319] expected [0.0007368323382477024, nan, 0.0005595351729221319]
+holm-sidak
+  reject [True, False, True] expected [True, False, True]
+  adjusted [0.0007366966077740304, nan, 0.0005594308195403327] expected [0.0007366966077740305, nan, 0.0005594308195403327]

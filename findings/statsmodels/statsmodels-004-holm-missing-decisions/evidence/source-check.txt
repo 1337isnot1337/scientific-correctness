@@ -1,0 +1,10 @@
+2026-12-04T22:12:17-06:00
+64d1362e2ddc1519d11aad0eb9f17fb6fd00d677	HEAD
+64d1362e2ddc1519d11aad0eb9f17fb6fd00d677 2026-12-03T16:50:28+00:00 Merge pull request #11450 from bashtage/wip-reg-rls-rolling
+cc1be517471cde82f85fe2c8a741bf18e62fb7a06d9a58f4a00c27cce2357d68  <audit-root>/env/statsmodels-holm-nan-build/wheels/statsmodels-0.16.0.dev4056+g64d1362e2-cp312-cp312-linux_x86_64.whl
+3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]
+statsmodels 0.16.0.dev4056+g64d1362e2 NumPy 2.5.5 SciPy 1.18.1
+Baseline statsmodels/stats/multitest.py matches the source checkout.
+Baseline statsmodels/stats/_knockoff.py matches the source checkout.
+Baseline statsmodels/conftest.py matches the source checkout.
+Patch applies against the pinned source.

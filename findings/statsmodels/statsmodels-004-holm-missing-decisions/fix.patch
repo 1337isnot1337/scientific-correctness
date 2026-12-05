@@ -1,0 +1,64 @@
+diff --git a/statsmodels/stats/multitest.py b/statsmodels/stats/multitest.py
+index c6b0d02c..576bc33b 100644
+--- a/statsmodels/stats/multitest.py
++++ b/statsmodels/stats/multitest.py
+@@ -245,7 +245,8 @@ def multipletests(
+ 
+     elif method.lower() in ["hs", "holm-sidak"]:
+         alphacSidak_all = -np.expm1(np.log1p(-alphaf) / np.arange(ntests, 0, -1))
+-        notreject = pvals > alphacSidak_all
++        # NaNs do not meet the rejection threshold.
++        notreject = ~(pvals <= alphacSidak_all)
+         del alphacSidak_all
+ 
+         nr_index = np.nonzero(notreject)[0]
+@@ -266,7 +267,7 @@ def multipletests(
+         del pvals_corrected_raw
+ 
+     elif method.lower() in ["h", "holm"]:
+-        notreject = pvals > alphaf / np.arange(ntests, 0, -1)
++        notreject = ~(pvals <= alphaf / np.arange(ntests, 0, -1))
+         nr_index = np.nonzero(notreject)[0]
+         if nr_index.size == 0:
+             # nonreject is empty, all rejected
+diff --git a/statsmodels/stats/tests/test_multi.py b/statsmodels/stats/tests/test_multi.py
+index e566d2bd..3b5e5ea6 100644
+--- a/statsmodels/stats/tests/test_multi.py
++++ b/statsmodels/stats/tests/test_multi.py
+@@ -847,6 +847,36 @@ def test_multipletests_nan_pvalues(method):
+         assert np.isnan(others).all()
+ 
+ 
++@pytest.mark.parametrize("method", ["holm", "holm-sidak"])
++@pytest.mark.parametrize(
++    "pvals, is_sorted, expected",
++    [
++        ([0.002, np.nan, 0.001], False, [True, False, True]),
++        ([0.001, 0.002, np.nan], True, [True, True, False]),
++        ([np.nan, np.nan], True, [False, False]),
++        ([np.nan, 0.001, np.nan, 0.002], False, [False, True, False, True]),
++    ],
++)
++def test_holm_missing_pvalues_are_not_rejected(method, pvals, is_sorted, expected):
++    reject, corrected, _, _ = multipletests(pvals, method=method, is_sorted=is_sorted)
++    assert_equal(reject, expected)
++    assert_equal(np.isnan(corrected), np.isnan(pvals))
++
++
++@pytest.mark.parametrize(
++    "method, expected",
++    [
++        ("holm", [0.004, np.nan, 0.003]),
++        ("holm-sidak", [0.003996, np.nan, 0.002997001]),
++    ],
++)
++def test_holm_counts_missing_pvalues_in_correction(method, expected):
++    # Explicit Holm multipliers of 3 and 2, or 1 - (1 - p)**multiplier.
++    reject, corrected, _, _ = multipletests([0.002, np.nan, 0.001], method=method)
++    assert_allclose(corrected, expected, rtol=1e-14)
++    assert_equal(reject, [True, False, True])
++
++
+ def test_multipletests_nan_pvalues_sorted():
+     # is_sorted=True with the NaN at the end: the same as the NaN sorted last
+     sorted_p = np.array([0.01, 0.03, 0.2, 0.5, np.nan])

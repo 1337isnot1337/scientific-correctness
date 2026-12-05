@@ -1,0 +1,2 @@
+1152 decisions and adjusted p-value arrays matched Decimal references.
+Tested empty and all-NaN inputs, varying alpha, and all result orderings.

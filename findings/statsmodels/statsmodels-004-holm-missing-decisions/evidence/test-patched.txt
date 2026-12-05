@@ -1,0 +1,54 @@
+Collected 0 items to run in parallel
+........................................................................ [ 12%]
+........................................................................ [ 24%]
+........................................................................ [ 36%]
+........................................................................ [ 48%]
+........................................................................ [ 60%]
+........................................................................ [ 72%]
+........................................................................ [ 84%]
+........................................................................ [ 96%]
+.....................                                                    [100%]
+=============================== warnings summary ===============================
+::test_multipletests_nan_pvalues[s]
+  <audit-root>/env/statsmodels-holm-nan-exact-patched/statsmodels/stats/multitest.py:244: RuntimeWarning: divide by zero encountered in log1p
+    pvals_corrected = -np.expm1(ntests * np.log1p(-pvals))
+
+::test_multipletests_nan_pvalues[hs]
+  <audit-root>/env/statsmodels-holm-nan-exact-patched/statsmodels/stats/multitest.py:265: RuntimeWarning: divide by zero encountered in log1p
+    pvals_corrected_raw = -np.expm1(np.arange(ntests, 0, -1) * np.log1p(-pvals))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 30 durations =============================
+0.69s setup    ::TestMultiTests1::test_multi_pvalcorrection_rmethods[SidakSD-val5]
+0.18s call     ::test_tukeyhsd
+0.12s call     ::test_floating_precision[ho]
+0.11s call     ::test_local_fdr
+0.09s call     ::test_multipletests_bool_arguments[True-returnsorted]
+0.09s call     ::test_multipletests_bool_arguments[1-returnsorted]
+0.09s call     ::test_fdr_gbs_fraction_oracle_random
+0.09s call     ::test_multipletests_bool_arguments[True-is_sorted]
+0.09s call     ::test_multipletests_bool_arguments[value5-returnsorted]
+0.09s call     ::test_multipletests_bool_arguments[0-returnsorted]
+0.08s call     ::test_multipletests_pvals_array_like[h-0d]
+0.08s call     ::test_multipletests_method_aliases[holm]
+0.08s call     ::test_multipletests_bool_arguments[0-is_sorted]
+0.08s call     ::test_issorted[h]
+0.08s call     ::test_multipletests_bool_arguments[1-is_sorted]
+0.08s call     ::test_multipletests_method_aliases[h]
+0.08s call     ::test_multipletests_pvals_array_like[h-series]
+0.07s call     ::test_multipletests_bool_arguments[value4-is_sorted]
+0.07s call     ::test_multipletests_bool_arguments[False-returnsorted]
+0.07s call     ::test_multipletests_bool_arguments[value5-is_sorted]
+0.07s call     ::test_multipletests_bool_arguments[value4-returnsorted]
+0.07s call     ::test_multipletests_pvals_array_like[h-column]
+0.07s call     ::test_multipletests_pvals_array_like[h-list]
+0.07s call     ::test_multipletests_bool_arguments[False-is_sorted]
+0.07s call     ::test_multipletests_pvals_array_like[h-int]
+0.07s call     ::test_multipletests_pvals_array_like[h-frame]
+0.07s call     ::test_multipletests_nan_pvalues[h]
+0.06s call     ::TestMultiTests2::test_multi_pvalcorrection_rmethods[Holm-val4]
+0.05s call     ::test_pvalcorrection_reject[1-h-0.1]
+0.05s call     ::test_null_constrained[False-True-True]
+597 passed, 2 warnings in 6.24s
+
+Exit status 0
