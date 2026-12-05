@@ -1,0 +1,15 @@
+Verified on 2026-12-04 America/Chicago (2026-12-05 UTC).
+Upstream HEAD: c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf
+PyPI release: 2.5.5
+Linux x86-64; Python 3.14.10; pytest 9.2.0
+Native development build identifies itself as 2.7.0.dev0+git20261204.c8fa8d8 with the full upstream git_revision above.
+numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+SHA256 c48960d420e90cf305cb1fde0d4e6082cc90512cda87a9acf0b6e04e91cf4abe (matches PyPI metadata)
+numpy-2.7.0.dev0-cp314-cp314-linux_x86_64.whl
+SHA256 6a985940e4771dac625c28d2199860f22b8abd0074add94da4cd5329a9eca8d5 (local wheel built from the pinned checkout)
+Source module and test matched the original development wheel. Baseline runtime kept the unmodified implementation and loaded the new tests.
+Implementation SHA256 on main: 08ed1128a4da8c072f938aebbc8be11e147628d6273d10c5a8b4e6e54376bf8a
+Implementation SHA256 after patch: 236195bde693593079877228a8bafda89ccd02a9a85fa84941e034459aa5dfe5
+Test file SHA256 after patch: 85e63f8baaec3c1de4a407944002c930c5854b484619cd2ae88896408995fa0a
+git apply --check, git apply, and byte comparison of both patched files in a separate checkout succeeded.
+NumPy project Ruff configuration: all checks passed for the two touched files.

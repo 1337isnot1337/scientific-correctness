@@ -1,0 +1,5 @@
+.............................s.......................................... [ 78%]
+....................                                                     [100%]
+=========================== short test summary info ============================
+SKIPPED [1] patched/numpy/lib/tests/test_histograms.py:421: Bad memory reports lead to OOM in ci testing
+91 passed, 1 skipped in 0.30s

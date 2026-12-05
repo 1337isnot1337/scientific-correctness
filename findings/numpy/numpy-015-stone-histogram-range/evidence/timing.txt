@@ -1,0 +1,8 @@
+Unmodified main
+32 observations, median milliseconds per call: 2.623
+1024 observations, median milliseconds per call: 3.300
+20000 observations, median milliseconds per call: 24.959
+Draft
+32 observations, median milliseconds per call: 2.524
+1024 observations, median milliseconds per call: 3.178
+20000 observations, median milliseconds per call: 25.184

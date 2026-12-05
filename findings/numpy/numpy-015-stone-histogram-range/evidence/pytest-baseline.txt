@@ -1,0 +1,83 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+___________ TestHistogramOptimBinNums.test_stone_returns_scored_grid ___________
+
+self = <numpy.lib.tests.test_histograms.TestHistogramOptimBinNums object at 0x7f7b373bf750>
+
+    def test_stone_returns_scored_grid(self):
+        # On [0, 2] the leave-one-out losses for two and four bins are
+        # -13/25 and -2/25. The smaller loss wins.
+        x = np.arange(5) / 4
+        counts, edges = np.histogram(x, bins='stone', range=(0, 2))
+>       assert_array_equal(edges, [0, 1, 2])
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       (shapes (5,), (3,) mismatch)
+E        ACTUAL: array([0. , 0.5, 1. , 1.5, 2. ])
+E        DESIRED: array([0, 1, 2])
+
+clean/numpy/lib/tests/test_histograms.py:590: AssertionError
+______ TestHistogramOptimBinNums.test_stone_count_without_width_roundtrip ______
+
+self = <numpy.lib.tests.test_histograms.TestHistogramOptimBinNums object at 0x7f7b37393200>
+
+    def test_stone_count_without_width_roundtrip(self):
+        # 0.98 / (0.98 / 7) rounds to 7.000000000000001.
+        x = [0.87, 0.13, 0.0, 0.98, 0.35, 0.09]
+        edges = np.histogram_bin_edges(x, bins='stone')
+>       assert_array_equal(edges, np.linspace(0, 0.98, 8))
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       (shapes (9,), (8,) mismatch)
+E        ACTUAL: array([0.    , 0.1225, 0.245 , 0.3675, 0.49  , 0.6125, 0.735 , 0.8575,
+E              0.98  ])
+E        DESIRED: array([0.  , 0.14, 0.28, 0.42, 0.56, 0.7 , 0.84, 0.98])
+
+clean/numpy/lib/tests/test_histograms.py:597: AssertionError
+_________________ TestHistogramOptimBinNums.test_simple_range __________________
+
+self = <numpy.lib.tests.test_histograms.TestHistogramOptimBinNums object at 0x7f7b37393020>
+
+    def test_simple_range(self):
+        """
+        Straightforward testing with a mixture of linspace data (for
+        consistency). Adding in a 3rd mixture that will then be
+        completely ignored. All test values have been precomputed and
+        the shouldn't change.
+        """
+        # some basic sanity checking, with some fixed data.
+        # Checking for the correct number of bins
+        basic_test = {
+                      50:   {'fd': 8,  'scott': 8,  'rice': 15,
+                             'sturges': 14, 'auto': 14, 'stone': 4},
+                      500:  {'fd': 15, 'scott': 16, 'rice': 32,
+                             'sturges': 20, 'auto': 20, 'stone': 40},
+                      5000: {'fd': 33, 'scott': 33, 'rice': 69,
+                             'sturges': 27, 'auto': 33, 'stone': 40}
+                     }
+    
+        for testlen, expectedResults in basic_test.items():
+            # create some sort of non uniform data to test with
+            # (3 peak uniform mixture)
+            x1 = np.linspace(-10, -1, testlen // 5 * 2)
+            x2 = np.linspace(1, 10, testlen // 5 * 3)
+            x3 = np.linspace(-100, -50, testlen)
+            x = np.hstack((x1, x2, x3))
+            for estimator, numbins in expectedResults.items():
+                a, b = np.histogram(x, estimator, range=(-20, 20))
+                msg = f"For the {estimator} estimator"
+                msg += f" with datasize of {testlen}"
+>               assert_equal(len(a), numbins, err_msg=msg)
+E               AssertionError: 
+E               Items are not equal: For the stone estimator with datasize of 50
+E                ACTUAL: 8
+E                DESIRED: 4
+
+clean/numpy/lib/tests/test_histograms.py:628: AssertionError
+=========================== short test summary info ============================
+FAILED draft::TestHistogramOptimBinNums::test_stone_returns_scored_grid - Ass...
+FAILED draft::TestHistogramOptimBinNums::test_stone_count_without_width_roundtrip
+FAILED draft::TestHistogramOptimBinNums::test_simple_range - AssertionError: 
+3 failed, 89 deselected in 0.23s

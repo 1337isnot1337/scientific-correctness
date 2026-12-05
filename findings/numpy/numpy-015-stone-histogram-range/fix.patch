@@ -1,0 +1,129 @@
+diff --git a/numpy/lib/_histograms_impl.py b/numpy/lib/_histograms_impl.py
+index 30d7be0b222c1215a3d407a73944223e3c8b6f4d..9d095fb9dd788eb55d3a3d71a952050e7b5c8cba 100644
+--- a/numpy/lib/_histograms_impl.py
++++ b/numpy/lib/_histograms_impl.py
+@@ -120,7 +120,7 @@ def _hist_bin_scott(x, range):
+     return (24.0 * np.pi**0.5 / x.size)**(1.0 / 3.0) * np.std(x)
+ 
+ 
+-def _hist_bin_stone(x, range):
++def _hist_bin_stone_count(x, range):
+     """
+     Histogram bin estimator based on minimizing the estimated integrated squared error (ISE).
+ 
+@@ -142,25 +142,38 @@ def _hist_bin_stone(x, range):
+ 
+     Returns
+     -------
+-    h : An estimate of the optimal bin width for the given data.
++    nbins : int
++        Number of bins selected on the requested range.
+     """  # noqa: E501
+ 
+     n = x.size
+-    ptp_x = _ptp(x)
+-    if n <= 1 or ptp_x == 0:
+-        return 0
++    if n <= 1 or np.all(x == x[0]):
++        return 1
++
++    # The sum of squared bin counts is at most n squared.
++    n_squared = n * n
++    fits_intp = n_squared <= np.iinfo(np.intp).max
+ 
+     def jhat(nbins):
+-        hh = ptp_x / nbins
+-        p_k = np.histogram(x, bins=nbins, range=range)[0] / n
+-        return (2 - (n + 1) * p_k.dot(p_k)) / hh
++        counts = np.histogram(x, bins=nbins, range=range)[0]
++        # Omit the positive denominator common to all candidate grids.
++        if fits_intp:
++            squares = int(counts @ counts)
++        else:
++            squares = sum(c * c for c in counts.tolist())
++        return nbins * (2 * n_squared - (n + 1) * squares)
+ 
+     nbins_upper_bound = max(100, int(np.sqrt(n)))
+     nbins = min(_range(1, nbins_upper_bound + 1), key=jhat)
+     if nbins == nbins_upper_bound:
+         warnings.warn("The number of bins estimated may be suboptimal.",
+                       RuntimeWarning, stacklevel=3)
+-    return ptp_x / nbins
++    if np.issubdtype(x.dtype, np.integer):
++        # Match the unit-width floor used by the width-based estimators.
++        span = _unsigned_subtract(range[1], range[0])
++        if nbins > span:
++            return int(np.ceil(span))
++    return nbins
+ 
+ 
+ def _hist_bin_doane(x, range):
+@@ -266,8 +279,7 @@ def _hist_bin_auto(x, range):
+ 
+ 
+ # Private dict initialized at module load time
+-_hist_bin_selectors = {'stone': _hist_bin_stone,
+-                       'auto': _hist_bin_auto,
++_hist_bin_selectors = {'auto': _hist_bin_auto,
+                        'doane': _hist_bin_doane,
+                        'fd': _hist_bin_fd,
+                        'rice': _hist_bin_rice,
+@@ -393,7 +405,7 @@ def _get_bin_edges(a, bins, range, weights):
+         bin_name = bins
+         # if `bins` is a string for an automatic method,
+         # this will replace it with the number of bins calculated
+-        if bin_name not in _hist_bin_selectors:
++        if bin_name != 'stone' and bin_name not in _hist_bin_selectors:
+             raise ValueError(
+                 f"{bin_name!r} is not a valid estimator for `bins`")
+         if weights is not None:
+@@ -411,6 +423,9 @@ def _get_bin_edges(a, bins, range, weights):
+ 
+         if a.size == 0:
+             n_equal_bins = 1
++        elif bin_name == 'stone':
++            # Stone scores whole histograms on these exact bounds.
++            n_equal_bins = _hist_bin_stone_count(a, (first_edge, last_edge))
+         else:
+             # Do not call selectors on empty arrays
+             width = _hist_bin_selectors[bin_name](a, (first_edge, last_edge))
+diff --git a/numpy/lib/tests/test_histograms.py b/numpy/lib/tests/test_histograms.py
+index 3e9472cca45afbedfc4f4a2d71fcc3f0d8eea0dc..bf6cf3e2819b556633835219c3faca8e771480dd 100644
+--- a/numpy/lib/tests/test_histograms.py
++++ b/numpy/lib/tests/test_histograms.py
+@@ -582,6 +582,20 @@ def nbins_ratio(seed, size):
+         avg = abs(np.mean(ll, axis=0) - 0.5)
+         assert_almost_equal(avg, [0.15, 0.09, 0.08, 0.03], decimal=2)
+ 
++    def test_stone_returns_scored_grid(self):
++        # On [0, 2] the leave-one-out losses for two and four bins are
++        # -13/25 and -2/25. The smaller loss wins.
++        x = np.arange(5) / 4
++        counts, edges = np.histogram(x, bins='stone', range=(0, 2))
++        assert_array_equal(edges, [0, 1, 2])
++        assert_array_equal(counts, [4, 1])
++
++    def test_stone_count_without_width_roundtrip(self):
++        # 0.98 / (0.98 / 7) rounds to 7.000000000000001.
++        x = [0.87, 0.13, 0.0, 0.98, 0.35, 0.09]
++        edges = np.histogram_bin_edges(x, bins='stone')
++        assert_array_equal(edges, np.linspace(0, 0.98, 8))
++
+     def test_simple_range(self):
+         """
+         Straightforward testing with a mixture of linspace data (for
+@@ -593,11 +607,11 @@ def test_simple_range(self):
+         # Checking for the correct number of bins
+         basic_test = {
+                       50:   {'fd': 8,  'scott': 8,  'rice': 15,
+-                             'sturges': 14, 'auto': 14, 'stone': 8},
++                             'sturges': 14, 'auto': 14, 'stone': 4},
+                       500:  {'fd': 15, 'scott': 16, 'rice': 32,
+-                             'sturges': 20, 'auto': 20, 'stone': 80},
++                             'sturges': 20, 'auto': 20, 'stone': 40},
+                       5000: {'fd': 33, 'scott': 33, 'rice': 69,
+-                             'sturges': 27, 'auto': 33, 'stone': 80}
++                             'sturges': 27, 'auto': 33, 'stone': 40}
+                      }
+ 
+         for testlen, expectedResults in basic_test.items():

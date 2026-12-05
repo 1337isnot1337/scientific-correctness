@@ -1,0 +1,9 @@
+NumPy 2.7.0.dev0+git20261204.c8fa8d8
+coefficients: [2.+0.j 1.+0.j]
+unscaled covariance:
+ [[-0.5       -0.j   0.        +0.5j]
+ [ 0.        +0.5j  0.83333333+0.j ]]
+reference:
+ [[ 0.5       +0.j   0.        +0.5j]
+ [-0.        -0.5j  0.83333333+0.j ]]
+Hermitian: False

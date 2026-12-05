@@ -1,0 +1,45 @@
+GitHub issue, PR, and commit search on 2026-12-04 (America/Chicago). Issue queries include open and closed records.
+
+repo:numpy/numpy "stone" histogram in:title 1
+  https://github.com/numpy/numpy/pull/8923 ENH: Add 'stone' estimator to np.histogram
+repo:numpy/numpy "stone" "range" histogram in:title,body,comments 6
+  https://github.com/numpy/numpy/issues/32599 ENH: histogram_bin_edges: add an equal-frequency (quantile) binning strategy
+  https://github.com/numpy/numpy/pull/32778 TYP: ``histogram*`` propagate ``bins`` dtype
+  https://github.com/numpy/numpy/pull/31276 ENH: add string bin support for multivariate histograms
+  https://github.com/numpy/numpy/pull/32075 TYP: Generic ``object_`` type
+  https://github.com/numpy/numpy/pull/14278 ENH: Merge empty hist bins
+  https://github.com/numpy/numpy/pull/8923 ENH: Add 'stone' estimator to np.histogram
+repo:numpy/numpy "_hist_bin_stone" in:title,body,comments 0
+repo:numpy/numpy "Stone" "bin width" in:title,body,comments 3
+  https://github.com/numpy/numpy/issues/32599 ENH: histogram_bin_edges: add an equal-frequency (quantile) binning strategy
+  https://github.com/numpy/numpy/pull/31276 ENH: add string bin support for multivariate histograms
+  https://github.com/numpy/numpy/pull/14278 ENH: Merge empty hist bins
+repo:numpy/numpy "Stone" "too many bins" in:title,body,comments 0
+repo:numpy/numpy histogram "data range" "bin count" in:title,body,comments 10
+  https://github.com/numpy/numpy/issues/32599 ENH: histogram_bin_edges: add an equal-frequency (quantile) binning strategy
+  https://github.com/numpy/numpy/pull/14278 ENH: Merge empty hist bins
+  https://github.com/numpy/numpy/pull/27148 BUG: Raise if histogram cannot create finite bin sizes
+  https://github.com/numpy/numpy/issues/27142 BUG: zero-width histogram bins if the data values are in a small range close to numeric precision
+  https://github.com/numpy/numpy/issues/13194 ENH: Add keyword option to histogram in order to return bin centers
+  https://github.com/numpy/numpy/pull/15463 ENH: expose `bit_generator` and random C-API to cython
+  https://github.com/numpy/numpy/pull/9189 BUG: fixes #8123 Histogram precision issue due to higher precision in internal mn, mx
+  https://github.com/numpy/numpy/issues/7628 np.histogram() inconsistent results
+  https://github.com/numpy/numpy/issues/7411 How will new histogram bin selectors work with range parameter?
+  https://github.com/numpy/numpy/pull/7416 BUG: Incorrect handling of range in `histogram` with automatic bins.
+repo:numpy/numpy "histogram_bin_edges" "ceil" in:title,body,comments 1
+  https://github.com/numpy/numpy/issues/24306 ENH: Overhaul of NumPy main namespace [NEP 52]
+repo:numpy/numpy "stone" "cross-validation" in:title,body,comments 1
+  https://github.com/numpy/numpy/pull/8923 ENH: Add 'stone' estimator to np.histogram
+repo:numpy/numpy "Stone" "search bound" in:title,body,comments 1
+  https://github.com/numpy/numpy/pull/8923 ENH: Add 'stone' estimator to np.histogram
+repo:numpy/numpy histogram stone 1
+  https://github.com/numpy/numpy/commit/1d38e41a2acf67c59a3515af2abecbdbf280dc04 Merge pull request #8923 from guoci/histo_ise
+repo:numpy/numpy stone range bins 0
+repo:numpy/numpy histogram bin rounding 1
+  https://github.com/numpy/numpy/commit/4a5d02fe2879846404a2a3a5f347c4c4509ee6d9 ENH: Disable fuzzing on histogram boundaries
+repo:numpy/numpy histogram bin integer width 2
+  https://github.com/numpy/numpy/commit/c63969c6e1d58e791632aacfb88ecae465d6dcfc ENH: When histogramming data with integer dtype, force bin width >= 1.
+  https://github.com/numpy/numpy/commit/53cfea9a428ca3ff8f205c93464e9305477b6d53 Merge pull request #12150 from anntzer/histogram-int-dtype
+
+Release and upcoming notes searched for Stone and histogram bin estimation. The 1.16.0 release notes describe cross-validation over bin counts. No matching correction was found in the 2.5.5, 2.6.0, 2.7.0 notes or pending fragments.
+Web searches included “histogram_bin_edges stone range wrong number of bins” and “NumPy Stone histogram ceil rounding”.

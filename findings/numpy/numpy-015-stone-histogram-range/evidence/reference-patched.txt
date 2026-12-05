@@ -1,0 +1,7 @@
+Seeded and boundary cases: 153/153 matched
+Upstream mixture n=50: got 4, exact optimum 4
+Upstream mixture n=500: got 40, exact optimum 40
+Upstream mixture n=5000: got 40, exact optimum 40
+Five-point example (0, 1): all minimizing counts [1], minimum -1
+Five-point example (0, 2): all minimizing counts [2], minimum -13/25
+Five-point example (-1, 3): all minimizing counts [4], minimum -13/25
