@@ -1,0 +1,12 @@
+Verified December 5, 2026 UTC, Linux x86-64, CPython 3.14.10, NumPy 2.5.5
+Release metadata: https://pypi.org/pypi/scipy/json
+scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl PyPI SHA256 ac0333bdf38309aa3dcbe7e3fa7ea29e7a2c37c6ea306a757b700ded8e4596ad
+1094 installed release Python and native files match the verified wheel.
+Upstream development HEAD 79534f609a31941fc6076542cf0916400f4ac44d
+Native build revision 6f9fede65849b39db0dc2526a640e44b2fa08e2c
+Only Python files changed between these revisions: scipy/_lib/_array_api.py, scipy/signal/tests/test_windows.py, scipy/signal/windows/_windows.py, scipy/stats/_qmc.py, scipy/stats/tests/test_qmc.py
+105 native extensions matched the verified original build.
+797 installed upstream-tracked Python files matched the development revision.
+scipy/stats/_stats_py.py baseline 630ab5cf87fea8e8a46df50e40c97ebee6917b48121875ab89f1b6cb67b56973 patched 42e3268590db0d0b27338ec804253dffb34b54cbf76d685b676ee545db715ef1
+scipy/stats/tests/test_stats.py baseline 032859b992ef78f147717089d62f19a8a41b9c6644f0f221cf59a7196619387d patched cc599d80a285fab87938a94ba93ba2417547353e751b59ebb086e85cdf7a4e19
+Independently applied fix.patch SHA256 74ba7b334c541d94ef765c370805eb9b117151a3461dd0b2e17748a6c0df34a6

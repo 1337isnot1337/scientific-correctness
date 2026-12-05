@@ -1,0 +1,1923 @@
+[
+  {
+    "query": "repo:scipy/scipy median_abs_deviation in:title",
+    "count": 2,
+    "items": [
+      [
+        "https://github.com/scipy/scipy/issues/24560",
+        "BUG?: median_abs_deviation(Int64) fails on <NA> input"
+      ],
+      [
+        "https://github.com/scipy/scipy/pull/12217",
+        "BUG: stats: Fix handling of edge cases in median_abs_deviation."
+      ]
+    ]
+  },
+  {
+    "query": "repo:scipy/scipy \"median absolute deviation\" in:title",
+    "count": 10,
+    "items": [
+      [
+        "https://github.com/scipy/scipy/issues/15762",
+        "DEP: remove stats.median_absolute_deviation"
+      ],
+      [
+        "https://github.com/scipy/scipy/pull/15774",
+        "MAINT: stats: remove deprecated `median_absolute_deviation`"
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/11719",
+        "nan_policy does not play well with axes in median_absolute_deviation"
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/11720",
+        "BUG: stats: wrong shape from median_absolute_deviation for arrays with size 0 and an axis."
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/12239",
+        "BUG: median absolute deviation handling of nan"
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/11090",
+        "Misconception of the median absolute deviation in stats?"
+      ],
+      [
+        "https://github.com/scipy/scipy/pull/11431",
+        "Make median_absolute_deviation scale argument aligned w/iqr"
+      ],
+      [
+        "https://github.com/scipy/scipy/pull/11747",
+        "BUG: refix wrong shape from median_absolute_deviation for arrays with size 0 and an axis"
+      ],
+      [
+        "https://github.com/scipy/scipy/pull/11735",
+        "Bug: stats: fix wrong shape from median_absolute_deviation for arrays with size 0 and an axis."
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/9635",
+        "Add median absolute deviation to scipy.stats"
+      ]
+    ]
+  },
+  {
+    "query": "repo:scipy/scipy \"median_abs_deviation\" \"precision\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:scipy/scipy \"median_abs_deviation\" \"int64\" in:title,body,comments",
+    "count": 1,
+    "items": [
+      [
+        "https://github.com/scipy/scipy/issues/24560",
+        "BUG?: median_abs_deviation(Int64) fails on <NA> input"
+      ]
+    ]
+  },
+  {
+    "query": "repo:scipy/scipy \"median_abs_deviation\" \"uint64\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:scipy/scipy \"median_abs_deviation\" \"timestamp\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:scipy/scipy \"median_absolute_deviation\" \"overflow\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:scipy/scipy \"median absolute deviation\" \"large integers\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:scipy/scipy \"median_abs_deviation\" \"integer\" in:title,body,comments",
+    "count": 2,
+    "items": [
+      [
+        "https://github.com/scipy/scipy/issues/25130",
+        "BUG: stats.median_abs_deviation fails on NaN with Tuple Axis Input"
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/24560",
+        "BUG?: median_abs_deviation(Int64) fails on <NA> input"
+      ]
+    ]
+  },
+  {
+    "query": "repo:scipy/scipy \"median_abs_deviation\" is:pr is:open in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:numpy/numpy median integer precision in:title",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:numpy/numpy median large integers in:title",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:numpy/numpy \"median\" \"2**53\" in:title,body,comments",
+    "count": 13,
+    "items": [
+      [
+        "https://github.com/numpy/numpy/issues/18298",
+        "median() is slower than partition(..., n//2)[n//2]"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/32307",
+        "ENH: use existing non-contiguous SIMD path for integer np.minimum/np.maximum (currently float-only)"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/7265",
+        "Enhancement: groupby function"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/31938",
+        "BUG: linspace with integer dtype silently returns out-of-range values"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/30517",
+        "ENH: optimizing np.searchsorted and adding benchmarks"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/22536",
+        "BUG: median() does not properly cast the result to a uint8 array passed as the `out` kwarg"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/20131",
+        "BUG: min/max is slow, re-implement using NEON (#17989)"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/15269",
+        "ENH: Implement faster keyword argument parsing capable of ``METH_FASTCALL``"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/15099",
+        "ENH: Implement faster argument parsing"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/12028",
+        "Tracking issue for implementation of NEP-18 (__array_function__)"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/11954",
+        "MAINT: Make constant and edge mode padding faster."
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/11358",
+        "MAINT: Rewrite numpy.pad without concatenate"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/8247",
+        "ENH: Add `__array_ufunc__`"
+      ]
+    ]
+  },
+  {
+    "query": "repo:numpy/numpy \"median\" \"large integers\" in:title,body,comments",
+    "count": 4,
+    "items": [
+      [
+        "https://github.com/numpy/numpy/issues/27588",
+        "DISCUSS: About issue of masked array"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/32467",
+        "BUG: preserve integer ordering in digitize monotonicity check"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/23091",
+        "WIP: NEP 50 related cleanups to tests and codes"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/6029",
+        "ENH: Automatic number of bins for np.histogram"
+      ]
+    ]
+  },
+  {
+    "query": "repo:numpy/numpy \"median\" \"float64\" \"incorrect\" in:title",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:numpy/numpy \"median\" \"int64\" \"precision\" in:title",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:numpy/numpy \"median\" \"timestamp\" \"precision\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:astropy/astropy \"median_absolute_deviation\" \"precision\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:astropy/astropy \"median_absolute_deviation\" \"integer\" in:title,body,comments",
+    "count": 2,
+    "items": [
+      [
+        "https://github.com/astropy/astropy/pull/20858",
+        "Fix biweight functions for scalar `M` with `axis=None` or an integer `axis`"
+      ],
+      [
+        "https://github.com/astropy/astropy/issues/7227",
+        "sigma_clip fails when given a tuple for the axis parameter"
+      ]
+    ]
+  },
+  {
+    "query": "repo:statsmodels/statsmodels \"mad\" \"large integers\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:statsmodels/statsmodels \"mad\" \"timestamp\" \"precision\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "\"median_abs_deviation\" \"precision loss\" in:title,body,comments",
+    "count": 4,
+    "items": [
+      [
+        "https://github.com/jason-neal/baraffe_tables/pull/43",
+        "Scheduled monthly dependency update for October"
+      ],
+      [
+        "https://github.com/jason-neal/baraffe_tables/pull/42",
+        "Scheduled monthly dependency update for September"
+      ],
+      [
+        "https://github.com/jason-neal/baraffe_tables/pull/41",
+        "Scheduled monthly dependency update for August"
+      ],
+      [
+        "https://github.com/jason-neal/baraffe_tables/pull/40",
+        "Scheduled monthly dependency update for July"
+      ]
+    ]
+  },
+  {
+    "query": "\"median_abs_deviation\" \"2**53\" in:title,body,comments",
+    "count": 36,
+    "items": [
+      [
+        "https://github.com/p-sira/sci/pull/23",
+        "feat: add generic floating-point support"
+      ],
+      [
+        "https://github.com/red-hat-data-services/lm-evaluation-harness/pull/132",
+        "chore(deps): update dependency scipy to v1.17.1"
+      ],
+      [
+        "https://github.com/red-hat-data-services/lm-evaluation-harness/pull/144",
+        "chore(deps): update dependency scipy to v1.17.1"
+      ],
+      [
+        "https://github.com/neo4j/neo4j-graphrag-python/pull/671",
+        "Update dependency scipy to >=1.18.1,<2.0.0 - autoclosed"
+      ],
+      [
+        "https://github.com/boshu2/agentops/pull/1128",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/nicoskiy/test-renovate-bot/pull/11",
+        "Update dependency scipy to v1.18.1 - autoclosed"
+      ],
+      [
+        "https://github.com/birdepy/birdepy_project/pull/52",
+        "chore(deps): update dependency scipy to v1.18.1 - autoclosed"
+      ],
+      [
+        "https://github.com/vidiko/vmafx/pull/963",
+        "chore(deps): Update dependency scipy to >=1.17.1"
+      ],
+      [
+        "https://github.com/wayfair-incubator/extra-model/pull/589",
+        "Update dependency scipy to v1.18.0"
+      ],
+      [
+        "https://github.com/FZJ-IEK3-VSA/RESKit/pull/275",
+        "Update dependency scipy to <=1.18.0 - autoclosed"
+      ],
+      [
+        "https://github.com/openplan-labs/pymapf/pull/73",
+        "Update dependency scipy to v1.18.0"
+      ],
+      [
+        "https://github.com/h1alexbel/samples-filter/pull/163",
+        "chore(deps): update dependency scipy to v1.18.0 - autoclosed"
+      ],
+      [
+        "https://github.com/akhilkarra/ai-ml-template/pull/8",
+        "Update dependency scipy to v1.18.0 - autoclosed"
+      ],
+      [
+        "https://github.com/kmu/tafel/pull/32",
+        "fix(deps): update dependency scipy to v1.17.1 - autoclosed"
+      ],
+      [
+        "https://github.com/n0ctilucent/eternal-torment/pull/35",
+        "Update dependency scipy to v1.17.1"
+      ],
+      [
+        "https://github.com/borley1211/audapter/pull/42",
+        "chore(deps): update dependency scipy to v1.17.1 - autoclosed"
+      ],
+      [
+        "https://github.com/nocarryr/lupy/pull/20",
+        "Update dependency scipy to <=1.17.0"
+      ],
+      [
+        "https://github.com/grafana-cold-storage/ai-ml-workshop/pull/8",
+        "fix(deps): update dependency scipy to <1.17.2"
+      ],
+      [
+        "https://github.com/ladzaretti-testing/alpine-node/pull/151",
+        "Update dependency scipy to v1.17.1 - autoclosed"
+      ],
+      [
+        "https://github.com/FZJ-IEK3-VSA/RESKit/pull/258",
+        "chore(deps): update dependency scipy to <=1.17.1"
+      ],
+      [
+        "https://github.com/ladzaretti-testing/alpine-rre/pull/24",
+        "Update dependency scipy to v1.17.1 - autoclosed"
+      ],
+      [
+        "https://github.com/j0rsa/home-assistant-apps/pull/87",
+        "Update dependency scipy to v1.17.1"
+      ],
+      [
+        "https://github.com/linusjf/LearnPython3/pull/191",
+        "chore(deps): update dependency scipy to v1.17.1 - autoclosed"
+      ],
+      [
+        "https://github.com/sleepypod/core/pull/127",
+        "chore(deps): Update scipy dependency scipy to v1.17.1"
+      ],
+      [
+        "https://github.com/DavidOsipov/Keywords4CV/pull/53",
+        "Update dependency scipy to v1.17.1 - autoclosed"
+      ],
+      [
+        "https://github.com/jgeraigery/ai-research-code/pull/32",
+        "[NEUTRAL] Update dependency scipy to v1.17.1 - autoclosed"
+      ],
+      [
+        "https://github.com/data-apis/array-api-extra/pull/635",
+        "deps: Update dependency scipy to >=1.17.0,<2"
+      ],
+      [
+        "https://github.com/joysn/testforrenovate/pull/12",
+        "Update dependency scipy to v1.17.1 - autoclosed"
+      ],
+      [
+        "https://github.com/temichelle13/MNIST/pull/39",
+        "Update dependency scipy to v1.17.1 - autoclosed"
+      ],
+      [
+        "https://github.com/Prithivee7/Simple_Data_Visualisation/pull/10",
+        "Update dependency scipy to v1.17.1 - autoclosed"
+      ],
+      [
+        "https://github.com/Smartappli/AIMER-PYCARET/pull/127",
+        "chore(deps): update dependency scipy to ~=1.17.0"
+      ],
+      [
+        "https://github.com/jordandeklerk/moderndid/pull/156",
+        "Update dependency scipy to >=1.17,<1.18"
+      ],
+      [
+        "https://github.com/JecaTosovic/WaterNetworkAnalysis/pull/82",
+        "Update python dependencies"
+      ],
+      [
+        "https://github.com/yastman/rag/pull/26",
+        "chore(deps): update dependency scipy to v1.17.0"
+      ],
+      [
+        "https://github.com/FooQoo/pybtm/pull/33",
+        "Update dependency scipy to v1.17.0"
+      ],
+      [
+        "https://github.com/FooQoo/pybtm/pull/28",
+        "Update dependency scipy to v1.17.0"
+      ]
+    ]
+  },
+  {
+    "query": "\"median_abs_deviation\" \"timestamps\" \"integer\" in:title,body,comments",
+    "count": 2,
+    "items": [
+      [
+        "https://github.com/neuromantic99/viral/pull/33",
+        "Replay sequence detection"
+      ],
+      [
+        "https://github.com/neuromantic99/viral/pull/9",
+        "Iti in position activity matrix"
+      ]
+    ]
+  },
+  {
+    "query": "\"median absolute deviation\" \"integer precision\" in:title,body,comments",
+    "count": 14,
+    "items": [
+      [
+        "https://github.com/mahmoud/boltons/pull/781",
+        "fix(statsutils): preserve integer precision in median absolute deviation"
+      ],
+      [
+        "https://github.com/libmir/mir-stat/pull/203",
+        "Preserve median and median absolute deviation precision near numeric limits"
+      ],
+      [
+        "https://github.com/bagofwords1/bagofwords/pull/1882",
+        "fix(search): preserve filters, counts and nested aggregation results"
+      ],
+      [
+        "https://github.com/zarfld/ESP_ClapMetronome/issues/3",
+        "REQ-F-002: BPM Calculation from Tap Intervals"
+      ],
+      [
+        "https://github.com/khadar-mo/adaptive-marathon-plan/issues/31",
+        "G5: build separate capability, endurance and recovery state with honest missingness"
+      ],
+      [
+        "https://github.com/kyleruff1/digital-oil-sticker/issues/55",
+        "DOS-M06-001 \u2014 Specify and version the deterministic usage-forecast policy"
+      ],
+      [
+        "https://github.com/ChengLabResearch/ouroboros/issues/138",
+        "Persist accurate low-overhead timing and volume statistics for pipeline runs"
+      ],
+      [
+        "https://github.com/crane-valley/NextUnit/pull/207",
+        "feat: gate performance regressions on a repeated, noise-aware decision"
+      ],
+      [
+        "https://github.com/harbor-framework/terminal-bench-science/pull/1316",
+        "[TASK: Medicine] Holter HRV Recovery"
+      ],
+      [
+        "https://github.com/kotekan/kotekan/pull/1440",
+        "Send RFI metrics to external receiver"
+      ],
+      [
+        "https://github.com/dathere/qsv/issues/2550",
+        "`describegpt`: Only support LLMs that support Structured Output - specifically JSON Schema"
+      ],
+      [
+        "https://github.com/ooples/AiDotNet/pull/798",
+        "feat: add time series moving window feature extraction (issue #329)"
+      ],
+      [
+        "https://github.com/leenadav/Self-Evolving/issues/392",
+        "Research mailbox for Astra and Claude Opus"
+      ],
+      [
+        "https://github.com/scikit-image/scikit-image/pull/1837",
+        "ENH:  routine to estimate the noise standard deviation from an image"
+      ]
+    ]
+  },
+  {
+    "query": "\"median absolute deviation\" \"large integers\" in:title,body,comments",
+    "count": 12,
+    "items": [
+      [
+        "https://github.com/mahmoud/boltons/pull/781",
+        "fix(statsutils): preserve integer precision in median absolute deviation"
+      ],
+      [
+        "https://github.com/mahmoud/boltons/issues/769",
+        "median_abs_dev reports zero dispersion for nearby large integers"
+      ],
+      [
+        "https://github.com/h3ll5ur7er/myla/pull/56",
+        "Round 3: TOML 1.0 and #derive(Toml), std.bench, std.cache, std.checksum, check time halved, small fixes; D176"
+      ],
+      [
+        "https://github.com/stanimirivanov/fleetiq-platform/pull/363",
+        "[#362] Add an explainable median/MAD anomaly detector"
+      ],
+      [
+        "https://github.com/jason-neal/baraffe_tables/pull/72",
+        "Scheduled monthly dependency update for November"
+      ],
+      [
+        "https://github.com/volcengine/OpenViking/pull/3311",
+        "perf(cuvs): improve recovery scalability and filtered-search efficiency"
+      ],
+      [
+        "https://github.com/scylladb/scylladb/pull/12849",
+        "Commitlog compression (initial)"
+      ],
+      [
+        "https://github.com/jason-neal/baraffe_tables/pull/71",
+        "Scheduled monthly dependency update for October"
+      ],
+      [
+        "https://github.com/jason-neal/baraffe_tables/pull/70",
+        "Scheduled monthly dependency update for September"
+      ],
+      [
+        "https://github.com/jason-neal/baraffe_tables/pull/69",
+        "Scheduled monthly dependency update for August"
+      ],
+      [
+        "https://github.com/amor71/LiuAlgoTrader/pull/350",
+        "PYUP Scheduled weekly dependency update for week 31"
+      ],
+      [
+        "https://github.com/equinor/gordo/pull/305",
+        "Initial Update"
+      ]
+    ]
+  },
+  {
+    "query": "\"median_absolute_deviation\" \"integer overflow\" in:title,body,comments",
+    "count": 53,
+    "items": [
+      [
+        "https://github.com/rsyslog/rsyslog/pull/7388",
+        "segdisk: optimize CRC accounting and add continuous benchmarks"
+      ],
+      [
+        "https://github.com/JeffValenti/SME/pull/323",
+        "Scheduled weekly dependency update for week 20"
+      ],
+      [
+        "https://github.com/Shivamagrawal2014/tf_base/pull/4057",
+        "Update astropy to 7.0.2"
+      ],
+      [
+        "https://github.com/JeffValenti/SME/pull/322",
+        "Scheduled weekly dependency update for week 19"
+      ],
+      [
+        "https://github.com/Shivamagrawal2014/tf_base/pull/3904",
+        "Update astropy to 7.0.1"
+      ],
+      [
+        "https://github.com/JeffValenti/SME/pull/321",
+        "Scheduled weekly dependency update for week 18"
+      ],
+      [
+        "https://github.com/JeffValenti/SME/pull/320",
+        "Scheduled weekly dependency update for week 17"
+      ],
+      [
+        "https://github.com/JeffValenti/SME/pull/319",
+        "Scheduled weekly dependency update for week 16"
+      ],
+      [
+        "https://github.com/JeffValenti/SME/pull/318",
+        "Scheduled weekly dependency update for week 15"
+      ],
+      [
+        "https://github.com/JeffValenti/SME/pull/317",
+        "Scheduled weekly dependency update for week 14"
+      ],
+      [
+        "https://github.com/JeffValenti/SME/pull/316",
+        "Scheduled weekly dependency update for week 13"
+      ],
+      [
+        "https://github.com/JeffValenti/SME/pull/315",
+        "Scheduled weekly dependency update for week 12"
+      ],
+      [
+        "https://github.com/JeffValenti/SME/pull/314",
+        "Scheduled weekly dependency update for week 11"
+      ],
+      [
+        "https://github.com/JeffValenti/SME/pull/313",
+        "Scheduled weekly dependency update for week 10"
+      ],
+      [
+        "https://github.com/JeffValenti/SME/pull/312",
+        "Scheduled weekly dependency update for week 09"
+      ],
+      [
+        "https://github.com/JeffValenti/SME/pull/311",
+        "Scheduled weekly dependency update for week 08"
+      ],
+      [
+        "https://github.com/JeffValenti/SME/pull/310",
+        "Scheduled weekly dependency update for week 07"
+      ],
+      [
+        "https://github.com/JeffValenti/SME/pull/309",
+        "Scheduled weekly dependency update for week 06"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/238",
+        "Scheduled weekly dependency update for week 39"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/240",
+        "Scheduled weekly dependency update for week 42"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/237",
+        "Scheduled weekly dependency update for week 38"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/236",
+        "Scheduled weekly dependency update for week 37"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/235",
+        "Scheduled weekly dependency update for week 36"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/234",
+        "Scheduled weekly dependency update for week 35"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/233",
+        "Scheduled weekly dependency update for week 34"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/239",
+        "Scheduled weekly dependency update for week 40"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/232",
+        "Scheduled weekly dependency update for week 33"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/229",
+        "Scheduled weekly dependency update for week 31"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/230",
+        "Scheduled weekly dependency update for week 32"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/228",
+        "Scheduled weekly dependency update for week 30"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/227",
+        "Scheduled weekly dependency update for week 29"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/226",
+        "Scheduled weekly dependency update for week 28"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/225",
+        "Scheduled weekly dependency update for week 27"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/224",
+        "Scheduled weekly dependency update for week 26"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/223",
+        "Scheduled weekly dependency update for week 25"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/221",
+        "Scheduled weekly dependency update for week 23"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/222",
+        "Scheduled weekly dependency update for week 24"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/220",
+        "Scheduled weekly dependency update for week 22"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/219",
+        "Scheduled weekly dependency update for week 21"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/218",
+        "Scheduled weekly dependency update for week 20"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/217",
+        "Scheduled weekly dependency update for week 19"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/216",
+        "Scheduled weekly dependency update for week 18"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/215",
+        "Scheduled weekly dependency update for week 16"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/214",
+        "Scheduled weekly dependency update for week 15"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/213",
+        "Scheduled weekly dependency update for week 14"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/212",
+        "Scheduled weekly dependency update for week 13"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/210",
+        "Scheduled weekly dependency update for week 12"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/209",
+        "Scheduled weekly dependency update for week 11"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/207",
+        "Scheduled weekly dependency update for week 09"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/208",
+        "Scheduled weekly dependency update for week 10"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/206",
+        "Scheduled weekly dependency update for week 08"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/205",
+        "Scheduled weekly dependency update for week 07"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/204",
+        "Scheduled weekly dependency update for week 06"
+      ]
+    ]
+  },
+  {
+    "query": "\"median abs deviation\" \"nanoseconds\" \"precision\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "\"median_abs_deviation\" \"int64\" \"precision\" in:title,body,comments",
+    "count": 61,
+    "items": [
+      [
+        "https://github.com/nicoskiy/test-renovate-bot/pull/31",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/blck-snwmn/TriArt/pull/146",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/thaynes43/haynes-ops/pull/5105",
+        "chore(deps): update scipy to 1.18.1"
+      ],
+      [
+        "https://github.com/ultrasphere-dev/ultrasphere/pull/464",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/34j/jordan-form/pull/211",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/34j/ss-hankel/pull/155",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/34j/colormap-complex/pull/150",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/malleroid/competitive-programming/pull/10",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/Lewiscowles1986/generative_agents/pull/38",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/DiamondLightSource/python-interface-to-workflows/pull/31",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/big-unibo/predict/pull/159",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/ladzaretti-testing/alpine-node/pull/160",
+        "prefix Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/big-unibo/ctm/pull/162",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/manifest-cyber/mongo/pull/191",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/w4bo/iam-demo/pull/559",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/eunchurn/data-spectrum-image/pull/9",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/Bhargavvvv2912/renovate-check-concept-transformer/pull/7",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/ycharts/PyPortfolioOpt/pull/9",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/Bhargavvvv2912/renovate-check-g-fscil/pull/16",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/Bhargavvvv2912/renovate-check-tensorgrad/pull/9",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/w4bo/ctm/pull/280",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/baneeishaque/Raindrop-Removal-With-Light-Field-Image-Using-Image-Inpainting/pull/28",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/big-unibo/explain/pull/315",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/w-disaster/transcendent-multiclass/pull/9",
+        "fix(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/big-unibo/assess/pull/312",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/ansg191-lab/containers/pull/65",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/eunchurn/uad-testing/pull/15",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/aoisupersix/git2bit/pull/38",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/Andrew1021/Comparison-QRS-Detectors/pull/15",
+        "Update dependency scipy to ~=1.18.1"
+      ],
+      [
+        "https://github.com/pikalab-unibo-students/master-thesis-dizio-ay2324/pull/186",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/cognitedata/data-model-examples/pull/35",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/ladzaretti-testing/alpine-node-cve/pull/46",
+        "prefix_from_script Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/Shion1305/k8s-GitOps/pull/621",
+        "chore(deps): update scipy to v1.18.0"
+      ],
+      [
+        "https://github.com/zhangjian94cn/qlib/pull/28",
+        "fix(deps): update dependency scipy to <=1.18.0"
+      ],
+      [
+        "https://github.com/w4bo/teaching-handsondatapipelines/pull/100",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/dwij2812/UART-Spectrum-Analyzer-for-Serial-Devices/pull/10",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/eunchurn/perform-result-manipulation/pull/19",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/big-unibo/iam-demo/pull/114",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/eagleoflqj/sympy_beta/pull/14",
+        "chore(deps): update dependency scipy to v1.18.0"
+      ],
+      [
+        "https://github.com/aequitas-aod/aequitas-lib/pull/14",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/SonyaMoisset/Blog_PYTHON/pull/351",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/34j/jacobi-poly/pull/418",
+        "chore(deps): update dependency scipy to v1.18.1 - autoclosed"
+      ],
+      [
+        "https://github.com/ntadej/SiliconAI-Validator/pull/38",
+        "Update dependency scipy to ==1.18.* - autoclosed"
+      ],
+      [
+        "https://github.com/freqtrade/freqtrade/pull/13651",
+        "chore(deps): update scipy"
+      ],
+      [
+        "https://github.com/blck-snwmn/TriArt/pull/138",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/DavidOsipov/Keywords4CV/pull/78",
+        "Update dependency scipy to v1.18.1 - autoclosed"
+      ],
+      [
+        "https://github.com/thaynes43/haynes-ops/pull/4543",
+        "chore(deps): update scipy to 1.18.1 - autoclosed"
+      ],
+      [
+        "https://github.com/ai-2070/biomarker-tracker/pull/15",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/w4bo/data-governance-demo/pull/23",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/anubissbe/image-gen/pull/35",
+        "Update dependency scipy to v1.18.1 - autoclosed"
+      ],
+      [
+        "https://github.com/DiamondLightSource/xas_toolbox/pull/9",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/AureliusIvan/iris-prediction-system/pull/20",
+        "Update dependency scipy to v1.18.1 - autoclosed"
+      ],
+      [
+        "https://github.com/Giskard-AI/flare/pull/44",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/ZauJulio/FeaturesAnalyzer/pull/20",
+        "chore(deps): update dependency scipy to v1.18.1 - autoclosed"
+      ],
+      [
+        "https://github.com/rsoreq/pandas-ai/pull/91",
+        "[NEUTRAL] Update dependency scipy to v1.18.1 - autoclosed"
+      ],
+      [
+        "https://github.com/mitodl/mitx-grading-library/pull/338",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/JasonGross/guarantees-based-mechanistic-interpretability/pull/241",
+        "Update dependency scipy to v1.18.1 - autoclosed"
+      ],
+      [
+        "https://github.com/projectbluefin/lab/pull/317",
+        "chore(deps): update dependency scipy to v1.18.0"
+      ],
+      [
+        "https://github.com/anaconda/mlflow-adsp/pull/41",
+        "chore(deps): update dependency scipy to v1.18.0"
+      ],
+      [
+        "https://github.com/jason-neal/eniric/pull/163",
+        "Scheduled monthly dependency update for November"
+      ],
+      [
+        "https://github.com/jason-neal/spectrum_overload/pull/111",
+        "Scheduled monthly dependency update for November"
+      ]
+    ]
+  },
+  {
+    "query": "repo:pandas-dev/pandas \"median\" \"nanoseconds\" \"precision\" in:title,body,comments",
+    "count": 1,
+    "items": [
+      [
+        "https://github.com/pandas-dev/pandas/pull/19069",
+        "CLN: ASV string"
+      ]
+    ]
+  },
+  {
+    "query": "repo:numpy/numpy \"median\" \"lose precision\" in:title,body,comments",
+    "count": 2,
+    "items": [
+      [
+        "https://github.com/numpy/numpy/issues/17136",
+        "allclose should at least warn about type mismatches"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/32467",
+        "BUG: preserve integer ordering in digitize monotonicity check"
+      ]
+    ]
+  },
+  {
+    "query": "repo:numpy/numpy \"median\" \"loss of precision\" in:title,body,comments",
+    "count": 1,
+    "items": [
+      [
+        "https://github.com/numpy/numpy/issues/5702",
+        "Occasional wildly incorrect results from numpy.linalg.lstsq"
+      ]
+    ]
+  },
+  {
+    "query": "\"median absolute deviation\" \"2^53\" in:title,body,comments",
+    "count": 182,
+    "items": [
+      [
+        "https://github.com/oscar-franzen/adobo/issues/3",
+        "from scipy.stats import median_absolute_deviation as mad"
+      ],
+      [
+        "https://github.com/PolusAI/nyxus/pull/564",
+        "fix(intensity histogram): IBSI bins on edges, maximum gradient of a falling histogram, full uniques reset"
+      ],
+      [
+        "https://github.com/imewei/xpcsviewer/pull/6",
+        "feat(regroup): add outlier rejection to the Regroup G2 dialog"
+      ],
+      [
+        "https://github.com/saikumar-voptimai/evonith_bf_webapp/issues/282",
+        "SV-1.2: Implied-\u03c9 tracking and drift alarm"
+      ],
+      [
+        "https://github.com/ROCm/pytorch/pull/4089",
+        "optimize TorchProfilerBenchmarker"
+      ],
+      [
+        "https://github.com/openssl/openssl/pull/33520",
+        "Inline OSSL_PARAM constructor functions"
+      ],
+      [
+        "https://github.com/infino-ai/opensearch-infino/issues/51",
+        "OpenSearch YAML REST tests: 552 tests fail with the plugin"
+      ],
+      [
+        "https://github.com/yggi/jambot/issues/242",
+        "Timing test numbers: how real players follow a beat, round by round (#204, A7)"
+      ],
+      [
+        "https://github.com/MatthewMckee4/karva/pull/1648",
+        "Add native mutation testing commands and resumable runs"
+      ],
+      [
+        "https://github.com/MatthewMckee4/karva/pull/1647",
+        "Execute in-memory mutations in isolated workers"
+      ],
+      [
+        "https://github.com/forge-trust/AppSurface/pull/935",
+        "test(durable): evaluate template-backed PostgreSQL fixtures"
+      ],
+      [
+        "https://github.com/andrewkern/poolDiffCNV/issues/1",
+        "Issues with BAM files"
+      ],
+      [
+        "https://github.com/louislam/uptime-kuma/issues/5211",
+        "Notify when average ping for last X minutes is higher than threshold"
+      ],
+      [
+        "https://github.com/trifectatechfoundation/libbzip2-rs/pull/141",
+        "perf(decompress): accelerate bzip2 decompression with 8-bit Huffman LUT, cold-outlined drain, and Slice-by-4 parallel CRC32 (+60.1% radar, +18.4% universal Silesia speedup)"
+      ],
+      [
+        "https://github.com/MatthewMckee4/karva/pull/1612",
+        "Show sample variability in benchmark reports"
+      ],
+      [
+        "https://github.com/rizvihiqrar/qa-automation-platform/pull/208",
+        "S7: release memo (A13) and release drift check (A414)"
+      ],
+      [
+        "https://github.com/rstyled/rstyle/issues/34",
+        "Reduce saved CPG capture size: self-check profile and serialization benchmarks"
+      ],
+      [
+        "https://github.com/parklab/Software-Issues/issues/20",
+        "meerkat pre-processing step fail to generate insertion size file "
+      ],
+      [
+        "https://github.com/scylladb/scylladb/pull/15065",
+        "Periodically publish toppartitions to the logs"
+      ],
+      [
+        "https://github.com/ChanMeng666/archlang/pull/1075",
+        "docs(roadmap): HABS coverage benchmark over 20 public-domain drawings (RM9.28)"
+      ],
+      [
+        "https://github.com/typeonce-dev/effect-machine/pull/320",
+        "Plan MachineTest traces through Machine.toStep"
+      ],
+      [
+        "https://github.com/openssl/openssl/pull/33752",
+        "DTLS: reduce listener work per call, per datagram and under locks"
+      ],
+      [
+        "https://github.com/typeonce-dev/effect-machine/pull/299",
+        "Keep type-level requirements when a state picks its work by a condition"
+      ],
+      [
+        "https://github.com/brianmay/photo-analyzer/pull/1",
+        "Fix sequential model-loading failures: CLIP tokenizer URL bug, model weight 404, face detection auth, BLIP KV cache shape mismatch, and RAW/JPEG deduplication"
+      ],
+      [
+        "https://github.com/ourostack/flow-review/pull/15",
+        "Constrain: calibrate in adjacent pairs, so a runner's load doesn't read as constraint (0.5.4)"
+      ],
+      [
+        "https://github.com/openssl/openssl/pull/34155",
+        "RSA: reuse scratch buffer in PROV_RSA_CTX instead of per-call allocations"
+      ],
+      [
+        "https://github.com/allpro244/CRE-GAME/pull/855",
+        "Land: forced-seller land sales are evidence, restated and down-weighted by the tape; who the forced sellers are"
+      ],
+      [
+        "https://github.com/horon-ai/agent/issues/380",
+        "perf: track installation and first-run latency by operating system"
+      ],
+      [
+        "https://github.com/dirkdev98/maligator/pull/76",
+        "Retain guarded accessor prefixes within regions and loops"
+      ],
+      [
+        "https://github.com/theodore-brucker/threat-radar/pull/3",
+        "Writing pass: remove AI writing habits from copy, docs and comments"
+      ],
+      [
+        "https://github.com/HomeNodeCEO/HomeNode/pull/1235",
+        "Add bounded exact-decimal distribution primitive"
+      ],
+      [
+        "https://github.com/openssl/openssl/pull/33944",
+        "[NSF] EVP: stop caching a key or IV length the provider ignored"
+      ],
+      [
+        "https://github.com/StigNorland/SVT/issues/223",
+        "Speculative pilot: cylindrical holographic-screen resonance as apparent dark matter"
+      ],
+      [
+        "https://github.com/dcelisgarza/PortfolioOptimisers.jl/issues/351",
+        "Map: the systematic docstring sweep \u2014 references, formula-against-code, and the standard"
+      ],
+      [
+        "https://github.com/openssl/openssl/pull/33810",
+        "Improve performance by allowing reuse of looked up ERR_STATE"
+      ],
+      [
+        "https://github.com/MatthewMckee4/karva/pull/1660",
+        "Avoid undo entries for rejected monkeypatch assignments"
+      ],
+      [
+        "https://github.com/typeonce-dev/effect-machine/pull/248",
+        "Stop a child from its own invocation's turn without hanging"
+      ],
+      [
+        "https://github.com/MatthewMckee4/karva/pull/1653",
+        "Update Rust crate annotate-snippets to v0.12.17"
+      ],
+      [
+        "https://github.com/MatthewMckee4/karva/pull/1645",
+        "Probe flaky and order-dependent test outcomes"
+      ],
+      [
+        "https://github.com/MatthewMckee4/karva/pull/1662",
+        "Allow monkeypatching captured stdin methods"
+      ],
+      [
+        "https://github.com/MatthewMckee4/karva/pull/1626",
+        "Explain pytest-generated assertion message incompatibility"
+      ],
+      [
+        "https://github.com/ROCm/rocm-systems/pull/14999",
+        "[rocjitsu] Reduce memory keeper startup and topology IPC"
+      ],
+      [
+        "https://github.com/MatthewMckee4/karva/pull/1654",
+        "Update Rust crate globset to v0.4.21"
+      ],
+      [
+        "https://github.com/MatthewMckee4/karva/pull/1639",
+        "Start Karva in Zed with managed native releases"
+      ],
+      [
+        "https://github.com/facebookexperimental/triton/pull/5060",
+        "[TLX][gfx950] Optimize prepared MXFP8 varlen attention"
+      ],
+      [
+        "https://github.com/MatthewMckee4/karva/pull/1638",
+        "Make language-server filesystem access deterministic to test"
+      ],
+      [
+        "https://github.com/dcelisgarza/PortfolioOptimisers.jl/issues/1552",
+        "Papers that the original-source audit could not find"
+      ],
+      [
+        "https://github.com/harvard-edge/cs249r_book/pull/2008",
+        "fix(tinytorch): tito module complete silently skips integration tests for 5 modules"
+      ],
+      [
+        "https://github.com/MatthewMckee4/karva/pull/1623",
+        "Capture logging records for every test"
+      ],
+      [
+        "https://github.com/MatthewMckee4/karva/pull/1615",
+        "Isolate traceback extraction and snapshot review to reduce rebuilds"
+      ],
+      [
+        "https://github.com/MatthewMckee4/karva/pull/1635",
+        "Bound language-server scheduling and reserve measured stacks"
+      ],
+      [
+        "https://github.com/openssl/openssl/pull/32081",
+        "BN_STACK allocation using stack buffer for initial frames"
+      ],
+      [
+        "https://github.com/MatthewMckee4/karva/pull/1617",
+        "Update vulnerable dependencies and Python tooling"
+      ],
+      [
+        "https://github.com/MatthewMckee4/karva/pull/1621",
+        "Update GitHub Actions"
+      ],
+      [
+        "https://github.com/MatthewMckee4/karva/pull/1616",
+        "Preserve the original timeout when rejecting duplicates"
+      ],
+      [
+        "https://github.com/commandzero/tq/pull/59",
+        "perf: adapt memory budgets and reduce event-stream overhead"
+      ],
+      [
+        "https://github.com/dcliftreaves/gpr/pull/106",
+        "Desktop & Mobile Post-Decode RAW Restoration: Analytical Fixed-Lens Optics, HQS L2/3 PSF Deconvolution & Zero-DC Neural SR"
+      ],
+      [
+        "https://github.com/hulkholden/n64js/pull/105",
+        "Preserve CPU branches to virtual address zero"
+      ],
+      [
+        "https://github.com/typeonce-dev/effect-machine/pull/226",
+        "Replace target references with declared state paths"
+      ],
+      [
+        "https://github.com/manticoresoftware/openapi/pull/25",
+        "fix(schema): model metric aggregation results under `aggregations`"
+      ],
+      [
+        "https://github.com/openssl/openssl/pull/33023",
+        "ml_kem: use AVX2 instructions to improve ML-KEM performance"
+      ],
+      [
+        "https://github.com/hulkholden/n64js/pull/123",
+        "Add configurable startup workarounds for BattleTanx US"
+      ],
+      [
+        "https://github.com/Muphulusi12/Simulating-synthetic-data/issues/2",
+        "Report on Current Progress"
+      ],
+      [
+        "https://github.com/johnsoncodehk/muggle-string/pull/5",
+        "Benchmark suite: time and memory of each operation and of Vue's compileScript patterns"
+      ],
+      [
+        "https://github.com/yhwu/rsicnv/issues/2",
+        "segmentation fault"
+      ],
+      [
+        "https://github.com/Xilinx/mlir-aie/pull/3801",
+        "Single-core Kernel Optimizations and Tooling"
+      ],
+      [
+        "https://github.com/ydb-platform/ydb/pull/27065",
+        "Introduce a flexible framework for topology-based robust join order optimizer benchmarks"
+      ],
+      [
+        "https://github.com/TudorAndrei/criv/issues/89",
+        "Measure the State storage operation mix and data shape"
+      ],
+      [
+        "https://github.com/typeonce-dev/effect-machine/pull/143",
+        "Add declinable transition dispatch"
+      ],
+      [
+        "https://github.com/typeonce-dev/effect-machine/pull/141",
+        "Fix AtomMachine selectors for emitted events"
+      ],
+      [
+        "https://github.com/openssl/openssl/pull/33774",
+        "test pr please ignore"
+      ],
+      [
+        "https://github.com/typeonce-dev/effect-machine/pull/140",
+        "Add named transition branches"
+      ],
+      [
+        "https://github.com/typeonce-dev/effect-machine/pull/138",
+        "Add Stream invocation support"
+      ],
+      [
+        "https://github.com/typeonce-dev/effect-machine/pull/137",
+        "Make machine handlers one-shot"
+      ],
+      [
+        "https://github.com/typeonce-dev/effect-machine/pull/134",
+        "Fix invoke owner protocol inference"
+      ],
+      [
+        "https://github.com/typeonce-dev/effect-machine/pull/132",
+        "Fix local compound targets and add machine diagrams"
+      ],
+      [
+        "https://github.com/typeonce-dev/effect-machine/pull/130",
+        "Verify routed transition evidence"
+      ],
+      [
+        "https://github.com/typeonce-dev/effect-machine/pull/128",
+        "Prepare core transition evidence for MachineTest"
+      ],
+      [
+        "https://github.com/typeonce-dev/effect-machine/pull/127",
+        "Support unbounded conditional transition cases"
+      ],
+      [
+        "https://github.com/Sambit003/algoat/pull/37",
+        "fix(python): isolate GC and list cloning in Python benchmark harness"
+      ],
+      [
+        "https://github.com/typeonce-dev/effect-machine/pull/125",
+        "Require statically inspectable machine transitions"
+      ],
+      [
+        "https://github.com/openssl/openssl/pull/34111",
+        "test pr please ignore"
+      ],
+      [
+        "https://github.com/openssl/openssl/pull/34005",
+        "evp: use fast path parameter decoding"
+      ],
+      [
+        "https://github.com/Sabarish1407/central-neuro-proof/pull/1",
+        "KAN-13: Upgrade Spring Boot from 3.5 to 4.0 in central-neuro-proof"
+      ],
+      [
+        "https://github.com/openssl/openssl/pull/33884",
+        "dedicate thread specific variable to error stack"
+      ],
+      [
+        "https://github.com/openssl/openssl/pull/32872",
+        "Remove /Gs0 windows compiler flag"
+      ],
+      [
+        "https://github.com/jakemismas/QREP/issues/136",
+        "B2a: Confirmed read: geometry and sampling"
+      ],
+      [
+        "https://github.com/opengeos/geolibre-rust/pull/424",
+        "feat(tools): las_height_metrics \u2014 canopy height-metric raster from lidar (ArcGIS LAS Height Metrics)"
+      ],
+      [
+        "https://github.com/MatthewMckee4/karva/pull/1622",
+        "Honor pytest filterwarnings project configuration"
+      ],
+      [
+        "https://github.com/openssl/openssl/pull/33700",
+        "Improve performance of our ERR api"
+      ],
+      [
+        "https://github.com/sccn/eegprep/pull/516",
+        "Add event-aware nightly fuzz targets"
+      ],
+      [
+        "https://github.com/openssl/openssl/pull/33655",
+        "Improve OSSL_PARAM decoding time"
+      ],
+      [
+        "https://github.com/openssl/openssl/pull/33753",
+        "test pr, ignore"
+      ],
+      [
+        "https://github.com/openssl/openssl/pull/33581",
+        "inline the WPACKET interface"
+      ],
+      [
+        "https://github.com/openssl/openssl/pull/33042",
+        "Increase performance under msvc for atomic int load/store"
+      ],
+      [
+        "https://github.com/leynos/cuprum/pull/306",
+        "(#219) Judge the benchmark ratchet against a window of main runs"
+      ],
+      [
+        "https://github.com/PiesP/xcom-enhanced-gallery/issues/553",
+        "Optimize photo ZIP memory, DOM ownership checks and checksum processing"
+      ],
+      [
+        "https://github.com/typeonce-dev/effect-machine/pull/82",
+        "Consolidate invocation ownership"
+      ],
+      [
+        "https://github.com/holoros/fvs-acd/pull/9",
+        "Add AcadianGY 14.0.2, 14.0.3, 14.0.4 and 14.1, with GT1 carried as a standing failure"
+      ],
+      [
+        "https://github.com/cctsao1008/trng-iching/issues/3",
+        "Natural Phenomena \u2014 Observation, Modeling and Symbolic Representation"
+      ]
+    ]
+  },
+  {
+    "query": "\"median absolute deviation\" \"nanosecond timestamps\" in:title,body,comments",
+    "count": 4,
+    "items": [
+      [
+        "https://github.com/1337isnot1337/scientific-correctness/issues/92",
+        "[SCIPY-024] Integer timestamps can lose all median absolute deviation"
+      ],
+      [
+        "https://github.com/mdastpak/Crypto-Exchange/issues/58",
+        "Price aggregator with multi-provider feeds, VWAP, and outlier filtering"
+      ],
+      [
+        "https://github.com/apache/iotdb/pull/17871",
+        "Fix library UDF edge cases"
+      ],
+      [
+        "https://github.com/tohojo/flent/issues/106",
+        "packet loss stats"
+      ]
+    ]
+  },
+  {
+    "query": "repo:scipy/scipy \"MAD\" \"large integers\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:scipy/scipy \"median absolute deviation\" \"offset\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "\"scipy.stats\" \"median absolute deviation\" \"large offset\" in:title,body,comments",
+    "count": 1,
+    "items": [
+      [
+        "https://github.com/leenadav/Self-Evolving/issues/392",
+        "Research mailbox for Astra and Claude Opus"
+      ]
+    ]
+  },
+  {
+    "query": "\"scipy.stats.median_abs_deviation\" \"large integers\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "\"median_abs_deviation\" \"2**60\" \"SciPy\" in:title,body,comments",
+    "count": 134,
+    "items": [
+      [
+        "https://github.com/nicoskiy/test-renovate-bot/pull/31",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/thaynes43/haynes-ops/pull/5105",
+        "chore(deps): update scipy to 1.18.1"
+      ],
+      [
+        "https://github.com/blck-snwmn/TriArt/pull/146",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/34j/jordan-form/pull/211",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/ultrasphere-dev/ultrasphere/pull/464",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/34j/colormap-complex/pull/150",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/34j/ss-hankel/pull/155",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/Bhargavvvv2912/renovate-check-g-fscil/pull/16",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/Bhargavvvv2912/renovate-check-tensorgrad/pull/9",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/w4bo/iam-demo/pull/559",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/malleroid/competitive-programming/pull/10",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/Lewiscowles1986/generative_agents/pull/38",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/big-unibo/predict/pull/159",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/Bhargavvvv2912/renovate-check-concept-transformer/pull/7",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/DiamondLightSource/python-interface-to-workflows/pull/31",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/big-unibo/explain/pull/315",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/manifest-cyber/mongo/pull/191",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/w4bo/ctm/pull/280",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/eunchurn/data-spectrum-image/pull/9",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/eunchurn/uad-testing/pull/15",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/ycharts/PyPortfolioOpt/pull/9",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/big-unibo/ctm/pull/162",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/big-unibo/assess/pull/312",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/aoisupersix/git2bit/pull/38",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/baneeishaque/Raindrop-Removal-With-Light-Field-Image-Using-Image-Inpainting/pull/28",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/Andrew1021/Comparison-QRS-Detectors/pull/15",
+        "Update dependency scipy to ~=1.18.1"
+      ],
+      [
+        "https://github.com/ladzaretti-testing/alpine-node/pull/160",
+        "prefix Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/w-disaster/transcendent-multiclass/pull/9",
+        "fix(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/w4bo/teaching-handsondatapipelines/pull/100",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/ladzaretti-testing/alpine-node-cve/pull/46",
+        "prefix_from_script Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/dwij2812/UART-Spectrum-Analyzer-for-Serial-Devices/pull/10",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/ansg191-lab/containers/pull/65",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/eunchurn/perform-result-manipulation/pull/19",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/Shion1305/k8s-GitOps/pull/621",
+        "chore(deps): update scipy to v1.18.0"
+      ],
+      [
+        "https://github.com/cognitedata/data-model-examples/pull/35",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/zhangjian94cn/qlib/pull/28",
+        "fix(deps): update dependency scipy to <=1.18.0"
+      ],
+      [
+        "https://github.com/pikalab-unibo-students/master-thesis-dizio-ay2324/pull/186",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/big-unibo/iam-demo/pull/114",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/aequitas-aod/aequitas-lib/pull/14",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/eagleoflqj/sympy_beta/pull/14",
+        "chore(deps): update dependency scipy to v1.18.0"
+      ],
+      [
+        "https://github.com/Portfolio-Solver-Platform/parasol/pull/91",
+        "chore(deps): update python minor and patch updates"
+      ],
+      [
+        "https://github.com/Portfolio-Solver-Platform/ucloud-benchmark/pull/2",
+        "chore(deps): update python minor and patch updates"
+      ],
+      [
+        "https://github.com/red-hat-data-services/lm-evaluation-harness/pull/132",
+        "chore(deps): update dependency scipy to v1.17.1"
+      ],
+      [
+        "https://github.com/red-hat-data-services/lm-evaluation-harness/pull/144",
+        "chore(deps): update dependency scipy to v1.17.1"
+      ],
+      [
+        "https://github.com/ultra-trace-systems/mascope/pull/3782",
+        "fix(signal): a TOF peak that is only a fit to the baseline is weak"
+      ],
+      [
+        "https://github.com/SonyaMoisset/Blog_PYTHON/pull/351",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/ntadej/SiliconAI-Validator/pull/38",
+        "Update dependency scipy to ==1.18.* - autoclosed"
+      ],
+      [
+        "https://github.com/34j/jacobi-poly/pull/418",
+        "chore(deps): update dependency scipy to v1.18.1 - autoclosed"
+      ],
+      [
+        "https://github.com/ai-2070/biomarker-tracker/pull/15",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/thaynes43/haynes-ops/pull/4543",
+        "chore(deps): update scipy to 1.18.1 - autoclosed"
+      ],
+      [
+        "https://github.com/blck-snwmn/TriArt/pull/138",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/DavidOsipov/Keywords4CV/pull/78",
+        "Update dependency scipy to v1.18.1 - autoclosed"
+      ],
+      [
+        "https://github.com/anubissbe/image-gen/pull/35",
+        "Update dependency scipy to v1.18.1 - autoclosed"
+      ],
+      [
+        "https://github.com/DiamondLightSource/xas_toolbox/pull/9",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/w4bo/data-governance-demo/pull/23",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/neo4j/neo4j-graphrag-python/pull/671",
+        "Update dependency scipy to >=1.18.1,<2.0.0 - autoclosed"
+      ],
+      [
+        "https://github.com/AureliusIvan/iris-prediction-system/pull/20",
+        "Update dependency scipy to v1.18.1 - autoclosed"
+      ],
+      [
+        "https://github.com/drakeg/solarpower_project/pull/81",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/Giskard-AI/flare/pull/44",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/mitodl/mitx-grading-library/pull/338",
+        "Update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/rsoreq/pandas-ai/pull/91",
+        "[NEUTRAL] Update dependency scipy to v1.18.1 - autoclosed"
+      ],
+      [
+        "https://github.com/ZauJulio/FeaturesAnalyzer/pull/20",
+        "chore(deps): update dependency scipy to v1.18.1 - autoclosed"
+      ],
+      [
+        "https://github.com/boshu2/agentops/pull/1128",
+        "chore(deps): update dependency scipy to v1.18.1"
+      ],
+      [
+        "https://github.com/nicoskiy/test-renovate-bot/pull/11",
+        "Update dependency scipy to v1.18.1 - autoclosed"
+      ],
+      [
+        "https://github.com/ntadej/SiliconAI-Validator/pull/31",
+        "Update dependency scipy to ==1.18.* - autoclosed"
+      ],
+      [
+        "https://github.com/JasonGross/guarantees-based-mechanistic-interpretability/pull/241",
+        "Update dependency scipy to v1.18.1 - autoclosed"
+      ],
+      [
+        "https://github.com/birdepy/birdepy_project/pull/52",
+        "chore(deps): update dependency scipy to v1.18.1 - autoclosed"
+      ],
+      [
+        "https://github.com/vidiko/vmafx/pull/963",
+        "chore(deps): Update dependency scipy to >=1.17.1"
+      ],
+      [
+        "https://github.com/ntadej/SiliconAI-Validator/pull/28",
+        "Update dependency scipy to ==1.18.* - autoclosed"
+      ],
+      [
+        "https://github.com/projectbluefin/lab/pull/317",
+        "chore(deps): update dependency scipy to v1.18.0"
+      ],
+      [
+        "https://github.com/wayfair-incubator/extra-model/pull/589",
+        "Update dependency scipy to v1.18.0"
+      ],
+      [
+        "https://github.com/anaconda/mlflow-adsp/pull/41",
+        "chore(deps): update dependency scipy to v1.18.0"
+      ],
+      [
+        "https://github.com/FZJ-IEK3-VSA/RESKit/pull/275",
+        "Update dependency scipy to <=1.18.0 - autoclosed"
+      ],
+      [
+        "https://github.com/FZJ-IEK3-VSA/geokit/pull/350",
+        "Update scipy to <=1.18.0"
+      ],
+      [
+        "https://github.com/openplan-labs/pymapf/pull/73",
+        "Update dependency scipy to v1.18.0"
+      ],
+      [
+        "https://github.com/h1alexbel/samples-filter/pull/163",
+        "chore(deps): update dependency scipy to v1.18.0 - autoclosed"
+      ],
+      [
+        "https://github.com/akhilkarra/ai-ml-template/pull/8",
+        "Update dependency scipy to v1.18.0 - autoclosed"
+      ],
+      [
+        "https://github.com/ntadej/SiliconAI-Validator/pull/25",
+        "Update dependency scipy to ==1.17.* - autoclosed"
+      ],
+      [
+        "https://github.com/Aleph-Alpha-Research/eval-framework/pull/289",
+        "fix(deps): update dependency scipy to >=1.17.1,<2"
+      ],
+      [
+        "https://github.com/n0ctilucent/eternal-torment/pull/35",
+        "Update dependency scipy to v1.17.1"
+      ],
+      [
+        "https://github.com/borley1211/audapter/pull/42",
+        "chore(deps): update dependency scipy to v1.17.1 - autoclosed"
+      ],
+      [
+        "https://github.com/tomdewildt/stable-diffusion-experiment/pull/91",
+        "Update dependency scipy to v1.17.1"
+      ],
+      [
+        "https://github.com/Jonah-May-OSS/glados-tts/pull/57",
+        "Update dependency scipy to ~=1.17.1"
+      ],
+      [
+        "https://github.com/kmu/tafel/pull/32",
+        "fix(deps): update dependency scipy to v1.17.1 - autoclosed"
+      ],
+      [
+        "https://github.com/nocarryr/lupy/pull/20",
+        "Update dependency scipy to <=1.17.0"
+      ],
+      [
+        "https://github.com/ntadej/SiliconAI-Validator/pull/23",
+        "Update dependency scipy to ==1.17.* - autoclosed"
+      ],
+      [
+        "https://github.com/grafana-cold-storage/ai-ml-workshop/pull/8",
+        "fix(deps): update dependency scipy to <1.17.2"
+      ],
+      [
+        "https://github.com/ladzaretti-testing/alpine-rre/pull/24",
+        "Update dependency scipy to v1.17.1 - autoclosed"
+      ],
+      [
+        "https://github.com/ladzaretti-testing/alpine-node/pull/151",
+        "Update dependency scipy to v1.17.1 - autoclosed"
+      ],
+      [
+        "https://github.com/FZJ-IEK3-VSA/RESKit/pull/258",
+        "chore(deps): update dependency scipy to <=1.17.1"
+      ],
+      [
+        "https://github.com/j0rsa/home-assistant-apps/pull/87",
+        "Update dependency scipy to v1.17.1"
+      ],
+      [
+        "https://github.com/FZJ-IEK3-VSA/geokit/pull/314",
+        "Update dependency scipy to <=1.17.1"
+      ],
+      [
+        "https://github.com/jwmcglynn/donner/pull/437",
+        "chore(deps): update dependency scipy to v1.17.1 - autoclosed"
+      ],
+      [
+        "https://github.com/sleepypod/core/pull/127",
+        "chore(deps): Update scipy dependency scipy to v1.17.1"
+      ],
+      [
+        "https://github.com/linusjf/LearnPython3/pull/191",
+        "chore(deps): update dependency scipy to v1.17.1 - autoclosed"
+      ],
+      [
+        "https://github.com/ntadej/SiliconAI-Validator/pull/21",
+        "Update dependency scipy to ==1.17.* - autoclosed"
+      ],
+      [
+        "https://github.com/lightspeed-core/rag-content/pull/115",
+        "chore(deps): update dependency scipy to v1.17.1"
+      ],
+      [
+        "https://github.com/syedriko/lightspeed-core-rag-content/pull/77",
+        "Update dependency scipy to v1.17.1"
+      ],
+      [
+        "https://github.com/syedriko/lightspeed-core-rag-content/pull/55",
+        "chore(deps): update dependency scipy to v1.17.1"
+      ],
+      [
+        "https://github.com/FZJ-IEK3-VSA/FINE/pull/577",
+        "Update dependency scipy to"
+      ]
+    ]
+  },
+  {
+    "query": "\"median_abs_deviation\" \"int64\" \"nanoseconds\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  }
+]

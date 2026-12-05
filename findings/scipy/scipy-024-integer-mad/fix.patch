@@ -1,0 +1,86 @@
+diff --git a/scipy/stats/_stats_py.py b/scipy/stats/_stats_py.py
+index cede56db8ec3b04d6efe8179f8e5cb1b19faa7b7..10a6235593ae271e319ce9a096e351036c1d7e9e 100644
+--- a/scipy/stats/_stats_py.py
++++ b/scipy/stats/_stats_py.py
+@@ -3203,6 +3203,39 @@ def iqr(x, axis=None, rng=(25, 75), scale=1.0, nan_policy='propagate',
+     return out[()] if out.ndim == 0 else out
+ 
+ 
++def _integer_mad(x, axis, dtype, median, xp):
++    # Use signed coordinates. Flipping the sign bit after converting an
++    # unsigned array translates all observations by half its integer range.
++    if xp.isdtype(x.dtype, 'unsigned integer'):
++        bits = xp.iinfo(x.dtype).bits
++        x = xp.astype(x, getattr(xp, f'int{bits}')) ^ -(1 << (bits - 1))
++    x = xp_ravel(x) if axis is None else xp.moveaxis(x, axis, -1)
++    n = x.shape[-1]
++    i, j = (n - 1) // 2, n // 2
++    if is_marray(xp):
++        # Sorting the raw data lets valid maxima tie safely with the fill value.
++        raw = x._xp
++        filled = raw.where(x.mask, raw.iinfo(x.dtype).max, x.data)
++        ordered = raw.sort(filled, axis=-1)
++        count = raw.sum(raw.astype(~x.mask, raw.int64), axis=-1, keepdims=True)
++        lower = xp.asarray(raw.take_along_axis(ordered, raw.maximum(count - 1, 0) // 2,
++                                               axis=-1))
++        upper = xp.asarray(raw.take_along_axis(ordered, count // 2, axis=-1))
++    else:
++        ordered = np.partition(x, (i, j), axis=-1) if is_numpy(xp) else xp.sort(x)
++        lower, upper = ordered[..., i:i+1], ordered[..., j:j+1]
++
++    # The average of the two central integers, rounded down, without overflowing.
++    different = lower ^ upper
++    middle = (lower & upper) + (different >> 1)
++    half = xp.astype(different & 1, dtype) * 0.5
++    # The difference between the halved coordinates fits in the signed dtype
++    # even for opposite endpoints. Restore the low bits after conversion.
++    offsets = xp.astype(x // 2 - middle // 2, dtype) * 2
++    offsets = offsets + xp.astype((x % 2) - (middle % 2), dtype)
++    return median(xp.abs(offsets - half), axis=-1)
++
++
+ @xp_capabilities(skip_backends=[('dask.array', 'not supported by `quantile`')],
+                  marray=True)
+ @_axis_nan_policy_factory(
+@@ -3337,6 +3370,11 @@ def median_abs_deviation(x, axis=0, center=None, scale=1.0,
+ 
+     # Wrap the call to center() in expand_dims() so it acts like
+     # keepdims=True was used.
++    if center is xp_median and xp.isdtype(x.dtype, 'integral'):
++        dtype = xp_result_type(x, force_floating=True, xp=xp)
++        if xp.iinfo(x.dtype).max > 1 / xp.finfo(dtype).eps:
++            return _integer_mad(x, axis, dtype, xp_median, xp) / scale
++        x = xp.astype(x, dtype)
+     med = xp.expand_dims(center(x, axis=axis), axis=axis)
+     mad = xp_median(xp.abs(x - med), axis=axis)
+ 
+diff --git a/scipy/stats/tests/test_stats.py b/scipy/stats/tests/test_stats.py
+index c760bb9fcb0185effd787055c3c7164e2b7a15ea..b9e4038da701742a94387e21a341cbc199ee760c 100644
+--- a/scipy/stats/tests/test_stats.py
++++ b/scipy/stats/tests/test_stats.py
+@@ -3222,6 +3222,25 @@ class TestGZscore:
+ 
+ @make_xp_test_case(stats.median_abs_deviation)
+ class TestMedianAbsDeviation:
++
++    @pytest.mark.parametrize('dtype', ['int64', 'uint64'])
++    def test_integer_timestamp_deviation(self, dtype, xp):
++        # Nanoseconds since the epoch. The second row has median offset 128.5.
++        origin = 1_796_428_800_000_000_000
++        rows = [[origin + v for v in offsets] for offsets in
++                ([0, 1, 2, 3], [0, 128, 129, 130])]
++        x = xp.asarray(rows, dtype=getattr(xp, dtype))
++        result = stats.median_abs_deviation(x, axis=1)
++        xp_assert_equal(result, xp.asarray([1., 1.], dtype=result.dtype))
++
++    @pytest.mark.parametrize('dtype', [np.int64, np.uint64])
++    def test_integer_deviation_near_limits(self, dtype):
++        first, last = int(np.iinfo(dtype).min), int(np.iinfo(dtype).max)
++        x = np.array([[first, last - 2, last - 1, last, last],
++                      [last, first, first + 1, first + 2, first]], dtype=dtype)
++        np.testing.assert_array_equal(stats.median_abs_deviation(x, axis=1), [1., 1.])
++        # With just the two endpoints, the distance to their midpoint rounds to 2**63.
++        assert stats.median_abs_deviation(np.array([first, last], dtype)) == 2.**63
+     def setup_method(self):
+         self.dat_nan = [2.20, 2.20, 2.4, 2.4, 2.5, 2.7, 2.8, 2.9,
+                         3.03, 3.03, 3.10, 3.37, 3.4, 3.4, 3.4, 3.5,

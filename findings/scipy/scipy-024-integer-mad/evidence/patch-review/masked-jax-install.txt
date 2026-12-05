@@ -1,0 +1,3 @@
+jax int64 TypeError JAX arrays are immutable and do not support in-place item assignment
+jax uint64 TypeError JAX arrays are immutable and do not support in-place item assignment
+jax int32 TypeError JAX arrays are immutable and do not support in-place item assignment

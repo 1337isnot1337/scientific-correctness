@@ -1,0 +1,9 @@
+SciPy 1.18.1 e4e854eaa8f18d807cd3496028e257e36caa93cc
+int8: 85/85 correctly rounded, 85/85 within one ULP, 0 beyond 1e-12 relative
+uint8: 85/85 correctly rounded, 85/85 within one ULP, 0 beyond 1e-12 relative
+int16: 85/85 correctly rounded, 85/85 within one ULP, 0 beyond 1e-12 relative
+uint16: 85/85 correctly rounded, 85/85 within one ULP, 0 beyond 1e-12 relative
+int32: 85/85 correctly rounded, 85/85 within one ULP, 0 beyond 1e-12 relative
+uint32: 85/85 correctly rounded, 85/85 within one ULP, 0 beyond 1e-12 relative
+int64: 26/85 correctly rounded, 31/85 within one ULP, 53 beyond 1e-12 relative
+uint64: 34/85 correctly rounded, 40/85 within one ULP, 39 beyond 1e-12 relative

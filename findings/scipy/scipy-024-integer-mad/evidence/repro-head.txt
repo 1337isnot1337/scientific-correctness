@@ -1,0 +1,8 @@
+Python 3.14.10 NumPy 2.5.5 SciPy 2.0.0.dev0+git20261204.79534f6
+SciPy revision 79534f609a31941fc6076542cf0916400f4ac44d
+int64 offsets [0, 1, 2] actual 0.0 ns, expected 1 ns
+uint64 offsets [0, 1, 2] actual 0.0 ns, expected 1 ns
+Subtract epoch first: 1.0 ns
+int64 offsets [0, 128, 129, 130] actual 128.0 ns, expected 1 ns
+uint64 offsets [0, 128, 129, 130] actual 128.0 ns, expected 1 ns
+Subtract epoch first: 1.0 ns

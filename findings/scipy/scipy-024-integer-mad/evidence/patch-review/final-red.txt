@@ -1,0 +1,111 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_____ TestMedianAbsDeviation.test_integer_timestamp_deviation[numpy-int64] _____
+
+self = <scipy.stats.tests.test_stats.TestMedianAbsDeviation object at 0x7f44fac92c10>
+dtype = 'int64'
+xp = <module 'scipy._external.array_api_compat.numpy' from 'patch-review/before/scipy/_external/array_api_compat/numpy/__init__.py'>
+
+    @pytest.mark.parametrize('dtype', ['int64', 'uint64'])
+    def test_integer_timestamp_deviation(self, dtype, xp):
+        # Nanoseconds since the epoch. The second row has median offset 128.5.
+        origin = 1_796_428_800_000_000_000
+        rows = [[origin + v for v in offsets] for offsets in
+                ([0, 1, 2, 3], [0, 128, 129, 130])]
+        x = xp.asarray(rows, dtype=getattr(xp, dtype))
+        result = stats.median_abs_deviation(x, axis=1)
+>       xp_assert_equal(result, xp.asarray([1., 1.], dtype=result.dtype))
+E       AssertionError:
+E       Arrays are not equal
+E
+E       Mismatched elements: 2 / 2 (100%)
+E       Mismatch at indices:
+E        [0]: 0.0 (ACTUAL), 1.0 (DESIRED)
+E        [1]: 128.0 (ACTUAL), 1.0 (DESIRED)
+E       Max absolute difference among violations: 127.
+E       Max relative difference among violations: 127.
+E        ACTUAL: array([  0., 128.])
+E        DESIRED: array([1., 1.])
+
+patch-review/before/scipy/stats/tests/test_stats.py:3234: AssertionError
+____ TestMedianAbsDeviation.test_integer_timestamp_deviation[numpy-uint64] _____
+
+self = <scipy.stats.tests.test_stats.TestMedianAbsDeviation object at 0x7f44fac92d50>
+dtype = 'uint64'
+xp = <module 'scipy._external.array_api_compat.numpy' from 'patch-review/before/scipy/_external/array_api_compat/numpy/__init__.py'>
+
+    @pytest.mark.parametrize('dtype', ['int64', 'uint64'])
+    def test_integer_timestamp_deviation(self, dtype, xp):
+        # Nanoseconds since the epoch. The second row has median offset 128.5.
+        origin = 1_796_428_800_000_000_000
+        rows = [[origin + v for v in offsets] for offsets in
+                ([0, 1, 2, 3], [0, 128, 129, 130])]
+        x = xp.asarray(rows, dtype=getattr(xp, dtype))
+        result = stats.median_abs_deviation(x, axis=1)
+>       xp_assert_equal(result, xp.asarray([1., 1.], dtype=result.dtype))
+E       AssertionError:
+E       Arrays are not equal
+E
+E       Mismatched elements: 2 / 2 (100%)
+E       Mismatch at indices:
+E        [0]: 0.0 (ACTUAL), 1.0 (DESIRED)
+E        [1]: 128.0 (ACTUAL), 1.0 (DESIRED)
+E       Max absolute difference among violations: 127.
+E       Max relative difference among violations: 127.
+E        ACTUAL: array([  0., 128.])
+E        DESIRED: array([1., 1.])
+
+patch-review/before/scipy/stats/tests/test_stats.py:3234: AssertionError
+_______ TestMedianAbsDeviation.test_integer_deviation_near_limits[int64] _______
+
+self = <scipy.stats.tests.test_stats.TestMedianAbsDeviation object at 0x7f44fccdd5b0>
+dtype = <class 'numpy.int64'>
+
+    @pytest.mark.parametrize('dtype', [np.int64, np.uint64])
+    def test_integer_deviation_near_limits(self, dtype):
+        first, last = int(np.iinfo(dtype).min), int(np.iinfo(dtype).max)
+        x = np.array([[first, last - 2, last - 1, last, last],
+                      [last, first, first + 1, first + 2, first]], dtype=dtype)
+>       np.testing.assert_array_equal(stats.median_abs_deviation(x, axis=1), [1., 1.])
+E       AssertionError:
+E       Arrays are not equal
+E
+E       Mismatched elements: 2 / 2 (100%)
+E       Mismatch at indices:
+E        [0]: 0.0 (ACTUAL), 1.0 (DESIRED)
+E        [1]: 0.0 (ACTUAL), 1.0 (DESIRED)
+E       Max absolute difference among violations: 1.
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([0., 0.])
+E        DESIRED: array([1., 1.])
+
+patch-review/before/scipy/stats/tests/test_stats.py:3241: AssertionError
+______ TestMedianAbsDeviation.test_integer_deviation_near_limits[uint64] _______
+
+self = <scipy.stats.tests.test_stats.TestMedianAbsDeviation object at 0x7f44fa8f82b0>
+dtype = <class 'numpy.uint64'>
+
+    @pytest.mark.parametrize('dtype', [np.int64, np.uint64])
+    def test_integer_deviation_near_limits(self, dtype):
+        first, last = int(np.iinfo(dtype).min), int(np.iinfo(dtype).max)
+        x = np.array([[first, last - 2, last - 1, last, last],
+                      [last, first, first + 1, first + 2, first]], dtype=dtype)
+>       np.testing.assert_array_equal(stats.median_abs_deviation(x, axis=1), [1., 1.])
+E       AssertionError:
+E       Arrays are not equal
+E
+E       Mismatched elements: 1 / 2 (50%)
+E       Mismatch at index:
+E        [0]: 0.0 (ACTUAL), 1.0 (DESIRED)
+E       Max absolute difference among violations: 1.
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([0., 1.])
+E        DESIRED: array([1., 1.])
+
+patch-review/before/scipy/stats/tests/test_stats.py:3241: AssertionError
+=========================== short test summary info ============================
+FAILED patch-review/before/scipy/stats/tests/test_stats.py::TestMedianAbsDeviation::test_integer_timestamp_deviation[numpy-int64]
+FAILED patch-review/before/scipy/stats/tests/test_stats.py::TestMedianAbsDeviation::test_integer_timestamp_deviation[numpy-uint64]
+FAILED patch-review/before/scipy/stats/tests/test_stats.py::TestMedianAbsDeviation::test_integer_deviation_near_limits[int64]
+FAILED patch-review/before/scipy/stats/tests/test_stats.py::TestMedianAbsDeviation::test_integer_deviation_near_limits[uint64]
+4 failed, 1393 deselected in 3.34s

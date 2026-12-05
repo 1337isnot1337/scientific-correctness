@@ -1,0 +1,35 @@
+SciPy 2.0.0.dev0+git20261204.79534f6 NumPy 2.5.5
+600 NumPy signed/unsigned and native/swapped-endian samples; 222 failures
+first failure ('int64', [-9223372036854775785, -9223372036854775788], 0.0, 1.5)
+Traceback (most recent call last):
+  File "patch-review/check.py", line 67, in <module>
+    main()
+    ~~~~^^
+  File "patch-review/check.py", line 29, in main
+    np.testing.assert_equal(reduced,np.asarray(expected).reshape(shape))
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 380, in assert_equal
+    return assert_array_equal(actual, desired, err_msg, verbose,
+                              strict=strict)
+  File "/usr/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 1128, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header='Arrays are not equal',
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError:
+Arrays are not equal
+
+Mismatched elements: 2 / 2 (100%)
+Mismatch at indices:
+ [0, 0]: 0.0 (ACTUAL), 1.0 (DESIRED)
+ [1, 0]: 0.0 (ACTUAL), 3.0 (DESIRED)
+Max absolute difference among violations: 3.
+Max relative difference among violations: 1.
+ ACTUAL: array([[0.],
+       [0.]])
+ DESIRED: array([[1.],
+       [3.]])

@@ -1,0 +1,9 @@
+SciPy 2.0.0.dev0+git20261204.79534f6 79534f609a31941fc6076542cf0916400f4ac44d
+int8: 85/85 correctly rounded, 85/85 within one ULP, 0 beyond 1e-12 relative
+uint8: 85/85 correctly rounded, 85/85 within one ULP, 0 beyond 1e-12 relative
+int16: 85/85 correctly rounded, 85/85 within one ULP, 0 beyond 1e-12 relative
+uint16: 85/85 correctly rounded, 85/85 within one ULP, 0 beyond 1e-12 relative
+int32: 85/85 correctly rounded, 85/85 within one ULP, 0 beyond 1e-12 relative
+uint32: 85/85 correctly rounded, 85/85 within one ULP, 0 beyond 1e-12 relative
+int64: 84/85 correctly rounded, 85/85 within one ULP, 0 beyond 1e-12 relative
+uint64: 85/85 correctly rounded, 85/85 within one ULP, 0 beyond 1e-12 relative

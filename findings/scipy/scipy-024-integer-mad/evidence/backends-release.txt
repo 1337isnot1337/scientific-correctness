@@ -1,0 +1,17 @@
+SciPy 1.18.1 e4e854eaa8f18d807cd3496028e257e36caa93cc | NumPy 2.5.5 | JAX 0.12.1 cpu x64 True | marray 0.0.12 | array-api-strict 2.6.1 | PyTorch 2.15.0+cpu
+JAX CPU ordinary control: observed=1.0, reference=1.0, MATCH
+JAX CPU odd timestamps: observed=0.0, reference=1.0, MISMATCH
+JAX CPU even timestamps: observed=128.0, reference=1.0, MISMATCH
+marray NumPy ordinary control: observed=1.0, reference=1.0, MATCH
+marray NumPy odd timestamps: observed=0.0, reference=1.0, MISMATCH
+marray NumPy even timestamps: observed=128.0, reference=1.0, MISMATCH
+strict ordinary control: TypeError: array_api_strict.int64 and array_api_strict.float64 cannot be type promoted together
+strict odd timestamps: TypeError: array_api_strict.int64 and array_api_strict.float64 cannot be type promoted together
+strict even timestamps: TypeError: array_api_strict.int64 and array_api_strict.float64 cannot be type promoted together
+masked outlying int64 row: observed=0.0, reference=1.0, MISMATCH
+PyTorch CPU torch.float32 ordinary: observed=1.0, reference=1.0, MATCH
+PyTorch CPU torch.float32 odd timestamps: observed=0.0, reference=1.0, MISMATCH
+PyTorch CPU torch.float32 even timestamps: observed=0.0, reference=1.0, MISMATCH
+PyTorch CPU torch.float64 ordinary: observed=1.0, reference=1.0, MATCH
+PyTorch CPU torch.float64 odd timestamps: observed=0.0, reference=1.0, MISMATCH
+PyTorch CPU torch.float64 even timestamps: observed=128.0, reference=1.0, MISMATCH

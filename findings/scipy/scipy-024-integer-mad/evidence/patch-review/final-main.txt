@@ -1,0 +1,5 @@
+patch-review/check.py:67: DeprecationWarning: Support for NumPy masked arrays is deprecated as of SciPy 2.0.0 and will be removed in SciPy 2.4.0. See function documentation for alternatives.
+  main()
+SciPy 2.0.0.dev0+git20261204.79534f6 NumPy 2.5.5
+600 NumPy signed/unsigned and native/swapped-endian samples; 0 failures
+Axis, keepdims, masking, default/explicit median, custom center, scaling, floating NaN and empty controls passed

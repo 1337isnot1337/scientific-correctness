@@ -1,0 +1,63 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_____ TestMedianAbsDeviation.test_integer_timestamp_deviation[numpy-int64] _____
+red/scipy/stats/tests/test_stats.py:3234: in test_integer_timestamp_deviation
+    xp_assert_equal(result, xp.asarray([1., 1.], dtype=result.dtype))
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 2 / 2 (100%)
+E   Mismatch at indices:
+E    [0]: 0.0 (ACTUAL), 1.0 (DESIRED)
+E    [1]: 128.0 (ACTUAL), 1.0 (DESIRED)
+E   Max absolute difference among violations: 127.
+E   Max relative difference among violations: 127.
+E    ACTUAL: array([  0., 128.])
+E    DESIRED: array([1., 1.])
+____ TestMedianAbsDeviation.test_integer_timestamp_deviation[numpy-uint64] _____
+red/scipy/stats/tests/test_stats.py:3234: in test_integer_timestamp_deviation
+    xp_assert_equal(result, xp.asarray([1., 1.], dtype=result.dtype))
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 2 / 2 (100%)
+E   Mismatch at indices:
+E    [0]: 0.0 (ACTUAL), 1.0 (DESIRED)
+E    [1]: 128.0 (ACTUAL), 1.0 (DESIRED)
+E   Max absolute difference among violations: 127.
+E   Max relative difference among violations: 127.
+E    ACTUAL: array([  0., 128.])
+E    DESIRED: array([1., 1.])
+_______ TestMedianAbsDeviation.test_integer_deviation_near_limits[int64] _______
+red/scipy/stats/tests/test_stats.py:3241: in test_integer_deviation_near_limits
+    np.testing.assert_array_equal(stats.median_abs_deviation(x, axis=1), [1., 1.])
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 2 / 2 (100%)
+E   Mismatch at indices:
+E    [0]: 0.0 (ACTUAL), 1.0 (DESIRED)
+E    [1]: 0.0 (ACTUAL), 1.0 (DESIRED)
+E   Max absolute difference among violations: 1.
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([0., 0.])
+E    DESIRED: array([1., 1.])
+______ TestMedianAbsDeviation.test_integer_deviation_near_limits[uint64] _______
+red/scipy/stats/tests/test_stats.py:3241: in test_integer_deviation_near_limits
+    np.testing.assert_array_equal(stats.median_abs_deviation(x, axis=1), [1., 1.])
+E   AssertionError:
+E   Arrays are not equal
+E
+E   Mismatched elements: 1 / 2 (50%)
+E   Mismatch at index:
+E    [0]: 0.0 (ACTUAL), 1.0 (DESIRED)
+E   Max absolute difference among violations: 1.
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([0., 1.])
+E    DESIRED: array([1., 1.])
+=========================== short test summary info ============================
+FAILED draft::TestMedianAbsDeviation::test_integer_timestamp_deviation[numpy-int64]
+FAILED draft::TestMedianAbsDeviation::test_integer_timestamp_deviation[numpy-uint64]
+FAILED draft::TestMedianAbsDeviation::test_integer_deviation_near_limits[int64]
+FAILED draft::TestMedianAbsDeviation::test_integer_deviation_near_limits[uint64]
+4 failed, 1393 deselected in 3.12s

@@ -1,0 +1,23 @@
+Python 3.14.10 NumPy 2.5.5 SciPy 1.18.1 e4e854eaa8f18d807cd3496028e257e36caa93cc
+timestamp origin 1796428800000000000
+odd elapsed time: scipy=1.0, reference=1.0, MATCH
+odd timestamps int64: scipy=0.0, reference=1.0, MISMATCH
+odd timestamps uint64: scipy=0.0, reference=1.0, MISMATCH
+even fractional MAD elapsed time: scipy=0.5, reference=0.5, MATCH
+even fractional MAD timestamps int64: scipy=0.0, reference=0.5, MISMATCH
+even fractional MAD timestamps uint64: scipy=0.0, reference=0.5, MISMATCH
+inflated MAD elapsed time: scipy=1.0, reference=1.0, MATCH
+inflated MAD timestamps int64: scipy=128.0, reference=1.0, MISMATCH
+inflated MAD timestamps uint64: scipy=128.0, reference=1.0, MISMATCH
+ties and outlier elapsed time: scipy=1.0, reference=1.0, MATCH
+ties and outlier timestamps int64: scipy=0.0, reference=1.0, MISMATCH
+ties and outlier timestamps uint64: scipy=0.0, reference=1.0, MISMATCH
+full int64 range with central cluster: scipy=1.0, reference=1.0, MATCH
+full int64 range with positive cluster: scipy=0.0, reference=1.0, MISMATCH
+opposite signed extrema: scipy=9.223372036854776e+18, reference=9.223372036854776e+18, MATCH
+full uint64 range with high cluster: scipy=0.0, reference=1.0, MISMATCH
+axis 0: scipy=[0.0, 0.0, 128.0, 128.0], reference=[0.0, 63.5, 63.5, 63.5], MISMATCH
+axis 1, scale 2: scipy=[64.0, 0.0], reference=[0.5, 0.5], MISMATCH
+flattened: scipy=0.0, reference=2.5, MISMATCH
+axis -1, keepdims: scipy=[[128.0], [0.0]], reference=[[1.0], [1.0]], MISMATCH
+custom integer origin: scipy=1.0, reference=1.0, MATCH

@@ -1,0 +1,17 @@
+SciPy 2.0.0.dev0+git20261204.79534f6 79534f609a31941fc6076542cf0916400f4ac44d | NumPy 2.5.5 | JAX 0.12.1 cpu x64 True | marray 0.0.12 | array-api-strict 2.6.1 | PyTorch 2.15.0+cpu
+JAX CPU ordinary control: observed=1.0, reference=1.0, MATCH
+JAX CPU odd timestamps: observed=1.0, reference=1.0, MATCH
+JAX CPU even timestamps: observed=1.0, reference=1.0, MATCH
+marray NumPy ordinary control: observed=1.0, reference=1.0, MATCH
+marray NumPy odd timestamps: observed=1.0, reference=1.0, MATCH
+marray NumPy even timestamps: observed=1.0, reference=1.0, MATCH
+strict ordinary control: observed=1.0, reference=1.0, MATCH
+strict odd timestamps: observed=1.0, reference=1.0, MATCH
+strict even timestamps: observed=1.0, reference=1.0, MATCH
+masked outlying int64 row: observed=1.0, reference=1.0, MATCH
+PyTorch CPU torch.float32 ordinary: observed=1.0, reference=1.0, MATCH
+PyTorch CPU torch.float32 odd timestamps: observed=1.0, reference=1.0, MATCH
+PyTorch CPU torch.float32 even timestamps: observed=1.0, reference=1.0, MATCH
+PyTorch CPU torch.float64 ordinary: observed=1.0, reference=1.0, MATCH
+PyTorch CPU torch.float64 odd timestamps: observed=1.0, reference=1.0, MATCH
+PyTorch CPU torch.float64 even timestamps: observed=1.0, reference=1.0, MATCH

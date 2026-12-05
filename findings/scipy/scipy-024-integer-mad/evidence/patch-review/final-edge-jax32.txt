@@ -1,0 +1,6 @@
+patch-review/install/scipy/stats/_quantile.py:466: UserWarning: Explicitly requested dtype int64 requested in astype is not available, and will be truncated to dtype int32. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  return ((1 - g) * xp.take_along_axis(y, xp.astype(j, xp.int64), axis=-1)
+patch-review/install/scipy/stats/_quantile.py:467: UserWarning: Explicitly requested dtype int64 requested in astype is not available, and will be truncated to dtype int32. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  + g * xp.take_along_axis(y, xp.astype(jp1, xp.int64), axis=-1))
+jax six empty/scalar reductions passed
+JAX compiled MAD passed; x64 enabled: False

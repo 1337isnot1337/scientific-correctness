@@ -1,0 +1,9 @@
+SciPy 2.0.0.dev0+git20261204.79534f6 NumPy 2.5.5 median microseconds per call
+128 int32 201.44
+128 int64 200.23
+128 timestamps 225.65
+128 float64 209.44
+65536 int32 1910.62
+65536 int64 2092.74
+65536 timestamps 1977.21
+65536 float64 1473.19
