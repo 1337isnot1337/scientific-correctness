@@ -2,7 +2,7 @@
 
 A public review registry for numerical and statistical results in scientific software. Each finding links a small example, its expected result, the upstream revision examined, and the evidence gathered so far. The original investigations used AI assistance. The issues track independent review.
 
-**92 records across 16 projects.** 90 have draft fixes and regression tests. The pandas `corrwith` record has a regression test and earlier implementation proposals. The PyTorch interpolation record has a reproducer and an earlier report. Two investigations of xarray weighted quantiles share one record.
+**93 records across 16 projects.** 91 have draft fixes and regression tests. The pandas `corrwith` record has a regression test and earlier implementation proposals. The PyTorch interpolation record has a reproducer and an earlier report. Two investigations of xarray weighted quantiles share one record.
 
 [Open review queue](https://github.com/1337isnot1337/scientific-correctness/issues) · [Pilot reviews](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+label%3Apilot) · [Reviewer guide](REVIEWING.md) · [Screening and known cases](screening/README.md) · [Default-branch comparison](prior-art/default-branches.md) · [Fresh-clone verification](archive/clone-verification/README.md) · [Audit, December 4](archive/audit-2026-12-04/README.md)
 
@@ -14,6 +14,7 @@ The patch column describes the material in this repository. Review issues carry 
 | --- | --- | --- | --- | :---: |
 | ASTROPY-001 | [Astropy splits simultaneous observations across a shared bin edge](findings/astropy/astropy-001-downsample-shared-edge/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/49) | Pending |
 | ASTROPY-002 | [Astropy downsampling can truncate means and wrap sums](findings/astropy/astropy-002-downsample-reduction-dtype/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/50) | Pending |
+| ASTROPY-003 | [Astropy Kuiper false positive probabilities exceed one, vanish or turn complex below the minimum score](findings/astropy/astropy-003-kuiper-below-minimum/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/93) | Pending |
 | CPYTHON-001 | [Nearly equal standard deviations can give the wrong normal overlap](findings/cpython/cpython-001-normal-overlap/README.md) | Draft fix · related prior work | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/71) | Pending |
 | CPYTHON-002 | [Bounded kernel density estimates can give negative cumulative probabilities](findings/cpython/cpython-002-kde-bounds/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/72) | Pending |
 | DASK-001 | [Dask returns Pearson correlation coefficients outside the documented bounds](findings/dask/dask-001-corrcoef-bounds/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/4) | [✅](archive/audit-2026-12-04/README.md) |
