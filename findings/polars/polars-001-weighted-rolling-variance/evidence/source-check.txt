@@ -1,0 +1,48 @@
+Source verification, 2026-12-05 05:29 UTC
+
+main:     bb50785ef016b8eddbf5c637c9ee31761558aab8 (2026-12-04)
+py-2.2.0: 08b2814ce6386c0efe0fea512912353f42a8b7b6 (2026-11-24)
+
+crates/polars-compute/src/rolling/no_nulls/mod.rs       c281d98ab0d4  identical in py-2.2.0
+crates/polars-compute/src/rolling/no_nulls/moment.rs    2c34142d43fd  identical in py-2.2.0
+crates/polars-compute/src/rolling/nulls/moment.rs       fe99df8c4707  identical in py-2.2.0
+crates/polars-compute/src/rolling/mod.rs                29c1a5f53c21  identical in py-2.2.0
+
+Kernel at main (crates/polars-compute/src/rolling/no_nulls/mod.rs, lines 139-154):
+fn compute_var_weights<T>(vals: &[T], weights: &[T]) -> T
+where
+    T: Float + std::ops::AddAssign,
+{
+    // Compute weighted mean and weighted sum of squares in a single pass
+    let (wssq, wmean, total_weight) = vals.iter().zip(weights).fold(
+        (T::zero(), T::zero(), T::zero()),
+        |(wssq, wsum, wtot), (&v, &w)| (wssq + v * v * w, wsum + v * w, wtot + w),
+    );
+    if total_weight.is_zero() {
+        T::zero() // Will get masked to null.
+    } else {
+        let mean = wmean / total_weight;
+        (wssq / total_weight) - (mean * mean)
+    }
+}
+
+Weighted dispatch at main (crates/polars-compute/src/rolling/no_nulls/moment.rs, lines 31-49):
+        Some(weights) => {
+            // Validate and standardize the weights like we do for the mean. This definition is fine
+            // because frequency weights and unbiasing don't make sense for rolling operations.
+            let mut wts = no_nulls::coerce_weights(weights);
+            let wsum = wts.iter().fold(T::zero(), |acc, x| acc + *x);
+            polars_ensure!(
+                wsum != T::zero(),
+                ComputeError: "Weighted variance is undefined if weights sum to 0"
+            );
+            wts.iter_mut().for_each(|w| *w = *w / wsum);
+            super::rolling_apply_weights(
+                values,
+                window_size,
+                min_samples,
+                offset_fn,
+                compute_var_weights,
+                &wts,
+                center,
+            )

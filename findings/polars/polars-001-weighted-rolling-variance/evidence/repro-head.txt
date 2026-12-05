@@ -1,0 +1,28 @@
+polars 2.2.0
+
+Float32 temperatures (K), triangular weights
+  weights [1.0, 2.0, 1.0], dtype Float32
+  end    rolling_var(weights)    rolling_std(weights)    exact weighted var  unweighted rolling_var
+    2               0.0078125      0.0883883461356163       0.0001688126358  0.00015558820450678468
+    3              -0.0078125                     nan       0.0001686981414  0.00015552031982224435
+    4                     0.0                     0.0       0.0001997803338   0.0002663737686816603
+    5                     0.0                     0.0       0.0001686981414  0.00015552031982224435
+
+Float32 temperatures (K), unit weights
+  weights [1.0, 1.0, 1.0], dtype Float32
+  end    rolling_var(weights)    rolling_std(weights)    exact weighted var  unweighted rolling_var
+    2                     0.0                     0.0        0.000155588198  0.00015558820450678468
+    3               0.0078125      0.0883883461356163        0.000155520315  0.00015552031982224435
+    4              -0.0078125                     nan       0.0002663737784   0.0002663737686816603
+    5               0.0078125      0.0883883461356163        0.000155520315  0.00015552031982224435
+
+Float64 values near 1e9, unit weights
+  weights [1.0, 1.0, 1.0, 1.0], dtype Float64
+  end    rolling_var(weights)    rolling_std(weights)    exact weighted var  unweighted rolling_var
+    3                  -256.0                     nan        0.005468746275   0.0054687477648265315
+
+Control without offset, unit weights
+  weights [1.0, 1.0, 1.0, 1.0], dtype Float64
+  end    rolling_var(weights)    rolling_std(weights)    exact weighted var  unweighted rolling_var
+    3   0.0054687499999999944     0.07395099728874516            0.00546875              0.00546875
+

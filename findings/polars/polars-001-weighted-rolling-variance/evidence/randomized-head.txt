@@ -1,0 +1,7 @@
+polars 2.2.0
+Float64: 20000 windows, worst relative error 52.6, negative 3, non-finite 0
+  worst case values=[23975955.42264749, 23975955.536573548]
+             weights=[2.0653288883918806, 0.6828419353446845] got=-0.125 exact=0.0024236398612731587
+Float32: 20000 windows, worst relative error 6.31e+08, negative 3466, non-finite 0
+  worst case values=[544.9566040039062, 544.95654296875]
+             weights=[0.03902442753314972, 1.3880668878555298] got=-0.0625 exact=9.908399989164755e-11

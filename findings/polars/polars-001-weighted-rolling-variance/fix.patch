@@ -1,0 +1,74 @@
+diff --git a/crates/polars-compute/src/rolling/no_nulls/mod.rs b/crates/polars-compute/src/rolling/no_nulls/mod.rs
+index c281d98..482cf23 100644
+--- a/crates/polars-compute/src/rolling/no_nulls/mod.rs
++++ b/crates/polars-compute/src/rolling/no_nulls/mod.rs
+@@ -140,17 +140,28 @@ fn compute_var_weights<T>(vals: &[T], weights: &[T]) -> T
+ where
+     T: Float + std::ops::AddAssign,
+ {
+-    // Compute weighted mean and weighted sum of squares in a single pass
+-    let (wssq, wmean, total_weight) = vals.iter().zip(weights).fold(
+-        (T::zero(), T::zero(), T::zero()),
+-        |(wssq, wsum, wtot), (&v, &w)| (wssq + v * v * w, wsum + v * w, wtot + w),
+-    );
++    // Center on the weighted mean before squaring. The one-pass form
++    // E[x^2] - E[x]^2 cancels catastrophically when the values share a
++    // large offset, and can then return a negative variance. The second sum
++    // corrects for rounding error in the mean (corrected two-pass algorithm).
++    let (wsum, total_weight) = vals
++        .iter()
++        .zip(weights)
++        .fold((T::zero(), T::zero()), |(wsum, wtot), (&v, &w)| {
++            (wsum + v * w, wtot + w)
++        });
+     if total_weight.is_zero() {
+-        T::zero() // Will get masked to null.
+-    } else {
+-        let mean = wmean / total_weight;
+-        (wssq / total_weight) - (mean * mean)
++        return T::zero(); // Will get masked to null.
+     }
++    let mean = wsum / total_weight;
++    let (wssd, wsd) =
++        vals.iter()
++            .zip(weights)
++            .fold((T::zero(), T::zero()), |(wssd, wsd), (&v, &w)| {
++                let d = v - mean;
++                (wssd + w * d * d, wsd + w * d)
++            });
++    (wssd - wsd * wsd / total_weight) / total_weight
+ }
+ 
+ pub(crate) fn compute_sum_weights<T>(values: &[T], weights: &[T]) -> T
+diff --git a/py-polars/tests/unit/operations/rolling/test_rolling.py b/py-polars/tests/unit/operations/rolling/test_rolling.py
+index 3a4a09e..8d2c627 100644
+--- a/py-polars/tests/unit/operations/rolling/test_rolling.py
++++ b/py-polars/tests/unit/operations/rolling/test_rolling.py
+@@ -841,6 +841,27 @@ def test_rolling_var_numerical_stability_5197() -> None:
+     assert res[:4] == [None] * 4
+ 
+ 
++@pytest.mark.parametrize(
++    ("dtype", "offset", "step"),
++    [(pl.Float64, 2.0**30, 1.0), (pl.Float32, 2.0**12, 0.25)],
++)
++def test_rolling_var_weights_numerical_stability(
++    dtype: PolarsDataType, offset: float, step: float
++) -> None:
++    # Every window is [0, 1, 2] * step + offset with weights [1, 2, 1], so the
++    # weighted variance is exactly step**2 / 2, regardless of the offset.
++    s = pl.Series([offset + k * step for k in range(5)], dtype=dtype)
++    var = step**2 / 2
++    assert_series_equal(
++        s.rolling_var(3, weights=[1.0, 2.0, 1.0]),
++        pl.Series([None, None, var, var, var], dtype=dtype),
++    )
++    assert_series_equal(
++        s.rolling_std(3, weights=[1.0, 2.0, 1.0]),
++        pl.Series([None, None, *[var**0.5] * 3], dtype=dtype),
++    )
++
++
+ def test_rolling_iter() -> None:
+     df = pl.DataFrame(
+         {

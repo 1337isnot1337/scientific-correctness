@@ -1,0 +1,96 @@
+# Prior-art searches, 2026-12-05 05:27 UTC
+
+GitHub search API, repo:pola-rs/polars, issues and pull requests, open and closed.
+
+## `rolling_var weights`
+total 7
+- #17103 open 2024-06-21 issue: If I pass weights to rolling_var, the actual ddof will be 0 no matter what ddof I passed
+- #10163 open 2023-07-29 issue: consolidate the interface between time series operators
+- #28290 closed 2026-07-08 issue: rolling_skew / rolling_kurtosis keep a stale residue after a large value exits the window
+- #27108 closed 2026-03-31 PR: feat(rust): Expose fixed-size rolling window expressions in Python visitor
+- #23485 closed 2025-07-09 PR: fix: Rolling mean with weights incorrect when min_samples < window_size
+- #7999 closed 2023-04-05 issue: ddof in polars.Expr.rolling_std
+- #2350 closed 2022-01-12 issue: incorrect output for weighted, centered rolling_std
+
+## `rolling_std weights`
+total 10
+- #13771 open 2024-01-16 issue: support weight in rolling function when sample contains null
+- #8861 open 2023-05-15 issue: feature: .rolling_slope()
+- #28290 closed 2026-07-08 issue: rolling_skew / rolling_kurtosis keep a stale residue after a large value exits the window
+- #23485 closed 2025-07-09 PR: fix: Rolling mean with weights incorrect when min_samples < window_size
+- #19825 closed 2024-11-16 issue: Rolling Expr claims to support timedelta but doesn't appear to
+- #16102 closed 2024-05-07 PR: feat(rust!): separate `rolling_*_by` from `rolling_*(..., by=...)` in Rust
+- #7999 closed 2023-04-05 issue: ddof in polars.Expr.rolling_std
+- #9609 closed 2023-06-29 PR: fix(rust, python): redo weighted rolling var
+- #2350 closed 2022-01-12 issue: incorrect output for weighted, centered rolling_std
+- #2283 closed 2022-01-06 PR: add rolling options to rolling_apply
+
+## `weighted rolling variance`
+total 8
+- #31047 closed 2026-11-24 PR: fix: Check the input dtype of rolling functions at planning, and return Float16 for Float16
+- #31247 closed 2026-12-01 PR: chore(python): Bump the python group in /py-polars with 22 updates
+- #30503 closed 2026-11-01 PR: chore(python): Bump the python group across 1 directory with 22 updates
+- #10016 closed 2023-07-21 issue: Configure handling of null values in aggregations
+- #8941 closed 2023-05-20 issue: Rolling weighted mean and variance are incorrect
+- #9609 closed 2023-06-29 PR: fix(rust, python): redo weighted rolling var
+- #9292 closed 2023-06-07 PR: fix(rust, python): fix rolling weighted mean
+- #2148 closed 2021-12-23 issue: Exponentially Weighted Moving Average
+
+## `weighted variance cancellation`
+total 2
+- #19652 open 2024-11-05 issue: Implement ewm_std_by, ewm_var_by
+- #28620 closed 2026-07-31 issue: ewm_var/ewm_std with bias=False degrade and finally return null across a long null run (ignore_nulls=False)
+
+## `rolling_var negative`
+total 2
+- #21677 closed 2025-03-10 issue: Regression in 1.24: NaN in rolling_std/ negative rolling_var
+- #4301 closed 2022-08-06 issue: rolling_var returning negative values, leading to nan when using rolling_std
+
+## `rolling_std NaN weights`
+total 1
+- #8861 open 2023-05-15 issue: feature: .rolling_slope()
+
+## `compute_var_weights`
+total 1
+- #8941 closed 2023-05-20 issue: Rolling weighted mean and variance are incorrect
+
+## `rolling var weights precision`
+total 2
+- #28290 closed 2026-07-08 issue: rolling_skew / rolling_kurtosis keep a stale residue after a large value exits the window
+- #7999 closed 2023-04-05 issue: ddof in polars.Expr.rolling_std
+
+## `rolling_var weights ddof`
+total 3
+- #17103 open 2024-06-21 issue: If I pass weights to rolling_var, the actual ddof will be 0 no matter what ddof I passed
+- #27108 closed 2026-03-31 PR: feat(rust): Expose fixed-size rolling window expressions in Python visitor
+- #7999 closed 2023-04-05 issue: ddof in polars.Expr.rolling_std
+
+## `weighted rolling std negative`
+total 0
+
+## `rolling weighted variance numerically unstable`
+total 0
+
+## `rolling_var weights float32`
+total 0
+
+## `rolling_std weights large values`
+total 1
+- #28290 closed 2026-07-08 issue: rolling_skew / rolling_kurtosis keep a stale residue after a large value exits the window
+
+## `catastrophic cancellation rolling`
+total 0
+
+## Commits touching crates/polars-compute/src/rolling/no_nulls/mod.rs (newest 15)
+- ef042e6e25 2026-11-03 fix: Stale usage of `min_samples` instead of `min_periods` (#30306)
+- 9447f2ad9f 2026-09-17 refactor(rust): Rename arrow(-format) to polars-arrow(-format) (#29356)
+- 3529f60c79 2026-09-09 fix: Rolling quantile should respect window trimming (#29200)
+- 696314e9e9 2026-01-26 fix: Consider the "current location" of an item when computing `rolling_rank_by` (#26287)
+- ff1e72b67e 2026-01-14 feat: Add nulls support for all rolling_by operations (#26081)
+- f33ad61dd8 2025-10-09 feat: Implement `{Expr,Series}.rolling_rank()` (#24776)
+- 042fedc3dd 2025-09-24 fix: Panic in zero-weight rolling mean/var (#24596)
+- 92c77cc32c 2025-08-25 fix: Rolling_mean handle centered weights with len(values) < window_size (#24158)
+- 6c5a27dac6 2025-08-15 fix: Rolling mean with weights incorrect when min_samples < window_size (#23485)
+- 3cfa7cdb1b 2025-04-21 perf: Use optimize rolling_quantile with varying window sizes (#22353)
+- beebada899 2025-04-18 perf: Dedicated `rolling_skew` kernel (#22333)
+- b35bc7be82 2025-02-27 chore: Move rolling to polars-compute (#21503)

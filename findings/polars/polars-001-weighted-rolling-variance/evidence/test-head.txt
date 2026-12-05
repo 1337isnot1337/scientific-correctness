@@ -1,0 +1,70 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/cinna/bugs/.polars-screen/main-venv, got /home/cinna/bugs/.polars-screen/src/py-polars/../../main-venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/cinna/bugs/.polars-screen/main-venv, got /home/cinna/bugs/.polars-screen/src/py-polars/../../main-venv
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/cinna/bugs/.polars-screen/src/py-polars
+configfile: pyproject.toml
+plugins: xdist-3.8.0, hypothesis-6.170.28
+collected 352 items / 350 deselected / 2 selected
+
+tests/unit/operations/rolling/test_rolling.py FF                         [100%]
+
+=================================== FAILURES ===================================
+____ test_rolling_var_weights_numerical_stability[Float64-1073741824.0-1.0] ____
+tests/unit/operations/rolling/test_rolling.py:855: in test_rolling_var_weights_numerical_stability
+    assert_series_equal(
+src/polars/_utils/expired.py:114: in wrapper
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/polars/_utils/deprecation.py:106: in wrapper
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/polars/_utils/deprecation.py:106: in wrapper
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Series are different (values not within tolerance)
+E   [left]: shape: (3,)
+E   Series: '' [f64]
+E   [
+E   	0.0
+E   	0.0
+E   	0.0
+E   ]
+E   [right]: shape: (3,)
+E   Series: '' [f64]
+E   [
+E   	0.5
+E   	0.5
+E   	0.5
+E   ]
+______ test_rolling_var_weights_numerical_stability[Float32-4096.0-0.25] _______
+tests/unit/operations/rolling/test_rolling.py:855: in test_rolling_var_weights_numerical_stability
+    assert_series_equal(
+src/polars/_utils/expired.py:114: in wrapper
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/polars/_utils/deprecation.py:106: in wrapper
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/polars/_utils/deprecation.py:106: in wrapper
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Series are different (values not within tolerance)
+E   [left]: shape: (3,)
+E   Series: '' [f32]
+E   [
+E   	0.0
+E   	0.0
+E   	0.0
+E   ]
+E   [right]: shape: (3,)
+E   Series: '' [f32]
+E   [
+E   	0.03125
+E   	0.03125
+E   	0.03125
+E   ]
+=========================== short test summary info ============================
+FAILED tests/unit/operations/rolling/test_rolling.py::test_rolling_var_weights_numerical_stability[Float64-1073741824.0-1.0]
+FAILED tests/unit/operations/rolling/test_rolling.py::test_rolling_var_weights_numerical_stability[Float32-4096.0-0.25]
+====================== 2 failed, 350 deselected in 0.28s =======================

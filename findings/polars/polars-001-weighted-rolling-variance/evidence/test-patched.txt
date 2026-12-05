@@ -1,0 +1,12 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/cinna/bugs/.polars-screen/main-venv, got /home/cinna/bugs/.polars-screen/src/py-polars/../../main-venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/cinna/bugs/.polars-screen/main-venv, got /home/cinna/bugs/.polars-screen/src/py-polars/../../main-venv
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/cinna/bugs/.polars-screen/src/py-polars
+configfile: pyproject.toml
+plugins: xdist-3.8.0, hypothesis-6.170.28
+collected 352 items / 350 deselected / 2 selected
+
+tests/unit/operations/rolling/test_rolling.py ..                         [100%]
+
+====================== 2 passed, 350 deselected in 0.86s =======================

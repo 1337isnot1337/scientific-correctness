@@ -1,0 +1,19 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/cinna/bugs/.polars-screen/main-venv, got /home/cinna/bugs/.polars-screen/src/py-polars/../../main-venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/cinna/bugs/.polars-screen/main-venv, got /home/cinna/bugs/.polars-screen/src/py-polars/../../main-venv
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/cinna/bugs/.polars-screen/src/py-polars
+configfile: pyproject.toml
+plugins: xdist-3.8.0, hypothesis-6.170.28
+created: 6/6 workers
+6 workers [552 items]
+
+........................................................................ [ 13%]
+........................................................................ [ 26%]
+........................................................................ [ 39%]
+........................................................................ [ 52%]
+........................................................................ [ 65%]
+........................................................................ [ 78%]
+........................................................................ [ 91%]
+................................................                         [100%]
+============================= 552 passed in 4.04s ==============================
