@@ -2,7 +2,7 @@
 
 A public review registry for numerical and statistical results in scientific software. Each finding links a small example, its expected result, the upstream revision examined, and the evidence gathered so far. The original investigations used AI assistance. The issues track independent review.
 
-**77 records across 15 projects.** 75 have draft fixes and regression tests. The pandas `corrwith` record has a regression test and earlier implementation proposals. The PyTorch interpolation record has a reproducer and an earlier report. Two investigations of xarray weighted quantiles share one record.
+**78 records across 15 projects.** 76 have draft fixes and regression tests. The pandas `corrwith` record has a regression test and earlier implementation proposals. The PyTorch interpolation record has a reproducer and an earlier report. Two investigations of xarray weighted quantiles share one record.
 
 [Open review queue](https://github.com/1337isnot1337/scientific-correctness/issues) · [Pilot reviews](https://github.com/1337isnot1337/scientific-correctness/issues?q=is%3Aissue+label%3Apilot) · [Reviewer guide](REVIEWING.md) · [Screening and known cases](screening/README.md) · [Default-branch comparison](prior-art/default-branches.md) · [Fresh-clone verification](archive/clone-verification/README.md) · [Audit, December 4](archive/audit-2026-12-04/README.md)
 
@@ -37,6 +37,7 @@ The patch column describes the material in this repository. Review issues carry 
 | NUMPY-008 | [NumPy histogram density changes with axis order or weight scale](findings/numpy/numpy-008-histogram-density-range/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/61) | Pending |
 | NUMPY-009 | [NumPy complex sign loses direction at the limits of the floating-point range](findings/numpy/numpy-009-complex-sign-magnitude/README.md) | Draft fix | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/64) | Pending |
 | NUMPY-010 | [NumPy masked covariance and correlation discard the imaginary part of observations](findings/numpy/numpy-010-masked-complex-covariance/README.md) | Draft fix · related prior work | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/65) | Pending |
+| NUMPY-011 | [NumPy isclose accepts distant finite complex values](findings/numpy/numpy-011-isclose-finite-complex/README.md) | Draft fix · related prior work | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/66) | Pending |
 | NUMPY-012 | [The byte order of integer coordinates changes the slope returned by NumPy](findings/numpy/numpy-012-gradient-byte-order/README.md) | Draft fix · earlier working proposal | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/70) | Pending |
 | NUMPY-013 | [NumPy missing-data variance and standard deviation ignore wider precision when squaring](findings/numpy/numpy-013-nanvar-precision/README.md) | Draft fix · related prior work | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/76) | Pending |
 | NUMPY-014 | [Periodic interpolation loses the phase of large integer timestamps](findings/numpy/numpy-014-periodic-integer-interpolation/README.md) | Draft fix · related prior work | [Review](https://github.com/1337isnot1337/scientific-correctness/issues/77) | Pending |

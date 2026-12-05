@@ -1,0 +1,8 @@
+NumPy 2.7.0.dev0+git20261204.c8fa8d8, c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf
+reference norm = 1.9798989873E+308
+distance = 2.1213203436E+307; tolerance = 1.9798989873E+303
+reference comparison = False
+isclose = True
+allclose = True
+assert_allclose accepts the pair
+scalar isclose raises OverflowError: absolute value too large
