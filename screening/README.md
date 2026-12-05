@@ -32,4 +32,6 @@ Four records in the main catalog have particularly direct prior work. [SciPy log
 
 Additional December 3–4 screening covers Astropy, pandas, scikit-learn, statsmodels, SymPy and xarray. [Screening notes](thread-audit-2026-12-04/README.md)
 
+December 5 screening of pingouin, statsmodels, Polars, Astropy and lifelines found no further defect, and set aside known and convention-dependent cases. [Screening notes](session-2026-12-05/README.md)
+
 The December 4 screening also reproduced location sensitivity in SciPy k-statistics and L-moments, and integer overflow in scikit-learn mutual information. [Examples and earlier upstream discussions](numerical-prior-art-2026-12-04/README.md)
