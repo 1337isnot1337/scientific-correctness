@@ -1,0 +1,24 @@
+3.14.10 NumPy 2.5.5 SciPy 2.0.0.dev0+git20261205.2c6f02c
+symmetric integer shapes matched [] 0 warnings
+moderate integer overflow matched [] 0 warnings
+one trial, very unequal shapes matched [] 0 warnings
+many trials, very unequal shapes matched [] 0 warnings
+broad prior matched [] 0 warnings
+extreme mixed-width integers matched [] 0 warnings
+overflowing concentration matched [] 0 warnings
+tiny concentration matched [] 0 warnings
+concentrated asymmetric matched [] 0 warnings
+reflected endpoint matched [] 0 warnings
+adjacent floating shapes matched [] 0 warnings
+adjacent big floating shapes matched [] 0 warnings
+adjacent integer shapes matched [] 0 warnings
+vanishing limiting excess matched [] 0 warnings
+finite excess near double limit matched [] 0 warnings
+reflected finite excess near double limit matched [] 0 warnings
+infinite excess matched [] 0 warnings
+zero trials matched [] 0 warnings
+many trials with subnormal probability matched [] 0 warnings
+many trials with subnormal complementary probability matched [] 0 warnings
+large variance and strong skew matched [] 0 warnings
+overflowing variance matched [] 0 warnings
+rows with differing moments 0 of 22

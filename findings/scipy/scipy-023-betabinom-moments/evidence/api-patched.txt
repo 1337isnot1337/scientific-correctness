@@ -1,0 +1,2 @@
+15 moment selections over 18 broadcast inputs matched the shifted finite-support reference.
+Custom invalid value and zero-trial mean matched.

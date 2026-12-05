@@ -1,0 +1,4 @@
+240 near-overflow excess-kurtosis checks passed; 0 warnings
+Zero-crossing control (3, 2.142857142857143, 6.857142857142857) computed -8.326672684688674e-17 reference -4.093947403305265e-17
+Zero-crossing control (60, 56.12582781456954, 168.87417218543047) computed -5.204170427930421e-18 reference -4.684871853414769e-18
+Frozen 3x3 broadcast with reflected shapes preserved all four moment identities

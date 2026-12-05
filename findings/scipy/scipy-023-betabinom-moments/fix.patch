@@ -1,0 +1,138 @@
+diff --git a/scipy/stats/_discrete_distns.py b/scipy/stats/_discrete_distns.py
+index 32f01e31f883ee9d9532b3382c4cedf2fd9fc9d4..bc25a1c304f62a226115091ed5dd577912f2abe5 100644
+--- a/scipy/stats/_discrete_distns.py
++++ b/scipy/stats/_discrete_distns.py
+@@ -254,25 +254,66 @@ class betabinom_gen(rv_discrete):
+         return exp(self._logpmf(x, n, a, b))
+ 
+     def _stats(self, n, a, b, moments='mv'):
+-        e_p = a / (a + b)
+-        e_q = 1 - e_p
+-        mu = n * e_p
+-        var = n * (a + b + n) * e_p * e_q / (a + b + 1)
++        dtype = np.result_type(n, a, b, np.float64)
++        shapes = a, b
++        n, a, b = (np.asarray(x, dtype=dtype) for x in (n, a, b))
++
++        # Keep a common binary scale for the shape sum s = a + b.
++        # Even when a/s underflows, its product with n can be representable.
++        fn, en = np.frexp(n)
++        fa, ea = np.frexp(a)
++        fb, eb = np.frexp(b)
++        es = np.maximum(ea, eb)
++        fs = np.ldexp(fa, ea-es) + np.ldexp(fb, eb-es)
++        mu = np.ldexp(fn * (fa/fs), en + ea - es)
++        if moments == 'm':
++            return mu, None, None, None
++
++        half_s = a/2 + b/2
++        inflation = 1 + ((n-1)/2) / (half_s + 0.5)
++        fi, ei = np.frexp(inflation)
++        # V = n * a*b/s**2 * (s+n)/(s+1)
++        fpq = (fa/fs) * (fb/fs)
++        epq = ea + eb - 2*es
++        fv = fn * fi * fpq
++        ev = en + ei + epq
++        with np.errstate(over='ignore'):
++            var = np.ldexp(fv, ev)
+         g1, g2 = None, None
++        if 's' in moments or 'k' in moments:
++            fv = np.where(n == 0, np.nan, fv)
++            # Preserve an integer separation smaller than one float64 spacing.
++            def parts(x):
++                x = np.asarray(x)
++                if x.dtype.kind in "iu" and x.itemsize == 8:
++                    upper, lower = np.divmod(x, x.dtype.type(2**32))
++                    return upper.astype(dtype) * 2**32, lower.astype(dtype)
++                return x.astype(dtype, copy=False), 0.
++
++            (ah, al), (bh, bl) = map(parts, shapes)
++            diff = np.ldexp((bh-ah) + (bl-al), -es) / fs  # (b-a)/s
+         if 's' in moments:
+-            g1 = 1.0 / sqrt(var)
+-            g1 *= (a + b + 2 * n) * (b - a)
+-            g1 /= (a + b + 2) * (a + b)
++            # The standard deviation may be finite even when V overflows.
++            std = np.ldexp(np.sqrt(np.ldexp(fv, ev % 2)), ev // 2)
++            with np.errstate(over='ignore'):
++                g1 = diff * (1 + (n-1)/(half_s + 1)) / std
+         if 'k' in moments:
+-            g2 = (a + b).astype(e_p.dtype)
+-            g2 *= (a + b - 1 + 6 * n)
+-            g2 += 3 * a * b * (n - 2)
+-            g2 += 6 * n ** 2
+-            g2 -= 3 * e_p * b * n * (6 - n)
+-            g2 -= 18 * e_p * e_q * n ** 2
+-            g2 *= (a + b) ** 2 * (1 + a + b)
+-            g2 /= (n * a * b * (a + b + 2) * (a + b + 3) * (a + b + n))
+-            g2 -= 3
++            # Beta excess kurtosis plus the finite-trial correction.
++            pq = np.ldexp(fpq, epq)
++            c = (half_s + 0.5) / (half_s + 1)
++            beta_num = 6 * (c*diff**2 - pq)
++            correction = (half_s/(half_s + 1)
++                          * ((half_s/(half_s + 1.5))*(1-6*pq)
++                             - 0.5/(half_s + 1.5)))
++            # Align beta_num / ((s+3)*pq) and correction / V before
++            # adding them: each term can overflow while the sum is finite.
++            fs3, es3 = np.frexp(half_s + 1.5)
++            ebeta = es3 + 1 + epq
++            e = np.minimum(ev, ebeta)
++            term1 = np.ldexp(beta_num / (fs3*fpq), e-ebeta)
++            term2 = np.ldexp(correction / fv, e-ev)
++            with np.errstate(over='ignore'):
++                g2 = np.ldexp(term1 + term2, -e)
+         return mu, var, g1, g2
+ 
+ 
+diff --git a/scipy/stats/tests/test_discrete_distns.py b/scipy/stats/tests/test_discrete_distns.py
+index 8ba8da84e2dca928426a3b5283d85f5cf29be07d..a216f090bf0389edb86a2f4736fabfcb485ff38a 100644
+--- a/scipy/stats/tests/test_discrete_distns.py
++++ b/scipy/stats/tests/test_discrete_distns.py
+@@ -156,6 +156,46 @@ def test_betabinom_stats_a_and_b_integers_gh18026(dtypes):
+     assert_allclose(betabinom.stats(n, a, b, moments='k'), -0.6904761904761907)
+ 
+ 
++@pytest.mark.parametrize("n,a,b", [
++    (10, np.int8(100), np.int8(100)),
++    (np.uint16(170), np.uint16(40000), np.uint16(39000)),
++    (1, 10**17, 2),
++    (1, 2.8e-309, 0.5),
++    (5, 1e250, 1e250),
++    (5, 1e-250, 1e-250),
++    (9, 2**60, 2**60+1),
++    (10**6, 0.5, 1.5),
++    (10**18, 1e-303, 1e22),
++])
++def test_betabinom_moments_parameter_scale(n, a, b):
++    # Use exact factorial moments E[(X)_r] = (n)_r * (a)^r / (a+b)^r,
++    # with falling factorials for n and rising factorials for the shapes.
++    from fractions import Fraction
++
++    n0 = int(n)
++    a0, b0 = [Fraction(int(x) if isinstance(x, np.integer) else x)
++              for x in (a, b)]
++    factorial = [Fraction(1)]
++    for j in range(4):
++        factorial.append(factorial[-1] * (n0-j) * (a0+j) / (a0+b0+j))
++    _, mean, f2, f3, f4 = factorial
++    r2 = mean + f2
++    r3 = mean + 3*f2 + f3
++    r4 = mean + 7*f2 + 6*f3 + f4
++    v = r2 - mean**2
++    c3 = r3 - 3*mean*r2 + 2*mean**3
++    c4 = r4 - 4*mean*r3 + 6*mean**2*r2 - 3*mean**4
++    # c3/v is well scaled for the rare-event examples in this test.
++    expected = [float(mean), float(v), float(c3/v)/np.sqrt(float(v)),
++                float(c4/v**2-3)]
++    assert_allclose(betabinom.stats(n, a, b, moments="mvsk"), expected,
++                    rtol=2e-14, atol=0)
++
++
++def test_betabinom_moments_zero_trials():
++    assert_equal(betabinom.stats(0, 2, 3, moments="mvsk"), [0, 0, np.nan, np.nan])
++
++
+ def test_betabinom_bernoulli():
+     # test limiting case that betabinom(1, a, b) = bernoulli(a / (a + b))
+     a = 2.3

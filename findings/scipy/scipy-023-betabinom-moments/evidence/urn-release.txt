@@ -1,0 +1,36 @@
+Python 3.14.10 NumPy 2.5.5 SciPy 1.18.1 e4e854eaa8f18d807cd3496028e257e36caa93cc
+int8 symmetric: n=10, a=100, b=100
+  mean: -17.857142857142858 (reference 5) MISMATCH
+  variance: -41.604823747680896 (reference 2.6119402985074629) MISMATCH
+  skew: nan (reference 0) MISMATCH
+  excess: -2.9999433245718303 (reference -0.21815622800844475) MISMATCH
+Python integer control: n=10, a=100, b=100
+  mean: 5 (reference 5) MATCH
+  variance: 2.6119402985074629 (reference 2.6119402985074629) MATCH
+  skew: 0 (reference 0) MATCH
+  excess: -0.21815622800844459 (reference -0.21815622800844475) MATCH
+rare failure: n=1, a=1e+17, b=2.0
+  mean: 1 (reference 1) MATCH
+  variance: 0 (reference 1.9999999999999998e-17) MISMATCH
+  skew: -inf (reference -223606797.74997896) MISMATCH
+  excess: 49999999999999992 (reference 50000000000000000) MATCH
+rare success reflection: n=1, a=2.0, b=1e+17
+  mean: 2.0000000000000001e-17 (reference 1.9999999999999998e-17) MATCH
+  variance: 2.0000000000000001e-17 (reference 1.9999999999999998e-17) MATCH
+  skew: 223606797.74997896 (reference 223606797.74997896) MATCH
+  excess: 49999999999999992 (reference 50000000000000000) MATCH
+large symmetric: n=5, a=1e+250, b=1e+250
+  mean: 2.5 (reference 2.5) MATCH
+  variance: 1.25 (reference 1.25) MATCH
+  skew: 0 (reference 0) MATCH
+  excess: nan (reference -0.40000000000000002) MISMATCH
+small symmetric: n=5, a=1e-250, b=1e-250
+  mean: 2.5 (reference 2.5) MATCH
+  variance: 6.25 (reference 6.25) MATCH
+  skew: 0 (reference 0) MATCH
+  excess: nan (reference -2) MISMATCH
+ordinary asymmetric: n=6, a=2.5, b=4.0
+  mean: 2.3076923076923079 (reference 2.3076923076923075) MATCH
+  variance: 2.3668639053254439 (reference 2.3668639053254439) MATCH
+  skew: 0.32647058823529407 (reference 0.32647058823529412) MATCH
+  excess: -0.63307275541795649 (reference -0.63307275541795671) MATCH

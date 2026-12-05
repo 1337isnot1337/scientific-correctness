@@ -1,0 +1,25 @@
+December 5, 2026 UTC. Initial native build and independent review: 6f9fede65849b39db0dc2526a640e44b2fa08e2c.
+Linux x86_64. CPython 3.14.10. NumPy 2.5.5. pytest 9.2.0.
+Official PyPI SciPy 1.18.1, release Git revision e4e854eaa8f18d807cd3496028e257e36caa93cc.
+scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+sha256 ac0333bdf38309aa3dcbe7e3fa7ea29e7a2c37c6ea306a757b700ded8e4596ad
+https://files.pythonhosted.org/packages/6b/89/2a844506d49651e9aa1af6ef95b6bd8031cb1d5a4375edec6155037e04cf/scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Development runtime: locally compiled SciPy 2.0.0.dev0+git20261204.6f9fede, native revision matched pin.
+Independent baseline/patch installations were copied from the native development build.
+
+scipy/stats/_discrete_distns.py
+  clean source SHA256 b316ffd93a7a10b786de27e18c25db1ae9f7ed8d5056b79d380eabf496ed7de8
+  patched SHA256 d652a965b9d98861f121e00ae5e9ac17301f65c867638c548532c3714d548317
+scipy/stats/tests/test_discrete_distns.py
+  clean source SHA256 1914547b400f15e32ad90f559f227c705d7128bac764910d436b91ffc33bd2b5
+  patched SHA256 598624a476f608694b0aa46fb07942d989b283aac01dce0cfcb61d2023eb4d1f
+fix.patch SHA256 054625f49b950c006c39e2f5a5961e2aa6dd03df88f18ea1734f3958e4532e72
+
+Replay at the newer refs/heads/main 2c6f02ccac3f678593dcee6e718b7c3657a029fd on December 5, 2026 UTC.
+The tip advanced by one commit. Only scipy/stats/_qmc.py and scipy/stats/tests/test_qmc.py changed.
+The new installation uses native libraries compiled at 6f9fede65849b39db0dc2526a640e44b2fa08e2c; no native source or build files changed between pins.
+Both changed files were installed from the new checkout. Two unrelated statistics tests in the local installation were refreshed from clean source.
+All 794 installed upstream-tracked Python files matched the new checkout byte-for-byte before applying the draft.
+The upstream tools/building/gitversion.py generated the version file. The runtime reported 2.0.0.dev0+git20261205.2c6f02c and the full new revision.
+The unchanged patch applied cleanly to the new tip. Both patched source files matched the files independently reviewed at the previous pin.
+The previous file/review digests apply identically to the new revision.

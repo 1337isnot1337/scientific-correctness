@@ -1,0 +1,1 @@
+100 exact rational equalities verified

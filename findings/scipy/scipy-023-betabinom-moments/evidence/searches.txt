@@ -1,0 +1,22 @@
+repo:scipy/scipy betabinom in:title 2
+  {'url': 'https://github.com/scipy/scipy/issues/18026', 'title': "BUG: stats: Error from e.g. `stats.betabinom.stats(10, 2, 3, moments='k')`"}
+  {'url': 'https://github.com/scipy/scipy/pull/18029', 'title': 'fix error from betabinom stats using only integers for a and b'}
+repo:scipy/scipy "betabinom" "variance" in:title,body,comments 1
+repo:scipy/scipy "betabinom" "overflow" in:title,body,comments 2
+  {'url': 'https://github.com/scipy/scipy/pull/18029', 'title': 'fix error from betabinom stats using only integers for a and b'}
+repo:scipy/scipy "betabinom.stats" in:title,body,comments 2
+  {'url': 'https://github.com/scipy/scipy/issues/18026', 'title': "BUG: stats: Error from e.g. `stats.betabinom.stats(10, 2, 3, moments='k')`"}
+  {'url': 'https://github.com/scipy/scipy/pull/18029', 'title': 'fix error from betabinom stats using only integers for a and b'}
+repo:scipy/scipy "beta-binomial" "negative variance" in:title,body,comments 0
+repo:scipy/scipy "beta-binomial" "kurtosis" in:title,body,comments 2
+  {'url': 'https://github.com/scipy/scipy/pull/19385', 'title': 'ENH: beta negative binomial distribution'}
+repo:scipy/scipy "betabinom" "cancellation" in:title,body,comments 1
+repo:scipy/scipy "beta binomial" "moments" in:title,body,comments 7
+  {'url': 'https://github.com/scipy/scipy/pull/19385', 'title': 'ENH: beta negative binomial distribution'}
+repo:scipy/scipy "betabinom" is:pr is:open in:title,body 0
+"betabinom.var" in:title,body,comments 0
+"betabinom.stats" "overflow" in:title,body,comments 1
+"beta-binomial" "negative variance" in:title,body,comments 63
+"betabinom" "negative variance" in:title,body,comments 1
+"betabinom" "1e17" in:title,body,comments 0
+"beta-binomial" "kurtosis" "overflow" in:title,body,comments 483

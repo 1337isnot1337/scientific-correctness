@@ -1,0 +1,34 @@
+Local timing in microseconds per public API call. Each row uses the median of five timeit batches.
+Both environments ran once per round, with baseline first. Three measured rounds on a shared Linux x86-64 host.
+Columns: number of parameter pairs, requested statistics, median microseconds per call.
+
+Round 1, baseline
+1 m 125.5 us per call
+1 mvsk 281.8 us per call
+10000 m 689.1 us per call
+10000 mvsk 2069.7 us per call
+Round 1, patched
+1 m 44.6 us per call
+1 mvsk 114.9 us per call
+10000 m 428.5 us per call
+10000 mvsk 2710.1 us per call
+Round 2, baseline
+1 m 33.7 us per call
+1 mvsk 78.9 us per call
+10000 m 223.5 us per call
+10000 mvsk 670.4 us per call
+Round 2, patched
+1 m 35.3 us per call
+1 mvsk 95.7 us per call
+10000 m 384.8 us per call
+10000 mvsk 2164.9 us per call
+Round 3, baseline
+1 m 32.8 us per call
+1 mvsk 73.1 us per call
+10000 m 210.6 us per call
+10000 mvsk 623.4 us per call
+Round 3, patched
+1 m 32.7 us per call
+1 mvsk 92.6 us per call
+10000 m 365.7 us per call
+10000 mvsk 2069.7 us per call
