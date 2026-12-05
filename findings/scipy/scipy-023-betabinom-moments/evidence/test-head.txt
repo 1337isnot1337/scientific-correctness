@@ -45,7 +45,7 @@ E       nan location mismatch:
 E        ACTUAL: array([-17.857143, -41.604824,        nan,  -2.999943])
 E        DESIRED: array([ 5.      ,  2.61194 ,  0.      , -0.218156])
 
-tip-red/scipy/stats/tests/test_discrete_distns.py:191: AssertionError
+tip2-red/scipy/stats/tests/test_discrete_distns.py:191: AssertionError
 _______________ test_betabinom_moments_parameter_scale[n1-a1-b1] _______________
 
 n = np.uint16(170), a = np.uint16(40000), b = np.uint16(39000)
@@ -91,7 +91,7 @@ E       nan location mismatch:
 E        ACTUAL: array([ 5.050505e+02, -1.044513e+01,           nan, -4.727775e+12])
 E        DESIRED: array([ 8.607595e+01,  4.258409e+01, -1.948064e-03, -1.181128e-02])
 
-tip-red/scipy/stats/tests/test_discrete_distns.py:191: AssertionError
+tip2-red/scipy/stats/tests/test_discrete_distns.py:191: AssertionError
 ________ test_betabinom_moments_parameter_scale[1-100000000000000000-2] ________
 
 n = 1, a = 100000000000000000, b = 2
@@ -137,7 +137,7 @@ E       inf location mismatch:
 E        ACTUAL: array([ 1.000000e+00,  0.000000e+00,          -inf, -3.008958e+34])
 E        DESIRED: array([ 1.000000e+00,  2.000000e-17, -2.236068e+08,  5.000000e+16])
 
-tip-red/scipy/stats/tests/test_discrete_distns.py:191: AssertionError
+tip2-red/scipy/stats/tests/test_discrete_distns.py:191: AssertionError
 ___________ test_betabinom_moments_parameter_scale[5-1e+250-1e+250] ____________
 
 n = 5, a = 1e+250, b = 1e+250
@@ -183,7 +183,7 @@ E       nan location mismatch:
 E        ACTUAL: array([2.5 , 1.25, 0.  ,  nan])
 E        DESIRED: array([ 2.5 ,  1.25,  0.  , -0.4 ])
 
-tip-red/scipy/stats/tests/test_discrete_distns.py:191: AssertionError
+tip2-red/scipy/stats/tests/test_discrete_distns.py:191: AssertionError
 ___________ test_betabinom_moments_parameter_scale[5-1e-250-1e-250] ____________
 
 n = 5, a = 1e-250, b = 1e-250
@@ -229,7 +229,7 @@ E       nan location mismatch:
 E        ACTUAL: array([2.5 , 6.25, 0.  ,  nan])
 E        DESIRED: array([ 2.5 ,  6.25,  0.  , -2.  ])
 
-tip-red/scipy/stats/tests/test_discrete_distns.py:191: AssertionError
+tip2-red/scipy/stats/tests/test_discrete_distns.py:191: AssertionError
 _ test_betabinom_moments_parameter_scale[9-1152921504606846976-1152921504606846977] _
 
 n = 9, a = 1152921504606846976, b = 1152921504606846977
@@ -281,7 +281,7 @@ E       Max relative difference among violations: 1.79445779e+37
 E        ACTUAL: array([ 4.500000e+00,  2.500000e-01, -5.000000e-01,  3.987684e+36])
 E        DESIRED: array([ 4.500000e+00,  2.250000e+00,  2.891206e-19, -2.222222e-01])
 
-tip-red/scipy/stats/tests/test_discrete_distns.py:191: AssertionError
+tip2-red/scipy/stats/tests/test_discrete_distns.py:191: AssertionError
 ___________ test_betabinom_moments_parameter_scale[1000000-0.5-1.5] ____________
 
 n = 1000000, a = 0.5, b = 1.5
@@ -331,7 +331,7 @@ E       Max relative difference among violations: 9.09007601e-05
 E        ACTUAL: array([ 2.500000e+05,  6.250012e+10,  1.000000e+00, -2.000178e-12])
 E        DESIRED: array([ 2.500000e+05,  6.250012e+10,  1.000000e+00, -1.999996e-12])
 
-tip-red/scipy/stats/tests/test_discrete_distns.py:191: AssertionError
+tip2-red/scipy/stats/tests/test_discrete_distns.py:191: AssertionError
 ___ test_betabinom_moments_parameter_scale[1000000000000000000-1e-303-1e+22] ___
 
 n = 1000000000000000000, a = 1e-303, b = 1e+22
@@ -377,7 +377,7 @@ E       inf location mismatch:
 E        ACTUAL: array([0.0000e+000, 0.0000e+000,         inf, 1.0005e+307])
 E        DESIRED: array([1.000000e-307, 1.000100e-307, 3.162752e+153, 1.000500e+307])
 
-tip-red/scipy/stats/tests/test_discrete_distns.py:191: AssertionError
+tip2-red/scipy/stats/tests/test_discrete_distns.py:191: AssertionError
 ______________________ test_betabinom_moments_zero_trials ______________________
 
     def test_betabinom_moments_zero_trials():
@@ -389,15 +389,15 @@ E
 E        ACTUAL: np.float64(inf)
 E        DESIRED: nan
 
-tip-red/scipy/stats/tests/test_discrete_distns.py:196: AssertionError
+tip2-red/scipy/stats/tests/test_discrete_distns.py:196: AssertionError
 =========================== short test summary info ============================
-FAILED tip-red/scipy/stats/tests/test_discrete_distns.py::test_betabinom_moments_parameter_scale[10-a0-b0]
-FAILED tip-red/scipy/stats/tests/test_discrete_distns.py::test_betabinom_moments_parameter_scale[n1-a1-b1]
-FAILED tip-red/scipy/stats/tests/test_discrete_distns.py::test_betabinom_moments_parameter_scale[1-100000000000000000-2]
-FAILED tip-red/scipy/stats/tests/test_discrete_distns.py::test_betabinom_moments_parameter_scale[5-1e+250-1e+250]
-FAILED tip-red/scipy/stats/tests/test_discrete_distns.py::test_betabinom_moments_parameter_scale[5-1e-250-1e-250]
-FAILED tip-red/scipy/stats/tests/test_discrete_distns.py::test_betabinom_moments_parameter_scale[9-1152921504606846976-1152921504606846977]
-FAILED tip-red/scipy/stats/tests/test_discrete_distns.py::test_betabinom_moments_parameter_scale[1000000-0.5-1.5]
-FAILED tip-red/scipy/stats/tests/test_discrete_distns.py::test_betabinom_moments_parameter_scale[1000000000000000000-1e-303-1e+22]
-FAILED tip-red/scipy/stats/tests/test_discrete_distns.py::test_betabinom_moments_zero_trials
-9 failed, 1 passed, 89 deselected, 13 warnings in 1.02s
+FAILED tip2-red/scipy/stats/tests/test_discrete_distns.py::test_betabinom_moments_parameter_scale[10-a0-b0]
+FAILED tip2-red/scipy/stats/tests/test_discrete_distns.py::test_betabinom_moments_parameter_scale[n1-a1-b1]
+FAILED tip2-red/scipy/stats/tests/test_discrete_distns.py::test_betabinom_moments_parameter_scale[1-100000000000000000-2]
+FAILED tip2-red/scipy/stats/tests/test_discrete_distns.py::test_betabinom_moments_parameter_scale[5-1e+250-1e+250]
+FAILED tip2-red/scipy/stats/tests/test_discrete_distns.py::test_betabinom_moments_parameter_scale[5-1e-250-1e-250]
+FAILED tip2-red/scipy/stats/tests/test_discrete_distns.py::test_betabinom_moments_parameter_scale[9-1152921504606846976-1152921504606846977]
+FAILED tip2-red/scipy/stats/tests/test_discrete_distns.py::test_betabinom_moments_parameter_scale[1000000-0.5-1.5]
+FAILED tip2-red/scipy/stats/tests/test_discrete_distns.py::test_betabinom_moments_parameter_scale[1000000000000000000-1e-303-1e+22]
+FAILED tip2-red/scipy/stats/tests/test_discrete_distns.py::test_betabinom_moments_zero_trials
+9 failed, 1 passed, 89 deselected, 13 warnings in 1.10s

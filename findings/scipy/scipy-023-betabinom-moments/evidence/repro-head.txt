@@ -1,4 +1,4 @@
-SciPy 2.0.0.dev0+git20261205.2c6f02c, NumPy 2.5.5; mean variance skew excess
+SciPy 2.0.0.dev0+git20261204.79534f6, NumPy 2.5.5; mean variance skew excess
 n=10, a=np.int8(100), b=np.int8(100)
 observed  -17.857142857142858 -41.604823747680896 nan -2.9999433245718303
 reference 5 2.6119402985074629 0 -0.21815622800844475

@@ -8,7 +8,7 @@ python reproduce.py
 python evidence/urn_reference.py
 ```
 
-The urn reference prints a verdict for each of the four moment values. To replay the development case, check out SciPy commit `2c6f02ccac3f678593dcee6e718b7c3657a029fd`, install its test dependencies, and build in an isolated environment. Run the same two scripts against that installation. [SciPy build instructions](https://docs.scipy.org/doc/scipy/building/index.html) · [Source and wheel digests](source-check.txt)
+The urn reference prints a verdict for each of the four moment values. To replay the development case, check out SciPy commit `79534f609a31941fc6076542cf0916400f4ac44d`, install its test dependencies, and build in an isolated environment. Run the same two scripts against that installation. [SciPy build instructions](https://docs.scipy.org/doc/scipy/building/index.html) · [Source and wheel digests](source-check.txt)
 
 In the checkout, set `CASE` to the absolute path to this finding. Apply the new tests on their own.
 
@@ -40,4 +40,4 @@ python evidence/boundaries.py
 python evidence/prove.py
 ```
 
-The recorded runs used the official extracted wheel and isolated installations with all 794 tracked Python files verified against this commit and native binaries from its parent. Each installed file changed by the patch matched a fresh application to the pinned source. The test-only run used the pristine implementation and the proposed tests. The timing script uses the same two development environments. [Benchmark script](timing.py) · [Timings](timing.txt) · [Broadcast checks](api-patched.txt)
+The recorded runs used the official extracted wheel and isolated installations with all 794 tracked Python files verified against this commit and native binaries from `6f9fede65849`. Each installed file changed by the patch matched a fresh application to the pinned source. The test-only run used the pristine implementation and the proposed tests. The timing script uses the same two development environments. [Benchmark script](timing.py) · [Timings](timing.txt) · [Broadcast checks](api-patched.txt)

@@ -23,3 +23,8 @@ All 794 installed upstream-tracked Python files matched the new checkout byte-fo
 The upstream tools/building/gitversion.py generated the version file. The runtime reported 2.0.0.dev0+git20261205.2c6f02c and the full new revision.
 The unchanged patch applied cleanly to the new tip. Both patched source files matched the files independently reviewed at the previous pin.
 The previous file/review digests apply identically to the new revision.
+
+Final replay at 79534f609a31941fc6076542cf0916400f4ac44d on December 5, 2026 UTC.
+The additional commit updated scipy/_lib/_array_api.py, scipy/signal/windows/_windows.py, and scipy/signal/tests/test_windows.py. No native sources changed.
+All 794 installed tracked Python sources matched this commit. The upstream version generator reported 2.0.0.dev0+git20261204.79534f6.
+Both files from the applied patch matched the independently tested revision exactly.

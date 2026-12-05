@@ -1,4 +1,4 @@
-Python 3.14.10 NumPy 2.5.5 SciPy 2.0.0.dev0+git20261205.2c6f02c 2c6f02ccac3f678593dcee6e718b7c3657a029fd
+Python 3.14.10 NumPy 2.5.5 SciPy 2.0.0.dev0+git20261204.79534f6 79534f609a31941fc6076542cf0916400f4ac44d
 int8 symmetric: n=10, a=100, b=100
   mean: 5 (reference 5) MATCH
   variance: 2.6119402985074625 (reference 2.6119402985074629) MATCH

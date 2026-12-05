@@ -1,4 +1,4 @@
-3.14.10 NumPy 2.5.5 SciPy 2.0.0.dev0+git20261205.2c6f02c
+3.14.10 NumPy 2.5.5 SciPy 2.0.0.dev0+git20261204.79534f6
 symmetric integer shapes matched [] 0 warnings
 moderate integer overflow matched [] 0 warnings
 one trial, very unequal shapes matched [] 0 warnings
