@@ -1,0 +1,112 @@
+diff --git a/sklearn/naive_bayes.py b/sklearn/naive_bayes.py
+index 33cba14..454a1d8 100644
+--- a/sklearn/naive_bayes.py
++++ b/sklearn/naive_bayes.py
+@@ -434,11 +434,9 @@ class GaussianNB(_BaseNB):
+             sample_weight = _check_sample_weight(sample_weight, X, dtype=float_dtype)
+ 
+         xp_y, _ = get_namespace(y)
+-        # If the ratio of data variance between dimensions is too small, it
+-        # will cause numerical errors. To address this, we artificially
+-        # boost the variance by epsilon, a small fraction of the standard
+-        # deviation of the largest dimension.
+-        self.epsilon_ = self.var_smoothing * xp.max(xp.var(X, axis=0))
++        # Add a fraction of the largest feature variance to the class
++        # variances used for prediction.
++        epsilon = self.var_smoothing * xp.max(xp.var(X, axis=0))
+ 
+         if first_call:
+             # This is the first call to partial_fit:
+@@ -451,6 +449,7 @@ class GaussianNB(_BaseNB):
+             self.var_ = xp.zeros(
+                 (n_classes, n_features), dtype=float_dtype, device=device
+             )
++            self._unsmoothed_var_ = xp.zeros_like(self.var_)
+ 
+             self.class_count_ = xp.zeros(n_classes, dtype=float_dtype, device=device)
+ 
+@@ -477,8 +476,9 @@ class GaussianNB(_BaseNB):
+             if X.shape[1] != self.theta_.shape[1]:
+                 msg = "Number of features %d does not match previous data %d."
+                 raise ValueError(msg % (X.shape[1], self.theta_.shape[1]))
+-            # Put epsilon back in each time
+-            self.var_[:, :] -= self.epsilon_
++            if not hasattr(self, "_unsmoothed_var_"):
++                # Models stored by older versions only have smoothed variances.
++                self._unsmoothed_var_ = self.var_ - self.epsilon_
+ 
+         classes = self.classes_
+ 
+@@ -504,14 +504,19 @@ class GaussianNB(_BaseNB):
+                 N_i = X_i.shape[0]
+ 
+             new_theta, new_sigma = self._update_mean_variance(
+-                self.class_count_[i], self.theta_[i, :], self.var_[i, :], X_i, sw_i
++                self.class_count_[i],
++                self.theta_[i, :],
++                self._unsmoothed_var_[i, :],
++                X_i,
++                sw_i,
+             )
+ 
+             self.theta_[i, :] = new_theta
+-            self.var_[i, :] = new_sigma
++            self._unsmoothed_var_[i, :] = new_sigma
+             self.class_count_[i] += N_i
+ 
+-        self.var_[:, :] += self.epsilon_
++        self.epsilon_ = epsilon
++        self.var_[:, :] = self._unsmoothed_var_ + self.epsilon_
+ 
+         # Update if only no priors is provided
+         if self.priors is None:
+diff --git a/sklearn/tests/test_naive_bayes.py b/sklearn/tests/test_naive_bayes.py
+index 7e30730..c23da52 100644
+--- a/sklearn/tests/test_naive_bayes.py
++++ b/sklearn/tests/test_naive_bayes.py
+@@ -225,6 +225,45 @@ def test_gnb_partial_fit(global_dtype):
+         assert_array_almost_equal(clf_attr, clf_pf2_attr)
+ 
+ 
++@pytest.mark.parametrize("legacy_state", [False, True])
++def test_gnb_partial_fit_smooths_class_variances(legacy_state):
++    clf = GaussianNB(var_smoothing=0.1).partial_fit(
++        [[0], [2], [8], [10]], [0, 0, 1, 1], classes=[0, 1]
++    )
++    if legacy_state:
++        clf.__dict__.pop("_unsmoothed_var_", None)
++    clf.partial_fit([[-8], [8]], [0, 0])
++
++    # The updated class contains [0, 2, -8, 8]. The untouched class still
++    # contains [8, 10]. Their population variances are 32.75 and 1.
++    assert clf.epsilon_ == pytest.approx(6.4)
++    assert_allclose(clf.var_, [[39.15], [7.4]])
++
++
++def test_gnb_partial_fit_increases_smoothing_for_unseen_class():
++    clf = GaussianNB().partial_fit(
++        [[0], [0], [1], [1]], [0, 0, 1, 1], classes=[0, 1]
++    )
++    clf.partial_fit([[-1e12], [1e12]], [0, 0])
++
++    assert clf.epsilon_ == pytest.approx(1e15)
++    assert_allclose(clf.var_, [[5e23 + 1e15], [1e15]])
++    assert np.isfinite(clf.predict_proba([[1.0]])).all()
++
++
++def test_gnb_partial_fit_can_reduce_smoothing_without_losing_spread():
++    offset = 2.0**50
++    clf = GaussianNB().partial_fit(
++        [[0], [2], [offset], [offset + 2]], [0, 0, 1, 1], classes=[0, 1]
++    )
++    clf.partial_fit([[0], [2]], [0, 0])
++
++    # The initial epsilon dwarfs either class's variance of 1.
++    # The new batch has variance 1 and therefore epsilon 1e-9.
++    assert clf.epsilon_ == pytest.approx(1e-9, abs=0)
++    assert_allclose(clf.var_, [[1 + 1e-9], [1 + 1e-9]], rtol=1e-14)
++
++
+ def test_gnb_naive_bayes_scale_invariance():
+     # Scaling the data should not change the prediction results
+     iris = load_iris()

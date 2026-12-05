@@ -1,0 +1,2 @@
+192 variance and probability comparisons agreed with the reference.
+NumPy and Array API Strict, float32/64, weighted batches, and pickle resume.

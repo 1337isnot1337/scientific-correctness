@@ -1,0 +1,20 @@
+..........s............................................................. [ 47%]
+...............................sssssssssssssssssssssssssssssssssssssssss [ 95%]
+sssssss                                                                  [100%]
+=============================== warnings summary ===============================
+env/sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  <audit-root>/env/sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: env/sklearn-gnb-smoothing-patched/sklearn/tests/test_naive_bayes.py::test_gnb_array_api_compliance, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+env/sklearn-gnb-smoothing-patched/sklearn/tests/test_naive_bayes.py::test_alpha_vector
+env/sklearn-gnb-smoothing-patched/sklearn/tests/test_naive_bayes.py::test_alpha_vector
+  <audit-root>/env/sklearn-gnb-smoothing-patched/sklearn/naive_bayes.py:650: UserWarning: alpha too small will result in numeric errors, setting alpha = 1.0e-10. Use `force_alpha=True` to keep alpha unchanged.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+102 passed, 49 skipped, 3 warnings in 1.05s
+
+Exit status 0

@@ -1,0 +1,11 @@
+2026-12-04T22:04:20-06:00
+cd3a99f59da7d2b328ecd80b2de4b1acb0062103	HEAD
+cd3a99f59da7d2b328ecd80b2de4b1acb0062103 2026-12-05T01:28:23+01:00 API Make `_safe_indexing` public as `safe_indexing` (#35295)
+Current main matches baseline runtime file sklearn/naive_bayes.py.
+Current main matches baseline runtime file sklearn/utils/validation.py.
+Current main matches baseline runtime file sklearn/utils/_array_api.py.
+Current main matches baseline runtime file sklearn/utils/multiclass.py.
+Current main matches baseline runtime file sklearn/utils/_indexing.py.
+3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]
+scikit-learn 1.10.dev0 NumPy 2.5.5 SciPy 1.18.1 Array API Strict 2.6.1
+The overlays contain 676 Python files from the pinned source. Native modules came from the official scientific Python development wheel.

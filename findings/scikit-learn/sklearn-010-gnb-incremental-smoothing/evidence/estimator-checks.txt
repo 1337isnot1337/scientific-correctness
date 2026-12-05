@@ -1,0 +1,12 @@
+
+head
+<audit-root>/env/sklearn-gnb-smoothing-head/sklearn/naive_bayes.py:527: RuntimeWarning: divide by zero encountered in log
+  jointi = xp.log(self.class_prior_[i])
+{'passed': 66, 'skipped': 32, 'failed': 1}
+check_array_api_same_namespace IndexError Index arrays for array_api_strict must be array_api_strict arrays
+
+patched
+<audit-root>/env/sklearn-gnb-smoothing-patched/sklearn/naive_bayes.py:532: RuntimeWarning: divide by zero encountered in log
+  jointi = xp.log(self.class_prior_[i])
+{'passed': 66, 'skipped': 32, 'failed': 1}
+check_array_api_same_namespace IndexError Index arrays for array_api_strict must be array_api_strict arrays

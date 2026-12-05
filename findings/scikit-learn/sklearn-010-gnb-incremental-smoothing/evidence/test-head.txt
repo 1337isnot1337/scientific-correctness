@@ -1,0 +1,466 @@
+..........s.FFFF........................................................ [ 47%]
+...............................sssssssssssssssssssssssssssssssssssssssss [ 95%]
+sssssss                                                                  [100%]
+=================================== FAILURES ===================================
+_____________ test_gnb_partial_fit_smooths_class_variances[False] ______________
+
+legacy_state = False
+
+    @pytest.mark.parametrize("legacy_state", [False, True])
+    def test_gnb_partial_fit_smooths_class_variances(legacy_state):
+        clf = GaussianNB(var_smoothing=0.1).partial_fit(
+            [[0], [2], [8], [10]], [0, 0, 1, 1], classes=[0, 1]
+        )
+        if legacy_state:
+            clf.__dict__.pop("_unsmoothed_var_", None)
+        clf.partial_fit([[-8], [8]], [0, 0])
+    
+        # The updated class contains [0, 2, -8, 8]. The untouched class still
+        # contains [8, 10]. Their population variances are 32.75 and 1.
+        assert clf.epsilon_ == pytest.approx(6.4)
+>       assert_allclose(clf.var_, [[39.15], [7.4]])
+
+env/sklearn-gnb-smoothing-head/sklearn/tests/test_naive_bayes.py:240: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = array([[36.8],
+       [ 2.7]])
+desired = array([[39.15],
+       [ 7.4 ]]), rtol = 1e-07, atol = 0.0
+equal_nan = True, err_msg = '', verbose = True
+
+    def assert_allclose(
+        actual, desired, rtol=None, atol=0.0, equal_nan=True, err_msg="", verbose=True
+    ):
+        """dtype-aware variant of numpy.testing.assert_allclose
+    
+        This variant introspects the least precise floating point dtype
+        in the input argument and automatically sets the relative tolerance
+        parameter to 1e-4 float32 and use 1e-7 otherwise (typically float64
+        in scikit-learn).
+    
+        `atol` is always left to 0. by default. It should be adjusted manually
+        to an assertion-specific value in case there are null values expected
+        in `desired`.
+    
+        The aggregate tolerance is `atol + rtol * abs(desired)`.
+    
+        Parameters
+        ----------
+        actual : array_like
+            Array obtained.
+        desired : array_like
+            Array desired.
+        rtol : float, optional, default=None
+            Relative tolerance.
+            If None, it is set based on the provided arrays' dtypes.
+        atol : float, optional, default=0.
+            Absolute tolerance.
+        equal_nan : bool, optional, default=True
+            If True, NaNs will compare equal.
+        err_msg : str, optional, default=''
+            The error message to be printed in case of failure.
+        verbose : bool, optional, default=True
+            If True, the conflicting values are appended to the error message.
+    
+        Raises
+        ------
+        AssertionError
+            If actual and desired are not equal up to specified precision.
+    
+        See Also
+        --------
+        numpy.testing.assert_allclose
+    
+        Examples
+        --------
+        >>> import numpy as np
+        >>> from sklearn.utils._testing import assert_allclose
+        >>> x = [1e-5, 1e-3, 1e-1]
+        >>> y = np.arccos(np.cos(x))
+        >>> assert_allclose(x, y, rtol=1e-5, atol=0)
+        >>> a = np.full(shape=10, fill_value=1e-5, dtype=np.float32)
+        >>> assert_allclose(a, 1e-5)
+        """
+        dtypes = []
+    
+        actual, desired = np.asanyarray(actual), np.asanyarray(desired)
+        dtypes = [actual.dtype, desired.dtype]
+    
+        if rtol is None:
+            rtols = [1e-4 if dtype == np.float32 else 1e-7 for dtype in dtypes]
+            rtol = max(rtols)
+    
+>       np_assert_allclose(
+            actual,
+            desired,
+            rtol=rtol,
+            atol=atol,
+            equal_nan=equal_nan,
+            err_msg=err_msg,
+            verbose=verbose,
+        )
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-07, atol=0
+E       
+E       Mismatched elements: 2 / 2 (100%)
+E       Mismatch at indices:
+E        [0, 0]: 36.8 (ACTUAL), 39.15 (DESIRED)
+E        [1, 0]: 2.7 (ACTUAL), 7.4 (DESIRED)
+E       Max absolute difference among violations: 4.7
+E       Max relative difference among violations: 0.63513514
+E        ACTUAL: array([[36.8],
+E              [ 2.7]])
+E        DESIRED: array([[39.15],
+E              [ 7.4 ]])
+
+env/sklearn-gnb-smoothing-head/sklearn/utils/_testing.py:237: AssertionError
+______________ test_gnb_partial_fit_smooths_class_variances[True] ______________
+
+legacy_state = True
+
+    @pytest.mark.parametrize("legacy_state", [False, True])
+    def test_gnb_partial_fit_smooths_class_variances(legacy_state):
+        clf = GaussianNB(var_smoothing=0.1).partial_fit(
+            [[0], [2], [8], [10]], [0, 0, 1, 1], classes=[0, 1]
+        )
+        if legacy_state:
+            clf.__dict__.pop("_unsmoothed_var_", None)
+        clf.partial_fit([[-8], [8]], [0, 0])
+    
+        # The updated class contains [0, 2, -8, 8]. The untouched class still
+        # contains [8, 10]. Their population variances are 32.75 and 1.
+        assert clf.epsilon_ == pytest.approx(6.4)
+>       assert_allclose(clf.var_, [[39.15], [7.4]])
+
+env/sklearn-gnb-smoothing-head/sklearn/tests/test_naive_bayes.py:240: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = array([[36.8],
+       [ 2.7]])
+desired = array([[39.15],
+       [ 7.4 ]]), rtol = 1e-07, atol = 0.0
+equal_nan = True, err_msg = '', verbose = True
+
+    def assert_allclose(
+        actual, desired, rtol=None, atol=0.0, equal_nan=True, err_msg="", verbose=True
+    ):
+        """dtype-aware variant of numpy.testing.assert_allclose
+    
+        This variant introspects the least precise floating point dtype
+        in the input argument and automatically sets the relative tolerance
+        parameter to 1e-4 float32 and use 1e-7 otherwise (typically float64
+        in scikit-learn).
+    
+        `atol` is always left to 0. by default. It should be adjusted manually
+        to an assertion-specific value in case there are null values expected
+        in `desired`.
+    
+        The aggregate tolerance is `atol + rtol * abs(desired)`.
+    
+        Parameters
+        ----------
+        actual : array_like
+            Array obtained.
+        desired : array_like
+            Array desired.
+        rtol : float, optional, default=None
+            Relative tolerance.
+            If None, it is set based on the provided arrays' dtypes.
+        atol : float, optional, default=0.
+            Absolute tolerance.
+        equal_nan : bool, optional, default=True
+            If True, NaNs will compare equal.
+        err_msg : str, optional, default=''
+            The error message to be printed in case of failure.
+        verbose : bool, optional, default=True
+            If True, the conflicting values are appended to the error message.
+    
+        Raises
+        ------
+        AssertionError
+            If actual and desired are not equal up to specified precision.
+    
+        See Also
+        --------
+        numpy.testing.assert_allclose
+    
+        Examples
+        --------
+        >>> import numpy as np
+        >>> from sklearn.utils._testing import assert_allclose
+        >>> x = [1e-5, 1e-3, 1e-1]
+        >>> y = np.arccos(np.cos(x))
+        >>> assert_allclose(x, y, rtol=1e-5, atol=0)
+        >>> a = np.full(shape=10, fill_value=1e-5, dtype=np.float32)
+        >>> assert_allclose(a, 1e-5)
+        """
+        dtypes = []
+    
+        actual, desired = np.asanyarray(actual), np.asanyarray(desired)
+        dtypes = [actual.dtype, desired.dtype]
+    
+        if rtol is None:
+            rtols = [1e-4 if dtype == np.float32 else 1e-7 for dtype in dtypes]
+            rtol = max(rtols)
+    
+>       np_assert_allclose(
+            actual,
+            desired,
+            rtol=rtol,
+            atol=atol,
+            equal_nan=equal_nan,
+            err_msg=err_msg,
+            verbose=verbose,
+        )
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-07, atol=0
+E       
+E       Mismatched elements: 2 / 2 (100%)
+E       Mismatch at indices:
+E        [0, 0]: 36.8 (ACTUAL), 39.15 (DESIRED)
+E        [1, 0]: 2.7 (ACTUAL), 7.4 (DESIRED)
+E       Max absolute difference among violations: 4.7
+E       Max relative difference among violations: 0.63513514
+E        ACTUAL: array([[36.8],
+E              [ 2.7]])
+E        DESIRED: array([[39.15],
+E              [ 7.4 ]])
+
+env/sklearn-gnb-smoothing-head/sklearn/utils/_testing.py:237: AssertionError
+__________ test_gnb_partial_fit_increases_smoothing_for_unseen_class ___________
+
+    def test_gnb_partial_fit_increases_smoothing_for_unseen_class():
+        clf = GaussianNB().partial_fit(
+            [[0], [0], [1], [1]], [0, 0, 1, 1], classes=[0, 1]
+        )
+        clf.partial_fit([[-1e12], [1e12]], [0, 0])
+    
+        assert clf.epsilon_ == pytest.approx(1e15)
+>       assert_allclose(clf.var_, [[5e23 + 1e15], [1e15]])
+
+env/sklearn-gnb-smoothing-head/sklearn/tests/test_naive_bayes.py:250: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = array([[5.e+23],
+       [0.e+00]])
+desired = array([[5.00000001e+23],
+       [1.00000000e+15]]), rtol = 1e-07
+atol = 0.0, equal_nan = True, err_msg = '', verbose = True
+
+    def assert_allclose(
+        actual, desired, rtol=None, atol=0.0, equal_nan=True, err_msg="", verbose=True
+    ):
+        """dtype-aware variant of numpy.testing.assert_allclose
+    
+        This variant introspects the least precise floating point dtype
+        in the input argument and automatically sets the relative tolerance
+        parameter to 1e-4 float32 and use 1e-7 otherwise (typically float64
+        in scikit-learn).
+    
+        `atol` is always left to 0. by default. It should be adjusted manually
+        to an assertion-specific value in case there are null values expected
+        in `desired`.
+    
+        The aggregate tolerance is `atol + rtol * abs(desired)`.
+    
+        Parameters
+        ----------
+        actual : array_like
+            Array obtained.
+        desired : array_like
+            Array desired.
+        rtol : float, optional, default=None
+            Relative tolerance.
+            If None, it is set based on the provided arrays' dtypes.
+        atol : float, optional, default=0.
+            Absolute tolerance.
+        equal_nan : bool, optional, default=True
+            If True, NaNs will compare equal.
+        err_msg : str, optional, default=''
+            The error message to be printed in case of failure.
+        verbose : bool, optional, default=True
+            If True, the conflicting values are appended to the error message.
+    
+        Raises
+        ------
+        AssertionError
+            If actual and desired are not equal up to specified precision.
+    
+        See Also
+        --------
+        numpy.testing.assert_allclose
+    
+        Examples
+        --------
+        >>> import numpy as np
+        >>> from sklearn.utils._testing import assert_allclose
+        >>> x = [1e-5, 1e-3, 1e-1]
+        >>> y = np.arccos(np.cos(x))
+        >>> assert_allclose(x, y, rtol=1e-5, atol=0)
+        >>> a = np.full(shape=10, fill_value=1e-5, dtype=np.float32)
+        >>> assert_allclose(a, 1e-5)
+        """
+        dtypes = []
+    
+        actual, desired = np.asanyarray(actual), np.asanyarray(desired)
+        dtypes = [actual.dtype, desired.dtype]
+    
+        if rtol is None:
+            rtols = [1e-4 if dtype == np.float32 else 1e-7 for dtype in dtypes]
+            rtol = max(rtols)
+    
+>       np_assert_allclose(
+            actual,
+            desired,
+            rtol=rtol,
+            atol=atol,
+            equal_nan=equal_nan,
+            err_msg=err_msg,
+            verbose=verbose,
+        )
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-07, atol=0
+E       
+E       Mismatched elements: 1 / 2 (50%)
+E       Mismatch at index:
+E        [1, 0]: 0.0 (ACTUAL), 1000000000000000.0 (DESIRED)
+E       Max absolute difference among violations: 1.e+15
+E       Max relative difference among violations: 1.
+E        ACTUAL: array([[5.e+23],
+E              [0.e+00]])
+E        DESIRED: array([[5.e+23],
+E              [1.e+15]])
+
+env/sklearn-gnb-smoothing-head/sklearn/utils/_testing.py:237: AssertionError
+_______ test_gnb_partial_fit_can_reduce_smoothing_without_losing_spread ________
+
+    def test_gnb_partial_fit_can_reduce_smoothing_without_losing_spread():
+        offset = 2.0**50
+        clf = GaussianNB().partial_fit(
+            [[0], [2], [offset], [offset + 2]], [0, 0, 1, 1], classes=[0, 1]
+        )
+        clf.partial_fit([[0], [2]], [0, 0])
+    
+        # The initial epsilon dwarfs either class's variance of 1.
+        # The new batch has variance 1 and therefore epsilon 1e-9.
+        assert clf.epsilon_ == pytest.approx(1e-9, abs=0)
+>       assert_allclose(clf.var_, [[1 + 1e-9], [1 + 1e-9]], rtol=1e-14)
+
+env/sklearn-gnb-smoothing-head/sklearn/tests/test_naive_bayes.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = array([[1.58456325e+20],
+       [3.16912650e+20]])
+desired = array([[1.],
+       [1.]]), rtol = 1e-14, atol = 0.0, equal_nan = True
+err_msg = '', verbose = True
+
+    def assert_allclose(
+        actual, desired, rtol=None, atol=0.0, equal_nan=True, err_msg="", verbose=True
+    ):
+        """dtype-aware variant of numpy.testing.assert_allclose
+    
+        This variant introspects the least precise floating point dtype
+        in the input argument and automatically sets the relative tolerance
+        parameter to 1e-4 float32 and use 1e-7 otherwise (typically float64
+        in scikit-learn).
+    
+        `atol` is always left to 0. by default. It should be adjusted manually
+        to an assertion-specific value in case there are null values expected
+        in `desired`.
+    
+        The aggregate tolerance is `atol + rtol * abs(desired)`.
+    
+        Parameters
+        ----------
+        actual : array_like
+            Array obtained.
+        desired : array_like
+            Array desired.
+        rtol : float, optional, default=None
+            Relative tolerance.
+            If None, it is set based on the provided arrays' dtypes.
+        atol : float, optional, default=0.
+            Absolute tolerance.
+        equal_nan : bool, optional, default=True
+            If True, NaNs will compare equal.
+        err_msg : str, optional, default=''
+            The error message to be printed in case of failure.
+        verbose : bool, optional, default=True
+            If True, the conflicting values are appended to the error message.
+    
+        Raises
+        ------
+        AssertionError
+            If actual and desired are not equal up to specified precision.
+    
+        See Also
+        --------
+        numpy.testing.assert_allclose
+    
+        Examples
+        --------
+        >>> import numpy as np
+        >>> from sklearn.utils._testing import assert_allclose
+        >>> x = [1e-5, 1e-3, 1e-1]
+        >>> y = np.arccos(np.cos(x))
+        >>> assert_allclose(x, y, rtol=1e-5, atol=0)
+        >>> a = np.full(shape=10, fill_value=1e-5, dtype=np.float32)
+        >>> assert_allclose(a, 1e-5)
+        """
+        dtypes = []
+    
+        actual, desired = np.asanyarray(actual), np.asanyarray(desired)
+        dtypes = [actual.dtype, desired.dtype]
+    
+        if rtol is None:
+            rtols = [1e-4 if dtype == np.float32 else 1e-7 for dtype in dtypes]
+            rtol = max(rtols)
+    
+>       np_assert_allclose(
+            actual,
+            desired,
+            rtol=rtol,
+            atol=atol,
+            equal_nan=equal_nan,
+            err_msg=err_msg,
+            verbose=verbose,
+        )
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-14, atol=0
+E       
+E       Mismatched elements: 2 / 2 (100%)
+E       Mismatch at indices:
+E        [0, 0]: 1.584563250285287e+20 (ACTUAL), 1.000000001 (DESIRED)
+E        [1, 0]: 3.169126500570574e+20 (ACTUAL), 1.000000001 (DESIRED)
+E       Max absolute difference among violations: 3.1691265e+20
+E       Max relative difference among violations: 3.1691265e+20
+E        ACTUAL: array([[1.584563e+20],
+E              [3.169127e+20]])
+E        DESIRED: array([[1.],
+E              [1.]])
+
+env/sklearn-gnb-smoothing-head/sklearn/utils/_testing.py:237: AssertionError
+=============================== warnings summary ===============================
+env/sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144
+  <audit-root>/env/sklearn-dev/lib/python3.12/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: env/sklearn-gnb-smoothing-head/sklearn/tests/test_naive_bayes.py::test_gnb_array_api_compliance, argvalues type: generator
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+env/sklearn-gnb-smoothing-head/sklearn/tests/test_naive_bayes.py::test_alpha_vector
+env/sklearn-gnb-smoothing-head/sklearn/tests/test_naive_bayes.py::test_alpha_vector
+  <audit-root>/env/sklearn-gnb-smoothing-head/sklearn/naive_bayes.py:645: UserWarning: alpha too small will result in numeric errors, setting alpha = 1.0e-10. Use `force_alpha=True` to keep alpha unchanged.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED env/sklearn-gnb-smoothing-head/sklearn/tests/test_naive_bayes.py::test_gnb_partial_fit_smooths_class_variances[False]
+FAILED env/sklearn-gnb-smoothing-head/sklearn/tests/test_naive_bayes.py::test_gnb_partial_fit_smooths_class_variances[True]
+FAILED env/sklearn-gnb-smoothing-head/sklearn/tests/test_naive_bayes.py::test_gnb_partial_fit_increases_smoothing_for_unseen_class
+FAILED env/sklearn-gnb-smoothing-head/sklearn/tests/test_naive_bayes.py::test_gnb_partial_fit_can_reduce_smoothing_without_losing_spread
+4 failed, 98 passed, 49 skipped, 3 warnings in 1.24s
+
+Exit status 1

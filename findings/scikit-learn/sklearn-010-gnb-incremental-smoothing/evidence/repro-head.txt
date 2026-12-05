@@ -1,0 +1,19 @@
+scikit-learn 1.10.dev0, NumPy 2.5.5
+first batch [0, 2, 8, 10], smoothing 1.7000000000000002
+  next batch [-8, 8], smoothing 6.4000000000000004
+  var [36.8, 2.7], expected [39.15, 7.4]
+  p(7.0) [0.39024463409978905, 0.609755365900211], expected [0.39911977170952617, 0.6008802282904738]
+first batch [0, 0, 1, 1], smoothing 2.5000000000000002e-10
+  next batch [-1000000000000.0, 1000000000000.0], smoothing 1000000000000000
+  var [5.0000000049999995e+23, 0.0], expected [5.00000001e+23, 1000000000000000.0]
+<audit-root>/env/sklearn-gnb-smoothing-head/sklearn/naive_bayes.py:528: RuntimeWarning: divide by zero encountered in log
+  n_ij = -0.5 * xp.sum(xp.log(2.0 * xp.pi * self.var_[i, :]))
+<audit-root>/env/sklearn-gnb-smoothing-head/sklearn/naive_bayes.py:530: RuntimeWarning: invalid value encountered in divide
+  ((X - self.theta_[i, :]) ** 2) / (self.var_[i, :]), axis=1
+<audit-root>/env/sklearn-gnb-smoothing-head/sklearn/utils/_array_api.py:1304: RuntimeWarning: divide by zero encountered in log
+  out = xp.log1p(s) + xp.log(m) + array_max
+  p(1.0) [nan, nan], expected [8.94347197260429e-05, 0.9999105652802739]
+first batch [0, 2, 1125899906842624.0, 1125899906842626.0], smoothing 3.1691265005705737e+20
+  next batch [0, 2], smoothing 1.0000000000000001e-09
+  var [1.584563250285287e+20, 3.169126500570574e+20], expected [1.000000001, 1.000000001]
+  p(1.0) [1.0, 0.0], expected [1.0, 0.0]

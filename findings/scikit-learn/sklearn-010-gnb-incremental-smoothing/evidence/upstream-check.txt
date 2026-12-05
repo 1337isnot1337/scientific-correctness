@@ -1,0 +1,106 @@
+2026-12-04T21:56:07-06:00
+
+Query "GaussianNB" "zero weight"
+4
+15531	issue	open	Enforce positive sample_weight
+5150	issue	closed	Dense svm and zeroed weight for samples of entire class
+14191	issue	open	BaggingClassifier vs LinearSVC training slow
+19954	pr	closed	Release 0.24.2
+
+Query "GaussianNB" "epsilon_" "sample_weight"
+1
+35532	issue	open	Unclear rules and behaviors for dtypes in estimators with `partial_fit`
+
+Query "GaussianNB" "variance smoothing" "weight"
+0
+
+Query "GaussianNB" "outlier" "weight"
+1
+19954	pr	closed	Release 0.24.2
+
+Query "GaussianNB" "partial_fit" "epsilon"
+7
+35532	issue	open	Unclear rules and behaviors for dtypes in estimators with `partial_fit`
+35022	pr	open	DOC Clarify GaussianNB var_smoothing and epsilon_ documentation
+14054	issue	open	var_smoothing parameter of GaussianNB isn't documented nor tested
+33526	pr	open	DOC/TST Improve var_smoothing docs and add tests for GaussianNB
+33994	pr	closed	DOC Document var_smoothing and epsilon_ in GaussianNB (#14054)
+33575	pr	closed	DOC: Improve var_smoothing and epsilon_ documentation in GaussianNB
+3306	pr	closed	[MRG] GSoC 2014: Standard Extreme Learning Machines
+2026-12-04T21:57:36-06:00
+
+Query "GaussianNB" "old" "epsilon_"
+0
+
+Query "GaussianNB" "subtract" "epsilon"
+4
+24732	issue	open	Improvement for Gaussian NB by rethinking the variance smoothing
+33994	pr	closed	DOC Document var_smoothing and epsilon_ in GaussianNB (#14054)
+9681	pr	closed	[MRG+2] GaussianNB(): new parameter `var_smoothing`
+5314	issue	closed	Round-off issues in naive_bayes.py?
+
+Query "GaussianNB" "partial_fit" "negative variance"
+0
+
+Query "GaussianNB" "partial_fit" "batch" "var_smoothing"
+3
+35022	pr	open	DOC Clarify GaussianNB var_smoothing and epsilon_ documentation
+14054	issue	open	var_smoothing parameter of GaussianNB isn't documented nor tested
+19837	issue	closed	Gaussian Naive Bayes throws error on batch size 1
+
+Query "GaussianNB" "partial_fit" "variance" "inconsistent"
+2
+3907	pr	closed	[WIP] Adding tests for estimators implementing `partial_fit` and a few other related fixes / enhancements
+3306	pr	closed	[MRG] GSoC 2014: Standard Extreme Learning Machines
+
+Query "GaussianNB" "variance" "epsilon" in:comments
+8
+33526	pr	open	DOC/TST Improve var_smoothing docs and add tests for GaussianNB
+735	issue	open	Fixup naive_bayes
+33575	pr	closed	DOC: Improve var_smoothing and epsilon_ documentation in GaussianNB
+10117	pr	closed	[MRG] Add decision threshold calibration wrapper
+9681	pr	closed	[MRG+2] GaussianNB(): new parameter `var_smoothing`
+3306	pr	closed	[MRG] GSoC 2014: Standard Extreme Learning Machines
+5349	pr	closed	[MRG+1] Naive bayes scale (Fixes #5314)
+5314	issue	closed	Round-off issues in naive_bayes.py?
+2026-12-04T22:02:22-06:00
+
+PR 9681
+https://github.com/scikit-learn/scikit-learn/pull/9681	MERGED	[MRG+2] GaussianNB(): new parameter `var_smoothing`	doc/whats_new/v0.20.rst,sklearn/naive_bayes.py,sklearn/pipeline.py,sklearn/tests/test_naive_bayes.py
+1:@@ -122,6 +122,10 @@ class GaussianNB(BaseNB):
+12:@@ -136,6 +140,9 @@ class GaussianNB(BaseNB):
+16:+    epsilon_ : float
+22:@@ -144,18 +151,19 @@ class GaussianNB(BaseNB):
+45:@@ -321,7 +329,7 @@ def _partial_fit(self, X, y, classes=None, _refit=False,
+54:@@ -342,7 +350,7 @@ def _partial_fit(self, X, y, classes=None, _refit=False,
+59:+        self.epsilon_ = self.var_smoothing * np.var(X, axis=0).max()
+63:@@ -358,7 +366,6 @@ def _partial_fit(self, X, y, classes=None, _refit=False,
+71:@@ -382,7 +389,7 @@ def _partial_fit(self, X, y, classes=None, _refit=False,
+76:+            self.sigma_[:, :] -= self.epsilon_
+80:@@ -413,7 +420,7 @@ def _partial_fit(self, X, y, classes=None, _refit=False,
+85:+        self.sigma_[:, :] += self.epsilon_
+
+PR 33526
+https://github.com/scikit-learn/scikit-learn/pull/33526	OPEN	DOC/TST Improve var_smoothing docs and add tests for GaussianNB	doc/whats_new/upcoming_changes/sklearn.naive_bayes/33526.enhancement.rst,sklearn/naive_bayes.py,sklearn/tests/test_naive_bayes.py
+1:@@ -179,7 +179,11 @@ class GaussianNB(_BaseNB):
+8:+        the :attr:`epsilon_` attribute. Increasing this value results in
+14:@@ -195,7 +199,9 @@ class GaussianNB(_BaseNB):
+17:     epsilon_ : float
+
+PR 35022
+https://github.com/scikit-learn/scikit-learn/pull/35022	OPEN	DOC Clarify GaussianNB var_smoothing and epsilon_ documentation	doc/modules/naive_bayes.rst,sklearn/naive_bayes.py
+1:@@ -180,6 +180,15 @@ class GaussianNB(_BaseNB):
+9:+        ``epsilon_``, is ``var_smoothing * max(var(X, axis=0))``. Increase
+17:@@ -192,7 +201,9 @@ class GaussianNB(_BaseNB):
+20:     epsilon_ : float
+
+PR 33994
+https://github.com/scikit-learn/scikit-learn/pull/33994	CLOSED	DOC Document var_smoothing and epsilon_ in GaussianNB (#14054)	doc/modules/naive_bayes.rst,doc/whats_new/upcoming_changes/sklearn.naive_bayes/33994.enhancement.rst,sklearn/naive_bayes.py,sklearn/tests/test_naive_bayes.py
+1:@@ -178,8 +178,15 @@ class GaussianNB(_BaseNB):
+10:+        time is stored in :attr:`epsilon_` and equals
+19:@@ -195,7 +202,10 @@ class GaussianNB(_BaseNB):
+22:     epsilon_ : float
+
+Related release notes
+cd3a99f59da7d2b328ecd80b2de4b1acb0062103:doc/whats_new/v0.20.rst:1259:- |Feature| Add `var_smoothing` parameter in :class:`naive_bayes.GaussianNB`
+cd3a99f59da7d2b328ecd80b2de4b1acb0062103:doc/whats_new/v0.20.rst:1261:  :issue:`9681` by :user:`Dmitry Mottl <Mottl>`.
