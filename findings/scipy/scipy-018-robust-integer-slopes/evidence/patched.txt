@@ -1,0 +1,12 @@
+SciPy 2.0.0.dev0+git20261204.6f9fede 6f9fede65849b39db0dc2526a640e44b2fa08e2c NumPy 2.5.5
+x offset=0, y offset=0, six exact slopes=[7, 7, 7, 7, 7, 7]
+  exact=7, Theil=7, Theil interval=[7, 7], Siegel=7
+x offset=9007199254740992, y offset=0, six exact slopes=[7, 7, 7, 7, 7, 7]
+  exact=7, Theil=7, Theil interval=[7, 7], Siegel=7
+x offset=1000000000000000000, y offset=0, six exact slopes=[7, 7, 7, 7, 7, 7]
+  exact=7, Theil=7, Theil interval=[7, 7], Siegel=7
+x offset=0, y offset=1000000000000000000, six exact slopes=[7, 7, 7, 7, 7, 7]
+  exact=7, Theil=7, Theil interval=[7, 7], Siegel=7
+mixed types: Theil=0.5, Siegel=0.5, exact=0.5
+masked theilslopes=7, exact=7
+masked siegelslopes=7, exact=7

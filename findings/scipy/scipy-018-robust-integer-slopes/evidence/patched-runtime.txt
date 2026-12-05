@@ -1,0 +1,7 @@
+scipy scipy/__init__.py
+scipy.stats._correlation scipy/stats/_correlation.py
+scipy.stats._mstats_basic scipy/stats/_mstats_basic.py
+scipy.stats._stats_mstats_common scipy/stats/_stats_mstats_common.py
+scipy.stats._axis_nan_policy scipy/stats/_axis_nan_policy.py
+scipy.stats._stats_pythran scipy/stats/_stats_pythran.cpython-314-x86_64-linux-gnu.so
+SciPy 2.0.0.dev0+git20261204.6f9fede 6f9fede65849b39db0dc2526a640e44b2fa08e2c NumPy 2.5.5 Python 3.14.10 array-api-strict 2.6.1

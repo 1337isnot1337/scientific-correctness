@@ -1,0 +1,4 @@
+672 public slope and confidence limits matched rational references
+157600 pairwise differences matched independently rounded integer gaps
+Mixed dtypes, masks, broadcasting, both intercept methods, nan_policy and keepdims checked
+Masked influential observations were excluded in the public and legacy APIs

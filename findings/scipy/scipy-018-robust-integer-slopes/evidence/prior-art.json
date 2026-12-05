@@ -1,0 +1,591 @@
+{
+  "date": "2026-12-04",
+  "revision": "6f9fede65849b39db0dc2526a640e44b2fa08e2c",
+  "queries": [
+    {
+      "query": "repo:scipy/scipy theilslopes",
+      "total": 46,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/issues/15943",
+          "title": "scipy.stats.theilslopes for small samples"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/20544",
+          "title": "ENH: stats: add array API-support"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/26936",
+          "title": "ENH: add baseline level of xp support to remaining public API"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/23609",
+          "title": "BUG: signal.deconvolve: More meaningful error messages for invalid parameters."
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/22194",
+          "title": "RFC: stats: sunsetting `scipy.stats.mstats`"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/23607",
+          "title": "BUG: signal.lfilter: More meaningful error messages for invalid parameters."
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/24443",
+          "title": "ENH: stats.theilslopes/siegelslopes: add array API support"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/23830",
+          "title": "ENH: stats.theilslopes: vectorize implementation"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/24283",
+          "title": "ENH: stats.siegelslopes: vectorize implementation"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/24035",
+          "title": "BUG: stats: `theilslopes()` modifies the input if pandas DataFrame used"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/23445",
+          "title": "DOC: <Please write a comprehensive title after the 'DOC: ' prefix>"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/23021",
+          "title": "DEV: can we 'scrape' package-wide `make_xp_test_case` info?"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/15162",
+          "title": "ENH: least_squares need 'huber' or other loss function in the method of 'lm'"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/22876",
+          "title": "BUG:  TypeError: C function scipy.spatial._qhull._barycentric_coordinates has wrong signature (expected void (int, double *, double *, double *), got void (int, double *, double const *, double *))"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/22604",
+          "title": "BUG: spatial: `C function scipy.spatial._qhull._barycentric_coordinates has wrong signature`"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/21846",
+          "title": "BUG: RecursionError when importing from scipy.stats"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/19678",
+          "title": "BUG: scipy.stats.theilslopes returns invalid data when input data is np.uint8"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/19679",
+          "title": "MAINT: stats.theilslopes: consistent promotion of `x` and `y`"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/19804",
+          "title": "MAINT/TST: Warnings failing test suite with `pytest 8`"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/18664",
+          "title": "ENH: stats.dirichlet: add covariance method"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/12680",
+          "title": "ENH: stats: add nonparametric one-sample quantile test and CI"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/16360",
+          "title": "MAINT, TST: sup warning for theilslopes"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/9119",
+          "title": "documentation issues of functions in scipy.stats.mstats"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/16364",
+          "title": "ENH: stats: return bunches rather than plain tuples"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/16358",
+          "title": "TST, MAINT: test_theilslopes_warnings fails on 32-bit Windows"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/16056",
+          "title": "MAINT: stats.theilslopes: warn and return `nan` for degenerate input"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/16167",
+          "title": "ENH: Tweak theilslopes and siegelslopes to return a tuple_bunch"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/16434",
+          "title": "DOC: stats.mstats.sen_seasonal_slopes: add docstring"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/12506",
+          "title": "ENH: stats: one-sided p-values for statistical tests"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/14044",
+          "title": "TST: stats: improve unit testing of some statistical functions"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/16183",
+          "title": "ENH: Simplify return names in stats.theil/siegelslopes (and fix bug where mstats.siegelslopes was ignoring the method parameter)"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/14380",
+          "title": "ENH: Fixed intercept computation in theilslopes"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/14324",
+          "title": "BUG: scipy.stats.theilslopes intercept calculation can produce incorrect results."
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/15666",
+          "title": "CI: CircleCI build_docs failure on main"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/13059",
+          "title": "DOC: stats: Update the \"Returns\" section of the linregress docstring. "
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/3665",
+          "title": "Return Bunch objects from stats functions"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/9917",
+          "title": "ImportError: cannot import name 'MapWrapper'"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/10029",
+          "title": "IndexError: index 0 is out of bounds for axis 0 with size 0 in theilslopes"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/9101",
+          "title": "ENH: add Siegel slopes (robust regression) to scipy.stats"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/1554",
+          "title": "untested functions in scipy.stats (Trac #1027)"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/5973",
+          "title": "scipy.stats.mstats.theilslopes breks for consecutive similar values"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/628",
+          "title": "Statistics Review: kendalltau (Trac #101)"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/3949",
+          "title": "DOC: fix a couple of issues in stats docstrings."
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/3574",
+          "title": "Fixes multiple bugs in mstats.theilslopes"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/3759",
+          "title": "MAINT: avoid indexing with a float array"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/3084",
+          "title": "Standard testing of mstats vs. stats results"
+        }
+      ]
+    },
+    {
+      "query": "repo:scipy/scipy siegelslopes",
+      "total": 22,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/issues/20544",
+          "title": "ENH: stats: add array API-support"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/26936",
+          "title": "ENH: add baseline level of xp support to remaining public API"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/22194",
+          "title": "RFC: stats: sunsetting `scipy.stats.mstats`"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/24443",
+          "title": "ENH: stats.theilslopes/siegelslopes: add array API support"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/24283",
+          "title": "ENH: stats.siegelslopes: vectorize implementation"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/23035",
+          "title": "TST: theilsope & siegelslope-related tests are failing on PyPy3.11 7.3.19: `TypeError: tuple() expected at most 1 argument, got 2`"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/23021",
+          "title": "DEV: can we 'scrape' package-wide `make_xp_test_case` info?"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/15162",
+          "title": "ENH: least_squares need 'huber' or other loss function in the method of 'lm'"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/22876",
+          "title": "BUG:  TypeError: C function scipy.spatial._qhull._barycentric_coordinates has wrong signature (expected void (int, double *, double *, double *), got void (int, double *, double const *, double *))"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/22604",
+          "title": "BUG: spatial: `C function scipy.spatial._qhull._barycentric_coordinates has wrong signature`"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/21877",
+          "title": "BUG: stats: _stats_pythran.cpp issue with development dependencies? "
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/21846",
+          "title": "BUG: RecursionError when importing from scipy.stats"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/20507",
+          "title": "BUG: build issue on Ubuntu 22.04 "
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/19678",
+          "title": "BUG: scipy.stats.theilslopes returns invalid data when input data is np.uint8"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/14430",
+          "title": "ENH: improve siegelslopes via pythran"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/16183",
+          "title": "ENH: Simplify return names in stats.theil/siegelslopes (and fix bug where mstats.siegelslopes was ignoring the method parameter)"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/16167",
+          "title": "ENH: Tweak theilslopes and siegelslopes to return a tuple_bunch"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/16364",
+          "title": "ENH: stats: return bunches rather than plain tuples"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/14324",
+          "title": "BUG: scipy.stats.theilslopes intercept calculation can produce incorrect results."
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/15666",
+          "title": "CI: CircleCI build_docs failure on main"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/9917",
+          "title": "ImportError: cannot import name 'MapWrapper'"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/9631",
+          "title": "siegelslopes is not available on Windows. "
+        }
+      ]
+    },
+    {
+      "query": "repo:scipy/scipy theilslopes \"timestamp\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "query": "repo:scipy/scipy theilslopes \"float64\" in:title,body,comments",
+      "total": 2,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/issues/22194",
+          "title": "RFC: stats: sunsetting `scipy.stats.mstats`"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/24443",
+          "title": "ENH: stats.theilslopes/siegelslopes: add array API support"
+        }
+      ]
+    },
+    {
+      "query": "repo:scipy/scipy theilslopes \"large integers\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "query": "repo:scipy/scipy siegelslopes \"large\" \"precision\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "query": "repo:scipy/scipy siegelslopes \"cast\" \"integer\" in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/14430",
+          "title": "ENH: improve siegelslopes via pythran"
+        }
+      ]
+    },
+    {
+      "query": "repo:scipy/scipy \"theil\" \"precision\" \"slopes\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "query": "repo:scipy/scipy \"theilslopes\" \"integer overflow\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "query": "repo:scipy/scipy \"theilslopes\" \"unsigned\" in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/pull/19679",
+          "title": "MAINT: stats.theilslopes: consistent promotion of `x` and `y`"
+        }
+      ]
+    },
+    {
+      "query": "repo:scipy/scipy \"_robust_slopes\" \"integer\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "query": "repo:scipy/scipy \"siegelslopes\" \"uint64\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "query": "repo:scipy/scipy \"theilslopes\" \"2**53\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    }
+  ],
+  "commit_queries": [
+    {
+      "query": "repo:scipy/scipy theilslopes precision",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "query": "repo:scipy/scipy siegelslopes precision",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "query": "repo:scipy/scipy theilslopes unsigned integer",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "query": "repo:scipy/scipy robust slopes integer timestamp",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    }
+  ],
+  "threads": [
+    {
+      "title": "BUG: scipy.stats.theilslopes returns invalid data when input data is np.uint8",
+      "url": "https://github.com/scipy/scipy/issues/19678",
+      "author": "korypostma",
+      "state": "closed",
+      "created": "2023-12-11T20:17:56Z",
+      "discussion_entries_checked": 0,
+      "related_entries": [
+        "https://github.com/scipy/scipy/issues/19678"
+      ]
+    },
+    {
+      "title": "MAINT: stats.theilslopes: consistent promotion of `x` and `y`",
+      "url": "https://github.com/scipy/scipy/pull/19679",
+      "author": "mdhaber",
+      "state": "closed",
+      "created": "2023-12-11T22:16:06Z",
+      "discussion_entries_checked": 4,
+      "related_entries": [
+        "https://github.com/scipy/scipy/pull/19679"
+      ]
+    },
+    {
+      "title": "scipy.stats.theilslopes for small samples",
+      "url": "https://github.com/scipy/scipy/issues/15943",
+      "author": "rarnaout",
+      "state": "open",
+      "created": "2022-04-06T01:11:11Z",
+      "discussion_entries_checked": 4,
+      "related_entries": []
+    },
+    {
+      "title": "MAINT: stats.theilslopes: warn and return `nan` for degenerate input",
+      "url": "https://github.com/scipy/scipy/pull/16056",
+      "author": "mdhaber",
+      "state": "closed",
+      "created": "2022-04-27T22:05:04Z",
+      "discussion_entries_checked": 3,
+      "related_entries": []
+    },
+    {
+      "title": "ENH: stats.theilslopes: vectorize implementation",
+      "url": "https://github.com/scipy/scipy/pull/23830",
+      "author": "mdhaber",
+      "state": "closed",
+      "created": "2025-10-20T23:24:19Z",
+      "discussion_entries_checked": 26,
+      "related_entries": []
+    },
+    {
+      "title": "ENH: stats.siegelslopes: vectorize implementation",
+      "url": "https://github.com/scipy/scipy/pull/24283",
+      "author": "mdhaber",
+      "state": "closed",
+      "created": "2026-01-06T01:11:34Z",
+      "discussion_entries_checked": 17,
+      "related_entries": []
+    },
+    {
+      "title": "ENH: stats.theilslopes/siegelslopes: add array API support",
+      "url": "https://github.com/scipy/scipy/pull/24443",
+      "author": "mdhaber",
+      "state": "closed",
+      "created": "2026-01-26T21:24:12Z",
+      "discussion_entries_checked": 46,
+      "related_entries": [
+        "https://github.com/scipy/scipy/pull/24443#discussion_r2887184708"
+      ]
+    },
+    {
+      "title": "ENH: improve siegelslopes via pythran",
+      "url": "https://github.com/scipy/scipy/pull/14430",
+      "author": "charlotte12l",
+      "state": "closed",
+      "created": "2021-07-18T13:54:17Z",
+      "discussion_entries_checked": 11,
+      "related_entries": [
+        "https://github.com/scipy/scipy/pull/14430#issuecomment-1247604454",
+        "https://github.com/scipy/scipy/pull/14430#issuecomment-1264770666",
+        "https://github.com/scipy/scipy/pull/14430#discussion_r810709982"
+      ]
+    },
+    {
+      "title": "BUG: stats: `theilslopes()` modifies the input if pandas DataFrame used",
+      "url": "https://github.com/scipy/scipy/issues/24035",
+      "author": "abow222",
+      "state": "closed",
+      "created": "2025-11-21T04:39:49Z",
+      "discussion_entries_checked": 2,
+      "related_entries": []
+    },
+    {
+      "title": "ENH: stats: consistent `nan_policy`, `axis`, masked array, and dtype support",
+      "url": "https://github.com/scipy/scipy/issues/14651",
+      "author": "mdhaber",
+      "state": "open",
+      "created": "2021-08-27T06:20:37Z",
+      "discussion_entries_checked": 4,
+      "related_entries": [
+        "https://github.com/scipy/scipy/issues/14651"
+      ]
+    },
+    {
+      "title": "RFC: stats: sunsetting `scipy.stats.mstats`",
+      "url": "https://github.com/scipy/scipy/issues/22194",
+      "author": "mdhaber",
+      "state": "open",
+      "created": "2024-12-27T02:43:35Z",
+      "discussion_entries_checked": 54,
+      "related_entries": [
+        "https://github.com/scipy/scipy/issues/22194#issuecomment-2563980091",
+        "https://github.com/scipy/scipy/issues/22194#issuecomment-2572574344",
+        "https://github.com/scipy/scipy/issues/22194#issuecomment-2752516954"
+      ]
+    }
+  ],
+  "history": {
+    "scipy/stats/_correlation.py": {
+      "commits_examined": 25,
+      "matches": [
+        {
+          "title": "ENH: stats.theilslopes/siegelslopes: add array API support (#24443)",
+          "url": "https://github.com/scipy/scipy/commit/0d8d8f7029bdac9ec573edec0bd93e444a21c2b0"
+        },
+        {
+          "title": "ENH: stats.siegelslopes: vectorize implementation (#24283)",
+          "url": "https://github.com/scipy/scipy/commit/e483bf00c6c81b6ebde17963a5bd63be6be2c0b7"
+        },
+        {
+          "title": "ENH: stats.theilslopes: vectorize implementation (#23830)",
+          "url": "https://github.com/scipy/scipy/commit/ac1b108ab6e9cdc4a9b7565b38fdb07fefaedc15"
+        }
+      ]
+    },
+    "scipy/stats/_stats_mstats_common.py": {
+      "commits_examined": 51,
+      "matches": [
+        {
+          "title": "ENH: stats.siegelslopes: vectorize implementation (#24283)",
+          "url": "https://github.com/scipy/scipy/commit/e483bf00c6c81b6ebde17963a5bd63be6be2c0b7"
+        },
+        {
+          "title": "ENH: stats.theilslopes: vectorize implementation (#23830)",
+          "url": "https://github.com/scipy/scipy/commit/ac1b108ab6e9cdc4a9b7565b38fdb07fefaedc15"
+        },
+        {
+          "title": "MAINT: stats.theilslopes: consistent promotion of `x` and `y` (#19679)",
+          "url": "https://github.com/scipy/scipy/commit/d41a74b73691bf1188f45d73322f4a9c60e3c4b9"
+        },
+        {
+          "title": "ENH: stats.siegelslopes: speed up with pythran (#14430)",
+          "url": "https://github.com/scipy/scipy/commit/ff36bdcfa435ff59350e57f349807ee8bd81ca8d"
+        },
+        {
+          "title": "ENH: Simplify return names in stats.theil/siegelslopes (and fix bug where mstats.siegelslopes was ignoring the method parameter) (#16183)",
+          "url": "https://github.com/scipy/scipy/commit/7076a90ff42a2349c621e1a081fbf5f715c421c0"
+        },
+        {
+          "title": "ENH: Tweak theilslopes and siegelslopes to return a tuple_bunch (#16167)",
+          "url": "https://github.com/scipy/scipy/commit/97f6127299bb84e5bb67a62d272b9fa1a36832f2"
+        },
+        {
+          "title": "MAINT: stats.theilslopes: warn and return nan for degenerate input (#16056)",
+          "url": "https://github.com/scipy/scipy/commit/2204e3a39c0d6c2d5292eaeae1a752e5565d9eb9"
+        },
+        {
+          "title": "ENH: Fixed intercept computation in theilslopes (#14380)",
+          "url": "https://github.com/scipy/scipy/commit/ee1fb3946113b200d53ae83d25f69455c897fce3"
+        },
+        {
+          "title": "ENH: add Siegel slopes (robust regression) to scipy.stats (#9101)",
+          "url": "https://github.com/scipy/scipy/commit/8a8fec9cde6b444702afc27658288480560ed5eb"
+        }
+      ]
+    }
+  },
+  "release_notes": [
+    "https://github.com/scipy/scipy/blob/6f9fede65849b39db0dc2526a640e44b2fa08e2c/doc/source/release/1.13.0-notes.rst",
+    "https://github.com/scipy/scipy/blob/6f9fede65849b39db0dc2526a640e44b2fa08e2c/doc/source/release/1.18.0-notes.rst",
+    "https://github.com/scipy/scipy/blob/6f9fede65849b39db0dc2526a640e44b2fa08e2c/doc/source/release/1.18.1-notes.rst",
+    "https://github.com/scipy/scipy/blob/6f9fede65849b39db0dc2526a640e44b2fa08e2c/doc/source/release/2.0.0-notes.rst"
+  ],
+  "web_queries": [
+    "SciPy theilslopes siegelslopes large timestamps precision incorrect slope uint64 overflow",
+    "scipy theilslopes precision large integer x dates subtract offset",
+    "theilslopes siegelslopes 2**53 precision loss Python dates"
+  ]
+}

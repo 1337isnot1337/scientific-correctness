@@ -1,0 +1,5 @@
+SciPy 2.0.0.dev0+git20261204.6f9fede 6f9fede65849b39db0dc2526a640e44b2fa08e2c
+theilslopes separate: slope=1, intercept=0, expected=(1, 1)
+theilslopes joint: slope=1, intercept=0, expected=(1, 1)
+siegelslopes separate: slope=1, intercept=0, expected=(1, 1)
+siegelslopes hierarchical: slope=1, intercept=0, expected=(1, 1)
