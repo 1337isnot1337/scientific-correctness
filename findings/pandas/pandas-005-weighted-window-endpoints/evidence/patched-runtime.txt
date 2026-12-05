@@ -1,0 +1,5 @@
+pandas pandas/__init__.py
+pandas._libs.window.aggregations pandas/_libs/window/aggregations.cpython-312-x86_64-linux-gnu.so
+pandas.core.indexers.objects pandas/core/indexers/objects.py
+pandas.core.window.rolling pandas/core/window/rolling.py
+pandas 0+untagged.1.g6a5ad6d 6a5ad6da25e7e16bc928db2102b9c5a2bae21275 Python 3.12.15 NumPy 2.5.5 SciPy 1.18.1

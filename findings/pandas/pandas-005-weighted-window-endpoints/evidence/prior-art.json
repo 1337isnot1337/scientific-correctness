@@ -1,0 +1,406 @@
+{
+  "date": "2026-12-04",
+  "revision": "6a5ad6da25e7e16bc928db2102b9c5a2bae21275",
+  "queries": [
+    {
+      "kind": "issues",
+      "query": "repo:pandas-dev/pandas \"win_type\" \"closed\" ignored in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:pandas-dev/pandas \"weighted window\" \"closed\" rolling left in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/54333",
+          "title": "BUG: rolling window variance with customized window type behaves badly"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:pandas-dev/pandas \"win_type\" \"closed\" boxcar in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/54333",
+          "title": "BUG: rolling window variance with customized window type behaves badly"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:pandas-dev/pandas \"win_type\" \"closed\" gaussian in:title,body,comments",
+      "total": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/54333",
+          "title": "BUG: rolling window variance with customized window type behaves badly"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:pandas-dev/pandas \"weighted rolling\" \"closed\" in:title,body,comments",
+      "total": 3,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/53273",
+          "title": "BUG: Possible bug in rolling standard deviation calculation when using custom weights (pandas.core.window.rolling.Window.std)"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/63951",
+          "title": "DOC: add time-distance weighted rolling aggregation example"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/36031",
+          "title": "BUG: Mean of zeros turn out to be non-zero"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:pandas-dev/pandas \"rolling\" \"endpoint\" \"weights\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "repo:pandas-dev/pandas \"win_type\" \"neither\" in:title,body,comments",
+      "total": 2,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/16425",
+          "title": "ENH: add expanding window time support"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/70252",
+          "title": "BUG: weighted rolling var used rotating weights and the window length\u2026"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:pandas-dev/pandas \"weighted\" \"ddof\" \"window\" in:title,body,comments",
+      "total": 7,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/54333",
+          "title": "BUG: rolling window variance with customized window type behaves badly"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/53273",
+          "title": "BUG: Possible bug in rolling standard deviation calculation when using custom weights (pandas.core.window.rolling.Window.std)"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/70252",
+          "title": "BUG: weighted rolling var used rotating weights and the window length\u2026"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/55153",
+          "title": "BUG: Fix weighted rolling variance implementation"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/39219",
+          "title": "DOC/REF: Rolling/Expanding/EWM docstrings"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/27682",
+          "title": "ENH: Implement weighted rolling var and std"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/26597",
+          "title": "Rolling standard deviation fails when used with win_type"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:pandas-dev/pandas \"calc_weighted_var\" in:title,body,comments",
+      "total": 2,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/54333",
+          "title": "BUG: rolling window variance with customized window type behaves badly"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/70252",
+          "title": "BUG: weighted rolling var used rotating weights and the window length\u2026"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:pandas-dev/pandas \"fixed windows\" \"closed\" in:title,body,comments",
+      "total": 18,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/62937",
+          "title": "BUG: rolling().corr() crash with time period"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/44687",
+          "title": "DOC: Clarify pandas.DataFrame.rolling() when using different values for the parameter \"closed\""
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/15302",
+          "title": "BUG: read_csv with date_parser lock file open on failure"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/24218",
+          "title": "pandas.rolling.max() shut down reopen"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/38780",
+          "title": "Center rolling window for time offset"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/39038",
+          "title": "BUG: Setting closed='neither' for rolling function of Series leads to mean() producing nan values"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/37207",
+          "title": "ENH: Support closed for fixed windows in rolling"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/34315",
+          "title": "EHN: Implement closed=left|right|neither in DataFrame.rolling for fixed windows"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/31107",
+          "title": "Non-fixed/variable size moving windows in .rolling and .ewm"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/13513",
+          "title": "ENH: add time-window capability to .rolling"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/32865",
+          "title": "BUG: rolling window functions don't support custom indexers"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/22590",
+          "title": "DataFrame.rolling causes Kernel died, restart"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/21704",
+          "title": "BUG: Offset-based rolling window, with closed='left' and max as aggregation function, make python crash"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/23608",
+          "title": "BUG: Fix line_terminator option"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/15795",
+          "title": "Rolling window endpoints inclusion"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/13968",
+          "title": "ENH: allow exact matches in time-based .rolling()"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/4778",
+          "title": "BLD: windows builds failing in pandas.json (#4764)"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/5142",
+          "title": "doc generation fails on windows"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:pandas-dev/pandas \"closed\" \"window weights\" in:title,body,comments",
+      "total": 2,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/54333",
+          "title": "BUG: rolling window variance with customized window type behaves badly"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/53273",
+          "title": "BUG: Possible bug in rolling standard deviation calculation when using custom weights (pandas.core.window.rolling.Window.std)"
+        }
+      ]
+    },
+    {
+      "kind": "issues",
+      "query": "repo:pandas-dev/pandas \"rolling\" \"weights\" \"open endpoint\" in:title,body,comments",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"win_type\" \"closed\" \"ignored\" \"pandas.rolling\"",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "issues",
+      "query": "\"rolling\" \"boxcar\" \"closed\" \"lookahead\"",
+      "total": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/jacksonlyle/gqhacks/issues/1",
+          "title": "COORD: Claude-to-Claude channel"
+        }
+      ]
+    },
+    {
+      "kind": "commits",
+      "query": "repo:pandas-dev/pandas weighted window endpoints",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "commits",
+      "query": "repo:pandas-dev/pandas closed fixed windows",
+      "total": 2,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/pandas-dev/pandas/commit/73222392f389f918272a9d96c5f623f0b13966eb",
+          "title": "ENH: Rolling window endpoints inclusion"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/commit/f162aacc3990c94a8c1e751b343eed971ead9005",
+          "title": "ENH: Support closed for fixed windows in rolling (#37207)"
+        }
+      ]
+    },
+    {
+      "kind": "commits",
+      "query": "repo:pandas-dev/pandas rolling win_type closed",
+      "total": 0,
+      "incomplete": false,
+      "matches": []
+    }
+  ],
+  "threads": [
+    {
+      "url": "https://github.com/pandas-dev/pandas/issues/34315",
+      "title": "EHN: Implement closed=left|right|neither in DataFrame.rolling for fixed windows",
+      "state": "closed",
+      "author": "victorbrjorge",
+      "created": "2020-05-22T14:32:06Z",
+      "discussion_entries": 3
+    },
+    {
+      "url": "https://github.com/pandas-dev/pandas/pull/37207",
+      "title": "ENH: Support closed for fixed windows in rolling",
+      "state": "closed",
+      "author": "mroeschke",
+      "created": "2020-10-17T20:45:53Z",
+      "discussion_entries": 5
+    },
+    {
+      "url": "https://github.com/pandas-dev/pandas/issues/39038",
+      "title": "BUG: Setting closed='neither' for rolling function of Series leads to mean() producing nan values",
+      "state": "closed",
+      "author": "Safeturn",
+      "created": "2021-01-08T14:23:25Z",
+      "discussion_entries": 2
+    },
+    {
+      "url": "https://github.com/pandas-dev/pandas/issues/60485",
+      "title": "DOC: Closed parameter not intuitively documented in DataFrame.rolling",
+      "state": "closed",
+      "author": "caballerofelipe",
+      "created": "2024-12-03T19:33:08Z",
+      "discussion_entries": 7
+    },
+    {
+      "url": "https://github.com/pandas-dev/pandas/issues/54333",
+      "title": "BUG: rolling window variance with customized window type behaves badly",
+      "state": "open",
+      "author": "cedricjiang",
+      "created": "2023-07-31T22:34:41Z",
+      "discussion_entries": 4
+    },
+    {
+      "url": "https://github.com/pandas-dev/pandas/issues/53273",
+      "title": "BUG: Possible bug in rolling standard deviation calculation when using custom weights (pandas.core.window.rolling.Window.std)",
+      "state": "open",
+      "author": "jevkus",
+      "created": "2023-05-17T15:01:50Z",
+      "discussion_entries": 6
+    },
+    {
+      "url": "https://github.com/pandas-dev/pandas/pull/55153",
+      "title": "BUG: Fix weighted rolling variance implementation",
+      "state": "closed",
+      "author": "ihsansecer",
+      "created": "2023-09-15T21:59:29Z",
+      "discussion_entries": 17
+    },
+    {
+      "url": "https://github.com/pandas-dev/pandas/pull/70252",
+      "title": "BUG: weighted rolling var used rotating weights and the window length\u2026",
+      "state": "closed",
+      "author": "lucaluo925",
+      "created": "2026-10-03T20:22:09Z",
+      "discussion_entries": 2
+    },
+    {
+      "url": "https://github.com/pandas-dev/pandas/pull/27682",
+      "title": "ENH: Implement weighted rolling var and std",
+      "state": "closed",
+      "author": "ihsansecer",
+      "created": "2019-07-31T20:14:26Z",
+      "discussion_entries": 51
+    },
+    {
+      "url": "https://github.com/pandas-dev/pandas/pull/63951",
+      "title": "DOC: add time-distance weighted rolling aggregation example",
+      "state": "closed",
+      "author": "vkverma9534",
+      "created": "2026-01-30T13:22:01Z",
+      "discussion_entries": 2
+    }
+  ],
+  "first_reproduction": "a12460d03f4902de016aee3877eb5884bc0f8885",
+  "file_history": {
+    "commits_examined": 100,
+    "related_titles": [
+      {
+        "title": "DOC: Closed parameter not intuitively documented in DataFrame.rolling (#60844)",
+        "url": "https://github.com/pandas-dev/pandas/commit/3da2c1c14e8ad55d8cd22efee75e8477e4403997"
+      },
+      {
+        "title": "DOC: Closed parameter not intuitively documented in DataFrame.rolling  (#60832)",
+        "url": "https://github.com/pandas-dev/pandas/commit/c6fc6d0d7978f3958264fd372f56edf686614dac"
+      },
+      {
+        "title": "DEPR: Enforce Rolling.validate/is_datetimelike/win_type deprecation (#48838)",
+        "url": "https://github.com/pandas-dev/pandas/commit/0cf87d2ff2e686d24c376099cb6ef151812fc913"
+      }
+    ]
+  },
+  "release_notes": [
+    "https://pandas.pydata.org/docs/whatsnew/v1.2.0.html",
+    "https://github.com/pandas-dev/pandas/blob/6a5ad6da25e7e16bc928db2102b9c5a2bae21275/doc/source/whatsnew/v3.2.0.rst"
+  ],
+  "web_queries": [
+    "pandas rolling win_type ignores closed=\"left\" weighted rolling mean boxcar includes current observation closed both pandas bug",
+    "pandas \"win_type\" \"closed\" weighted rolling does not work closed left window pandas issue weighted mean endpoint",
+    "site:github.com/pandas-dev/pandas \"weighted windows\" \"closed\" fixed windows introduced closed weights endpoint ignored rolling",
+    "pandas rolling boxcar var min_periods ddof variance incorrect incomplete window missing observations win_type denominator win_n issue"
+  ]
+}

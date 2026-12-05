@@ -1,0 +1,7 @@
+pandas 3.1.2 c00460c6f8607524c07f0b506fb232256e1dded2 NumPy 2.5.5 SciPy 1.18.1
+right   observations=[2.0, 100.0] sum=102 expected=102 mean=51 expected=51
+left    observations=[1.0, 2.0] sum=102 expected=3 mean=51 expected=1.5
+both    observations=[1.0, 2.0, 100.0] sum=102 expected=103 mean=51 expected=34.3333
+neither observations=[2.0] sum=102 expected=2 mean=51 expected=2
+current observation=100 left-window sum=102 expected=3
+current observation=1000 left-window sum=1002 expected=3
