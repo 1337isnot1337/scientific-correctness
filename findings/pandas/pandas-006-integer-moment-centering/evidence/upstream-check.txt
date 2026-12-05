@@ -1,0 +1,229 @@
+2026-12-04T21:42:07-06:00
+
+Query "variance" "int64" "precision"
+2
+18044	issue	closed	rolling skew and rolling kurt has wrong answer under all eq values
+42064	issue	closed	BUG: rolling std can't handle mixture of (relatively) big and small numbers
+
+Query "var" "2**53"
+47
+44957	issue	open	BUG: resampling with origin='end_day' raises ValueError: Values falls before first bin
+69923	issue	closed	BUG: groupby cumsum/cummin/cummax/rank give wrong results for datetime/timedelta columns when a group key is NaN
+49582	issue	closed	PERF: Memory leak when returning subset of DataFrame and deleting the rest
+54341	pr	closed	PERF: axis=1 reductions with EA dtypes
+36031	issue	closed	BUG: Mean of zeros turn out to be non-zero
+63178	pr	closed	BUG: Inconsistent behavior of Groupby with None values with filter (#…
+53829	pr	closed	CLN: Make internal numpy `sort` and `argsort` use `kind="stable"`
+55234	pr	closed	BUG/ENH: Use pyarrow grouped aggregation functions for pyarrow-backed groupby ops
+39146	issue	closed	Refactor - ArrayManager overview issue
+38591	issue	closed	PERF: performance regressions in 1.2.0rc
+52643	issue	closed	BUILD: Failed to install on MacOS M2 Chip
+52115	pr	closed	BUG: `agg` with dictlike and  non-unique col will return wrong type
+52460	issue	closed	BUILD: Pandas 2.0.0 Installation Issue
+49873	pr	closed	Remove inline from cython classes
+43330	issue	closed	BUG: groupby.std() casts to float64
+55480	issue	closed	BUILD: Slow pip resolver when installing `pandas[aws]` and `boto3`
+47578	issue	closed	BUG: Setting a DataFrame as rhs with loc on a single column does not align in the single block case
+47737	issue	closed	BUILD: install from source fails using Docker not Podman (nothing provides requested pytorch)
+32073	issue	closed	Plotting Int64 columns with nulled integers (NAType) fails
+44640	issue	closed	BUG: rolling function for std has a substantial bug
+39846	pr	closed	ASV: add benchmarks for groupby cython aggregations
+39615	pr	closed	BUG: fix Categorical.astype for dtype=np.int32 argument
+37807	pr	closed	PERF: avoid object array cast in pd.isna
+36567	pr	closed	REF: Remove rolling window fixed algorithms
+34683	pr	closed	CLN: dont consolidate in reshape.concat
+
+Query "variance" "large integers"
+0
+
+Query "Series.var" "large" "integer"
+0
+
+Query "var" "timedelta" "precision"
+11
+69923	issue	closed	BUG: groupby cumsum/cummin/cummax/rank give wrong results for datetime/timedelta columns when a group key is NaN
+31286	issue	closed	Unexpected behaviour of `Series.rolling.corr` when using a `Timedelta` based window.
+36454	pr	closed	[TST]: Wrong Corr with Timedelta index
+28289	pr	closed	BUG: Series[timdelta64].var() should _not_ work
+28706	issue	closed	DOC: Fix PR08 issues in docstrings in pandas.core.groupby
+28187	issue	closed	DOC: Fix PR08 in docstrings
+23567	pr	closed	ENH: numpy histogram bin edges in cut (GH 14627)
+19069	pr	closed	CLN: ASV string
+15838	pr	closed	ENH: add to/from_parquet with pyarrow & fastparquet
+8471	issue	closed	BUG: allow .std() of timedelta types
+9345	pr	closed	BUG: Fixes GH9311 groupby on datetime64
+
+Query "skew" "overflow"
+24
+70638	pr	closed	BUG: Rolling.skew/kurt stuck at NaN or inf after an extremely large value
+68934	pr	closed	BUG: Rolling/Expanding skew and kurt wrong on data with a large shared offset
+68194	pr	closed	BUG: SparseArray reductions without a sparse-aware kernel raised TypeError
+47461	issue	closed	BUG: Rolling skew error
+63495	pr	closed	Modern pandas extension
+58844	pr	closed	ENH: Enabled skipna argument on groupby reduction ops #15675
+36579	issue	closed	TST: dtype related test failures on 32bit system
+53829	pr	closed	CLN: Make internal numpy `sort` and `argsort` use `kind="stable"`
+16110	pr	closed	BUG: Timestamp.replace chaining not compat with datetime.replace #15683
+41140	pr	closed	CI: Mark slow tests as slow to speed up ci
+32222	pr	closed	BUG: the sample skewness is wrong computed
+25485	issue	closed	BUG: Infinite recursion on IntervalIndex constructor due to integer overflow
+6745	pr	closed	CLN: revisit & simplify Block/BlockManager, remove axes
+26134	pr	closed	BUG: errors and segfaults in groupby cython transforms (#16771)
+19484	pr	closed	Use cythonize for build
+19069	pr	closed	CLN: ASV string
+18611	pr	closed	CLN: ASV groupby benchmarks
+17363	pr	closed	Separate parsing functions out from tslib
+17557	pr	closed	Raise ValueError when using levels with non-unique values in MultiIndex constructor
+9422	issue	closed	API: sum of Series of all NaN should return 0 or NaN ?
+9177	pr	closed	BUG: Fix not to reindex on non-Categorical groups (GH9049)
+9345	pr	closed	BUG: Fixes GH9311 groupby on datetime64
+4164	pr	closed	ENH: add expression evaluation functionality via eval
+2888	issue	closed	Problem with pandas.Series.std()
+
+Query "kurt" "overflow"
+9
+70638	pr	closed	BUG: Rolling.skew/kurt stuck at NaN or inf after an extremely large value
+68934	pr	closed	BUG: Rolling/Expanding skew and kurt wrong on data with a large shared offset
+68194	pr	closed	BUG: SparseArray reductions without a sparse-aware kernel raised TypeError
+47461	issue	closed	BUG: Rolling skew error
+41140	pr	closed	CI: Mark slow tests as slow to speed up ci
+19484	pr	closed	Use cythonize for build
+19069	pr	closed	CLN: ASV string
+17363	pr	closed	Separate parsing functions out from tslib
+2888	issue	closed	Problem with pandas.Series.std()
+
+Query "skew" "underflow"
+2
+62870	issue	closed	ENH: Double-double arithmetic for precision operations with float64s
+25485	issue	closed	BUG: Infinite recursion on IntervalIndex constructor due to integer overflow
+
+Query "datetime" "std" "nanosecond" "precision"
+7
+66238	pr	closed	PERF: use fast_float for integer parsing in read_csv C engine
+22384	issue	closed	API: astype mechanism for extension arrays
+53869	pr	closed	Add SQL Support for ADBC Drivers
+39692	pr	closed	PERF: optimize algos.take for repeated calls
+31563	pr	closed	ENH: add fold support to Timestamp constructor
+24757	pr	closed	implement+test mean for datetimelike EA/Index/Series
+9311	issue	closed	BUG: first() changes datetime64 data
+
+Query "std" "datetime64" "zero"
+26
+64266	issue	open	ENH: Methods to potentially change for future.python_scalars
+66626	issue	open	NumPy/object fallbacks in Arrow-backed arrays
+62242	pr	closed	BUG: correctly honor specified dtype=str in read_csv pyarrow engine
+22384	issue	closed	API: astype mechanism for extension arrays
+61618	issue	closed	Moving to PyArrow dtypes by default
+58455	pr	closed	PDEP-13: The pandas Logical Type System
+39146	issue	closed	Refactor - ArrayManager overview issue
+49973	pr	closed	PERF: ArrowExtensionArray.to_numpy
+49456	pr	closed	API: avoid silent consolidation
+11217	issue	closed	resample() should allow a "null" fill_method
+42068	pr	closed	BUG: pd.to_datetime(infer_datetime_format=True) drops timezone
+42343	issue	closed	RLS: 1.3.1
+30790	issue	closed	PERF: performance regression in 1.0 compared to 0.25
+34683	pr	closed	CLN: dont consolidate in reshape.concat
+32779	pr	closed	PERF: block-wise arithmetic for frame-with-frame
+31182	pr	closed	CLN: Make Series._values match Index._values
+18532	issue	closed	PERF: Regressions since v0.21
+24666	pr	closed	Ensure TDA.__init__ validates freq
+24628	pr	closed	catch complex nan in util.is_nan, de-dup+optimize libmissing, tests
+19069	pr	closed	CLN: ASV string
+19268	pr	closed	Array Interface and Categorical internals Refactor
+17861	issue	closed	PERF: Regressions since 0.20.3
+9345	pr	closed	BUG: Fixes GH9311 groupby on datetime64
+9136	pr	closed	Remove codepath asymmetry in dataframe count()
+4805	pr	closed	ENH: Series constructor converts dicts with tuples in keys to MultiIndex
+
+Query "nanstd" "int64" "precision"
+0
+
+Query "variance" "timestamp" "precision"
+1
+52118	issue	closed	BUG: `pandas.read_csv()` does not work in combination with `usecols=`
+
+Query "std" "timedelta64" "rounding"
+5
+22384	issue	closed	API: astype mechanism for extension arrays
+58455	pr	closed	PDEP-13: The pandas Logical Type System
+24757	pr	closed	implement+test mean for datetimelike EA/Index/Series
+9345	pr	closed	BUG: Fixes GH9311 groupby on datetime64
+8164	pr	closed	ENH: more flexible describe() + tests
+
+Query "var" "int64" "loss of precision" in:comments
+1
+9345	pr	closed	BUG: Fixes GH9311 groupby on datetime64
+
+Query "int64" "nanvar"
+6
+68464	pr	closed	BUG: nanvar/nanstd honored an explicit mask only in the denominator under skipna=False (GH#65373)
+67068	pr	closed	BUG: nansem ignored axis with a mask and skipna=False (GH#65373)
+66909	pr	closed	BUG: object-dtype reductions silently converting non-numbers (GH#34671)
+64848	pr	closed	REF: Use moments accumulator from `libalgos` to compute variance
+25070	pr	closed	PERF: O(n) speedup in any/all by re-enabling short-circuiting for bool case
+25802	pr	closed	Update type hints to python3 style (non-array files)
+2026-12-04T21:49:06-06:00
+
+Query "nanvar" "integer" "cast" is:pr
+3
+66909	pr	closed	BUG: object-dtype reductions silently converting non-numbers (GH#34671)
+40738	pr	closed	BUG: Fix nanvar for large float16 arrays
+28289	pr	closed	BUG: Series[timdelta64].var() should _not_ work
+
+Query "std" "nanosecond" "precision" in:comments
+8
+23059	issue	closed	BUG: misrepresented fractional seconds in timestamps and timedeltas
+66238	pr	closed	PERF: use fast_float for integer parsing in read_csv C engine
+22384	issue	closed	API: astype mechanism for extension arrays
+53869	pr	closed	Add SQL Support for ADBC Drivers
+39692	pr	closed	PERF: optimize algos.take for repeated calls
+28289	pr	closed	BUG: Series[timdelta64].var() should _not_ work
+31563	pr	closed	ENH: add fold support to Timestamp constructor
+24757	pr	closed	implement+test mean for datetimelike EA/Index/Series
+
+Query "var" "integer" "offset"
+27
+57523	issue	closed	BUG: Test failures on 32-bit x86 with pyarrow installed
+63016	pr	closed	ENH: Add future.python_scalars
+54506	pr	closed	Bitmask Backed MaskedArray
+39146	issue	closed	Refactor - ArrayManager overview issue
+38591	issue	closed	PERF: performance regressions in 1.2.0rc
+16110	pr	closed	BUG: Timestamp.replace chaining not compat with datetime.replace #15683
+49406	issue	closed	STYLE autoupdate pre-commit
+29547	issue	closed	Replace old string formatting syntax with f-strings
+42012	pr	closed	ENH/PERF: optional mask in nullable dtypes
+30790	issue	closed	PERF: performance regression in 1.0 compared to 0.25
+34683	pr	closed	CLN: dont consolidate in reshape.concat
+36729	pr	closed	PERF: using murmur hash for float64 khash-tables
+18532	issue	closed	PERF: Regressions since v0.21
+30413	pr	closed	REF: algos_take_helper de-nest templating
+28341	issue	closed	Remove compiled Cython files from sdist
+24628	pr	closed	catch complex nan in util.is_nan, de-dup+optimize libmissing, tests
+20796	pr	closed	ENH: Implemented lazy iteration
+22986	pr	closed	CLN: prepare unifying hashtable.factorize and .unique; add doc-strings
+19484	pr	closed	Use cythonize for build
+19069	pr	closed	CLN: ASV string
+16244	pr	closed	BUG: Incorrect handling of rolling.cov with offset window
+9345	pr	closed	BUG: Fixes GH9311 groupby on datetime64
+9136	pr	closed	Remove codepath asymmetry in dataframe count()
+4164	pr	closed	ENH: add expression evaluation functionality via eval
+5899	issue	closed	DOC: docs don't build with new Sphinx version 1.2
+3158	issue	closed	PERF/TST: Figure out what's going on with vb_suite test result instability (`frame_reindex_*` in particular)
+2490	issue	closed	failing test_moments after centered moving window introduced
+
+Query "Series.std" "nanosecond"
+0
+
+Query "datetime64[ns]" "standard deviation" is:issue
+1
+5724	issue	closed	groupby.mean, etc, doesn't recognize timedelta64
+https://github.com/pandas-dev/pandas/issues/8471	BUG: allow .std() of timedelta types	closed
+https://github.com/pandas-dev/pandas/issues/51332	BUG: GroupBy.std floating point error	closed
+https://github.com/pandas-dev/pandas/pull/64848	REF: Use moments accumulator from `libalgos` to compute variance	closed
+https://github.com/pandas-dev/pandas/pull/68464	BUG: nanvar/nanstd honored an explicit mask only in the denominator under skipna=False (GH#65373)	closed
+https://github.com/pandas-dev/pandas/pull/70945	BUG: Bottleneck gives wrong results in var/std on float32	closed
+https://github.com/pandas-dev/pandas/issues/53261	REF: Reductions	closed
+
+Relevant release notes
+6a5ad6da25e7e16bc928db2102b9c5a2bae21275:doc/source/whatsnew/v0.15.0.rst:143:(:issue:`3009`, :issue:`4533`, :issue:`8209`, :issue:`8187`, :issue:`8190`, :issue:`7869`, :issue:`7661`, :issue:`8345`, :issue:`8471`)
+6a5ad6da25e7e16bc928db2102b9c5a2bae21275:doc/source/whatsnew/v3.2.0.rst:293:- Bug in :meth:`Series.var` and :meth:`Series.std` (and their :class:`DataFrame` counterparts) returning very inaccurate results for large ``float32`` data when bottleneck is installed (:issue:`70945`)

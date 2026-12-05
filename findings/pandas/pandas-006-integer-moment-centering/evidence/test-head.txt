@@ -1,0 +1,1008 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF......................................................................................ss...............................................................................................................................................
+=================================== FAILURES ===================================
+_________ test_std_preserves_small_datelike_intervals[False-datetime] __________
+
+kind = 'datetime', has_nat = False
+
+    @pytest.mark.parametrize("kind", ["datetime", "datetime_utc", "timedelta"])
+    @pytest.mark.parametrize("has_nat", [False, True])
+    def test_std_preserves_small_datelike_intervals(kind, has_nat):
+        origin = pd.Timestamp("2026-01-01").value
+        ticks = [origin - 4, origin + 4]
+        if has_nat:
+            ticks.insert(1, np.iinfo(np.int64).min)
+        if kind == "timedelta":
+            values = pd.to_timedelta(ticks, unit="ns")
+        else:
+            values = pd.to_datetime(ticks, unit="ns", utc=kind == "datetime_utc")
+    
+        result = pd.Series(values).std(ddof=0)
+>       assert result == pd.Timedelta(4, unit="ns")
+E       AssertionError: assert Timedelta('0 days 00:00:00') == Timedelta('0 days 00:00:00.000000004')
+E        +  where Timedelta('0 days 00:00:00.000000004') = <class 'pandas.Timedelta'>(4, unit='ns')
+E        +    where <class 'pandas.Timedelta'> = pd.Timedelta
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:30: AssertionError
+_______ test_std_preserves_small_datelike_intervals[False-datetime_utc] ________
+
+kind = 'datetime_utc', has_nat = False
+
+    @pytest.mark.parametrize("kind", ["datetime", "datetime_utc", "timedelta"])
+    @pytest.mark.parametrize("has_nat", [False, True])
+    def test_std_preserves_small_datelike_intervals(kind, has_nat):
+        origin = pd.Timestamp("2026-01-01").value
+        ticks = [origin - 4, origin + 4]
+        if has_nat:
+            ticks.insert(1, np.iinfo(np.int64).min)
+        if kind == "timedelta":
+            values = pd.to_timedelta(ticks, unit="ns")
+        else:
+            values = pd.to_datetime(ticks, unit="ns", utc=kind == "datetime_utc")
+    
+        result = pd.Series(values).std(ddof=0)
+>       assert result == pd.Timedelta(4, unit="ns")
+E       AssertionError: assert Timedelta('0 days 00:00:00') == Timedelta('0 days 00:00:00.000000004')
+E        +  where Timedelta('0 days 00:00:00.000000004') = <class 'pandas.Timedelta'>(4, unit='ns')
+E        +    where <class 'pandas.Timedelta'> = pd.Timedelta
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:30: AssertionError
+_________ test_std_preserves_small_datelike_intervals[False-timedelta] _________
+
+kind = 'timedelta', has_nat = False
+
+    @pytest.mark.parametrize("kind", ["datetime", "datetime_utc", "timedelta"])
+    @pytest.mark.parametrize("has_nat", [False, True])
+    def test_std_preserves_small_datelike_intervals(kind, has_nat):
+        origin = pd.Timestamp("2026-01-01").value
+        ticks = [origin - 4, origin + 4]
+        if has_nat:
+            ticks.insert(1, np.iinfo(np.int64).min)
+        if kind == "timedelta":
+            values = pd.to_timedelta(ticks, unit="ns")
+        else:
+            values = pd.to_datetime(ticks, unit="ns", utc=kind == "datetime_utc")
+    
+        result = pd.Series(values).std(ddof=0)
+>       assert result == pd.Timedelta(4, unit="ns")
+E       AssertionError: assert Timedelta('0 days 00:00:00') == Timedelta('0 days 00:00:00.000000004')
+E        +  where Timedelta('0 days 00:00:00.000000004') = <class 'pandas.Timedelta'>(4, unit='ns')
+E        +    where <class 'pandas.Timedelta'> = pd.Timedelta
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:30: AssertionError
+__________ test_std_preserves_small_datelike_intervals[True-datetime] __________
+
+kind = 'datetime', has_nat = True
+
+    @pytest.mark.parametrize("kind", ["datetime", "datetime_utc", "timedelta"])
+    @pytest.mark.parametrize("has_nat", [False, True])
+    def test_std_preserves_small_datelike_intervals(kind, has_nat):
+        origin = pd.Timestamp("2026-01-01").value
+        ticks = [origin - 4, origin + 4]
+        if has_nat:
+            ticks.insert(1, np.iinfo(np.int64).min)
+        if kind == "timedelta":
+            values = pd.to_timedelta(ticks, unit="ns")
+        else:
+            values = pd.to_datetime(ticks, unit="ns", utc=kind == "datetime_utc")
+    
+        result = pd.Series(values).std(ddof=0)
+>       assert result == pd.Timedelta(4, unit="ns")
+E       AssertionError: assert Timedelta('0 days 00:00:00') == Timedelta('0 days 00:00:00.000000004')
+E        +  where Timedelta('0 days 00:00:00.000000004') = <class 'pandas.Timedelta'>(4, unit='ns')
+E        +    where <class 'pandas.Timedelta'> = pd.Timedelta
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:30: AssertionError
+________ test_std_preserves_small_datelike_intervals[True-datetime_utc] ________
+
+kind = 'datetime_utc', has_nat = True
+
+    @pytest.mark.parametrize("kind", ["datetime", "datetime_utc", "timedelta"])
+    @pytest.mark.parametrize("has_nat", [False, True])
+    def test_std_preserves_small_datelike_intervals(kind, has_nat):
+        origin = pd.Timestamp("2026-01-01").value
+        ticks = [origin - 4, origin + 4]
+        if has_nat:
+            ticks.insert(1, np.iinfo(np.int64).min)
+        if kind == "timedelta":
+            values = pd.to_timedelta(ticks, unit="ns")
+        else:
+            values = pd.to_datetime(ticks, unit="ns", utc=kind == "datetime_utc")
+    
+        result = pd.Series(values).std(ddof=0)
+>       assert result == pd.Timedelta(4, unit="ns")
+E       AssertionError: assert Timedelta('0 days 00:00:00') == Timedelta('0 days 00:00:00.000000004')
+E        +  where Timedelta('0 days 00:00:00.000000004') = <class 'pandas.Timedelta'>(4, unit='ns')
+E        +    where <class 'pandas.Timedelta'> = pd.Timedelta
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:30: AssertionError
+_________ test_std_preserves_small_datelike_intervals[True-timedelta] __________
+
+kind = 'timedelta', has_nat = True
+
+    @pytest.mark.parametrize("kind", ["datetime", "datetime_utc", "timedelta"])
+    @pytest.mark.parametrize("has_nat", [False, True])
+    def test_std_preserves_small_datelike_intervals(kind, has_nat):
+        origin = pd.Timestamp("2026-01-01").value
+        ticks = [origin - 4, origin + 4]
+        if has_nat:
+            ticks.insert(1, np.iinfo(np.int64).min)
+        if kind == "timedelta":
+            values = pd.to_timedelta(ticks, unit="ns")
+        else:
+            values = pd.to_datetime(ticks, unit="ns", utc=kind == "datetime_utc")
+    
+        result = pd.Series(values).std(ddof=0)
+>       assert result == pd.Timedelta(4, unit="ns")
+E       AssertionError: assert Timedelta('0 days 00:00:00') == Timedelta('0 days 00:00:00.000000004')
+E        +  where Timedelta('0 days 00:00:00.000000004') = <class 'pandas.Timedelta'>(4, unit='ns')
+E        +    where <class 'pandas.Timedelta'> = pd.Timedelta
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:30: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[var-int64-4611686018427387904] _
+
+dtype = 'int64', origin = 4611686018427387904, method = 'var'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+E       assert 0.0 == 12.4 ± 1.2e-05
+E         
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 12.4 ± 1.2e-05
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[var-int64--9223372036854775808] _
+
+dtype = 'int64', origin = -9223372036854775808, method = 'var'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+E       assert 0.0 == 12.4 ± 1.2e-05
+E         
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 12.4 ± 1.2e-05
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[var-uint64-18446744073709551605] _
+
+dtype = 'uint64', origin = 18446744073709551605, method = 'var'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+E       assert np.float64(0.0) == 12.4 ± 1.2e-05
+E         
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 12.4 ± 1.2e-05
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[var-Int64-4611686018427387904] _
+
+dtype = 'Int64', origin = 4611686018427387904, method = 'var'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+E       assert np.float64(0.0) == 12.4 ± 1.2e-05
+E         
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 12.4 ± 1.2e-05
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[var-UInt64-18446744073709551605] _
+
+dtype = 'UInt64', origin = 18446744073709551605, method = 'var'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+E       assert np.float64(0.0) == 12.4 ± 1.2e-05
+E         
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 12.4 ± 1.2e-05
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[std-int64-4611686018427387904] _
+
+dtype = 'int64', origin = 4611686018427387904, method = 'std'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+E       assert 0.0 == 3.521363372331802 ± 3.5e-06
+E         
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 3.521363372331802 ± 3.5e-06
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[std-int64--9223372036854775808] _
+
+dtype = 'int64', origin = -9223372036854775808, method = 'std'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+E       assert 0.0 == 3.521363372331802 ± 3.5e-06
+E         
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 3.521363372331802 ± 3.5e-06
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[std-uint64-18446744073709551605] _
+
+dtype = 'uint64', origin = 18446744073709551605, method = 'std'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+E       assert np.float64(0.0) == 3.521363372331802 ± 3.5e-06
+E         
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 3.521363372331802 ± 3.5e-06
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[std-Int64-4611686018427387904] _
+
+dtype = 'Int64', origin = 4611686018427387904, method = 'std'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+E       assert np.float64(0.0) == 3.521363372331802 ± 3.5e-06
+E         
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 3.521363372331802 ± 3.5e-06
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[std-UInt64-18446744073709551605] _
+
+dtype = 'UInt64', origin = 18446744073709551605, method = 'std'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+E       assert np.float64(0.0) == 3.521363372331802 ± 3.5e-06
+E         
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 3.521363372331802 ± 3.5e-06
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[sem-int64-4611686018427387904] _
+
+dtype = 'int64', origin = 4611686018427387904, method = 'sem'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+E       assert np.float64(0.0) == 1.574801574802362 ± 1.6e-06
+E         
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 1.574801574802362 ± 1.6e-06
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[sem-int64--9223372036854775808] _
+
+dtype = 'int64', origin = -9223372036854775808, method = 'sem'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+E       assert np.float64(0.0) == 1.574801574802362 ± 1.6e-06
+E         
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 1.574801574802362 ± 1.6e-06
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[sem-uint64-18446744073709551605] _
+
+dtype = 'uint64', origin = 18446744073709551605, method = 'sem'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+E       assert np.float64(0.0) == 1.574801574802362 ± 1.6e-06
+E         
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 1.574801574802362 ± 1.6e-06
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[sem-Int64-4611686018427387904] _
+
+dtype = 'Int64', origin = 4611686018427387904, method = 'sem'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+E       assert np.float64(0.0) == 1.574801574802362 ± 1.6e-06
+E         
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 1.574801574802362 ± 1.6e-06
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[sem-UInt64-18446744073709551605] _
+
+dtype = 'UInt64', origin = 18446744073709551605, method = 'sem'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+E       assert np.float64(0.0) == 1.574801574802362 ± 1.6e-06
+E         
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 1.574801574802362 ± 1.6e-06
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[skew-int64-4611686018427387904] _
+
+dtype = 'int64', origin = 4611686018427387904, method = 'skew'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+E       assert np.float64(nan) == 1.106130138388756 ± 1.1e-06
+E         
+E         comparison failed
+E         Obtained: nan
+E         Expected: 1.106130138388756 ± 1.1e-06
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[skew-int64--9223372036854775808] _
+
+dtype = 'int64', origin = -9223372036854775808, method = 'skew'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+E       assert np.float64(nan) == 1.106130138388756 ± 1.1e-06
+E         
+E         comparison failed
+E         Obtained: nan
+E         Expected: 1.106130138388756 ± 1.1e-06
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[skew-uint64-18446744073709551605] _
+
+dtype = 'uint64', origin = 18446744073709551605, method = 'skew'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+E       assert np.float64(nan) == 1.106130138388756 ± 1.1e-06
+E         
+E         comparison failed
+E         Obtained: nan
+E         Expected: 1.106130138388756 ± 1.1e-06
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[skew-Int64-4611686018427387904] _
+
+dtype = 'Int64', origin = 4611686018427387904, method = 'skew'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+env/pandas-centered-moments-exact-env/lib/python3.12/site-packages/_pytest/approx.py:573: in __eq__
+    elif actual == self.expected:
+         ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   TypeError: boolean value of NA is ambiguous
+
+pandas/_libs/missing.pyx:460: TypeError
+_ test_integer_stat_reductions_preserve_small_intervals[skew-UInt64-18446744073709551605] _
+
+dtype = 'UInt64', origin = 18446744073709551605, method = 'skew'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+env/pandas-centered-moments-exact-env/lib/python3.12/site-packages/_pytest/approx.py:573: in __eq__
+    elif actual == self.expected:
+         ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   TypeError: boolean value of NA is ambiguous
+
+pandas/_libs/missing.pyx:460: TypeError
+_ test_integer_stat_reductions_preserve_small_intervals[kurt-int64-4611686018427387904] _
+
+dtype = 'int64', origin = 4611686018427387904, method = 'kurt'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+E       assert np.float64(nan) == -0.2476586888657645 ± 2.5e-07
+E         
+E         comparison failed
+E         Obtained: nan
+E         Expected: -0.2476586888657645 ± 2.5e-07
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[kurt-int64--9223372036854775808] _
+
+dtype = 'int64', origin = -9223372036854775808, method = 'kurt'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+E       assert np.float64(nan) == -0.2476586888657645 ± 2.5e-07
+E         
+E         comparison failed
+E         Obtained: nan
+E         Expected: -0.2476586888657645 ± 2.5e-07
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[kurt-uint64-18446744073709551605] _
+
+dtype = 'uint64', origin = 18446744073709551605, method = 'kurt'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+E       assert np.float64(nan) == -0.2476586888657645 ± 2.5e-07
+E         
+E         comparison failed
+E         Obtained: nan
+E         Expected: -0.2476586888657645 ± 2.5e-07
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: AssertionError
+_ test_integer_stat_reductions_preserve_small_intervals[kurt-Int64-4611686018427387904] _
+
+dtype = 'Int64', origin = 4611686018427387904, method = 'kurt'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+env/pandas-centered-moments-exact-env/lib/python3.12/site-packages/_pytest/approx.py:573: in __eq__
+    elif actual == self.expected:
+         ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   TypeError: boolean value of NA is ambiguous
+
+pandas/_libs/missing.pyx:460: TypeError
+_ test_integer_stat_reductions_preserve_small_intervals[kurt-UInt64-18446744073709551605] _
+
+dtype = 'UInt64', origin = 18446744073709551605, method = 'kurt'
+
+    @pytest.mark.parametrize("dtype, origin", [
+        ("int64", 2**62),
+        ("int64", -(2**63)),
+        ("uint64", 2**64 - 11),
+        ("Int64", 2**62),
+        ("UInt64", 2**64 - 11),
+    ])
+    @pytest.mark.parametrize("method", ["var", "std", "sem", "skew", "kurt"])
+    def test_integer_stat_reductions_preserve_small_intervals(dtype, origin, method):
+        differences = [1, 1, 2, 6, 10]
+        shifted = [origin + value for value in differences]
+        if dtype[0].isupper():
+            shifted.insert(1, pd.NA)
+        data = pd.Series(shifted, dtype=dtype)
+        reference = pd.Series(differences, dtype="float64")
+        kwargs = {"ddof": 0} if method in ("var", "std", "sem") else {}
+        expected = getattr(reference, method)(**kwargs)
+        result = getattr(data, method)(**kwargs)
+>       assert result == pytest.approx(expected)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+env/pandas-centered-moments-exact-env/lib/python3.12/site-packages/_pytest/approx.py:573: in __eq__
+    elif actual == self.expected:
+         ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   TypeError: boolean value of NA is ambiguous
+
+pandas/_libs/missing.pyx:460: TypeError
+______________ test_integer_frame_variance_centers_each_slice[0] _______________
+
+axis = 0
+
+    @pytest.mark.parametrize("axis", [0, 1])
+    def test_integer_frame_variance_centers_each_slice(axis):
+        shifts = np.array([2**62, -(2**62)], dtype=np.int64)
+        arr = (shifts + np.array([[-4], [4]], dtype=np.int64)).T
+        df = pd.DataFrame(arr if axis == 1 else arr.T)
+>       tm.assert_series_equal(df.var(axis=axis, ddof=0), pd.Series([16., 16.]))
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (100.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.0]
+E   [right]: [16.0, 16.0]
+E   At positional index 0, first diff: 0.0 != 16.0
+
+pandas/_libs/testing.pyx:227: AssertionError
+______________ test_integer_frame_variance_centers_each_slice[1] _______________
+
+axis = 1
+
+    @pytest.mark.parametrize("axis", [0, 1])
+    def test_integer_frame_variance_centers_each_slice(axis):
+        shifts = np.array([2**62, -(2**62)], dtype=np.int64)
+        arr = (shifts + np.array([[-4], [4]], dtype=np.int64)).T
+        df = pd.DataFrame(arr if axis == 1 else arr.T)
+>       tm.assert_series_equal(df.var(axis=axis, ddof=0), pd.Series([16., 16.]))
+
+env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/_libs/testing.pyx:64: in pandas._libs.testing.assert_almost_equal
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AssertionError: Series are different
+E   
+E   Series values are different (100.0 %)
+E   [index]: [0, 1]
+E   [left]:  [0.0, 0.0]
+E   [right]: [16.0, 16.0]
+E   At positional index 0, first diff: 0.0 != 16.0
+
+pandas/_libs/testing.pyx:227: AssertionError
+============================= slowest 30 durations =============================
+
+(30 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_std_preserves_small_datelike_intervals[False-datetime]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_std_preserves_small_datelike_intervals[False-datetime_utc]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_std_preserves_small_datelike_intervals[False-timedelta]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_std_preserves_small_datelike_intervals[True-datetime]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_std_preserves_small_datelike_intervals[True-datetime_utc]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_std_preserves_small_datelike_intervals[True-timedelta]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[var-int64-4611686018427387904]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[var-int64--9223372036854775808]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[var-uint64-18446744073709551605]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[var-Int64-4611686018427387904]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[var-UInt64-18446744073709551605]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[std-int64-4611686018427387904]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[std-int64--9223372036854775808]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[std-uint64-18446744073709551605]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[std-Int64-4611686018427387904]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[std-UInt64-18446744073709551605]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[sem-int64-4611686018427387904]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[sem-int64--9223372036854775808]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[sem-uint64-18446744073709551605]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[sem-Int64-4611686018427387904]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[sem-UInt64-18446744073709551605]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[skew-int64-4611686018427387904]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[skew-int64--9223372036854775808]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[skew-uint64-18446744073709551605]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[skew-Int64-4611686018427387904]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[skew-UInt64-18446744073709551605]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[kurt-int64-4611686018427387904]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[kurt-int64--9223372036854775808]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[kurt-uint64-18446744073709551605]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[kurt-Int64-4611686018427387904]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_stat_reductions_preserve_small_intervals[kurt-UInt64-18446744073709551605]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_frame_variance_centers_each_slice[0]
+FAILED env/pandas-centered-moments-exact-head/pandas/tests/reductions/test_stat_reductions.py::test_integer_frame_variance_centers_each_slice[1]
+33 failed, 229 passed, 2 skipped in 1.37s
+
+Exit status 1

@@ -1,0 +1,3 @@
+196 statistics agreed with exact integer references.
+Both axis orientations, signed and unsigned limits, missing-value
+propagation, and output and input types were checked.

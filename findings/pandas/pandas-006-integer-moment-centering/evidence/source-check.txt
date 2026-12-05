@@ -1,0 +1,13 @@
+2026-12-04T21:50:43-06:00
+6a5ad6da25e7e16bc928db2102b9c5a2bae21275	HEAD
+6a5ad6da25e7e16bc928db2102b9c5a2bae21275 2026-12-04T20:05:43-06:00 BUG: Index.get_loc raising TypeError for missing 0-dim iterable key (#72334)
+359175d8f36bbb86768f96a44c490a658636b253a12e5be7919632110b07d493  <audit-root>/env/pandas-centered-moments-build/wheels/pandas-0+untagged.95.g6a5ad6d-cp312-cp312-linux_x86_64.whl
+Run-time dependency numpy found: YES 2.5.5
+3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]
+pandas 0+untagged.95.g6a5ad6d 6a5ad6da25e7e16bc928db2102b9c5a2bae21275
+NumPy 2.5.5 Bottleneck 1.6.1
+Baseline pandas/core/nanops.py matches the source checkout.
+Baseline pandas/core/array_algos/masked_reductions.py matches the source checkout.
+Baseline pandas/core/series.py matches the source checkout.
+Baseline pandas/core/arrays/datetimes.py matches the source checkout.
+Patch applies against the pinned source.

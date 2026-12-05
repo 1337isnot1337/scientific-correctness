@@ -1,0 +1,34 @@
+pandas 0+untagged.95.g6a5ad6d, NumPy 2.5.5
+datetime64[ns]: std 0 days 00:00:00, expected 0 days 00:00:00.000000004
+datetime64[ns, UTC]: std 0 days 00:00:00, expected 0 days 00:00:00.000000004
+timedelta64[ns]: std 0 days 00:00:00, expected 0 days 00:00:00.000000004
+int64, offset 0
+  var 12.4, expected 12.4
+  std 3.521363372331802, expected 3.521363372331802
+  sem 1.574801574802362, expected 1.574801574802362
+  skew 1.106130138388756, expected 1.106130138388756
+  kurt -0.2476586888657645, expected -0.2476586888657648
+int64, offset 4611686018427387904
+  var 0.0, expected 12.4
+  std 0.0, expected 3.521363372331802
+  sem 0.0, expected 1.574801574802362
+  skew nan, expected 1.106130138388756
+  kurt nan, expected -0.2476586888657648
+uint64, offset 9223372036854775808
+  var 0.0, expected 12.4
+  std 0.0, expected 3.521363372331802
+  sem 0.0, expected 1.574801574802362
+  skew nan, expected 1.106130138388756
+  kurt nan, expected -0.2476586888657648
+Int64, offset -9223372036854775808
+  var 0.0, expected 12.4
+  std 0.0, expected 3.521363372331802
+  sem 0.0, expected 1.574801574802362
+  skew <NA>, expected 1.106130138388756
+  kurt <NA>, expected -0.2476586888657648
+UInt64, offset 18446744073709551605
+  var 0.0, expected 12.4
+  std 0.0, expected 3.521363372331802
+  sem 0.0, expected 1.574801574802362
+  skew <NA>, expected 1.106130138388756
+  kurt <NA>, expected -0.2476586888657648
