@@ -1,0 +1,109 @@
+FFFF.                                                                    [100%]
+=================================== FAILURES ===================================
+______________________ test_frequency_bins_narrow_spacing ______________________
+
+    def test_frequency_bins_narrow_spacing():
+        # Two cycles in a record of eight samples spaced 25 units apart.
+        for freq in (fft.fftfreq, fft.rfftfreq):
+            for d in (np.int8(25), np.array(25, dtype=np.int8), np.float16(10000)):
+>               np.testing.assert_array_equal(freq(8, d), freq(8, float(d)))
+E               AssertionError:
+E               Arrays are not equal
+E
+E               Mismatched elements: 7 / 8 (87.5%)
+E               First 5 mismatches are at indices:
+E                [1]: -0.017857142857142856 (ACTUAL), 0.005 (DESIRED)
+E                [2]: -0.03571428571428571 (ACTUAL), 0.01 (DESIRED)
+E                [3]: -0.05357142857142857 (ACTUAL), 0.015 (DESIRED)
+E                [4]: 0.07142857142857142 (ACTUAL), -0.02 (DESIRED)
+E                [5]: 0.05357142857142857 (ACTUAL), -0.015 (DESIRED)
+E               Max absolute difference among violations: 0.09142857
+E               Max relative difference among violations: 4.57142857
+E                ACTUAL: array([-0.      , -0.017857, -0.035714, -0.053571,  0.071429,  0.053571,
+E                       0.035714,  0.017857])
+E                DESIRED: array([ 0.   ,  0.005,  0.01 ,  0.015, -0.02 , -0.015, -0.01 , -0.005])
+
+red/numpy/fft/tests/test_helper.py:163: AssertionError
+_____________________ test_frequency_bins_extreme_spacing ______________________
+
+    def test_frequency_bins_extreme_spacing():
+        for freq in (fft.fftfreq, fft.rfftfreq):
+            bins = np.array([0, 1, 2, 3, -4, -3, -2, -1]
+                            if freq is fft.fftfreq else [0, 1, 2, 3, 4])
+            # Eight times this exact power of two exceeds the binary64 range.
+            d = np.ldexp(1., 1022)
+>           np.testing.assert_array_equal(freq(8, d), np.ldexp(bins.astype(float), -1025))
+E           AssertionError:
+E           Arrays are not equal
+E
+E           Mismatched elements: 7 / 8 (87.5%)
+E           First 5 mismatches are at indices:
+E            [1]: 0.0 (ACTUAL), 2.781342323134e-309 (DESIRED)
+E            [2]: 0.0 (ACTUAL), 5.562684646268003e-309 (DESIRED)
+E            [3]: 0.0 (ACTUAL), 8.344026969402005e-309 (DESIRED)
+E            [4]: -0.0 (ACTUAL), -1.1125369292536007e-308 (DESIRED)
+E            [5]: -0.0 (ACTUAL), -8.344026969402005e-309 (DESIRED)
+E           Max absolute difference among violations: 1.11253693e-308
+E           Max relative difference among violations: 1.
+E            ACTUAL: array([ 0.,  0.,  0.,  0., -0., -0., -0., -0.])
+E            DESIRED: array([ 0.000000e+000,  2.781342e-309,  5.562685e-309,  8.344027e-309,
+E                  -1.112537e-308, -8.344027e-309, -5.562685e-309, -2.781342e-309])
+
+red/numpy/fft/tests/test_helper.py:174: AssertionError
+_____________________ test_frequency_bins_at_float64_limit _____________________
+
+    def test_frequency_bins_at_float64_limit():
+        # These bins round to the largest finite float. Rounding k/n before
+        # dividing by d can move them across the overflow threshold.
+        limit = np.finfo(float).max
+        for n, k, text in [(230, 61, '0x0.10f9525d7ee31p-1022'),
+                           (203, 51, '0x0.10142d6625d52p-1022')]:
+            d = float.fromhex(text)
+            for freq in (fft.fftfreq, fft.rfftfreq):
+                with np.errstate(over='ignore'):
+                    grid = freq(n, d)
+                    negative_grid = freq(n, np.array(-d))
+>               np.testing.assert_equal(grid[[0, k, k+1]], [0, limit, np.inf])
+E               AssertionError:
+E               Arrays are not equal
+E
+E               Mismatched elements: 1 / 3 (33.3%)
+E               Mismatch at index:
+E                [1]: 1.7976931348623155e+308 (ACTUAL), 1.7976931348623157e+308 (DESIRED)
+E               Max absolute difference among violations: 1.99584031e+292
+E               Max relative difference among violations: 1.11022302e-16
+E                ACTUAL: array([0.000000e+000, 1.797693e+308,           inf])
+E                DESIRED: array([0.000000e+000, 1.797693e+308,           inf])
+
+red/numpy/fft/tests/test_helper.py:193: AssertionError
+___________________ test_frequency_bins_at_longdouble_limit ____________________
+
+    def test_frequency_bins_at_longdouble_limit():
+        # Exact x87 boundary bin, expressed in units of the least subnormal.
+        info = np.finfo(np.longdouble)
+        if info.nmant != 63 or info.maxexp != 16384:
+            pytest.skip("example uses the 80-bit extended format")
+        d = np.ldexp(np.longdouble(859373224836099960), -16445)
+        for freq in (fft.fftfreq, fft.rfftfreq):
+            with np.errstate(over='ignore'):
+                grid = freq(271, d)
+>           np.testing.assert_equal(grid[101], info.max)
+E           AssertionError:
+E           Items are not equal:
+E            ACTUAL: np.longdouble('inf')
+E            DESIRED: np.longdouble('1.189731495357231765e+4932')
+
+red/numpy/fft/tests/test_helper.py:208: AssertionError
+=============================== warnings summary ===============================
+red/numpy/fft/tests/test_helper.py::test_frequency_bins_narrow_spacing
+red/numpy/fft/tests/test_helper.py::test_frequency_bins_extreme_spacing
+  numpy/fft/_helper.py:170: RuntimeWarning: overflow encountered in scalar multiply
+    val = 1.0 / (n * d)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED red/numpy/fft/tests/test_helper.py::test_frequency_bins_narrow_spacing
+FAILED red/numpy/fft/tests/test_helper.py::test_frequency_bins_extreme_spacing
+FAILED red/numpy/fft/tests/test_helper.py::test_frequency_bins_at_float64_limit
+FAILED red/numpy/fft/tests/test_helper.py::test_frequency_bins_at_longdouble_limit
+4 failed, 1 passed, 8 deselected, 2 warnings in 0.08s

@@ -1,0 +1,1 @@
+Reciprocal time units and grid values matched for fftfreq and rfftfreq with Astropy 8.0.3 and Pint 0.26.2

@@ -1,0 +1,7 @@
+Python 3.14.10 NumPy 2.5.5 SciPy 1.18.1
+scipy.fft._basic peak index 2; int spacing: 0.01 Hz, reference 0.01 Hz
+scipy.fft._basic peak index 2; int8 spacing: -0.035714285714285712 Hz, reference 0.01 Hz
+scipy.fftpack._basic peak index 3; int spacing: 0.01 Hz, reference 0.01 Hz
+scipy.fftpack._basic peak index 3; int8 spacing: -0.035714285714285712 Hz, reference 0.01 Hz
+fft/_helper.py SHA256 b4f6716e49421afc39e64cce559caefdd655941e00f18ffbfdb780b5f65c6f61
+fftpack/_helper.py SHA256 08c112d729f09f94face78e5374a7e1a098da4047324e6f7575025f9ea86a1d4

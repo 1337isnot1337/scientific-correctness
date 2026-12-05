@@ -1,0 +1,1016 @@
+[
+  {
+    "query": "repo:numpy/numpy fftfreq in:title",
+    "count": 13,
+    "items": [
+      [
+        "https://github.com/numpy/numpy/pull/32340",
+        "ENH: dtype argument `fft.fftfreq` & `fft.rfftfreq`"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/9094",
+        "Multidimensional fftfreq/rfftfreq"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/9126",
+        "ENH: Optional dtype for fftfreq/rfftfreq"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/27717",
+        "MAINT: handle edge case in rfftfreq and fftfreq"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/30714",
+        "TYP: ``fft.[r]fftfreq`` shape-typing and precise dtypes"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/29162",
+        "BUG: wrong frequency wrapping in fft.fftfreq for even n"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/16496",
+        "ENH: add optional argument `dtype` to numpy.fft.fftfreq (#9126)"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/26217",
+        "BUG: fft.fftfreq appears to be giving wrong answers"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/23343",
+        "TYP: Mark ``d`` argument to fftfreq and rfftfreq as optional in type stubs."
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/23327",
+        "TYP: Mark ``d`` argument to fftfreq and rfftfreq as optional in type stubs"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/9150",
+        "allow specify dtype for fftfreq/rfftfreq #9126"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/2855",
+        "fftfreq dosent work with 64bit-ints"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/1674",
+        "fftfreq incompatible with fft for even n (Trac #1076)"
+      ]
+    ]
+  },
+  {
+    "query": "repo:numpy/numpy rfftfreq in:title",
+    "count": 8,
+    "items": [
+      [
+        "https://github.com/numpy/numpy/pull/32340",
+        "ENH: dtype argument `fft.fftfreq` & `fft.rfftfreq`"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/9094",
+        "Multidimensional fftfreq/rfftfreq"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/9126",
+        "ENH: Optional dtype for fftfreq/rfftfreq"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/27717",
+        "MAINT: handle edge case in rfftfreq and fftfreq"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/23343",
+        "TYP: Mark ``d`` argument to fftfreq and rfftfreq as optional in type stubs."
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/23327",
+        "TYP: Mark ``d`` argument to fftfreq and rfftfreq as optional in type stubs"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/9150",
+        "allow specify dtype for fftfreq/rfftfreq #9126"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/484",
+        "ENH: add rfftfreq() and DOC: cleanup fft docstrings"
+      ]
+    ]
+  },
+  {
+    "query": "repo:numpy/numpy \"fftfreq\" \"overflow\" in:title,body,comments",
+    "count": 1,
+    "items": [
+      [
+        "https://github.com/numpy/numpy/issues/10575",
+        "Weird behavior of Numpy.fft in solving a chaotic system"
+      ]
+    ]
+  },
+  {
+    "query": "repo:numpy/numpy \"fftfreq\" \"spacing\" \"overflow\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:numpy/numpy \"rfftfreq\" \"float16\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:numpy/numpy \"fftfreq\" \"negative\" \"length\" in:title,body,comments",
+    "count": 4,
+    "items": [
+      [
+        "https://github.com/numpy/numpy/pull/27717",
+        "MAINT: handle edge case in rfftfreq and fftfreq"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/21561",
+        "BUG 1.22.4: sphinx warnings `reference target not found`"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/20113",
+        "BUG: FFT does not give the result shown in the manual. I am seeing other odd results as well"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/12794",
+        "erroneous shift of one sample when checking complex conjugation and time reversal with Fourier transform"
+      ]
+    ]
+  },
+  {
+    "query": "repo:scipy/scipy fftfreq in:title",
+    "count": 6,
+    "items": [
+      [
+        "https://github.com/scipy/scipy/pull/25999",
+        "ENH: fft: optional `dtype` argument for `fftfreq` & `rfftfreq`"
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/25997",
+        "ENH: optional `dtype` argument for `fft.fftfreq` and `fft.rfftfreq`"
+      ],
+      [
+        "https://github.com/scipy/scipy/pull/25991",
+        "MAINT: fft: `fftfreq`/`rfftfreq` `device` argument supported by numpy >= 2.0.0"
+      ],
+      [
+        "https://github.com/scipy/scipy/pull/19900",
+        "MAINT/TST: fft: remove xp backend skips, test `fftfreq` `device`"
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/20400",
+        "BUG: fft.fftfreq appears to be giving wrong answers"
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/13887",
+        "fftfreq uses numpy module as example"
+      ]
+    ]
+  },
+  {
+    "query": "repo:scipy/scipy \"rfftfreq\" \"overflow\" in:title,body,comments",
+    "count": 1,
+    "items": [
+      [
+        "https://github.com/scipy/scipy/pull/6058",
+        "ENH: scipy.signal - Add stft and istft"
+      ]
+    ]
+  },
+  {
+    "query": "repo:scipy/scipy \"fftfreq\" \"spacing\" \"overflow\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "\"rfftfreq\" \"spacing\" \"overflow\" in:title,body,comments",
+    "count": 206,
+    "items": [
+      [
+        "https://github.com/ryancinsight/apollo/pull/709",
+        "feat(apollo-fft): Shift and grid any axis set"
+      ],
+      [
+        "https://github.com/Ameyanagi/shuhafft/issues/8",
+        "[P1] Preserve representable frequency bins when n*d overflows"
+      ],
+      [
+        "https://github.com/COD-SAMURAI/lipipy/pull/9",
+        "Add numerics wave 2: FFT, integration, ODE and SDE solvers, splines"
+      ],
+      [
+        "https://github.com/liblaf/apple/pull/125",
+        "chore(deps): update dependency pillow to v13 [security]"
+      ],
+      [
+        "https://github.com/Ameyanagi/shuhafft/pull/9",
+        "Preserve FFT frequency labels at floating-point extremes"
+      ],
+      [
+        "https://github.com/EPFL-TOP/smart-microscope-control/issues/10",
+        "test: simulated sample \u2014 stage-aware synthetic images for the demo camera"
+      ],
+      [
+        "https://github.com/mohu-org/mohu/pull/233",
+        "feat(fft): implement 1D FFT/IFFT and frequency helpers"
+      ],
+      [
+        "https://github.com/ymahlau/fdtdx/pull/418",
+        "feat: oriented poles for off-diagonal (rotated/monoclinic) dispersion"
+      ],
+      [
+        "https://github.com/githubnext/tsb/issues/1",
+        "Build tsb: pandas \u2192 TypeScript migration"
+      ],
+      [
+        "https://github.com/deepseek-launch-community/XuanJi-ISA/issues/104",
+        "SKILLS \u2014 Handoff Document"
+      ],
+      [
+        "https://github.com/jmrplens/phonometry/pull/81",
+        "Room and building acoustics: ISO 18233, ISO 3382-1/2/3, ISO 16283-1 + ISO 717-1"
+      ],
+      [
+        "https://github.com/hoffmaao/radar-waveform-model/pull/4",
+        "feat(examples): give ex04 its own 12 deg banded-fabric geometry"
+      ],
+      [
+        "https://github.com/AWehrhahn/SME/pull/57",
+        "Scheduled monthly dependency update for June"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1284",
+        "Bug #12345 Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1201",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1283",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1200",
+        "Bug #12345 Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1282",
+        "Bug #12345 Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1199",
+        "Bug #12345 Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1281",
+        "Bug #12345 Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1198",
+        "Bug #12345 Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1280",
+        "Bug #12345 Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1197",
+        "Bug #12345 Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1279",
+        "Bug #12345 Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1196",
+        "Bug #12345 Scheduled daily dependency update on Sunday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1278",
+        "Bug #12345 Scheduled daily dependency update on Sunday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1195",
+        "Bug #12345 Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1277",
+        "Bug #12345 Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1194",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1276",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1193",
+        "Bug #12345 Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1275",
+        "Bug #12345 Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/AWehrhahn/SME/pull/58",
+        "Scheduled monthly dependency update for July"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1192",
+        "Bug #12345 Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1274",
+        "Bug #12345 Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1191",
+        "Bug #12345 Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1190",
+        "Bug #12345 Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1273",
+        "Bug #12345 Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1189",
+        "Bug #12345 Scheduled daily dependency update on Sunday"
+      ],
+      [
+        "https://github.com/justvanrossum/fontgoggles/pull/345",
+        "Scheduled weekly dependency update for week 23"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1188",
+        "Bug #12345 Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1187",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1272",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1186",
+        "Bug #12345 Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1271",
+        "Bug #12345 Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1185",
+        "Bug #12345 Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1270",
+        "Bug #12345 Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1269",
+        "Bug #12345 Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1184",
+        "Bug #12345 Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1183",
+        "Bug #12345 Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1268",
+        "Bug #12345 Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1182",
+        "Bug #12345 Scheduled daily dependency update on Sunday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1267",
+        "Bug #12345 Scheduled daily dependency update on Sunday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1181",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/justvanrossum/fontgoggles/pull/344",
+        "Scheduled weekly dependency update for week 22"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1266",
+        "Bug #12345 Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1265",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1180",
+        "Bug #12345 Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1264",
+        "Bug #12345 Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1179",
+        "Bug #12345 Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1263",
+        "Bug #12345 Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/justvanrossum/fontgoggles/pull/348",
+        "Scheduled weekly dependency update for week 24"
+      ],
+      [
+        "https://github.com/AWehrhahn/SME/pull/56",
+        "Scheduled monthly dependency update for May"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1178",
+        "Bug #12345 Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1262",
+        "Bug #12345 Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1177",
+        "Bug #12345 Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1261",
+        "Bug #12345 Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1176",
+        "Bug #12345 Scheduled daily dependency update on Sunday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1260",
+        "Bug #12345 Scheduled daily dependency update on Sunday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1175",
+        "Bug #12345 Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1259",
+        "Bug #12345 Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1174",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1258",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1173",
+        "Bug #12345 Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1257",
+        "Bug #12345 Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1172",
+        "Bug #12345 Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1256",
+        "Bug #12345 Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1171",
+        "Bug #12345 Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1255",
+        "Bug #12345 Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1170",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1254",
+        "Bug #12345 Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1253",
+        "Bug #12345 Scheduled daily dependency update on Sunday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1220",
+        "Bug #12345 Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1252",
+        "Bug #12345 Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1219",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1251",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1218",
+        "Bug #12345 Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1169",
+        "Bug #12345 Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/justvanrossum/fontgoggles/pull/340",
+        "Scheduled weekly dependency update for week 21"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1250",
+        "Bug #12345 Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1217",
+        "Bug #12345 Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1168",
+        "Bug #12345 Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1249",
+        "Bug #12345 Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1216",
+        "Bug #12345 Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1167",
+        "Bug #12345 Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/822",
+        "Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1248",
+        "Bug #12345 Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1166",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/821",
+        "Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1247",
+        "Bug #12345 Scheduled daily dependency update on Monday"
+      ]
+    ]
+  },
+  {
+    "query": "\"fftfreq\" \"sample spacing\" \"overflow\" in:title,body,comments",
+    "count": 2,
+    "items": [
+      [
+        "https://github.com/Ameyanagi/shuhafft/pull/9",
+        "Preserve FFT frequency labels at floating-point extremes"
+      ],
+      [
+        "https://github.com/alxndrkalinin/cubic/pull/53",
+        "fix: repository-wide bug sweep (77 bugs), stale-code removal and simplification"
+      ]
+    ]
+  },
+  {
+    "query": "\"fftfreq\" \"int8\" \"spacing\" in:title,body,comments",
+    "count": 111,
+    "items": [
+      [
+        "https://github.com/1337isnot1337/scientific-correctness/issues/90",
+        "[NUMPY-017] Positive sample spacing can label a real FFT peak with a negative frequency"
+      ],
+      [
+        "https://github.com/deepseek-launch-community/XuanJi-ISA/issues/29",
+        "Aesculapius"
+      ],
+      [
+        "https://github.com/githubnext/tsb/issues/1",
+        "Build tsb: pandas \u2192 TypeScript migration"
+      ],
+      [
+        "https://github.com/SETI/rms-spindoctor/pull/1",
+        "Initial implementation"
+      ],
+      [
+        "https://github.com/AWehrhahn/SME/pull/57",
+        "Scheduled monthly dependency update for June"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1201",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1200",
+        "Bug #12345 Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1199",
+        "Bug #12345 Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1198",
+        "Bug #12345 Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1197",
+        "Bug #12345 Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1196",
+        "Bug #12345 Scheduled daily dependency update on Sunday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1195",
+        "Bug #12345 Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1194",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1193",
+        "Bug #12345 Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1192",
+        "Bug #12345 Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1191",
+        "Bug #12345 Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1190",
+        "Bug #12345 Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1189",
+        "Bug #12345 Scheduled daily dependency update on Sunday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1188",
+        "Bug #12345 Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/AWehrhahn/SME/pull/56",
+        "Scheduled monthly dependency update for May"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1187",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1186",
+        "Bug #12345 Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1185",
+        "Bug #12345 Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1184",
+        "Bug #12345 Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1183",
+        "Bug #12345 Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1182",
+        "Bug #12345 Scheduled daily dependency update on Sunday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1181",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1180",
+        "Bug #12345 Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1179",
+        "Bug #12345 Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1178",
+        "Bug #12345 Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/822",
+        "Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1177",
+        "Bug #12345 Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/821",
+        "Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1176",
+        "Bug #12345 Scheduled daily dependency update on Sunday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/820",
+        "Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1175",
+        "Bug #12345 Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/819",
+        "Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1174",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/818",
+        "Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1173",
+        "Bug #12345 Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/817",
+        "Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1172",
+        "Bug #12345 Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/816",
+        "Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1171",
+        "Bug #12345 Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1170",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/815",
+        "Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/814",
+        "Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1209",
+        "Bug #12345 Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/813",
+        "Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1208",
+        "Bug #12345 Scheduled daily dependency update on Sunday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/812",
+        "Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1207",
+        "Bug #12345 Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1169",
+        "Bug #12345 Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/811",
+        "Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1168",
+        "Bug #12345 Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1206",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/810",
+        "Scheduled daily dependency update on Sunday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1205",
+        "Bug #12345 Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1167",
+        "Bug #12345 Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/809",
+        "Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1166",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/808",
+        "Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1204",
+        "Bug #12345 Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/807",
+        "Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1203",
+        "Bug #12345 Scheduled daily dependency update on Sunday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/806",
+        "Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/805",
+        "Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1202",
+        "Bug #12345 Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1165",
+        "Bug #12345 Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/804",
+        "Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/803",
+        "Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/802",
+        "Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1164",
+        "Bug #12345 Scheduled daily dependency update on Sunday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/801",
+        "Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/800",
+        "Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1163",
+        "Bug #12345 Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/799",
+        "Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1162",
+        "Bug #12345 Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/798",
+        "Scheduled daily dependency update on Sunday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1161",
+        "Bug #12345 Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/797",
+        "Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1160",
+        "Bug #12345 Scheduled daily dependency update on Sunday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/796",
+        "Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/795",
+        "Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/794",
+        "Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/793",
+        "Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/792",
+        "Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/791",
+        "Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/790",
+        "Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/789",
+        "Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/788",
+        "Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/787",
+        "Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1217",
+        "Bug #12345 Scheduled daily dependency update on Wednesday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/786",
+        "Scheduled daily dependency update on Thursday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1216",
+        "Bug #12345 Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/785",
+        "Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1215",
+        "Bug #12345 Scheduled daily dependency update on Sunday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1214",
+        "Bug #12345 Scheduled daily dependency update on Saturday"
+      ],
+      [
+        "https://github.com/umutaktepe/AeroTools/pull/1213",
+        "Bug #12345 Scheduled daily dependency update on Friday"
+      ],
+      [
+        "https://github.com/alpacahq/alpaca-backtrader-api/pull/784",
+        "Scheduled daily dependency update on Sunday"
+      ]
+    ]
+  },
+  {
+    "query": "\"np.fft.fftfreq\" \"spacing\" \"float16\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  }
+]

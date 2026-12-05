@@ -1,0 +1,2 @@
+4143 native long-double classification checks; 0 mismatches
+Fraction bits: 63 unit exponent: -16445

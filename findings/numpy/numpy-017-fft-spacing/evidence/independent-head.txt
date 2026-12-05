@@ -1,0 +1,15 @@
+Python 3.14.10 NumPy 2.7.0.dev0+git20261204.c8fa8d8 c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf
+100-second oscillation, d=int: peak 2, frequency 0.01 Hz, reference 0.01 Hz
+int sample interval, fftfreq: bin 1 0.0050000000000000001, reference 0.0050000000000000001, exact matches 8/8
+int sample interval, rfftfreq: bin 1 0.0050000000000000001, reference 0.0050000000000000001, exact matches 5/5
+100-second oscillation, d=int8: peak 2, frequency -0.035714285714285712 Hz, reference 0.01 Hz
+int8 sample interval, fftfreq: bin 1 -0.017857142857142856, reference 0.0050000000000000001, exact matches 1/8
+int8 sample interval, rfftfreq: bin 1 -0.017857142857142856, reference 0.0050000000000000001, exact matches 1/5
+exact powers of two, float16 positive spacing, fftfreq: bin 1 0, reference 1.52587890625e-05, exact matches 1/8
+exact powers of two, float16 positive spacing, rfftfreq: bin 1 0, reference 1.52587890625e-05, exact matches 1/5
+exact powers of two, float32 positive spacing, fftfreq: bin 1 0, reference 1.4693679385278594e-39, exact matches 1/8
+exact powers of two, float32 positive spacing, rfftfreq: bin 1 0, reference 1.4693679385278594e-39, exact matches 1/5
+binary64 very large spacing, fftfreq: bin 1 0, reference 1.3906711615670009e-309, exact matches 1/8
+binary64 very large spacing, rfftfreq: bin 1 0, reference 1.3906711615670009e-309, exact matches 1/5
+binary64 very small spacing, finite bin labels, fftfreq: bin 1 2.2471164185778949e+307, reference 2.2471164185778949e+307, exact matches 8/8
+binary64 very small spacing, finite bin labels, rfftfreq: bin 1 2.2471164185778949e+307, reference 2.2471164185778949e+307, exact matches 5/5

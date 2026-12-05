@@ -1,0 +1,23 @@
+Upstream NumPy c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf
+numpy-fft-spacing 63853d9f0012e09b56fffe07f18fdcccc1fbec365ed19e54aea1f720f6512099
+numpy-fft-unsigned-length 5130cee40f809c897ddcd812889550cdff75a99c0adfce3721f6c57f41c1ca21
+git apply --index spacing/fix.patch; git apply --3way unsigned/fix.patch
+........................................................................ [ 25%]
+........................................................................ [ 50%]
+........................................................................ [ 76%]
+...................................................................      [100%]
+283 passed in 1.07s
+Python 3.14.10 NumPy 2.7.0.dev0+git20261204.c8fa8d8 c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf
+Peak bin 2 exact frequency 1/100 Hz
+int peak frequency 0.01 Hz
+int8 peak frequency 0.01 Hz
+float16 first positive bin 1.25e-05 reference 1.25e-05
+float first positive bin 2.781342323134e-309 reference 2.781342323134e-309
+Python 3.14.10 NumPy 2.7.0.dev0+git20261204.c8fa8d8 c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf
+FFT magnitudes: [0.0, 0.0, 0.0, 4.0]
+Expected grid: [0.0, 0.25, -0.5, -0.25]
+int [0.0, 0.25, -0.5, -0.25] peak 3 frequency -0.25
+uint8 [0.0, 0.25, -0.5, -0.25] peak 3 frequency -0.25
+uint16 [0.0, 0.25, -0.5, -0.25] peak 3 frequency -0.25
+uint32 [0.0, 0.25, -0.5, -0.25] peak 3 frequency -0.25
+uint64 [0.0, 0.25, -0.5, -0.25] peak 3 frequency -0.25

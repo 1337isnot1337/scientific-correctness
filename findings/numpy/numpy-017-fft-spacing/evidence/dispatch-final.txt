@@ -1,0 +1,1 @@
+Ten numeric array, broadcast, mask and custom scalar dispatch checks passed

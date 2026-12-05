@@ -1,0 +1,8 @@
+1.26.4
+real-positive-spacing-int8 0.01
+real-positive-spacing-float16 1.25e-05
+real-positive-spacing-float64 0.0
+2.0.0
+real-positive-spacing-int8 -0.03571428571428571
+real-positive-spacing-float16 0.0
+real-positive-spacing-float64 0.0

@@ -1,0 +1,6 @@
+Python 3.14.10 NumPy 2.7.0.dev0+git20261204.c8fa8d8 c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf
+Peak bin 2 exact frequency 1/100 Hz
+int peak frequency 0.01 Hz
+int8 peak frequency -0.03571428571428571 Hz
+float16 first positive bin 0.0 reference 1.25e-05
+float first positive bin 0.0 reference 2.781342323134e-309

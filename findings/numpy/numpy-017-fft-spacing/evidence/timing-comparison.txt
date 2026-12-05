@@ -1,0 +1,10 @@
+NumPy 2.7.0.dev0+git20261204.c8fa8d8 median of 9 alternating process-local timing pairs
+method       size spacing       clean us   patch us   ratio
+fftfreq     128 ordinary         2.33       2.66    1.14
+fftfreq     128 subnormal        2.46       9.04    3.68
+fftfreq   65536 ordinary       396.66     399.50    1.01
+fftfreq   65536 subnormal      399.79    1068.74    2.67
+rfftfreq    128 ordinary         1.20       1.52    1.26
+rfftfreq    128 subnormal        1.35       7.61    5.62
+rfftfreq  65536 ordinary        27.32      27.95    1.02
+rfftfreq  65536 subnormal       29.19     423.00   14.49

@@ -1,0 +1,182 @@
+diff --git a/numpy/fft/_helper.py b/numpy/fft/_helper.py
+index 5f12cebe75dfadacc461a85ba21f6ecc61070bce..336c1a0fd88bf592e79ae25c1aa56fa7335635e1 100644
+--- a/numpy/fft/_helper.py
++++ b/numpy/fft/_helper.py
+@@ -2,7 +2,12 @@
+ Discrete Fourier Transforms - _helper.py
+ 
+ """
+-from numpy._core import arange, asarray, empty, integer, roll
++from sys import float_info
++
++from numpy._core import (
++    arange, asarray, copysign, divide, empty, finfo, flatnonzero,
++    floating, generic, integer, ldexp, ndarray, result_type, roll,
++)
+ from numpy._core.overrides import array_function_dispatch, set_module
+ 
+ # Created by Pearu Peterson, September 2002
+@@ -122,6 +127,58 @@ def ifftshift(x, axes=None):
+     return roll(x, shift, axes)
+ 
+ 
++def _scale_subnormal_bins(bins, n, d):
++    # Express d as p / 2**shift. The unscaled ratios k/(n*p) are normal.
++    p, q = d.as_integer_ratio()
++    shift = q.bit_length() - 1
++    info = finfo(result_type(float, type(d)))
++    period = n * p
++    scaled = bins / info.dtype.type(period)
++
++    # Rounding the numerator, denominator and quotient may move a bin
++    # across the final overflow threshold. Round nearby ratios exactly in
++    # units of the last place of the largest finite value before shifting.
++    edge = ldexp(info.max, -shift)
++    nearby = flatnonzero(abs(abs(scaled) - edge) <= 4 * info.eps * edge)
++    unit_exp = info.maxexp - info.nmant - 1
++    denominator = abs(period) << unit_exp
++    for i in nearby:
++        mant, rem = divmod(abs(int(bins[i])) << shift, denominator)
++        mant += 2*rem > denominator or (2*rem == denominator and mant % 2)
++        value = ldexp(info.dtype.type(mant), unit_exp - shift)
++        scaled[i] = copysign(value, scaled[i])
++    return ldexp(scaled, shift)
++
++
++def _scale_frequency_bins(bins, n, d):
++    if type(d) in (int, float):
++        scalar = d
++    elif ((isinstance(d, generic) and type(d) is d.dtype.type)
++          or (type(d) is ndarray and d.ndim == 0)):
++        scalar = d.item()
++    else:
++        scalar = None
++    if n > 0 and (type(scalar) in (int, float) or isinstance(scalar, floating)):
++        length = int(n)
++        magnitude = abs(scalar)
++        if type(scalar) in (int, float):
++            tiny = float_info.min
++            if tiny <= magnitude <= (1 / tiny) / length:
++                # The ordinary reciprocal period is a normal float.
++                return bins * (1.0 / (length * scalar))
++        else:
++            tiny = finfo(scalar.dtype).tiny
++        if 0 < magnitude < tiny:
++            return _scale_subnormal_bins(bins, length, scalar)
++
++        if magnitude > 0:
++            # k/n is bounded even when the sample period overflows.
++            normalized = divide(bins, length, dtype=result_type(float, type(scalar)))
++            return normalized / scalar
++    # Preserve unit-aware arithmetic and broadcasting for other inputs.
++    return bins * (1.0 / (n * d))
++
++
+ @set_module('numpy.fft')
+ def fftfreq(n, d=1.0, device=None):
+     """
+@@ -167,14 +224,13 @@ def fftfreq(n, d=1.0, device=None):
+     """
+     if not isinstance(n, integer_types):
+         raise ValueError("n should be an integer")
+-    val = 1.0 / (n * d)
+     results = empty(n, int, device=device)
+     N = (n - 1) // 2 + 1
+     p1 = arange(0, N, dtype=int, device=device)
+     results[:N] = p1
+     p2 = arange(-(n // 2), 0, dtype=int, device=device)
+     results[N:] = p2
+-    return results * val
++    return _scale_frequency_bins(results, n, d)
+ 
+ 
+ @set_module('numpy.fft')
+@@ -229,7 +285,6 @@ def rfftfreq(n, d=1.0, device=None):
+     """
+     if not isinstance(n, integer_types):
+         raise ValueError("n should be an integer")
+-    val = 1.0 / (n * d)
+     N = n // 2 + 1
+     results = arange(0, N, dtype=int, device=device)
+-    return results * val
++    return _scale_frequency_bins(results, n, d)
+diff --git a/numpy/fft/tests/test_helper.py b/numpy/fft/tests/test_helper.py
+index c02a73639331eea69c8f2995475f43256b1b2e7b..9cc020b1e022c31566c47f62bfa66b7945b658c0 100644
+--- a/numpy/fft/tests/test_helper.py
++++ b/numpy/fft/tests/test_helper.py
+@@ -4,6 +4,7 @@
+ 
+ """
+ import numpy as np
++import pytest
+ from numpy import fft, pi
+ from numpy.testing import assert_array_almost_equal
+ 
+@@ -155,6 +156,67 @@ def test_definition(self):
+         assert_array_almost_equal(10 * pi * fft.rfftfreq(10, pi), x)
+ 
+ 
++def test_frequency_bins_narrow_spacing():
++    # Two cycles in a record of eight samples spaced 25 units apart.
++    for freq in (fft.fftfreq, fft.rfftfreq):
++        for d in (np.int8(25), np.array(25, dtype=np.int8), np.float16(10000)):
++            np.testing.assert_array_equal(freq(8, d), freq(8, float(d)))
++        # A Python window length can also exceed the dtype of the spacing.
++        np.testing.assert_array_equal(freq(257, np.int8(1)), freq(257, 1.0))
++
++
++def test_frequency_bins_extreme_spacing():
++    for freq in (fft.fftfreq, fft.rfftfreq):
++        bins = np.array([0, 1, 2, 3, -4, -3, -2, -1]
++                        if freq is fft.fftfreq else [0, 1, 2, 3, 4])
++        # Eight times this exact power of two exceeds the binary64 range.
++        d = np.ldexp(1., 1022)
++        np.testing.assert_array_equal(freq(8, d), np.ldexp(bins.astype(float), -1025))
++        # Some positive-frequency bins overflow here, but DC is exactly zero.
++        with np.errstate(over='ignore'):
++            values = freq(8, np.nextafter(0., 1.))
++        np.testing.assert_equal(values[0], 0.)
++        np.testing.assert_equal(values[1], np.inf)
++
++
++def test_frequency_bins_at_float64_limit():
++    # These bins round to the largest finite float. Rounding k/n before
++    # dividing by d can move them across the overflow threshold.
++    limit = np.finfo(float).max
++    for n, k, text in [(230, 61, '0x0.10f9525d7ee31p-1022'),
++                       (203, 51, '0x0.10142d6625d52p-1022')]:
++        d = float.fromhex(text)
++        for freq in (fft.fftfreq, fft.rfftfreq):
++            with np.errstate(over='ignore'):
++                grid = freq(n, d)
++                negative_grid = freq(n, np.array(-d))
++            np.testing.assert_equal(grid[[0, k, k+1]], [0, limit, np.inf])
++            np.testing.assert_equal(negative_grid[[0, k, k+1]], [0, -limit, -np.inf])
++            if freq is fft.fftfreq:
++                np.testing.assert_equal(grid[-k], -limit)
++
++
++def test_frequency_bins_at_longdouble_limit():
++    # Exact x87 boundary bin, expressed in units of the least subnormal.
++    info = np.finfo(np.longdouble)
++    if info.nmant != 63 or info.maxexp != 16384:
++        pytest.skip("example uses the 80-bit extended format")
++    d = np.ldexp(np.longdouble(859373224836099960), -16445)
++    for freq in (fft.fftfreq, fft.rfftfreq):
++        with np.errstate(over='ignore'):
++            grid = freq(271, d)
++        np.testing.assert_equal(grid[101], info.max)
++        np.testing.assert_equal(grid[102], np.inf)
++
++
++def test_frequency_bins_extended_precision():
++    for freq in (fft.fftfreq, fft.rfftfreq):
++        d = np.longdouble(1)
++        f = freq(3, d)
++        np.testing.assert_equal(f.dtype, np.dtype(np.longdouble))
++        np.testing.assert_equal(f[1], d/3)
++
++
+ class TestIRFFTN:
+ 
+     def test_not_last_axis_success(self):

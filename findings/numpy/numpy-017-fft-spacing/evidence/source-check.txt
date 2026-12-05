@@ -1,0 +1,8 @@
+2026-12-05 UTC, x86-64 Linux, CPython 3.14.10, pytest 9.2.0
+Latest release verified at https://pypi.org/pypi/numpy/json
+numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl PyPI SHA256 c48960d420e90cf305cb1fde0d4e6082cc90512cda87a9acf0b6e04e91cf4abe
+numpy-2.7.0.dev0-cp314-cp314-linux_x86_64.whl native wheel SHA256 6a985940e4771dac625c28d2199860f22b8abd0074add94da4cd5329a9eca8d5
+Development HEAD c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf
+numpy/fft/_helper.py baseline c4352454061b74688a5ed2c0cc85bc74b9e4107cac84095e25b12c3c6056e85d patched bdabc12a3f8d6d6a7ac55e8946bcc30063a0d5f9fa20568d956441762a22e2e3
+numpy/fft/tests/test_helper.py baseline 2de543082747cc5866090e41c8cb55c80db61a98604d04b976ea6ec6b2c4f17d patched a007689874abc14f44b599a922f2fee5d70207480e6a94c1d6d8214805aa9ded
+fix.patch 63853d9f0012e09b56fffe07f18fdcccc1fbec365ed19e54aea1f720f6512099

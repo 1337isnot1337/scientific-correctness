@@ -1,0 +1,6 @@
+3.14.10 NumPy 2.7.0.dev0+git20261204.c8fa8d8 x86_64
+224 rationally referenced real grids matched within two ULP
+All four unsigned length dtypes passed the one-sided spacing control
+Python zero, signed NumPy zero, infinities, NaN and complex dtypes matched legacy semantics
+Six long-double grids matched exact power-of-two scalings
+Masked-array spacing preserved the mask and normal array broadcasting
