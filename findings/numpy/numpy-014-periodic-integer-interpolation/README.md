@@ -21,6 +21,8 @@ Since 10¹⁸ is divisible by 4, the queries fall exactly on knots 0, 1, 2 and 3
 
 The last example stores nanoseconds since the Unix epoch. Its response rises linearly from 0 at the start of the second to 1 at 256 ns. The reference program reduces each input with rational arithmetic, identifies the neighboring knots, and calculates their linear combination. [Runnable examples](reproduce.py) · [Release output](evidence/release.txt) · [Development output](evidence/baseline.txt) · [Patched output](evidence/patched.txt)
 
+For integer nanoseconds and a one-second period, a workaround on the tested versions is to compute `phase = ticks % 1_000_000_000` while the timestamps still have integer dtype, then pass `phase` to `np.interp`. Apply the same reduction to the sample knots if they also contain epoch timestamps. The phases for this period fit exactly in binary64.
+
 ## Cause and proposed change
 
 The periodic branch converts both coordinates to binary64 before taking the remainder. At 10¹⁸ consecutive binary64 values are 128 ticks apart. The conversion maps all four queries to one number, and the modulo operation then gives them the same phase. Moving only the knots instead gives the interpolator four coincident sample positions. [Source at the tested revision](https://github.com/numpy/numpy/blob/c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf/numpy/lib/_function_base_impl.py#L1673-L1697)
