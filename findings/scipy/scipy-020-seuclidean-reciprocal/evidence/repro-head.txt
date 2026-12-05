@@ -1,0 +1,9 @@
+residual=0x1.0000000000000p+0, variance=0x1.0000000000000p+0
+  exact reference=1.0, seuclidean=1.0, cdist=1.0
+residual=0x1.0000000000000p-512, variance=0x0.4000000000000p-1022
+  exact reference=1.0, seuclidean=inf, cdist=1.0
+  RuntimeWarning: overflow encountered in divide
+residual=0x0.0p+0, variance=0x0.4000000000000p-1022
+  exact reference=0.0, seuclidean=nan, cdist=0.0
+  RuntimeWarning: overflow encountered in divide
+  RuntimeWarning: invalid value encountered in multiply

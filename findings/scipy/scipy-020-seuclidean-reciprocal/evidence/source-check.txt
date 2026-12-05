@@ -1,0 +1,33 @@
+6f9fede65849b39db0dc2526a640e44b2fa08e2c
+
+scipy/spatial/distance/_distance.py
+upstream  dc97099aa5ebbe75660c5c09d8f568b1a8f7e3b27fcda42efc48467ac9b2a9e2
+runtime   dc97099aa5ebbe75660c5c09d8f568b1a8f7e3b27fcda42efc48467ac9b2a9e2
+
+scipy/_lib/_array_api.py
+upstream  ceb91a02102c374f05ec6f025dd7901be0faf8046a227bfc530b927ad68c615f
+runtime   ceb91a02102c374f05ec6f025dd7901be0faf8046a227bfc530b927ad68c615f
+
+scipy/_lib/_array_api_docs_tables.py
+upstream  6faef8b55673c759b4316f0f64f49a6a81e50650ef8d14297472c3ee6a7e1f55
+runtime   6faef8b55673c759b4316f0f64f49a6a81e50650ef8d14297472c3ee6a7e1f55
+
+scipy/_lib/_util.py
+upstream  89570f89ec4162b76cfd90d4c7739e452af8485ea83a4c6428e2df7e32bd95e7
+runtime   89570f89ec4162b76cfd90d4c7739e452af8485ea83a4c6428e2df7e32bd95e7
+
+scipy/conftest.py
+upstream  f846f31a71ffad2308bd626a86d964bfeb8cf4f04f91a6ddd0e08b868ffadbf1
+runtime   f846f31a71ffad2308bd626a86d964bfeb8cf4f04f91a6ddd0e08b868ffadbf1
+
+Changed paths in native distance sources between wheel commit and HEAD
+
+Runtime versions
+3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]
+scipy 2.0.0.dev0+git20261201.9542bb9
+numpy 2.6.0.dev0+git20261129.61ae52f
+pytest 9.2.0
+array_api_strict 2.6.1
+binary64 mantissa bits 53
+binary64 minimum normal 0x1.0000000000000p-1022
+binary64 minimum subnormal 0x0.0000000000001p-1022

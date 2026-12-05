@@ -1,0 +1,50 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+________ TestSEuclidean.test_seuclidean_small_positive_variance[numpy] _________
+
+self = <scipy.spatial.distance.tests.test_distance.TestSEuclidean object at 0x7d3aedd5f2c0>
+xp = <module 'scipy._external.array_api_compat.numpy' from '<audit-root>/env/scipy-seuclidean-head/scipy/_external/array_api_compat/numpy/__init__.py'>
+
+    def test_seuclidean_small_positive_variance(self, xp):
+        # 1 / V overflows in float64, but sqrt(V) is exactly the first residual.
+        step = math.ldexp(1.0, -512)
+        x = xp.asarray([[step], [0.0], [2 * step]], dtype=xp.float64)
+        y = xp.asarray([0.0], dtype=xp.float64)
+        V = xp.asarray([math.ldexp(1.0, -1024)], dtype=xp.float64)
+        expected = xp.asarray([1.0, 0.0, 2.0], dtype=xp.float64)
+        with np.errstate(over="ignore", invalid="ignore"):
+>           xp_assert_equal(seuclidean(x, y, V), expected)
+E           AssertionError:
+E           Arrays are not equal
+E
+E           nan location mismatch:
+E            ACTUAL: array([inf, nan, inf])
+E            DESIRED: array([1., 0., 2.])
+
+env/scipy-seuclidean-head/scipy/spatial/distance/tests/test_distance.py:1641: AssertionError
+___ TestSEuclidean.test_seuclidean_small_positive_variance[array_api_strict] ___
+
+self = <scipy.spatial.distance.tests.test_distance.TestSEuclidean object at 0x7d3aedd5f3b0>
+xp = <module 'array_api_strict' from '<audit-root>/env/scipy-stouffer-dev/lib/python3.12/site-packages/array_api_strict/__init__.py'>
+
+    def test_seuclidean_small_positive_variance(self, xp):
+        # 1 / V overflows in float64, but sqrt(V) is exactly the first residual.
+        step = math.ldexp(1.0, -512)
+        x = xp.asarray([[step], [0.0], [2 * step]], dtype=xp.float64)
+        y = xp.asarray([0.0], dtype=xp.float64)
+        V = xp.asarray([math.ldexp(1.0, -1024)], dtype=xp.float64)
+        expected = xp.asarray([1.0, 0.0, 2.0], dtype=xp.float64)
+        with np.errstate(over="ignore", invalid="ignore"):
+>           xp_assert_equal(seuclidean(x, y, V), expected)
+E           AssertionError:
+E           Arrays are not equal
+E
+E           nan location mismatch:
+E            ACTUAL: array([inf, nan, inf])
+E            DESIRED: array([1., 0., 2.])
+
+env/scipy-seuclidean-head/scipy/spatial/distance/tests/test_distance.py:1641: AssertionError
+=========================== short test summary info ============================
+FAILED env/scipy-seuclidean-head/scipy/spatial/distance/tests/test_distance.py::TestSEuclidean::test_seuclidean_small_positive_variance[numpy]
+FAILED env/scipy-seuclidean-head/scipy/spatial/distance/tests/test_distance.py::TestSEuclidean::test_seuclidean_small_positive_variance[array_api_strict]
+2 failed, 1161 deselected in 0.71s

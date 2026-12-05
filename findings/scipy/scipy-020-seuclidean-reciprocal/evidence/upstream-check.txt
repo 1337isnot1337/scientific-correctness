@@ -1,0 +1,95 @@
+Verified upstream default branch (UTC)
+2026-12-05T04:23:07Z
+main
+6f9fede65849b39db0dc2526a640e44b2fa08e2c	HEAD
+
+Exact implementation at this revision
+936:    return euclidean(u, v, w=1/V)
+
+GitHub issue and PR search (all states)
+
+Query "seuclidean" "overflow"
+2
+21263	pr	open	ENH: spatial.distance: extending `_distance_pybind` with additional metrics
+21002	pr	open	ENH: move spatial.distance casting rules to _validate_vector
+
+Query "seuclidean" "underflow"
+0
+
+Query "seuclidean" "reciprocal"
+0
+
+Query "seuclidean" "subnormal"
+0
+
+Query "seuclidean" "variance" "inf"
+1
+6931	pr	closed	ENH: add weight-awareness to many functions in scipy.stats and scipy.…
+
+Query "standardized euclidean" "overflow"
+0
+
+Query "seuclidean" "float32" "nan"
+1
+21263	pr	open	ENH: spatial.distance: extending `_distance_pybind` with additional metrics
+
+All results for seuclidean in:title,body,comments
+31
+9555	issue	open	pdist and cdist disagree for 'seuclidean' and 'mahalanobis' metrics
+21263	pr	open	ENH: spatial.distance: extending `_distance_pybind` with additional metrics
+14077	issue	open	Implement all `scipy.spatial.distance` metrics in `_distance_pybind`
+25734	issue	open	ENH: spatial.distance: array API standard support tracker
+21135	issue	open	ENH: spatial.distance: systematic handling of degenerate input for Boolean metrics
+21002	pr	open	ENH: move spatial.distance casting rules to _validate_vector
+13629	issue	open	cdist is very slow if custom weight vector is supplied
+7804	issue	open	Add Earth mover's distance (EMD) to scipy.spatial.distance
+26460	pr	closed	ENH: spatial.distance: add batching and xp support for seuclidean
+12570	issue	open	ENH: spatial: `cdist` is slow for `metric='mahalanobis'`
+24780	pr	closed	ENH: spatial.distance: add support for nd inputs to minkowski/euclidean/seuclidean
+23021	issue	closed	DEV: can we 'scrape' package-wide `make_xp_test_case` info?
+21086	pr	closed	DOC: spatial: Fix typo in `seuclidean` docstring
+14611	pr	closed	ENH: spatial: Rewriting distance metrics to `_distance_pybind`
+19790	pr	closed	BENCH: Added benchmarks for individual distance metrics
+18280	pr	closed	DOC: spatial.distance: update formula for {s,sq}euclidean
+18271	issue	closed	Broken or wrong formulas on distance definition
+15607	pr	closed	ENH: Add `scipy.datasets` submodule
+3163	pr	closed	ENH: add distance gufuncs to `scipy.spatial`
+6931	pr	closed	ENH: add weight-awareness to many functions in scipy.stats and scipy.…
+13786	pr	closed	MAINT: Prepare cdist/pdist for C++ rework
+11171	pr	closed	Fix dtype validation of "seuclidean" metric V parameter
+8295	pr	closed	ENH: add Jensen Shannon distance to `scipy.spatial.distance`
+4047	issue	closed	edit-distance
+6974	pr	closed	ENH: added args and kwargs to Xdist
+7043	pr	closed	MAINT: refactory and code cleaning Xdist
+6656	pr	closed	ENH: don't coerce input to double with custom metric in cdist and pdist
+6702	pr	closed	TST: Added airspeed velocity benchmarks for scipy.spatial.distance.cdist
+4379	pr	closed	ENH: vectorize some distance functions
+1804	issue	closed	spatial test 'test_pdist_minkowski_3_2_iris_float32' in test_distance.py fails (Trac #1278)
+1910	issue	closed	Python 3.2 "ResourceWarning: unclosed file" during scipy.test() (Trac #1385)
+
+Prior reports and changes checked by reading bodies, comments and relevant diffs
+https://github.com/scipy/scipy/issues/9555	open	pdist and cdist disagree for 'seuclidean' and 'mahalanobis' metrics
+https://github.com/scipy/scipy/pull/21263	open	ENH: spatial.distance: extending `_distance_pybind` with additional metrics
+https://github.com/scipy/scipy/pull/21002	open	ENH: move spatial.distance casting rules to _validate_vector
+https://github.com/scipy/scipy/pull/26460	closed	ENH: spatial.distance: add batching and xp support for seuclidean
+https://github.com/scipy/scipy/pull/24780	closed	ENH: spatial.distance: add support for nd inputs to minkowski/euclidean/seuclidean
+https://github.com/scipy/scipy/issues/18271	closed	Broken or wrong formulas on distance definition
+https://github.com/scipy/scipy/pull/18280	closed	DOC: spatial.distance: update formula for {s,sq}euclidean
+https://github.com/scipy/scipy/pull/14611	closed	ENH: spatial: Rewriting distance metrics to `_distance_pybind`
+https://github.com/scipy/scipy/issues/25734	open	ENH: spatial.distance: array API standard support tracker
+https://github.com/scipy/scipy/pull/11171	closed	Fix dtype validation of "seuclidean" metric V parameter
+https://github.com/scipy/scipy/pull/21086	closed	DOC: spatial: Fix typo in `seuclidean` docstring
+
+Pinned release-note search for seuclidean or standardized Euclidean
+HEAD:doc/source/release/1.15.0-notes.rst:1109:* `#21086 <https://github.com/scipy/scipy/pull/21086>`__: DOC: spatial: Fix typo in ``seuclidean`` docstring
+HEAD:doc/source/release/1.5.0-notes.rst:700:* `#11171 <https://github.com/scipy/scipy/pull/11171>`__: Fix dtype validation of "seuclidean" metric V parameter
+
+Relevant current-branch history
+3f3cfc317 ENH: spatial.distance: add batching and xp support for seuclidean (#26460)
+
+External web index queries
+scipy seuclidean standardized Euclidean distance "small variance" inf overflow reciprocal
+site:github.com/scipy/scipy seuclidean 26460 overflow variance reciprocal
+"standardized Euclidean" scipy "overflow" "variance" distance inf subnormal
+The closest downstream result explains automatic variance and zero variance, a separate condition.
+https://stackoverflow.com/questions/50974217/scipy-calculation-of-standardized-euclidean-via-cdist
