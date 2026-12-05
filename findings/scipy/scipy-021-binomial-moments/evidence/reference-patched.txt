@@ -1,0 +1,5 @@
+binomial finite-support comparisons: 144/144 matched
+Bernoulli finite-support comparisons: 24/24 matched
+Bernoulli raw moment controls: 35/35 matched
+frozen broadcasting and location: 6/6 matched
+Bernoulli keyword dispatch: 2/2 matched

@@ -1,0 +1,5 @@
+3.14.10 NumPy 2.5.5 SciPy 2.0.0.dev0+git20261204.6f9fede
+Unshifted raw moments: 64 of 64 exact; 0 warnings
+Customized badvalue and valid mean matched
+Eight shifted and frozen raw moments matched
+Exact finite-support central moments matched at n = 1, 7, 65

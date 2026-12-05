@@ -1,0 +1,47 @@
+Checked December 5, 2026 UTC. GitHub issues search includes open and closed issues and PRs.
+The last block contains GitHub commit keyword searches. Each number is the search total; selected results are listed.
+
+repo:scipy/scipy "binom" "variance" in:title 0
+repo:scipy/scipy "binomial" "variance" "near" in:title,body,comments 5
+  https://github.com/scipy/scipy/issues/15928 RFC: stats: univariate distribution infrastructure
+  https://github.com/scipy/scipy/issues/26290 BUG: stats.ttest_ind / special.stdtr returns zero for a representable subnormal Student-t tail
+  https://github.com/scipy/scipy/issues/22194 RFC: stats: sunsetting `scipy.stats.mstats`
+  https://github.com/scipy/scipy/issues/6037 Consider adding natural and expectation parameterizations to all exponential families
+  https://github.com/scipy/scipy/pull/13441 ENH: add functionality `barnard_exact` test to scipy.stats.
+repo:scipy/scipy "binom.var" in:title,body,comments 1
+  https://github.com/scipy/scipy/issues/23868 BUG: stats: docstrings of several discrete distr. methods show unsupported 'scale' parameter
+repo:scipy/scipy "binom.stats" "precision" in:title,body,comments 0
+repo:scipy/scipy "bernoulli" "kurtosis" in:title,body,comments 8
+  https://github.com/scipy/scipy/issues/24860 BUG: scipy.stats.poisson_binom vectorization does not work for >64 inputs
+  https://github.com/scipy/scipy/issues/7168 DOC: Add "Examples" to docstrings
+  https://github.com/scipy/scipy/issues/18974 ENH: special.nbdtr: consider `n=0` to be in the domain
+  https://github.com/scipy/scipy/issues/23021 DEV: can we 'scrape' package-wide `make_xp_test_case` info?
+  https://github.com/scipy/scipy/issues/15961 BUG: scipy.stats.beta and bernoulli fails with float32 inputs
+  https://github.com/scipy/scipy/issues/15666 CI: CircleCI build_docs failure on main
+  https://github.com/scipy/scipy/issues/2400 Binomial and Bernoulli in scipy.stats.distributions do not accept probability 0 or 1 (Trac #1881)
+  https://github.com/scipy/scipy/issues/3802 0.14.0 API breakage:  _gen generators are missing from scipy.stats.distributions API
+repo:scipy/scipy "bernoulli" "skewness" in:title,body,comments 2
+  https://github.com/scipy/scipy/issues/24860 BUG: scipy.stats.poisson_binom vectorization does not work for >64 inputs
+  https://github.com/scipy/scipy/issues/15961 BUG: scipy.stats.beta and bernoulli fails with float32 inputs
+repo:scipy/scipy "binom" "cancellation" "moments" in:title,body,comments 2
+  https://github.com/scipy/scipy/pull/19475 ENH: stats.lmoment: add function to calculate sample L-moments
+  https://github.com/scipy/scipy/pull/8404 ENH:special:Tighten cdflib precision to 1e-15
+repo:scipy/scipy "binomial" "variance" "zero" in:title 0
+repo:scipy/scipy "binom" "skewness" in:title,body,comments 8
+  https://github.com/scipy/scipy/issues/24860 BUG: scipy.stats.poisson_binom vectorization does not work for >64 inputs
+  https://github.com/scipy/scipy/pull/26923 BUG:special: catch Boost errors at one boundary and report them per ufunc
+  https://github.com/scipy/scipy/pull/25574 BUG: fix poisson_binom methods failing for >64 probabilities
+  https://github.com/scipy/scipy/pull/23766 ENH: stats.ContinuousDistribution.lmoment: add population L-moments
+  https://github.com/scipy/scipy/pull/22970 MAINT: stats.DiscreteDistribution: fix inversion methods
+  https://github.com/scipy/scipy/pull/19475 ENH: stats.lmoment: add function to calculate sample L-moments
+  https://github.com/scipy/scipy/issues/19460 BUG: genextreme.fit not working with method='MM'
+  https://github.com/scipy/scipy/issues/16583 Combining extensions in `stats._boost` into one
+repo:scipy/scipy binom stats variance 0
+repo:scipy/scipy binom skewness 0
+repo:scipy/scipy bernoulli moments 0
+repo:scipy/scipy binomial variance 0
+repo:scipy/scipy binomial bernoulli probability zero 0
+
+Release-note text matches at the tested development revision
+doc/source/release/1.17.0-notes.rst:269:- The ``Covariance``, ``Uniform``, ``Normal``, ``Binomial``, ``Mixture``,
+doc/source/release/0.15.0-notes.rst:297:- `#3817 <https://github.com/scipy/scipy/issues/3817>`__: Warning in calculating moments from Binomial distribution for...

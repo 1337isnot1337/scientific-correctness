@@ -1,0 +1,5 @@
+direct central moments on small supports: 56/112 matched
+full-width dtype samples: 4/96 matched
+mixed dtype, frozen and location: 2/3 matched
+mixed and wide endpoints: 0/3 matched
+singleton and invalid input: 3/3 matched

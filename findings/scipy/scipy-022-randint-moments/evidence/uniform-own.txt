@@ -1,0 +1,3 @@
+3.14.10 NumPy 2.5.5 SciPy 2.0.0.dev0+git20261204.6f9fede
+Mixed endpoint cases matching reference: 1529 across 64 dtype pairs; rejected before moment dispatch: 0
+Largest errors (ULP) for mean, variance, excess kurtosis: [0.0, 1.0, 1.0]

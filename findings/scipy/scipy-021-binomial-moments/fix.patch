@@ -1,0 +1,107 @@
+diff --git a/scipy/stats/_discrete_distns.py b/scipy/stats/_discrete_distns.py
+index 32f01e31f883ee9d9532b3382c4cedf2fd9fc9d4..eb5189b137a88ac102c1f8b017871e5271834483 100644
+--- a/scipy/stats/_discrete_distns.py
++++ b/scipy/stats/_discrete_distns.py
+@@ -103,21 +103,20 @@ class binom_gen(rv_discrete):
+         return scu._binom_ppf(q, n, p)
+ 
+     def _stats(self, n, p, moments='mv'):
++        p = np.asarray(p, dtype=np.result_type(n, p, np.float64))
++        q = 1 - p
+         mu = n * p
+-        var = mu - n * np.square(p)
++        var = mu * q
+         g1, g2 = None, None
+-        if 's' in moments:
+-            pq = p - np.square(p)
+-            npq_sqrt = np.sqrt(n * pq)
+-            t1 = np.reciprocal(npq_sqrt)
+-            t2 = (2.0 * p) / npq_sqrt
+-            g1 = t1 - t2
+-        if 'k' in moments:
+-            pq = p - np.square(p)
+-            npq = n * pq
+-            t1 = np.reciprocal(npq)
+-            t2 = 6.0/n
+-            g2 = t1 - t2
++        if 's' in moments or 'k' in moments:
++            # A point mass has no standardized moments.
++            denom = np.where(var > 0, var, np.nan)
++            if 's' in moments:
++                g1 = (1 - 2*p) / np.sqrt(denom)
++            if 'k' in moments:
++                # The standardized moment can exceed the floating-point range.
++                with np.errstate(over='ignore'):
++                    g2 = (1 - 6 * (p * q)) / denom
+         return mu, var, g1, g2
+ 
+ 
+@@ -182,8 +181,14 @@ class bernoulli_gen(binom_gen):
+     def _ppf(self, q, p):
+         return binom._ppf(q, 1, p)
+ 
+-    def _stats(self, p):
+-        return binom._stats(1, p)
++    def _stats(self, p, moments='mv'):
++        _, var, skew, kurt = binom._stats(1, p, moments=moments)
++        # With mu=None, moment() uses the exact raw moments from _munp.
++        return None, var, skew, kurt
++
++    def _munp(self, n, p):
++        # On the support {0, 1}, X**n equals X for every positive n.
++        return p
+ 
+     def _entropy(self, p):
+         return entr(p) + entr(1-p)
+diff --git a/scipy/stats/tests/test_discrete_distns.py b/scipy/stats/tests/test_discrete_distns.py
+index 8ba8da84e2dca928426a3b5283d85f5cf29be07d..0c9244f6ed4dafa35c731fd3eaf1f57b9d29813d 100644
+--- a/scipy/stats/tests/test_discrete_distns.py
++++ b/scipy/stats/tests/test_discrete_distns.py
+@@ -710,6 +710,47 @@ def test_gh20048():
+         test_dist.ppf(0.999)
+ 
+ 
++@pytest.mark.parametrize("dtype", [np.float16, np.float32, np.float64])
++def test_binom_moments_near_one(dtype):
++    p = dtype(np.nextafter(dtype(1), dtype(0)))
++    q = 1 - float(p)
++    var = 5 * float(p) * q
++    expected = [var, (q - float(p)) / np.sqrt(var), (1 - 6*float(p)*q) / var]
++    assert_allclose(binom.stats(np.int8(5), p, moments="vsk"), expected, atol=0)
++
++
++def test_binom_skewness_near_half():
++    p = np.nextafter(0.5, 0.0)
++    expected = 2.0**-53 / np.sqrt(2*p*(1-p))
++    assert_allclose(binom.stats(2, p, moments="s"), expected, atol=0)
++
++
++@pytest.mark.parametrize("p", [0., 1., 2.0**-600])
++def test_bernoulli_raw_moments(p):
++    for order in (3, 4):
++        assert_equal(bernoulli.moment(order, p), p)
++
++
++def test_bernoulli_instance_badvalue():
++    dist = type(bernoulli)(name="b", b=1, badvalue=-77.)
++    assert_equal(dist.stats([-1, 0.25], moments="m"), [-77., 0.25])
++
++
++def test_bernoulli_standardized_moments():
++    q = 2.0**-53
++    p = 1 - q
++    var = p * q
++    for prob in [p, q]:
++        expected = [(1 - 2*prob) / np.sqrt(var), 1/var - 6]
++        assert_allclose(bernoulli.stats(prob, moments="sk"), expected, atol=0)
++
++
++@pytest.mark.parametrize("n,p", [(0, 0.5), (5, 0), (5, 1)])
++def test_binom_point_mass_moments(n, p):
++    result = binom.stats(n, p, moments="mvsk")
++    assert_equal(result, [n*p, 0, np.nan, np.nan])
++
++
+ class TestPoissonBinomial:
+     def test_pmf(self):
+         # Test pmf against R `poisbinom` to confirm that this is indeed the Poisson

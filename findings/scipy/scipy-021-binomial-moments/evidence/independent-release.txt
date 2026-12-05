@@ -1,0 +1,13 @@
+Python 3.14.10 NumPy 2.5.5 SciPy 1.18.1 e4e854eaa8f18d807cd3496028e257e36caa93cc
+binom(5) near one variance: observed=0 reference=5.5511151231257817e-16 MISMATCH
+bernoulli near one skew: observed=0 reference=-94906265.624251544 MISMATCH
+bernoulli near one excess: observed=-9007199254740996 reference=9007199254740987 MISMATCH
+binom(5) failure-count control variance: observed=5.5511151231257817e-16 reference=5.5511151231257817e-16 MATCH
+bernoulli failure-count control skew: observed=94906265.62425153 reference=94906265.624251544 MATCH
+bernoulli failure-count control excess: observed=9007199254740987 reference=9007199254740987 MATCH
+binom(5) ordinary control variance: observed=1.171875 reference=1.171875 MATCH
+bernoulli ordinary control skew: observed=0.51639777949432231 reference=0.51639777949432231 MATCH
+bernoulli ordinary control excess: observed=-1.7333333333333334 reference=-1.7333333333333334 MATCH
+binom(5) float16 near one variance: observed=0 reference=0.0024402141571044922 MISMATCH
+bernoulli float16 near one skew: observed=0 reference=-45.221681619769349 MISMATCH
+bernoulli float16 near one excess: observed=-4097 reference=2043.000488519785 MISMATCH

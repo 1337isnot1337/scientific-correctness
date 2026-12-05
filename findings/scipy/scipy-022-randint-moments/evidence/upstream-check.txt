@@ -1,0 +1,50 @@
+Checked December 5, 2026 UTC. GitHub issues search includes open and closed issues and PRs.
+The last block contains GitHub commit keyword searches. Each number is the search total; selected results are listed.
+
+repo:scipy/scipy randint in:title 12
+  https://github.com/scipy/scipy/issues/19759 BUG: Bad result for stats.randint.pmf (edge case)
+  https://github.com/scipy/scipy/pull/21353 MAINT: `stats.randint.pmf`: fix zero PMF values within the support
+  https://github.com/scipy/scipy/issues/18643 DOC: Problem with the randint description
+  https://github.com/scipy/scipy/pull/18817 DOC: Fix examples in randint description
+  https://github.com/scipy/scipy/issues/4054  ppf(0) of scipy's randint(0, 2) is -1.0
+  https://github.com/scipy/scipy/pull/11680 MAINT: rng_integers allows RandomState.randint or Generator.integers
+  https://github.com/scipy/scipy/issues/4055 Ranaming `randint` to `uniform_discrete` or `discrete_uniform`
+  https://github.com/scipy/scipy/pull/10119 MAINT: improve rvs of randint in scipy.stats
+  https://github.com/scipy/scipy/pull/9550 BUG: scipy/_lib/_numpy_compat: get_randint
+  https://github.com/scipy/scipy/issues/2867 [stats] discrete expect or randint off-by-one
+  https://github.com/scipy/scipy/issues/1066 inconsistent behavior of scipy.stats.distributions.randint (Trac #539)
+  https://github.com/scipy/scipy/issues/849 FAIL: check_rvs (scipy.stats.tests.test_distributions.test_randint) (Trac #322)
+repo:scipy/scipy "randint.var" in:title,body,comments 0
+repo:scipy/scipy "randint.stats" in:title,body,comments 0
+repo:scipy/scipy "randint" "negative variance" in:title,body,comments 1
+  https://github.com/scipy/scipy/issues/12282 API: stats.chisquare: must observed and expected frequencies add to same total?
+repo:scipy/scipy "randint" "overflow" variance in:title,body,comments 1
+  https://github.com/scipy/scipy/pull/11152 BUG: Fix random state bug multiscale_graphcorr
+repo:scipy/scipy "randint" "kurtosis" in:title,body,comments 4
+  https://github.com/scipy/scipy/pull/24166 ENH: stats.circmedian: function for calculating the circular median
+  https://github.com/scipy/scipy/pull/21068 ENH: `stats.zmap`/`zscore`/`gzscore`: add array API support
+  https://github.com/scipy/scipy/issues/15666 CI: CircleCI build_docs failure on main
+  https://github.com/scipy/scipy/issues/3802 0.14.0 API breakage:  _gen generators are missing from scipy.stats.distributions API
+repo:scipy/scipy "discrete uniform" "overflow" in:title,body,comments 0
+repo:scipy/scipy "randint" "mean" "int64" in:title,body,comments 7
+  https://github.com/scipy/scipy/issues/22414 ENH: optimize.lsq_linear: add option to supply initial guess
+  https://github.com/scipy/scipy/issues/18254 BUG: stats.mode: failure with array of Pandas integers
+  https://github.com/scipy/scipy/pull/14909 BUG: spatial: improve dtype stability for all distance metrics
+  https://github.com/scipy/scipy/pull/13833 MAINT: Add inline type hintings for stats.qmc
+  https://github.com/scipy/scipy/pull/10566 ENH: add implementation of solver for the maximum flow problem
+  https://github.com/scipy/scipy/pull/9486 BUG: fix sparse random int handling
+  https://github.com/scipy/scipy/pull/2689 Fancy indexing for CSR and CSC matrices.
+repo:scipy/scipy randint overflow 0
+repo:scipy/scipy randint mean variance 0
+repo:scipy/scipy randint stats moments 0
+repo:scipy/scipy randint pmf 1
+  https://github.com/scipy/scipy/commit/33c5bfa219c98a3c303f0a823e2ee38c42b84b9c MAINT: `stats.randint.pmf`: fix zero PMF values within the support (#21353)
+
+Release-note text matches at the tested development revision
+doc/source/release/1.2.0-notes.rst:472:* `#9550 <https://github.com/scipy/scipy/pull/9550>`__: BUG: scipy/_lib/_numpy_compat: get_randint
+doc/source/release/1.15.0-notes.rst:766:* `#19759 <https://github.com/scipy/scipy/issues/19759>`__: BUG: Bad result for stats.randint.pmf (edge case)
+doc/source/release/1.15.0-notes.rst:1231:* `#21353 <https://github.com/scipy/scipy/pull/21353>`__: MAINT: ``stats.randint.pmf``\ : fix zero PMF values within the...
+doc/source/release/1.12.0-notes.rst:557:* `#18643 <https://github.com/scipy/scipy/issues/18643>`__: DOC: Problem with the randint description
+doc/source/release/1.12.0-notes.rst:763:* `#18817 <https://github.com/scipy/scipy/pull/18817>`__: DOC: Fix examples in randint description
+doc/source/release/1.5.0-notes.rst:905:* `#11680 <https://github.com/scipy/scipy/pull/11680>`__: MAINT: rng_integers allows RandomState.randint or Generator.integers
+doc/source/release/1.4.0-notes.rst:668:* `#10119 <https://github.com/scipy/scipy/pull/10119>`__: MAINT: improve rvs of randint in scipy.stats

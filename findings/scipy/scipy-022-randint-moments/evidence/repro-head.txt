@@ -1,0 +1,13 @@
+SciPy 2.0.0.dev0+git20261204.6f9fede NumPy 2.5.5
+sixteen equiprobable codes endpoints 100 116
+  actual    -20.5 -0.083333333333333329 0 1.2
+  reference 107.5 21.25 0 -1.2094117647058824
+unsigned 32-bit sample space endpoints 0 4294967296
+  actual    2147483647.5 -0.083333333333333329 0 1.2
+  reference 2147483647.5 1.5372286728091292e+18 0 -1.2
+five adjacent integers above 2**53 endpoints 1000000000000000000 1000000000000000005
+  actual    1e+18 2 0 -1.3
+  reference 1e+18 2 0 -1.3
+opposite signed and unsigned endpoints endpoints -9223372036854775808 9223372036854775811
+  actual    -0.5 2.8356863910078204e+37 0 -1.2
+  reference 1 2.8356863910078204e+37 0 -1.2

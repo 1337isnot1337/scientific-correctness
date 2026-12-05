@@ -1,0 +1,14 @@
+Python 3.14.10 NumPy 2.5.5 SciPy 1.18.1 e4e854eaa8f18d807cd3496028e257e36caa93cc
+uniform 8-bit word variance: observed=5461.25 reference=5461.25 MATCH
+uniform 31-bit word variance: observed=3.843071682022823e+17 reference=3.843071682022823e+17 MATCH
+uniform 32-bit word variance: observed=-0.083333333333333329 reference=1.5372286728091292e+18 MISMATCH
+int mean: observed=107.5 reference=107.5 MATCH
+int variance: observed=21.25 reference=21.25 MATCH
+int excess: observed=-1.2094117647058822 reference=-1.2094117647058824 MATCH
+int8 mean: observed=-20.5 reference=107.5 MISMATCH
+int8 variance: observed=-0.083333333333333329 reference=21.25 MISMATCH
+int8 excess: observed=1.2 reference=-1.2094117647058824 MISMATCH
+int16 mean: observed=107.5 reference=107.5 MATCH
+int16 variance: observed=21.25 reference=21.25 MATCH
+int16 excess: observed=-1.2094117647058822 reference=-1.2094117647058824 MATCH
+translated width 5 variance: observed=2 reference=2 MATCH

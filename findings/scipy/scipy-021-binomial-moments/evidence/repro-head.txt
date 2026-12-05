@@ -1,0 +1,6 @@
+SciPy 2.0.0.dev0+git20261204.6f9fede NumPy 2.5.5
+binom n=5, p=0.99999999999999989: variance 0, exact reference 5.5511151231257817e-16
+binom n=5, p=1.1102230246251565e-16: variance 5.5511151231257817e-16, exact reference 5.5511151231257817e-16
+binom n=5, p=0.99951171875: variance 0, exact reference 0.0024402141571044922
+bernoulli p=0.99999999999999989: skew 0 (reference -94906265.624251544), excess kurtosis -9007199254740996 (reference 9007199254740987)
+bernoulli p=0.5: skew 0 (reference 0), excess kurtosis -2 (reference -2)

@@ -1,0 +1,70 @@
+diff --git a/scipy/stats/_discrete_distns.py b/scipy/stats/_discrete_distns.py
+index 32f01e31f883ee9d9532b3382c4cedf2fd9fc9d4..7f15747f2e16168ab530249b7b5c11473ca0da44 100644
+--- a/scipy/stats/_discrete_distns.py
++++ b/scipy/stats/_discrete_distns.py
+@@ -1269,13 +1269,27 @@ class randint_gen(rv_discrete):
+         temp = self._cdf(vals1, low, high)
+         return np.where(temp >= q, vals1, vals)
+ 
+-    def _stats(self, low, high):
+-        m2, m1 = np.asarray(high), np.asarray(low)
+-        mu = (m2 + m1 - 1.0) / 2
+-        d = m2 - m1
+-        var = (d*d - 1) / 12.0
+-        g1 = 0.0
+-        g2 = -6.0/5.0 * (d*d + 1.0) / (d*d - 1.0)
++    def _stats(self, low, high, moments='mv'):
++        dtype = np.result_type(low, high, np.float64)
++
++        def parts(x):
++            x = np.asarray(x)
++            if x.dtype.kind in "iu" and x.dtype.itemsize == 8:
++                # Each 32-bit word, and sums or differences of two words,
++                # is exact in float64, including near either integer limit.
++                upper, lower = np.divmod(x, x.dtype.type(2**32))
++                return upper.astype(dtype) * 2**32, lower.astype(dtype)
++            return x.astype(dtype, copy=False), 0.
++
++        a, a_rem = parts(low)
++        b, b_rem = parts(high)
++        mu = (a/2 + b/2) + (a_rem + b_rem - 1)/2
++        d = (b - a) + (b_rem - a_rem)
++        var = ((d + 1) / 12) * (d - 1)
++        g1, g2 = 0., None
++        if 'k' in moments:
++            with np.errstate(divide='ignore'):
++                g2 = -1.2 - 0.2 / var
+         return mu, var, g1, g2
+ 
+     def _rvs(self, low, high, size=None, random_state=None):
+diff --git a/scipy/stats/tests/test_discrete_distns.py b/scipy/stats/tests/test_discrete_distns.py
+index 8ba8da84e2dca928426a3b5283d85f5cf29be07d..775a4b696e23ad0ef8eb0afeae810d226f14f34b 100644
+--- a/scipy/stats/tests/test_discrete_distns.py
++++ b/scipy/stats/tests/test_discrete_distns.py
+@@ -736,6 +736,26 @@ class TestPoissonBinomial:
+ 
+ 
+ class TestRandInt:
++
++    @pytest.mark.parametrize("low,high", [
++        (np.int8(100), np.int8(120)),
++        (np.int16(-30000), np.int16(30000)),
++        (np.int32(0), np.int32(100000)),
++        (0, 2**32),
++        (np.int64(2**63 - 8), np.int64(2**63 - 3)),
++        (np.int64(-2**63), np.uint64(2**63 + 3)),
++        (np.int64(2**55 - 3), np.float64(2**55)),
++    ])
++    def test_integer_endpoint_moments(self, low, high):
++        a, b = int(low), int(high)
++        d = b - a
++        expected = [(a+b-1)/2, (d*d-1)/12, 0., -6*(d*d+1)/(5*(d*d-1))]
++        assert_allclose(randint.stats(low, high, moments="mvsk"), expected, atol=0)
++
++    def test_point_mass_moments(self):
++        assert_equal(randint.stats(10, 11), [10, 0])
++        assert_equal(randint.moment(3, 10, 11), 1000)
++
+     def test_gh19759(self):
+         # test zero PMF values within the support reported by gh-19759
+         a = -354
