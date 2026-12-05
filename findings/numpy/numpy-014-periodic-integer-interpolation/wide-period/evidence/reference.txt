@@ -1,0 +1,2 @@
+16613 public outputs matched rational interpolation, including shapes and dtypes.
+Also checked coincident equal-valued knots, signed zero at a knot and empty queries.

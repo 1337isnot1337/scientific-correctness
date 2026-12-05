@@ -1,0 +1,3 @@
+24426 integer phases equalled correctly rounded rational remainders.
+4412 public interpolation outputs matched independently selected segments and rational weights.
+Minimum signed periods, zero-dimensional periods, scalars, and empty query shapes passed.

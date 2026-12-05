@@ -1,0 +1,28 @@
+Clean development implementation, wide-period tests
+FAILED TestInterp::test_wide_period_integer_coordinates[int64]
+FAILED TestInterp::test_wide_period_integer_coordinates[uint64]
+FAILED TestInterp::test_wide_period_mixed_wrap[float] - Asserti...
+FAILED TestInterp::test_wide_period_mixed_wrap[complex] - Asser...
+FAILED TestInterp::test_wide_period_opposite_values - Assertion...
+FAILED TestInterp::test_wide_period_unsigned_closing_interval
+6 failed, 1 passed, 1616 deselected in 1.62s
+
+First published draft, wide-period tests
+FAILED TestInterp::test_wide_period_integer_coordinates[int64]
+FAILED TestInterp::test_wide_period_integer_coordinates[uint64]
+FAILED TestInterp::test_wide_period_mixed_wrap[float] - Asserti...
+FAILED TestInterp::test_wide_period_mixed_wrap[complex] - Asser...
+FAILED TestInterp::test_wide_period_opposite_values - Assertion...
+FAILED TestInterp::test_wide_period_unsigned_closing_interval
+FAILED TestInterp::test_wide_period_exact_last_knot - assert np...
+7 failed, 1616 deselected in 1.53s
+
+Combined draft, all regressions from both patches
+15 passed, 1608 deselected in 0.92s
+
+Combined draft, numpy/lib/tests
+XFAIL final-replay/test_loadtxt.py::test_nul_character_error[g] - longdouble/clongdouble assignment may misbehave.
+XFAIL final-replay/test_loadtxt.py::test_nul_character_error[G] - longdouble/clongdouble assignment may misbehave.
+XFAIL final-replay/test_loadtxt.py::test_no_thousands_support[G] - clongdouble assignment is buggy (uses `complex`?).
+XPASS final-replay/test_arraypad.py::TestLinearRamp::test_object_array
+5098 passed, 193 skipped, 3 xfailed, 1 xpassed in 38.64s

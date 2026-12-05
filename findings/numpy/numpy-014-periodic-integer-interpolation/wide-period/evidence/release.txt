@@ -1,0 +1,22 @@
+NumPy 2.5.5 afcbc6d21a88a7b59c5bfe115198e24ed51b3dae
+Exact knots
+  expected [0.0, 1.0, 2.0, 3.0]
+  actual   [3.0, 3.0, 3.0, 3.0]
+Annual cycle in nanoseconds
+  expected [0.0, 1.0, 2.0, 3.0, 4.0]
+  actual   [2.0, 2.0, 2.0, 4.0, 4.0]
+Two separated clusters of knots
+  expected [0.0, 1.0, 10.0, 11.0]
+  actual   [0.0, 1.0, 11.0, 11.0]
+Last knot before a wide cycle closes
+  expected [9.0]
+  actual   [9.0]
+Fractional knots around phase zero
+  expected [-2.0, 0.0]
+  actual   [-3.0, -3.0]
+One tick either side of zero
+  expected [-1.734723475976807e-18, 0.0, 1.734723475976807e-18]
+  actual   [0.0, 0.0, 0.0]
+Unsigned closing segment
+  expected [-2.0, -1.0, 0.0, 1.0, 2.0]
+  actual   [-2.0, -2.0, -2.0, 0.0, 2.0]

@@ -1,0 +1,119 @@
+{
+  "checked_on": "2026-12-04",
+  "numpy_revision": "c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf",
+  "github_queries": [
+    {
+      "query": "repo:numpy/numpy \"interp\" \"large period\" in:title,body,comments",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/numpy/numpy/pull/16987",
+          "title": "ENH: Phase unwrapping generalized to arbitrary interval size"
+        }
+      ]
+    },
+    {
+      "query": "repo:numpy/numpy \"np.interp\" \"exact knots\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "query": "repo:numpy/numpy \"np.interp\" \"adjacent\" \"integer\" in:title,body,comments",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/numpy/numpy/pull/16987",
+          "title": "ENH: Phase unwrapping generalized to arbitrary interval size"
+        }
+      ]
+    },
+    {
+      "query": "repo:numpy/numpy \"interp\" \"nanosecond\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "query": "repo:numpy/numpy \"interp\" \"float64\" \"periodic\" in:title,body,comments",
+      "count": 1,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/numpy/numpy/pull/30794",
+          "title": "BUG: Handle empty x array in np.interp"
+        }
+      ]
+    },
+    {
+      "query": "repo:numpy/numpy \"interpolation\" \"large timestamps\" in:title,body,comments",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "query": "repo:pandas-dev/pandas \"interpolate\" \"nanoseconds\" \"precision\" in:title,body,comments",
+      "count": 2,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/64800",
+          "title": "BUG: fix float64 precision loss in Series.interpolate for datetime/timedelta indexes"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/pull/19069",
+          "title": "CLN: ASV string"
+        }
+      ]
+    },
+    {
+      "query": "repo:scipy/scipy \"interp1d\" \"large integers\" in:title,body,comments",
+      "count": 3,
+      "incomplete": false,
+      "matches": [
+        {
+          "url": "https://github.com/scipy/scipy/issues/21459",
+          "title": "BUG: interp1d linear interpolation produces negative output on non-negative np.float32 inputs"
+        },
+        {
+          "url": "https://github.com/scipy/scipy/pull/12616",
+          "title": "DOC: make explicit docstring that interpolate.interp1d only accepts float convertible input."
+        },
+        {
+          "url": "https://github.com/scipy/scipy/issues/7976",
+          "title": "scipy.interpolate.interp1d bounds_error not raised"
+        }
+      ]
+    }
+  ],
+  "earlier_pandas_issue": {
+    "author": "jluttine",
+    "opened": "2020-06-05",
+    "url": "https://github.com/pandas-dev/pandas/issues/34601"
+  },
+  "earlier_proposal": {
+    "url": "https://github.com/pandas-dev/pandas/pull/64800",
+    "author": "jbrockmendel",
+    "title": "BUG: fix float64 precision loss in Series.interpolate for datetime/timedelta indexes",
+    "state": "closed",
+    "merged": null
+  },
+  "merged_pandas_fix": {
+    "author": "jbrockmendel",
+    "merge_commit_sha": "8a6ed96e6348b469ac4373c807a3b72e9198a204",
+    "merged_at": "2026-10-17T20:17:45Z",
+    "title": "BUG: interpolate precision loss on nanosecond DatetimeIndex (GH#34601)",
+    "url": "https://github.com/pandas-dev/pandas/pull/70989"
+  },
+  "scope": "The pandas reports concern integer coordinates passed to NumPy without a period. The merged change shifts coordinates of one sign toward zero. It does not change NumPy's periodic kernel.",
+  "numpy_feature": "https://github.com/numpy/numpy/pull/5117",
+  "related_numpy_float_knot_issue": "https://github.com/numpy/numpy/issues/24632",
+  "related_numpy_span_issue": "https://github.com/numpy/numpy/issues/33584",
+  "web_searches": [
+    "numpy interp periodic large period exact knot integer 64 bit precision after modulo timestamp interpolation incorrect adjacent knots github",
+    "\"interp\" \"nanosecond\" \"period\" interpolation np.interp large x values 64 bit precision wrong numpy",
+    "linear interpolation integer nanoseconds pandas interpolation precision timestamp numpy interp precision index large adjacent nanoseconds github"
+  ]
+}

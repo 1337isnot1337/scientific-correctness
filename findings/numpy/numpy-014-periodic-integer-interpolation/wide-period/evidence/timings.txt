@@ -1,0 +1,15 @@
+Medians of seven repeats, three calls per repeat.
+
+First draft
+small coordinates inside knot range: 1.464 ms
+translated cluster, integer-valued response: 1.398 ms
+translated cluster, floating response: 1.319 ms
+sparse integer knots: 1.099 ms
+mixed integer queries and floating knots: 1.054 ms
+
+Combined draft
+small coordinates inside knot range: 1.369 ms
+translated cluster, integer-valued response: 11.160 ms
+translated cluster, floating response: 42.258 ms
+sparse integer knots: 40.067 ms
+mixed integer queries and floating knots: 29.296 ms

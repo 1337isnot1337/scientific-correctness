@@ -33,6 +33,10 @@ The same branch takes the absolute value of the supplied period. For `np.int8(-1
 
 **Remaining boundary.** If the true phases themselves are too large to distinguish in binary64, the interpolation kernel can still merge neighboring knots. With `period=2*10**18` and both the observations and queries at `10**18 + [0, 1, 2, 3]`, the expected knot values are [0, 1, 2, 3]. Both the original and the patched build give [3, 3, 3, 3]. The smaller-period cases above lose information before phase reduction. This larger-period case loses it afterward. [Boundary example](reproduce.py) · [Patched result](evidence/patched.txt)
 
+### Follow-up on large periods
+
+A subsequent draft recovers distinct large phases, including exact knots, midpoints, and interpolation across the end of a cycle. It also fixes a last-knot regression in the first patch. The follow-up documents the earlier pandas timestamp report and merged correction, and measures the additional cost of the general periodic calculation. [Wide-period investigation and combined patch](wide-period/README.md)
+
 ## Verification
 
 All eight new regressions failed on the unmodified development build and passed after applying the saved patch in a fresh checkout. The patched NumPy library test directory recorded 5,091 passes, 193 skips, three expected failures and one unexpected pass. That last test, an object-array padding case, also passed unexpectedly on the unmodified build. Both runs used the same compiled NumPy extensions. [Test results](evidence/tests.txt) · [Development runtime](evidence/baseline-runtime.txt) · [Patched runtime](evidence/patched-runtime.txt) · [Replay instructions](evidence/commands.md)

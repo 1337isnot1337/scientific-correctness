@@ -1,0 +1,229 @@
+diff --git a/numpy/lib/_function_base_impl.py b/numpy/lib/_function_base_impl.py
+index 893728cb9c0bf92e2e4b8ff51d18a843370d7adf..1b348509b57291af24483601777b4a6761599911 100644
+--- a/numpy/lib/_function_base_impl.py
++++ b/numpy/lib/_function_base_impl.py
+@@ -1553,6 +1553,119 @@ def diff(a, n=1, axis=-1, prepend=np._NoValue, append=np._NoValue):
+     return a
+ 
+ 
++def _interp_phase(values, period):
++    coords = np.asarray(values)
++    if coords.dtype.kind in 'iu' and (
++        isinstance(period, int) or isinstance(period, float) and math.isfinite(period)
++    ):
++        # For a period p/q, removing a multiple of p removes whole periods.
++        # For a non-integral binary64 period, p has at most 53 bits, so the
++        # remaining integer can be converted to double exactly.
++        numerator, denominator = period.as_integer_ratio()
++        dtype = np.uint64 if coords.dtype.kind == 'u' else np.int64
++        if numerator > np.iinfo(dtype).max:
++            dtype = object
++        reduced = coords.astype(dtype, copy=False) % numerator
++        values = np.asarray(reduced, dtype=np.float64)
++        if denominator == 1:
++            return values
++    return np.asarray(values, dtype=np.float64) % period
++
++
++def _interp_wide_period(x, xp, fp, period):
++    """Interpolate large integer phases without rounding coordinates or gaps."""
++    x, xp = np.asarray(x), np.asarray(xp)
++    if (x.dtype.kind not in 'biuf' or xp.dtype.kind not in 'biuf'
++            or (x.dtype.kind not in 'iu' and xp.dtype.kind not in 'iu')
++            or max(x.dtype.itemsize, xp.dtype.itemsize) > 8
++            or xp.ndim != 1 or fp.shape != xp.shape or not xp.size
++            or not np.all(np.isfinite(xp))):
++        return None
++    # If queries are inside an exactly representable nonnegative knot range,
++    # neither the period nor integer-to-double conversion changes the geometry.
++    lower, upper = xp.min().item(), xp.max().item()
++    if (x.size and 0 <= lower <= upper < 2**53
++            and lower <= x.min().item() and x.max().item() <= upper):
++        return None
++
++    def integer_units(a):
++        # Express finite binary floating values on their common dyadic grid.
++        if a.dtype.kind in 'biu':
++            return a, 1
++        num, den = np.frompyfunc(float.as_integer_ratio, 1, 2)(a.astype(np.float64))
++        unit = max(den, default=1)
++        return num * (unit // den), unit
++
++    shape = x.shape
++    x = x.ravel()
++    valid = np.isfinite(x)
++    result = np.empty(x.shape, dtype=fp.dtype)
++    result[~valid] = x[~valid] % 1.
++    x, q_unit = integer_units(x[valid])
++    xp, k_unit = integer_units(xp)
++    scale = max(q_unit, k_unit)
++    cycle = int(period) * scale
++
++    def phase(a, unit):
++        # Reduce in the coordinate's own units before scaling. If the full
++        # cycle fits in int64, so do all phases and signed phase differences.
++        if cycle < 2**63:
++            if a.dtype != object:
++                dtype = np.uint64 if a.dtype.kind == 'u' else np.int64
++                a = a.astype(dtype, copy=False)
++            a = (a % (int(period) * unit)).astype(np.int64, copy=False)
++        else:
++            a = a.astype(object, copy=False) % (int(period) * unit)
++        return a * (scale // unit)
++
++    x, xp = phase(x, q_unit), phase(xp, k_unit)
++    order = np.argsort(xp)
++    xp, fp = xp[order], fp[order]
++
++    # Choosing the interval on the exact grid preserves exact-knot returns.
++    right = np.searchsorted(xp, x, side='right') % xp.size
++    left = right - 1
++    output = fp[left].copy()
++    inside = x != xp[left]
++    if inside.any():
++        left, right, x = left[inside], right[inside], x[inside]
++        dl = (x - xp[left]) % cycle
++        dr = (xp[right] - x) % cycle
++
++        def blend(values):
++            # For finite endpoints, round the weighted sum only at the end.
++            lo, hi = values[left], values[right]
++            finite = np.isfinite(lo) & np.isfinite(hi)
++            out = np.empty_like(lo)
++            with np.errstate(invalid='ignore'):
++                out[~finite] = lo[~finite] + hi[~finite]
++            if not np.any(finite):
++                return out
++            samples, unit = integer_units(np.where(np.isfinite(values), values, 0.))
++            a, b = dl[finite], dr[finite]
++            width = a + b
++            # Use doubles only when all terms and the denominator are exact.
++            largest = max(abs(samples.min()), abs(samples.max()))
++            span = int(width.max())
++            if (width.dtype != object and span * max(1, largest) <= 2**53
++                    and unit.bit_length() + span.bit_length() <= 1022):
++                samples = samples.astype(np.float64)
++                denominator = np.ldexp(width.astype(np.float64), unit.bit_length() - 1)
++            else:
++                denominator = width.astype(object, copy=False) * unit
++            numerator = b * samples[left[finite]] + a * samples[right[finite]]
++            out[finite] = numerator / denominator
++            return out
++
++        if np.iscomplexobj(fp):
++            output.real[inside] = blend(fp.real)
++            output.imag[inside] = blend(fp.imag)
++        else:
++            output[inside] = blend(fp)
++    result[valid] = output
++    return result.reshape(shape)[()]
++
++
+ def _interp_dispatcher(x, xp, fp, left=None, right=None, period=None):
+     return (x, xp, fp)
+ 
+@@ -1673,21 +1786,25 @@ def interp(x, xp, fp, left=None, right=None, period=None):
+     if period is not None:
+         if period == 0:
+             raise ValueError("period must be a non-zero value")
++        scalar_period = np.asarray(period)
++        if scalar_period.ndim == 0 and scalar_period.dtype.kind in 'iuf':
++            period = scalar_period.item()
+         period = abs(period)
+         left = None
+         right = None
+ 
+-        x = np.asarray(x, dtype=np.float64)
+-        xp = np.asarray(xp, dtype=np.float64)
++        if isinstance(period, (int, float)) and 2**53 < period < math.inf:
++            out = _interp_wide_period(x, xp, np.asarray(fp, dtype=input_dtype), period)
++            if out is not None:
++                return out
++        x = _interp_phase(x, period)
++        xp = _interp_phase(xp, period)
+         fp = np.asarray(fp, dtype=input_dtype)
+ 
+         if xp.ndim != 1 or fp.ndim != 1:
+             raise ValueError("Data points must be 1-D sequences")
+         if xp.shape[0] != fp.shape[0]:
+             raise ValueError("fp and xp are not of the same length")
+-        # normalizing periodic boundaries
+-        x = x % period
+-        xp = xp % period
+         asort_xp = np.argsort(xp)
+         xp = xp[asort_xp]
+         fp = fp[asort_xp]
+diff --git a/numpy/lib/tests/test_function_base.py b/numpy/lib/tests/test_function_base.py
+index 18826ad428436228cd97f588d51c045607d56bf1..0e4b825b830a05d6421a4ac63c25ccf36ecefe4c 100644
+--- a/numpy/lib/tests/test_function_base.py
++++ b/numpy/lib/tests/test_function_base.py
+@@ -3514,6 +3514,69 @@ def test_exceptions(self):
+         assert_raises(ValueError, interp, 0, [0], [1, 2], period=360)
+         assert_raises(ValueError, interp, [], [], [3, 4, 5])
+ 
++    @pytest.mark.parametrize("offset_axis", ["query", "knots", "both"])
++    @pytest.mark.parametrize("dtype, offset", [
++        (np.int64, -10**18), (np.uint64, 2**64 - 8)])
++    def test_periodic_integer_coordinates(self, offset_axis, dtype, offset):
++        t = np.arange(4, dtype=dtype)
++        x = t + offset if offset_axis in ("query", "both") else t
++        xp = t + offset if offset_axis in ("knots", "both") else t
++        fp = [0., 1., 2., 3.]
++        assert_array_equal(np.interp(x, xp, fp, period=4.), fp)
++
++    def test_fractional_period_integer_query(self):
++        # 10**18 is a multiple of 5/2. The fourth query has phase 0.5.
++        x = 10**18 + np.arange(5, dtype=np.int64)
++        actual = np.interp(x, [0., 1., 2.], [0., 2., 4.], period=2.5)
++        assert_array_equal(actual, [0., 2., 4., 1., 3.])
++
++    def test_negative_integer_period(self):
++        period = np.int8(-128)
++        x = [0., 16., 32., 64., 96., 112.]
++        actual = np.interp(x, [0., 32., 64., 96.], [0., 1., 2., 3.],
++                           period=period)
++        assert_array_equal(actual, [0., .5, 1., 2., 3., 1.5])
++
++    @pytest.mark.parametrize("dtype", [np.int64, np.uint64])
++    def test_wide_period_integer_coordinates(self, dtype):
++        # An annual cycle measured in nanoseconds. Each input tick is distinct.
++        period = 365 * 86400 * 10**9
++        base = 25_000_000_000_000_000
++        x = np.array([base + i for i in range(5)], dtype=dtype)
++        xp = x[[4, 0, 2]]
++        actual = np.interp(x, xp, [4., 0., 2.], period=period)
++        assert_array_equal(actual, [0., 1., 2., 3., 4.])
++
++    @pytest.mark.parametrize("kind", [float, complex])
++    def test_wide_period_mixed_wrap(self, kind):
++        # -1.5 and 0.5 bracket phases immediately before and after phase 0.
++        period = 2**60
++        x = np.array([period - 1, period], dtype=np.uint64)
++        fp = np.array([-3., 1.], dtype=kind)
++        if kind is complex:
++            fp *= 1 + 2j
++        actual = np.interp(x, [-1.5, 0.5], fp, period=period)
++        assert_array_equal(actual, [-2 - 4j, 0j] if kind is complex else [-2., 0.])
++
++    def test_wide_period_opposite_values(self):
++        # One tick either side of the zero crossing of the interpolant.
++        width = 2**60
++        x = width // 2 + np.array([-1, 0, 1], dtype=np.int64)
++        actual = np.interp(x, [0, width], [-1., 1.], period=4 * width)
++        assert_array_equal(actual, [-2.**-59, 0., 2.**-59])
++
++    def test_wide_period_unsigned_closing_interval(self):
++        period = 2**64 - 1
++        xp = np.array([2, period - 2], dtype=np.uint64)
++        x = np.array([period - 2, period - 1, period, 1, 2], dtype=np.uint64)
++        actual = np.interp(x, xp, [2., -2.], period=period)
++        assert_array_equal(actual, [-2., -1., 0., 1., 2.])
++
++    def test_wide_period_exact_last_knot(self):
++        # Adding the period to phase zero rounds onto the final knot in double.
++        p = 2**53 + 1
++        assert np.interp(p - 1, [0, p - 1], [1., 9.], period=p) == 9.
++
+     def test_empty_x(self):
+         # gh-30316
+         assert_array_equal(interp([], [], []), np.array([], dtype=np.float64))

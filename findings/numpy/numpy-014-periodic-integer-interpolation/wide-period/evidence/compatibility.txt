@@ -1,0 +1,2 @@
+224 compatibility cases matched by result bytes, dtype, shape, exception and warnings.
+SHA-256 for both JSON files: 7d366dec454fab7adaba4b635cb81ded06a191c3d2a83725139f1abbcf1b72d6
