@@ -1,0 +1,132 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+__ TestLogSumExp.test_finite_weight_ratio_overflow[numpy-float32-1e-30-1e+30] __
+
+self = <scipy.special.tests.test_logsumexp.TestLogSumExp object at 0x7fe3ba3d6210>
+xp = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/bugs/scipy-logsumexp-weight-range/baseline/scipy/_external/array_api_compat/numpy/__init__.py'>
+dtype = <class 'numpy.float32'>, small = 1e-30, large = 1e+30
+
+    @pytest.mark.parametrize("dtype, small, large",
+                             [("float32", 1e-30, 1e30),
+                              ("float64", 1e-250, 1e250)])
+    def test_finite_weight_ratio_overflow(self, xp, dtype, small, large):
+        dtype = getattr(xp, dtype)
+        a = xp.asarray([1001, 1000], dtype=dtype)
+        b = xp.asarray([[small, large], [small, -large], [1, 1], [1, 0]],
+                       dtype=dtype)
+        # The first term in the first two sums is too small relative to the
+        # second term to affect the representable result.
+        dominated = 1000 + math.log(large)
+        ordinary = 1001 + math.log1p(math.exp(-1))
+        expected = [dominated, dominated, ordinary, 1001]
+        atol = 2e-4 if dtype == xp.float32 else 5e-13
+        magnitude, sign = logsumexp(a, b=b, axis=-1, return_sign=True)
+>       xp_assert_close(magnitude, xp.asarray(expected, dtype=dtype), rtol=0,
+                        atol=atol)
+E       AssertionError:
+E       Not equal to tolerance rtol=0, atol=0.0002
+E
+E       nan location mismatch:
+E        ACTUAL: array([       inf,        nan, 1001.31323, 1001.     ], dtype=float32)
+E        DESIRED: array([1069.0775 , 1069.0775 , 1001.31323, 1001.     ], dtype=float32)
+
+baseline/scipy/special/tests/test_logsumexp.py:124: AssertionError
+_ TestLogSumExp.test_finite_weight_ratio_overflow[numpy-float64-1e-250-1e+250] _
+
+self = <scipy.special.tests.test_logsumexp.TestLogSumExp object at 0x7fe3ba3f5260>
+xp = <module 'scipy._external.array_api_compat.numpy' from '/home/cinna/bugs/scipy-logsumexp-weight-range/baseline/scipy/_external/array_api_compat/numpy/__init__.py'>
+dtype = <class 'numpy.float64'>, small = 1e-250, large = 1e+250
+
+    @pytest.mark.parametrize("dtype, small, large",
+                             [("float32", 1e-30, 1e30),
+                              ("float64", 1e-250, 1e250)])
+    def test_finite_weight_ratio_overflow(self, xp, dtype, small, large):
+        dtype = getattr(xp, dtype)
+        a = xp.asarray([1001, 1000], dtype=dtype)
+        b = xp.asarray([[small, large], [small, -large], [1, 1], [1, 0]],
+                       dtype=dtype)
+        # The first term in the first two sums is too small relative to the
+        # second term to affect the representable result.
+        dominated = 1000 + math.log(large)
+        ordinary = 1001 + math.log1p(math.exp(-1))
+        expected = [dominated, dominated, ordinary, 1001]
+        atol = 2e-4 if dtype == xp.float32 else 5e-13
+        magnitude, sign = logsumexp(a, b=b, axis=-1, return_sign=True)
+>       xp_assert_close(magnitude, xp.asarray(expected, dtype=dtype), rtol=0,
+                        atol=atol)
+E       AssertionError:
+E       Not equal to tolerance rtol=0, atol=5e-13
+E
+E       nan location mismatch:
+E        ACTUAL: array([        inf,         nan, 1001.313262, 1001.      ])
+E        DESIRED: array([1575.646273, 1575.646273, 1001.313262, 1001.      ])
+
+baseline/scipy/special/tests/test_logsumexp.py:124: AssertionError
+_ TestLogSumExp.test_finite_weight_ratio_overflow[array_api_strict-float32-1e-30-1e+30] _
+
+self = <scipy.special.tests.test_logsumexp.TestLogSumExp object at 0x7fe3ba3f5370>
+xp = <module 'array_api_strict' from '/home/cinna/bugs/scientific-correctness-audit/.scipy-head/lib/python3.14/site-packages/array_api_strict/__init__.py'>
+dtype = array_api_strict.float32, small = 1e-30, large = 1e+30
+
+    @pytest.mark.parametrize("dtype, small, large",
+                             [("float32", 1e-30, 1e30),
+                              ("float64", 1e-250, 1e250)])
+    def test_finite_weight_ratio_overflow(self, xp, dtype, small, large):
+        dtype = getattr(xp, dtype)
+        a = xp.asarray([1001, 1000], dtype=dtype)
+        b = xp.asarray([[small, large], [small, -large], [1, 1], [1, 0]],
+                       dtype=dtype)
+        # The first term in the first two sums is too small relative to the
+        # second term to affect the representable result.
+        dominated = 1000 + math.log(large)
+        ordinary = 1001 + math.log1p(math.exp(-1))
+        expected = [dominated, dominated, ordinary, 1001]
+        atol = 2e-4 if dtype == xp.float32 else 5e-13
+        magnitude, sign = logsumexp(a, b=b, axis=-1, return_sign=True)
+>       xp_assert_close(magnitude, xp.asarray(expected, dtype=dtype), rtol=0,
+                        atol=atol)
+E       AssertionError:
+E       Not equal to tolerance rtol=0, atol=0.0002
+E
+E       nan location mismatch:
+E        ACTUAL: array([       inf,        nan, 1001.31323, 1001.     ], dtype=float32)
+E        DESIRED: array([1069.0775 , 1069.0775 , 1001.31323, 1001.     ], dtype=float32)
+
+baseline/scipy/special/tests/test_logsumexp.py:124: AssertionError
+_ TestLogSumExp.test_finite_weight_ratio_overflow[array_api_strict-float64-1e-250-1e+250] _
+
+self = <scipy.special.tests.test_logsumexp.TestLogSumExp object at 0x7fe3ba5fd350>
+xp = <module 'array_api_strict' from '/home/cinna/bugs/scientific-correctness-audit/.scipy-head/lib/python3.14/site-packages/array_api_strict/__init__.py'>
+dtype = array_api_strict.float64, small = 1e-250, large = 1e+250
+
+    @pytest.mark.parametrize("dtype, small, large",
+                             [("float32", 1e-30, 1e30),
+                              ("float64", 1e-250, 1e250)])
+    def test_finite_weight_ratio_overflow(self, xp, dtype, small, large):
+        dtype = getattr(xp, dtype)
+        a = xp.asarray([1001, 1000], dtype=dtype)
+        b = xp.asarray([[small, large], [small, -large], [1, 1], [1, 0]],
+                       dtype=dtype)
+        # The first term in the first two sums is too small relative to the
+        # second term to affect the representable result.
+        dominated = 1000 + math.log(large)
+        ordinary = 1001 + math.log1p(math.exp(-1))
+        expected = [dominated, dominated, ordinary, 1001]
+        atol = 2e-4 if dtype == xp.float32 else 5e-13
+        magnitude, sign = logsumexp(a, b=b, axis=-1, return_sign=True)
+>       xp_assert_close(magnitude, xp.asarray(expected, dtype=dtype), rtol=0,
+                        atol=atol)
+E       AssertionError:
+E       Not equal to tolerance rtol=0, atol=5e-13
+E
+E       nan location mismatch:
+E        ACTUAL: array([        inf,         nan, 1001.313262, 1001.      ])
+E        DESIRED: array([1575.646273, 1575.646273, 1001.313262, 1001.      ])
+
+baseline/scipy/special/tests/test_logsumexp.py:124: AssertionError
+=========================== short test summary info ============================
+FAILED source::TestLogSumExp::test_finite_weight_ratio_overflow[numpy-float32-1e-30-1e+30]
+FAILED source::TestLogSumExp::test_finite_weight_ratio_overflow[numpy-float64-1e-250-1e+250]
+FAILED source::TestLogSumExp::test_finite_weight_ratio_overflow[array_api_strict-float32-1e-30-1e+30]
+FAILED source::TestLogSumExp::test_finite_weight_ratio_overflow[array_api_strict-float64-1e-250-1e+250]
+4 failed, 807 deselected in 0.51s
