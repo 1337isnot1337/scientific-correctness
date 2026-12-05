@@ -1,0 +1,15 @@
+  mismatch 0.0 reference 12.764019505398815
+  mismatch 7.71215758042903 reference 7.712157809983897
+Three clusters, exact rational reference: 67/120 matched
+  mismatch 0.0 reference 3.008920115442553
+  mismatch 0.0 reference 3.9169173596709377
+Two-dimensional Euclidean distances, 80-digit decimal reference: 32/40 matched
+  mismatch 1.0 reference 0.0
+  mismatch 1.715803465007904e-07 reference 0.0
+Constant clusters in one to eight dimensions: 156/240 matched
+  mismatch 75826421.33333333 reference 0.0
+  mismatch 77715000.0 reference 0.0
+Coincident centroids from permuted samples: 163/240 matched
+  mismatch 0.0 reference 0.33333330866171035
+  mismatch 0.0 reference 3.0000002220446236
+Array API strict on CPU: 4/8 matched

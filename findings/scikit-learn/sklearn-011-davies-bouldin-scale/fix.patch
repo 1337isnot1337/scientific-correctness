@@ -1,0 +1,114 @@
+diff --git a/sklearn/metrics/cluster/_unsupervised.py b/sklearn/metrics/cluster/_unsupervised.py
+index 12c07dd..9324361 100644
+--- a/sklearn/metrics/cluster/_unsupervised.py
++++ b/sklearn/metrics/cluster/_unsupervised.py
+@@ -4,6 +4,7 @@
+ # SPDX-License-Identifier: BSD-3-Clause
+ 
+ import functools
++import math
+ from numbers import Integral
+ 
+ import numpy as np
+@@ -12,7 +13,6 @@ from scipy.sparse import issparse
+ from sklearn.externals.array_api_compat import is_numpy_array
+ from sklearn.metrics.pairwise import (
+     _VALID_METRICS,
+-    pairwise_distances,
+     pairwise_distances_chunked,
+ )
+ from sklearn.preprocessing import LabelEncoder
+@@ -461,25 +461,31 @@ def davies_bouldin_score(X, labels):
+     check_number_of_labels(n_labels, n_samples)
+ 
+     dtype = _max_precision_float_dtype(xp, device)
++    X = xp.astype(X, dtype, copy=False)
++    # Choose a common binary unit before taking norms or forming differences.
++    _, exponent = math.frexp(float(xp.max(xp.abs(X))))
++    X = X / math.ldexp(0.5, exponent)
++
+     intra_dists = xp.zeros(n_labels, dtype=dtype, device=device)
+     centroids = xp.zeros((n_labels, X.shape[1]), dtype=dtype, device=device)
+     for k in range(n_labels):
+         cluster_k = safe_indexing(X, xp.nonzero(labels == k)[0])
+-        centroid = _average(cluster_k, axis=0, xp=xp)
+-        centroids[k, ...] = centroid
+-        intra_dists[k] = _average(
+-            pairwise_distances(cluster_k, xp.stack([centroid])), xp=xp
++        # A rounding error in the sum can split equal centroids after reordering
++        # the samples. Recover the rounding errors of the partial sums (TwoSum).
++        partial = xp.cumulative_sum(cluster_k, axis=0, include_initial=True)
++        previous, following = partial[:-1, :], partial[1:, :]
++        increment = following - previous
++        errors = (previous - (following - increment)) + (cluster_k - increment)
++        centroid = (partial[-1, :] + xp.sum(errors, axis=0)) / cluster_k.shape[0]
++        centroid = xp.clip(
++            centroid, xp.min(cluster_k, axis=0), xp.max(cluster_k, axis=0)
+         )
++        centroids[k, ...] = centroid
++        intra_dists[k] = xp.mean(xp.linalg.vector_norm(cluster_k - centroid, axis=1))
+ 
+-    centroid_distances = pairwise_distances(centroids)
+-
+-    zero = xp.asarray(0.0, device=device, dtype=dtype)
+-    if xp.all(xpx.isclose(intra_dists, zero)) or xp.all(
+-        xpx.isclose(centroid_distances, zero)
+-    ):
+-        return 0.0
+-
+-    centroid_distances[centroid_distances == 0] = xp.inf
+-    combined_intra_dists = intra_dists[:, None] + intra_dists
+-    scores = xp.max(combined_intra_dists / centroid_distances, axis=1)
++    scores = xp.empty_like(intra_dists)
++    for k in range(n_labels):
++        distances = xp.linalg.vector_norm(centroids - centroids[k, :], axis=1)
++        distances = xp.where(distances == 0, xp.inf, distances)
++        scores[k] = xp.max((intra_dists[k] + intra_dists) / distances)
+     return float(_average(scores, xp=xp))
+diff --git a/sklearn/metrics/cluster/tests/test_unsupervised.py b/sklearn/metrics/cluster/tests/test_unsupervised.py
+index a0420bb..670937d 100644
+--- a/sklearn/metrics/cluster/tests/test_unsupervised.py
++++ b/sklearn/metrics/cluster/tests/test_unsupervised.py
+@@ -383,7 +383,7 @@ def test_davies_bouldin_score():
+         + [[3, 1], [4, 0]] * 5
+     )
+     labels = [0] * 10 + [1] * 10 + [2] * 10 + [3] * 10
+-    pytest.approx(davies_bouldin_score(X, labels), 2 * np.sqrt(0.5) / 3)
++    assert davies_bouldin_score(X, labels) == pytest.approx(2 * np.sqrt(0.5) / 3)
+ 
+     # Ensure divide by zero warning is not raised in general case
+     with warnings.catch_warnings():
+@@ -393,7 +393,32 @@ def test_davies_bouldin_score():
+     # General case - cluster have one sample
+     X = [[0, 0], [2, 2], [3, 3], [5, 5]]
+     labels = [0, 0, 1, 2]
+-    pytest.approx(davies_bouldin_score(X, labels), (5.0 / 4) / 3)
++    assert davies_bouldin_score(X, labels) == pytest.approx((5.0 / 4) / 3)
++
++
++@pytest.mark.parametrize("scale", [1, 1e-9, 1e-180, 1e180])
++def test_davies_bouldin_score_length_units(scale):
++    X = np.array([[0.0], [1.0], [3.0], [4.0]]) * scale
++    assert davies_bouldin_score(X, [0, 0, 1, 1]) == pytest.approx(1 / 3)
++    assert davies_bouldin_score(X, [0, 1, 0, 1]) == pytest.approx(3)
++
++
++def test_davies_bouldin_score_small_distances():
++    step = 2.0**-30
++    labels = [0, 0, 1, 1]
++    narrow = [[0], [step], [1], [1 + step]]
++    close = [[-1], [1], [-1 + step], [1 + step]]
++    assert davies_bouldin_score(narrow, labels) == pytest.approx(step, abs=0)
++    assert davies_bouldin_score(close, labels) == pytest.approx(2 / step)
++
++
++def test_davies_bouldin_score_coincident_cluster_centers():
++    # Both permutations have the same centroid. The remaining cluster is a singleton.
++    points = np.array([[0.1], [-0.7], [0.3], [0.4], [0.9]])
++    X = np.vstack([points, points[::-1], [[2.0]]])
++    labels = [0] * 5 + [1] * 5 + [2]
++    expected = np.abs(points - 0.2).mean() / 1.8
++    assert davies_bouldin_score(X, labels) == pytest.approx(expected)
+ 
+ 
+ def test_silhouette_score_integer_precomputed():

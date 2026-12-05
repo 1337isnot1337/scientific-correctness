@@ -1,0 +1,12 @@
+Checked 2026-12-04 America/Chicago (2026-12-05 UTC).
+PyPI release: 1.9.1
+Upstream main: cd3a99f59da7d2b328ecd80b2de4b1acb0062103
+Linux x86-64, Python 3.12.15, NumPy 2.5.5, SciPy 2.0.0.dev0+git20261203.80a1a3e, pytest 9.2.0, array-api-strict 2.6.1
+scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl  e5d7b18a5b9dca241a74695f3275fa4c895a9dadc72b3d8df5fa9d1083c9b83e
+Release wheel sha256 matches PyPI. Release module matches wheel.
+scikit_learn-1.10.dev0-cp312-cp312-linux_x86_64.whl  24e685d7dbcfe19f5253d6503f2eaa7751f3336e4f984c676b5f27757fd9009d
+Local wheel built from unmodified main, with the native extensions from that checkout.
+SHA256 main metric in the development checkout and its clean wheel: b502007bcb7eac3ee9245430bbf8a98428ba60689ebf74f28df5b78cb5e698fd
+SHA256 patched metric in the replayed tree and runtime: 25cdfa60f646ecb39c5f54be4b88f4058c4f3cf561fc1dad78c266b0591c73f9
+SHA256 patched test in the replayed tree and runtime: 12c89be3e7c8b6fddcb460d3d4bd667c98a20e8a7743179cc3d80c513fab2f0f
+git apply --check and git apply succeeded in a separate checkout at the pin.

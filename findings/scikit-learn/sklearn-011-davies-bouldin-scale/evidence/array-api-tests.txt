@@ -1,0 +1,6 @@
+...ssssssssssss                                                          [100%]
+=========================== short test summary info ============================
+SKIPPED [1] _pytest/unittest.py:521: cupy is not installed: not checking array_api input
+SKIPPED [7] _pytest/unittest.py:521: torch is not installed: not checking array_api input
+SKIPPED [4] _pytest/unittest.py:521: dpnp is not installed: not checking array_api input
+3 passed, 12 skipped, 109 deselected, 5 warnings in 0.11s

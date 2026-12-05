@@ -1,0 +1,10 @@
+Main, one CPU thread, median of 5 calls per shape
+(10000, 8, 5) median seconds: 0.00149
+(100000, 20, 10) median seconds: 0.01073
+(2000, 10, 200) median seconds: 0.02846
+(20000, 16, 50) median seconds: 0.00865
+Draft, same process settings
+(10000, 8, 5) median seconds: 0.00183
+(100000, 20, 10) median seconds: 0.03489
+(2000, 10, 200) median seconds: 0.01279
+(20000, 16, 50) median seconds: 0.00724

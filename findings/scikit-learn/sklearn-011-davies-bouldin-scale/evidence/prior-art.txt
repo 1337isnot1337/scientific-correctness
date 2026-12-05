@@ -1,0 +1,78 @@
+Checked 2026-12-04 America/Chicago (2026-12-05 UTC). GitHub Search API, open and closed issues and PRs, followed by commit searches.
+
+repo:scikit-learn/scikit-learn "Davies" in:title 16
+https://github.com/scikit-learn/scikit-learn/issues/25050 Davies-Bouldin Index implementation is incomplete
+https://github.com/scikit-learn/scikit-learn/pull/15815 Mod: Modify silhouette_score(), calinski_harabasz_score() and davies_…
+https://github.com/scikit-learn/scikit-learn/pull/32693 FEA Add array API support to `davies_bouldin_score`
+https://github.com/scikit-learn/scikit-learn/pull/28199 DOC add docstring example to `sklearn.metrics.davies_bouldin_score`
+https://github.com/scikit-learn/scikit-learn/pull/26136 MAINT Parameters validation for sklearn.metrics.davies_bouldin_score 
+https://github.com/scikit-learn/scikit-learn/pull/21850 DOC Fix davies_bouldin_score for numpydoc
+https://github.com/scikit-learn/scikit-learn/pull/21081 DOC Build proper sentence for Davies-Bouldin Index advantage
+https://github.com/scikit-learn/scikit-learn/pull/18670 DOC Fix docs for Drawbarcks of Davies-Bouldin index
+https://github.com/scikit-learn/scikit-learn/pull/17452 Fix typo: R_ij -> R_{ij} for Davies-Bouldin Index
+https://github.com/scikit-learn/scikit-learn/pull/12409 Make davies-bouldin robust to distance matrices with non-zero diagonals
+https://github.com/scikit-learn/scikit-learn/issues/13370 Davies-Boulding wrong calculation
+https://github.com/scikit-learn/scikit-learn/issues/12611 Davies Bouldin measure: division by zero
+https://github.com/scikit-learn/scikit-learn/pull/12760 [MRG] Prevent division by zeros in davies_bouldin_score and improve docstring - Fixes #12611
+https://github.com/scikit-learn/scikit-learn/issues/11303 Davies-Bouldin Index for clustering algorithms not present 
+https://github.com/scikit-learn/scikit-learn/pull/7942 [STALLED] Davies bouldin index
+https://github.com/scikit-learn/scikit-learn/pull/10827 [MRG+1] Add Davies-Bouldin index
+repo:scikit-learn/scikit-learn "davies_bouldin_score" "small" in:title,body,comments 2
+https://github.com/scikit-learn/scikit-learn/pull/29251 ENH Array API for `contingency_matrix`
+https://github.com/scikit-learn/scikit-learn/pull/12258 Set diagonal entries of distance matrices to zero in silhoutte_samples
+repo:scikit-learn/scikit-learn "Davies" "scale" in:title,body,comments 6
+https://github.com/scikit-learn/scikit-learn/issues/21350 Ensure that functions's docstrings pass numpydoc validation
+https://github.com/scikit-learn/scikit-learn/issues/26024 Make more of the "tools" of scikit-learn Array API compatible
+https://github.com/scikit-learn/scikit-learn/issues/27982 Ensure that we have an example in the docstring of each public function or class
+https://github.com/scikit-learn/scikit-learn/pull/17272 MNT Completes position arg deprecation
+https://github.com/scikit-learn/scikit-learn/pull/12258 Set diagonal entries of distance matrices to zero in silhoutte_samples
+https://github.com/scikit-learn/scikit-learn/pull/12383 [MRG] Release 0.20.1
+repo:scikit-learn/scikit-learn "davies_bouldin_score" "allclose" in:title,body,comments 4
+https://github.com/scikit-learn/scikit-learn/pull/29251 ENH Array API for `contingency_matrix`
+https://github.com/scikit-learn/scikit-learn/issues/26024 Make more of the "tools" of scikit-learn Array API compatible
+https://github.com/scikit-learn/scikit-learn/pull/12258 Set diagonal entries of distance matrices to zero in silhoutte_samples
+https://github.com/scikit-learn/scikit-learn/issues/12611 Davies Bouldin measure: division by zero
+repo:scikit-learn/scikit-learn "davies_bouldin_score" "isclose" in:title,body,comments 1
+https://github.com/scikit-learn/scikit-learn/pull/12258 Set diagonal entries of distance matrices to zero in silhoutte_samples
+repo:scikit-learn/scikit-learn "davies_bouldin_score" "zero" in:title,body,comments 10
+https://github.com/scikit-learn/scikit-learn/pull/12409 Make davies-bouldin robust to distance matrices with non-zero diagonals
+https://github.com/scikit-learn/scikit-learn/pull/12760 [MRG] Prevent division by zeros in davies_bouldin_score and improve docstring - Fixes #12611
+https://github.com/scikit-learn/scikit-learn/issues/12611 Davies Bouldin measure: division by zero
+repo:scikit-learn/scikit-learn "Davies" "scale invariant" in:title,body,comments 1
+https://github.com/scikit-learn/scikit-learn/pull/12258 Set diagonal entries of distance matrices to zero in silhoutte_samples
+repo:scikit-learn/scikit-learn "davies_bouldin_score" "tolerance" in:title,body,comments 2
+https://github.com/scikit-learn/scikit-learn/pull/29251 ENH Array API for `contingency_matrix`
+https://github.com/scikit-learn/scikit-learn/pull/12258 Set diagonal entries of distance matrices to zero in silhoutte_samples
+repo:scikit-learn/scikit-learn "Davies" "small distances" in:title,body,comments 1
+https://github.com/scikit-learn/scikit-learn/pull/12258 Set diagonal entries of distance matrices to zero in silhoutte_samples
+repo:scikit-learn/scikit-learn "Davies" "units" in:title,body,comments 1
+https://github.com/scikit-learn/scikit-learn/pull/21404 Release 1.0.1
+repo:scikit-learn/scikit-learn "Davies" "centroids" in:title,body,comments 6
+https://github.com/scikit-learn/scikit-learn/issues/25050 Davies-Bouldin Index implementation is incomplete
+https://github.com/scikit-learn/scikit-learn/issues/27259 New clustering metrics
+https://github.com/scikit-learn/scikit-learn/issues/28243 RFC: Introduce DBCV cluster validity metric
+https://github.com/scikit-learn/scikit-learn/issues/12611 Davies Bouldin measure: division by zero
+https://github.com/scikit-learn/scikit-learn/pull/7942 [STALLED] Davies bouldin index
+https://github.com/scikit-learn/scikit-learn/pull/10827 [MRG+1] Add Davies-Bouldin index
+repo:scikit-learn/scikit-learn davies bouldin 10
+https://github.com/scikit-learn/scikit-learn/commit/3a27f2881a349d0047b962a2b18c27785a55f980 FEA Add array API support to `davies_bouldin_score` (#32693)
+https://github.com/scikit-learn/scikit-learn/commit/9b90126f10e04ab711ecdd498c69121425ed386e DOC Build proper sentence for Davies-Bouldin Index advantage (#21081)
+https://github.com/scikit-learn/scikit-learn/commit/f89af36a999e8e6a2631663ec3d18d551bdb67b1 MAINT Parameters validation for sklearn.metrics.davies_bouldin_score  (#26136)
+https://github.com/scikit-learn/scikit-learn/commit/3e6ec6b6ad623e6d74848ac54653d7c938cdbc95 DOC add docstring example to `sklearn.metrics.davies_bouldin_score` (#28199)
+https://github.com/scikit-learn/scikit-learn/commit/680c36b47542c712880a030bf8218d66b937f3a2 [MRG+1] Add Davies-Bouldin index (#10827)
+https://github.com/scikit-learn/scikit-learn/commit/9ecada83d8ec66f19436bd3632fb3635d890c6ca DOC fix TeX error in Davies Bouldin formula
+https://github.com/scikit-learn/scikit-learn/commit/e707e61d85127dae1f58e9ad2689ca2708add0a4 DOC Ensures that sklearn.metrics.cluster._unsupervised.davies_bouldin_score passes numpydoc validation #21350 (#21850)
+https://github.com/scikit-learn/scikit-learn/commit/9b384c5c52bdfd48ad0470be823ce1d5da95a427 DOC Fix typo: R_ij -> R_{ij} for Davies-Bouldin Index (#17452)
+https://github.com/scikit-learn/scikit-learn/commit/93a1b77a5b4f4b0678fbc113a8f140acf1c7703a ENH Prevent division by zeros in davies_bouldin_score and improve docstring (#12760)
+repo:scikit-learn/scikit-learn davies zero 1
+https://github.com/scikit-learn/scikit-learn/commit/93a1b77a5b4f4b0678fbc113a8f140acf1c7703a ENH Prevent division by zeros in davies_bouldin_score and improve docstring (#12760)
+repo:scikit-learn/scikit-learn davies scale 0
+repo:scikit-learn/scikit-learn davies precision 0
+
+Related Euclidean distance search: repo:scikit-learn/scikit-learn "euclidean_distances" "catastrophic cancellation" in:title,body,comments
+13410	[MRG] Fix euclidean_distances numerical instabilities	https://github.com/scikit-learn/scikit-learn/pull/13410
+22673	TST use global_dtype in sklearn/manifold/tests/test_isomap.py	https://github.com/scikit-learn/scikit-learn/pull/22673
+9354	Numerical precision of euclidean_distances with float32	https://github.com/scikit-learn/scikit-learn/issues/9354
+
+repo:scikit-learn/scikit-learn "Davies" "coincident" in:title,body,comments: 0
+Release notes including upcoming fragments: Davies-Bouldin name appears in v0.20.rst and v1.8.rst.

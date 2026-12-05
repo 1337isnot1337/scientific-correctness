@@ -1,0 +1,5 @@
+Three clusters, exact rational reference: 120/120 matched
+Two-dimensional Euclidean distances, 80-digit decimal reference: 40/40 matched
+Constant clusters in one to eight dimensions: 240/240 matched
+Coincident centroids from permuted samples: 240/240 matched
+Array API strict on CPU: 8/8 matched
