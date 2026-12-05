@@ -1,0 +1,38 @@
+repo:numpy/numpy getdomain in:title 0
+
+repo:numpy/numpy "getdomain" "precision" in:title,body,comments 0
+
+repo:numpy/numpy "getdomain" "longdouble" in:title,body,comments 0
+
+repo:numpy/numpy "getdomain" "clongdouble" in:title,body,comments 0
+
+repo:numpy/numpy "getdomain" "complex256" in:title,body,comments 0
+
+repo:numpy/numpy "getdomain" "dtype" in:title,body,comments 1
+('https://github.com/numpy/numpy/issues/21561', 'BUG 1.22.4: sphinx warnings `reference target not found`')
+repo:numpy/numpy "fromroots" "longdouble" in:title,body,comments 0
+
+repo:numpy/numpy "fromroots" "precision" in:title,body,comments 0
+
+repo:numpy/numpy "fromroots" "NaN" in:title,body,comments 4
+('https://github.com/numpy/numpy/pull/33443', 'BUG: widen zero-width domain in `fromroots` with a single root')
+('https://github.com/numpy/numpy/issues/33437', 'BUG: Polynomial.fromroots produces NaN for a single root with domain=None')
+('https://github.com/numpy/numpy/pull/33468', 'BUG: Ensure non-degenerate domain in Polynomial.fromroots with domain=None (gh-33437)')
+('https://github.com/numpy/numpy/issues/21561', 'BUG 1.22.4: sphinx warnings `reference target not found`')
+repo:numpy/numpy "getdomain" "rectangle" in:title,body,comments 0
+
+repo:numpy/numpy "getdomain" is:pr is:open in:title,body,comments 0
+
+"polyutils.getdomain" "precision" in:title,body,comments 0
+
+"polynomial.polyutils.getdomain" "dtype" in:title,body,comments 0
+
+"getdomain" "clongdouble" in:title,body,comments 2
+('https://github.com/1337isnot1337/scientific-correctness/issues/88', '[NUMPY-016] Complex polynomial domain bounds erase representable root separation')
+('https://github.com/SciSharp/NumSharp/pull/633', '[0.80.0] Text dtypes, numpy.strings / numpy.char, numpy.polynomial, numpy.ma, np.emath, np.random parity, 48 new np.* functions, ONNX Runtime / ML.NET / System.Numerics.Tensors interop, NumPy-parity fixes')
+"numpy.polynomial" "fromroots" "NaN" in:title,body,comments 6
+('https://github.com/numpy/numpy/pull/33443', 'BUG: widen zero-width domain in `fromroots` with a single root')
+('https://github.com/numpy/numpy/issues/33437', 'BUG: Polynomial.fromroots produces NaN for a single root with domain=None')
+('https://github.com/sagemathinc/sagebrush/issues/3018', 'Audit B248: NumPy polynomial package: Polynomial/Chebyshev/Legendre/Hermite fit, roots, domain/window mapping, printing vs NumPy 2.5')
+('https://github.com/SciSharp/NumSharp/pull/633', '[0.80.0] Text dtypes, numpy.strings / numpy.char, numpy.polynomial, numpy.ma, np.emath, np.random parity, 48 new np.* functions, ONNX Runtime / ML.NET / System.Numerics.Tensors interop, NumPy-parity fixes')
+"fromroots" "complex256" in:title,body,comments 0

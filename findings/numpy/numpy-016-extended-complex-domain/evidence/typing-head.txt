@@ -1,0 +1,26 @@
+numpy/typing/tests/data/reveal/polynomial_polyutils.pyi:122: error:
+Expression is of type "ndarray[tuple[int], dtype[complex128]]", not
+"ndarray[tuple[int], dtype[complex128 | clongdouble]]"  [assert-type]
+    assert_type(pu.getdomain(arr_mixed_complex), npt.Array1D[np.complex128...
+    ^
+numpy/typing/tests/data/reveal/polynomial_polyutils.pyi:123: error:
+Expression is of type "ndarray[tuple[int], dtype[complex128]]", not
+"ndarray[tuple[int], dtype[complex128 | clongdouble]]"  [assert-type]
+    assert_type(pu.getdomain(seq_mixed_complex), npt.Array1D[np.complex128...
+    ^
+numpy/typing/tests/data/reveal/polynomial_polyutils.pyi:124: error:
+Expression is of type "ndarray[tuple[int], dtype[complex128]]", not
+"ndarray[tuple[int], dtype[clongdouble]]"  [assert-type]
+    assert_type(pu.getdomain(arr_clongdouble), npt.Array1D[np.clongdouble]...
+    ^
+numpy/typing/tests/data/reveal/polynomial_polyutils.pyi:125: error:
+Expression is of type "ndarray[tuple[int], dtype[complex128]]", not
+"ndarray[tuple[int], dtype[clongdouble]]"  [assert-type]
+    assert_type(pu.getdomain([np.clongdouble(1)]), npt.Array1D[np.clongdou...
+    ^
+numpy/typing/tests/data/reveal/polynomial_polyutils.pyi:126: error:
+Expression is of type "ndarray[tuple[int], dtype[complex128]]", not
+"ndarray[tuple[int], dtype[clongdouble]]"  [assert-type]
+    assert_type(pu.getdomain(np.clongdouble(1)), npt.Array1D[np.clongdoubl...
+    ^
+Found 5 errors in 1 file (checked 1 source file)

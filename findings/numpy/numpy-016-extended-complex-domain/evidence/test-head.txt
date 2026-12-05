@@ -1,0 +1,56 @@
+..FF                                                                     [100%]
+=================================== FAILURES ===================================
+___________ TestDomain.test_getdomain_complex_precision[clongdouble] ___________
+
+self = <numpy.polynomial.tests.test_polyutils.TestDomain object at 0x7f7636910fc0>
+dtype = <class 'numpy.clongdouble'>
+
+    @pytest.mark.parametrize("dtype", [np.complex64, np.complex128, np.clongdouble])
+    def test_getdomain_complex_precision(self, dtype):
+        x = np.empty(2, dtype=dtype)
+        real_type = x.real.dtype.type
+        hi = np.nextafter(real_type(1), real_type(2))
+        x.real = hi, 1
+        x.imag = -hi, -1
+        domain = pu.getdomain(x)
+>       assert_equal(domain.real, [real_type(1), hi])
+E       AssertionError:
+E       Arrays are not equal
+E
+E       Mismatched elements: 1 / 2 (50%)
+E       Mismatch at index:
+E        [1]: 1.0 (ACTUAL), 1.0 (DESIRED)
+E       Max absolute difference among violations: 1.08420217e-19
+E       Max relative difference among violations: 1.08420217e-19
+E        ACTUAL: array([1., 1.])
+E        DESIRED: array([1., 1.], dtype=float128)
+
+red/numpy/polynomial/tests/test_polyutils.py:86: AssertionError
+_______________ test_fromroots_distinct_clongdouble_coordinates ________________
+
+E   AssertionError:
+    Items are not equal:
+     ACTUAL: np.longdouble('nan')
+     DESIRED: -4
+All traceback entries are hidden. Pass `--full-trace` to see hidden and internal frames.
+
+During handling of the above exception, another exception occurred:
+
+    @pytest.mark.skipif(np.finfo(np.longdouble).nmant < 56,
+                        reason="requires excess precision over binary64")
+    def test_fromroots_distinct_clongdouble_coordinates():
+        base = np.longdouble(2)**57
+        roots = np.zeros(2, dtype=np.clongdouble)
+        roots.real = base, base + 4
+        p = Polynomial.fromroots(roots, domain=None)
+>       assert_equal(p(base + 2), -4)
+E       AssertionError:
+E       Items are not equal:
+E        ACTUAL: np.clongdouble('nan+nanj')
+E        DESIRED: -4
+
+red/numpy/polynomial/tests/test_classes.py:127: AssertionError
+=========================== short test summary info ============================
+FAILED red/numpy/polynomial/tests/test_polyutils.py::TestDomain::test_getdomain_complex_precision[clongdouble]
+FAILED red/numpy/polynomial/tests/test_classes.py::test_fromroots_distinct_clongdouble_coordinates
+2 failed, 2 passed, 271 deselected, 7 warnings in 0.27s

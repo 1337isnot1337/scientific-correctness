@@ -1,0 +1,17 @@
+release
+NumPy 2.5.5 expected 32.0
+inferred domain nan
+explicit domain 32.0
+ordinary single root nan
+
+clean
+NumPy 2.7.0.dev0+git20261204.c8fa8d8 expected 32.0
+inferred domain nan
+explicit domain 32.0
+ordinary single root 1.0
+
+patched
+NumPy 2.7.0.dev0+git20261204.c8fa8d8 expected 32.0
+inferred domain nan
+explicit domain 32.0
+ordinary single root 1.0

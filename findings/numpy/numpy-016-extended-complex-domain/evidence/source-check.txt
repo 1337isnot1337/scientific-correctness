@@ -1,0 +1,25 @@
+2026-12-05 UTC. Linux x86_64; Python 3.14.10; pytest 9.2.0; mypy 2.4.0.
+Release metadata: https://pypi.org/pypi/numpy/json
+numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+PyPI SHA256 c48960d420e90cf305cb1fde0d4e6082cc90512cda87a9acf0b6e04e91cf4abe
+numpy-2.7.0.dev0-cp314-cp314-linux_x86_64.whl
+Native wheel SHA256 6a985940e4771dac625c28d2199860f22b8abd0074add94da4cd5329a9eca8d5
+Development build revision: c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf. float64 fraction bits: 52; longdouble: 63.
+Runtime and proposed source files were verified as follows.
+numpy/polynomial/polyutils.py
+  clean SHA256 e77c34acdb9f9fa1e6c34d811fd27d6dfe85bed497294ca25006a74955c6dbe3
+  patched SHA256 6e50cd1b5e0afe241969c36c68afa46d07ed9eec479fe6eefb811dc66c88a469
+numpy/polynomial/polyutils.pyi
+  clean SHA256 481da3f7c8a59036ee456846b7eb473e35bf56e2573da339e82c16b47d0a807e
+  patched SHA256 7349c9e54185afe0c0357d52b7c83b8a1f733789a41ecac083a4e2d11a5a74c2
+numpy/polynomial/tests/test_classes.py
+  clean SHA256 19fcbb56a2f460fed3b9536b09cfed30d337bf81b19052f04495792210a529e0
+  patched SHA256 2a828c3688c01cff5621b38937bda2bcd6649a98efea0b541706abb75dc26399
+numpy/polynomial/tests/test_polyutils.py
+  clean SHA256 01d079423562086d8e725f46ab850b847d4a8fb71e41d911f431cb83ca8eda82
+  patched SHA256 e8b4793553589d6bb0c32e32df7ebd5db72e554376ea4bd26025ea0fb8cc120a
+numpy/typing/tests/data/reveal/polynomial_polyutils.pyi
+  clean SHA256 0e97a30a765abba67e0455e95f6abed09976260d02ae2adf52850f46248cb44a
+  patched SHA256 f4a0c60edcaaee8c539fe035f782e4974af1a9537fb6b5e2f7eb2730a0e7b3a7
+fix.patch SHA256 d9698fa6ef8fdded6577c9044284876ccf6662426f3eb9125ad8d600550d0913
+Separate application to the pristine development checkout matched both implementation and regression tests.

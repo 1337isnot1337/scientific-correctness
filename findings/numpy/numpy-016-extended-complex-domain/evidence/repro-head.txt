@@ -1,0 +1,8 @@
+NumPy 2.7.0.dev0+git20261204.c8fa8d8 c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf; x86_64
+fraction bits: float64 52 longdouble 63
+inferred corner dtype: complex128
+width of supplied roots: 4.0
+width of inferred domain: 0.0
+exact integer product: -4
+inferred-domain polynomial at midpoint: (nan+nanj)
+explicit-domain polynomial at midpoint: (-4+0j)

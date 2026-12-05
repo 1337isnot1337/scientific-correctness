@@ -1,0 +1,7 @@
+3.14.10 NumPy 2.7.0.dev0+git20261204.c8fa8d8 x86_64
+66 complex compatibility checks
+23 real, object and invalid-input checks
+fraction bits 52 63 maximum binary exponents 1024 16384
+Six polynomial bases recovered the analytic value 2
+Finite coordinates beyond both ends of the binary64 exponent range were retained
+No runtime warnings

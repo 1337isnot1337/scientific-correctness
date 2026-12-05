@@ -1,0 +1,16 @@
+Python 3.14.10 NumPy 2.7.0.dev0+git20261204.c8fa8d8 c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf x86_64
+float64 fraction bits 52 longdouble fraction bits 63
+ordinary rectangle lower real relative to 1: observed=0.0 expected=2.168404344971009e-19 match=False
+ordinary rectangle lower imaginary relative to 1: observed=0.0 expected=2.168404344971009e-19 match=False
+ordinary rectangle upper real relative to 1: observed=0.0 expected=6.505213034913027e-19 match=False
+ordinary rectangle upper imaginary relative to 1: observed=0.0 expected=8.673617379884035e-19 match=False
+large roots inferred at +0: observed=(nan+nanj) expected=0 match=False
+large roots explicit at +0: observed=0j expected=0 match=True
+large roots inferred at +2: observed=(nan+nanj) expected=-4 match=False
+large roots explicit at +2: observed=(-4+0j) expected=-4 match=True
+large roots inferred at +4: observed=(nan+nanj) expected=0 match=False
+large roots explicit at +4: observed=0j expected=0 match=True
+eight-root exact reference 2.815429352601235675e-147
+ordinary-scale inferred ratio to exact product: observed=(-9557.333333333334+0j) expected=1 match=False
+ordinary-scale explicit ratio to exact product: observed=(1+0j) expected=1 match=True
+real longdouble width control: observed=1.734723475976807e-18 expected=1.734723475976807e-18 match=True
