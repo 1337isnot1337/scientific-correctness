@@ -1,0 +1,19 @@
+NumPy 2.7.0.dev0+git20261204.c8fa8d8
+<audit-root>/env/numpy-nanvar-latest-head/numpy/lib/_nanfunctions_impl.py:1056: RuntimeWarning: overflow encountered in reduce
+  tot = np.sum(arr, axis=axis, dtype=dtype, out=out, keepdims=keepdims,
+nanmean inf, mean 30000.0, expected 30000
+<audit-root>/env/numpy-nanvar-latest-head/numpy/_core/_methods.py:49: RuntimeWarning: overflow encountered in reduce
+  return umr_sum(a, axis, dtype, out, keepdims, initial, where)
+nanmedian [inf], median [40000.0], expected [40000]
+<audit-root>/env/numpy-nanvar-latest-head/numpy/_core/_methods.py:126: RuntimeWarning: overflow encountered in reduce
+  ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+mean float64 calculation 30000.0, with float16 output inf
+nanmean float64 calculation 30000.0, with float16 output inf
+<audit-root>/env/numpy-nanvar-latest-head/numpy/_core/_methods.py:195: RuntimeWarning: overflow encountered in reduce
+  ret = umr_sum(x, axis, dtype, out, keepdims=keepdims, where=where)
+var float64 calculation 40000.0, with float16 output inf
+<audit-root>/env/numpy-nanvar-latest-head/numpy/lib/_nanfunctions_impl.py:1855: RuntimeWarning: overflow encountered in reduce
+  var = np.sum(sqr, axis=axis, dtype=dtype, out=out, keepdims=keepdims,
+nanvar float64 calculation 40000.0, with float16 output inf
+std float64 calculation 300.0, with float16 output inf
+nanstd float64 calculation 300.0, with float16 output inf

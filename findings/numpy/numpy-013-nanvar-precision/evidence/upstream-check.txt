@@ -1,0 +1,126 @@
+2026-12-04T13:56:16-06:00
+
+Query "nanvar" "precision"
+7
+32445	issue	closed	BUG: np.std returns non-zero for exactly constant float32 and float64 arrays
+14528	pr	closed	MAINT: Increase precision of np.var and np.std for float16
+20913	pr	closed	ENH, SIMD: Extend universal intrinsics to support IBMZ
+20131	pr	closed	BUG: min/max is slow, re-implement using NEON (#17989)
+15269	pr	closed	ENH: Implement faster keyword argument parsing capable of ``METH_FASTCALL``
+7099	pr	closed	TST: Suppressed warnings
+5141	issue	closed	ndarray.std returns strange value with small log
+
+Query "nanstd" "overflow"
+1
+7137	pr	closed	ENH: Added iqr function to compute IQR metric in numpy/function_base.py
+
+Query "nanstd" "float64" "float32"
+8
+13114	issue	closed	DOC: missing references when using -n in sphinx-build
+22889	pr	closed	ENH: Speedup ufunc.at when casting is not needed
+20913	pr	closed	ENH, SIMD: Extend universal intrinsics to support IBMZ
+15269	pr	closed	ENH: Implement faster keyword argument parsing capable of ``METH_FASTCALL``
+16200	pr	closed	ENH: Rewrite of array-coercion to support new dtypes
+15099	pr	closed	ENH: Implement faster argument parsing
+13585	pr	closed	ENH: use __skip_array_function__ internally in NumPy
+12271	issue	closed	Finish setting the right __module__ for NumPy's public API
+
+Query "nanvar" "float64" "float32"
+8
+32445	issue	closed	BUG: np.std returns non-zero for exactly constant float32 and float64 arrays
+13114	issue	closed	DOC: missing references when using -n in sphinx-build
+22889	pr	closed	ENH: Speedup ufunc.at when casting is not needed
+20913	pr	closed	ENH, SIMD: Extend universal intrinsics to support IBMZ
+20131	pr	closed	BUG: min/max is slow, re-implement using NEON (#17989)
+15269	pr	closed	ENH: Implement faster keyword argument parsing capable of ``METH_FASTCALL``
+15099	pr	closed	ENH: Implement faster argument parsing
+12271	issue	closed	Finish setting the right __module__ for NumPy's public API
+
+Query "nanvar" "dtype" "ignored"
+2
+16370	pr	closed	DOC: Fix for building with sphinx 3
+3860	issue	closed	BUG: ddof ignored in nanvar and nanstd with int input arrays (1.8.0rc1)
+
+Query "nanvar" "intermediate"
+1
+15099	pr	closed	ENH: Implement faster argument parsing
+
+Query "nanvar" "underflow"
+0
+
+Query "nanvar" "precision" in:comments
+5
+14528	pr	closed	MAINT: Increase precision of np.var and np.std for float16
+20131	pr	closed	BUG: min/max is slow, re-implement using NEON (#17989)
+15269	pr	closed	ENH: Implement faster keyword argument parsing capable of ``METH_FASTCALL``
+7099	pr	closed	TST: Suppressed warnings
+5141	issue	closed	ndarray.std returns strange value with small log
+
+Query "nanstd" "dtype" "overflow" in:comments
+0
+2026-12-04T13:58:27-06:00
+a595280102bbf157cd583a72df75d3ac9bfc7181:doc/source/release/1.12.0-notes.rst:180:``nansum``, ``nanprod``, ``nanmean``, ``nanmedian``, ``nanvar``,
+a595280102bbf157cd583a72df75d3ac9bfc7181:doc/source/release/1.12.0-notes.rst:181:``nanstd``
+a595280102bbf157cd583a72df75d3ac9bfc7181:doc/source/release/1.22.0-notes.rst:424:* nanvar: ``where``
+a595280102bbf157cd583a72df75d3ac9bfc7181:doc/source/release/1.22.0-notes.rst:425:* nanstd: ``where``
+a595280102bbf157cd583a72df75d3ac9bfc7181:doc/source/release/1.8.0-notes.rst:16:* New, ``nanmean``, ``nanvar``, and ``nanstd`` functions skipping NaNs.
+a595280102bbf157cd583a72df75d3ac9bfc7181:doc/source/release/1.8.0-notes.rst:200:New functions `nanmean`, `nanvar` and `nanstd`
+https://github.com/numpy/numpy/issues/8000	BUG: nanstd/nanvar gives spurious ComplexWarning when input is real but dtype is complex	open
+https://github.com/numpy/numpy/pull/14528	MAINT: Increase precision of np.var and np.std for float16	closed
+https://github.com/numpy/numpy/issues/8237	Raise precision of numpy.std and numpy.var in float16	open
+https://github.com/numpy/numpy/issues/9631	variance nonzero for constant array	open
+https://github.com/numpy/numpy/pull/3297	Adding np.nanmean(), nanstd(), and nanvar()	closed
+
+Original implementation
++                            out=arrmean, casting='unsafe', subok=False)
+2026-12-04T14:00:53-06:00
+
+Query "nanvar" "nanstd" is:pr
+19
+33404	pr	closed	BUG: Handle empty object arrays in nanvar and nanstd
+31069	pr	closed	BUG: Fix ValueError in nanfunctions when MaskedArray is fully masked
+15023	pr	closed	MAINT: Only copy input array in _replace_nan() if there are nans to replace
+27839	pr	closed	DOC: Correct version-added for mean arg for nanvar and nanstd
+27843	pr	closed	DOC: Correct version-added for mean arg for nanvar and nanstd
+25169	pr	closed	API: Introduce ``correction`` argument for ``np.var`` and ``np.std`` [Array API]
+22889	pr	closed	ENH: Speedup ufunc.at when casting is not needed
+21567	pr	closed	BUG: Adding the default pytest doctest instead of the ValueError
+20913	pr	closed	ENH, SIMD: Extend universal intrinsics to support IBMZ
+20027	pr	closed	ENH: Add missing parameters to the `nan<x>` functions
+15269	pr	closed	ENH: Implement faster keyword argument parsing capable of ``METH_FASTCALL``
+16370	pr	closed	DOC: Fix for building with sphinx 3
+15099	pr	closed	ENH: Implement faster argument parsing
+7099	pr	closed	TST: Suppressed warnings
+3297	pr	closed	Adding np.nanmean(), nanstd(), and nanvar()
+3534	pr	closed	Add nanmean, nanvar, and nanstd functions.
+3416	pr	closed	Adding np.nanmean(), nanstd(), and nanvar(), gh-3297 branched.
+3866	pr	closed	Refactor 1.9 nanfunctions
+3533	pr	closed	Add nanmean, nanvar, and nanstd functions.
+
+Query "nanvar" "squared" "dtype"
+1
+6162	issue	closed	np.nanstd doesn't work with masked arrays
+
+Query "nanvar" "wider" "dtype"
+0
+
+Query "nanstd" "out=arr"
+7
+8000	issue	open	BUG: nanstd/nanvar gives spurious ComplexWarning when input is real but dtype is complex
+29117	issue	closed	BUG: masked array: nanmean(), nanstd(), nanpercentile () raised ValueError in edge cases (all values masked)
+16200	pr	closed	ENH: Rewrite of array-coercion to support new dtypes
+6162	issue	closed	np.nanstd doesn't work with masked arrays
+7099	pr	closed	TST: Suppressed warnings
+3297	pr	closed	Adding np.nanmean(), nanstd(), and nanvar()
+3860	issue	closed	BUG: ddof ignored in nanvar and nanstd with int input arrays (1.8.0rc1)
+
+Query "nanvar" "8000" in:comments
+0
+
+Original merged implementation and refactor
+https://github.com/numpy/numpy/pull/3534	Add nanmean, nanvar, and nanstd functions.	2013-08-15T16:58:58Z
+https://github.com/numpy/numpy/pull/3866	Refactor 1.9 nanfunctions	2013-10-05T16:03:37Z
+
+Nearby masked-array reports quote the affected lines and discuss their own failure modes.
+https://github.com/numpy/numpy/issues/6162	np.nanstd doesn't work with masked arrays	closed
+https://github.com/numpy/numpy/issues/29117	BUG: masked array: nanmean(), nanstd(), nanpercentile () raised ValueError in edge cases (all values masked)	closed

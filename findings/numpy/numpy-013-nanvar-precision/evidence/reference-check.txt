@@ -1,0 +1,3 @@
+72 row-wise statistics agreed with exact rational variances.
+Complex deviations with real output, all-missing slices, default dtype,
+output identity and input preservation also passed.

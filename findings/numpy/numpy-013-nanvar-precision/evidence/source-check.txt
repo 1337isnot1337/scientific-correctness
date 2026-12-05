@@ -1,0 +1,17 @@
+2026-12-04T21:38:44-06:00
+c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf	HEAD
+c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf 2026-12-04T23:53:49+00:00 BUG: handle weights for empty bincount inputs (#33204)
+ 36f4c898f2255e0c98eb6949cd67381552d5ffea doc/source/_static/scipy-mathjax (heads/master)
+ b8fe76f597af6593dfcb43a6dd388bab98938b91 numpy/_core/src/common/pythoncapi-compat (b8fe76f)
+ ee36c837129310be19c17c9108c6dc3f6ae06942 numpy/_core/src/highway (ee36c83)
+ fa944efbea1a33426b3f8a9a21e23794ab8aa300 numpy/_core/src/npysort/x86-simd-sort (fa944ef)
+ bd9d46e0c627ab16f3d2641f7cdb1bc15d303ba4 numpy/_core/src/umath/svml (bd9d46e)
+ 33ae5dc94c9cdc7f1c78346504a85de87cadaa12 numpy/fft/pocketfft (33ae5dc)
+ 11ed55a4f364a81d7eeef740b27d73cfb4d36a05 vendored-meson/meson (11ed55a)
+Wheel SHA256
+7cb5571a109ee4ffa53f41af10cff8c45d639bfb4cdaff3d67a95205d099f4f6  <audit-root>/env/numpy-nanvar-build/latest-wheels/numpy-2.7.0.dev0-cp314-cp314-linux_x86_64.whl
+3.14.6 (main, Jul 23 2026, 14:45:24) [Clang 22.1.3 ]
+2.7.0.dev0+git20261204.c8fa8d8 c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf
+numpy/lib/_nanfunctions_impl.py matches the exact source checkout.
+numpy/_core/_methods.py matches the exact source checkout.
+Draft patch applies cleanly against the pinned source.

@@ -1,0 +1,361 @@
+.......................ss.ss.ss.ss.ss.ss.ss.ss.ss.ss.ss.ss.ss.ss.ss.ss.s [  5%]
+s.ss..................................................ss.ss.ss.ss.ss.ss. [ 10%]
+ss.ss.ss................................................................ [ 15%]
+........................................................................ [ 20%]
+........................................................................ [ 25%]
+........................................................................ [ 30%]
+........................................................................ [ 35%]
+........................................................................ [ 41%]
+........................................................................ [ 46%]
+........................................................................ [ 51%]
+........................................................................ [ 56%]
+........................................................................ [ 61%]
+........................................................................ [ 66%]
+......................................................................ss [ 71%]
+.ss.ss.ss.ss.ss.ss.ss..............................................ss.ss [ 77%]
+.ss.ss.ss.ss.ss.ss..........................................ss.ss.ss.ss. [ 82%]
+ss.ss.ss.ss....................................FFFFFFFFFF............... [ 87%]
+........................................................................ [ 92%]
+........ss.ss.ss.ss...............................ss.ss.ss.ss........... [ 97%]
+..................................                                       [100%]
+=================================== FAILURES ===================================
+_ TestNanFunctions_MeanVarStd.test_wider_dtype_used_for_squared_deviations[float16-float64-300-nanvar] _
+
+self = <numpy.lib.tests.test_nanfunctions.TestNanFunctions_MeanVarStd object at 0x7c32aa791b30>
+func = <function nanvar at 0x7c32abc81120>
+input_dtype = <class 'numpy.float16'>, dtype = <class 'numpy.float64'>
+value = 300
+
+    @pytest.mark.parametrize("func", [np.nanvar, np.nanstd])
+    @pytest.mark.parametrize("input_dtype, dtype, value", [
+        (np.float16, np.float64, 300),
+        (np.float32, np.float64, 2.**70),
+        (np.float32, np.float64, 2.**-90),
+        (np.complex64, np.complex128, complex(2.**70, 2.**70)),
+    ])
+    def test_wider_dtype_used_for_squared_deviations(self, func, input_dtype,
+                                                     dtype, value):
+        a = np.array([-value, value, np.nan], dtype=input_dtype)
+        expected = value.real**2 + value.imag**2
+        if func is np.nanstd:
+            expected = np.sqrt(expected)
+        result = func(a, dtype=dtype)
+        assert result.dtype == np.dtype(dtype)
+>       assert_allclose(result, expected, atol=0, rtol=1e-15)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-15, atol=0
+E       
+E       inf location mismatch:
+E        ACTUAL: array(inf)
+E        DESIRED: array(90000)
+
+env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py:875: AssertionError
+_ TestNanFunctions_MeanVarStd.test_wider_dtype_used_for_squared_deviations[float16-float64-300-nanstd] _
+
+self = <numpy.lib.tests.test_nanfunctions.TestNanFunctions_MeanVarStd object at 0x7c32aa791c20>
+func = <function nanstd at 0x7c32abc81180>
+input_dtype = <class 'numpy.float16'>, dtype = <class 'numpy.float64'>
+value = 300
+
+    @pytest.mark.parametrize("func", [np.nanvar, np.nanstd])
+    @pytest.mark.parametrize("input_dtype, dtype, value", [
+        (np.float16, np.float64, 300),
+        (np.float32, np.float64, 2.**70),
+        (np.float32, np.float64, 2.**-90),
+        (np.complex64, np.complex128, complex(2.**70, 2.**70)),
+    ])
+    def test_wider_dtype_used_for_squared_deviations(self, func, input_dtype,
+                                                     dtype, value):
+        a = np.array([-value, value, np.nan], dtype=input_dtype)
+        expected = value.real**2 + value.imag**2
+        if func is np.nanstd:
+            expected = np.sqrt(expected)
+        result = func(a, dtype=dtype)
+        assert result.dtype == np.dtype(dtype)
+>       assert_allclose(result, expected, atol=0, rtol=1e-15)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-15, atol=0
+E       
+E       inf location mismatch:
+E        ACTUAL: array(inf)
+E        DESIRED: array(300.)
+
+env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py:875: AssertionError
+_ TestNanFunctions_MeanVarStd.test_wider_dtype_used_for_squared_deviations[float32-float64-1.1805916207174113e+21-nanvar] _
+
+self = <numpy.lib.tests.test_nanfunctions.TestNanFunctions_MeanVarStd object at 0x7c32aa791d10>
+func = <function nanvar at 0x7c32abc81120>
+input_dtype = <class 'numpy.float32'>, dtype = <class 'numpy.float64'>
+value = 1.1805916207174113e+21
+
+    @pytest.mark.parametrize("func", [np.nanvar, np.nanstd])
+    @pytest.mark.parametrize("input_dtype, dtype, value", [
+        (np.float16, np.float64, 300),
+        (np.float32, np.float64, 2.**70),
+        (np.float32, np.float64, 2.**-90),
+        (np.complex64, np.complex128, complex(2.**70, 2.**70)),
+    ])
+    def test_wider_dtype_used_for_squared_deviations(self, func, input_dtype,
+                                                     dtype, value):
+        a = np.array([-value, value, np.nan], dtype=input_dtype)
+        expected = value.real**2 + value.imag**2
+        if func is np.nanstd:
+            expected = np.sqrt(expected)
+        result = func(a, dtype=dtype)
+        assert result.dtype == np.dtype(dtype)
+>       assert_allclose(result, expected, atol=0, rtol=1e-15)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-15, atol=0
+E       
+E       inf location mismatch:
+E        ACTUAL: array(inf)
+E        DESIRED: array(1.393797e+42)
+
+env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py:875: AssertionError
+_ TestNanFunctions_MeanVarStd.test_wider_dtype_used_for_squared_deviations[float32-float64-1.1805916207174113e+21-nanstd] _
+
+self = <numpy.lib.tests.test_nanfunctions.TestNanFunctions_MeanVarStd object at 0x7c32aa791d60>
+func = <function nanstd at 0x7c32abc81180>
+input_dtype = <class 'numpy.float32'>, dtype = <class 'numpy.float64'>
+value = 1.1805916207174113e+21
+
+    @pytest.mark.parametrize("func", [np.nanvar, np.nanstd])
+    @pytest.mark.parametrize("input_dtype, dtype, value", [
+        (np.float16, np.float64, 300),
+        (np.float32, np.float64, 2.**70),
+        (np.float32, np.float64, 2.**-90),
+        (np.complex64, np.complex128, complex(2.**70, 2.**70)),
+    ])
+    def test_wider_dtype_used_for_squared_deviations(self, func, input_dtype,
+                                                     dtype, value):
+        a = np.array([-value, value, np.nan], dtype=input_dtype)
+        expected = value.real**2 + value.imag**2
+        if func is np.nanstd:
+            expected = np.sqrt(expected)
+        result = func(a, dtype=dtype)
+        assert result.dtype == np.dtype(dtype)
+>       assert_allclose(result, expected, atol=0, rtol=1e-15)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-15, atol=0
+E       
+E       inf location mismatch:
+E        ACTUAL: array(inf)
+E        DESIRED: array(1.180592e+21)
+
+env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py:875: AssertionError
+_ TestNanFunctions_MeanVarStd.test_wider_dtype_used_for_squared_deviations[float32-float64-8.077935669463161e-28-nanvar] _
+
+self = <numpy.lib.tests.test_nanfunctions.TestNanFunctions_MeanVarStd object at 0x7c32aa791db0>
+func = <function nanvar at 0x7c32abc81120>
+input_dtype = <class 'numpy.float32'>, dtype = <class 'numpy.float64'>
+value = 8.077935669463161e-28
+
+    @pytest.mark.parametrize("func", [np.nanvar, np.nanstd])
+    @pytest.mark.parametrize("input_dtype, dtype, value", [
+        (np.float16, np.float64, 300),
+        (np.float32, np.float64, 2.**70),
+        (np.float32, np.float64, 2.**-90),
+        (np.complex64, np.complex128, complex(2.**70, 2.**70)),
+    ])
+    def test_wider_dtype_used_for_squared_deviations(self, func, input_dtype,
+                                                     dtype, value):
+        a = np.array([-value, value, np.nan], dtype=input_dtype)
+        expected = value.real**2 + value.imag**2
+        if func is np.nanstd:
+            expected = np.sqrt(expected)
+        result = func(a, dtype=dtype)
+        assert result.dtype == np.dtype(dtype)
+>       assert_allclose(result, expected, atol=0, rtol=1e-15)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-15, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 6.52530447e-55
+E       Max relative difference among violations: 1.
+E        ACTUAL: array(0.)
+E        DESIRED: array(6.525304e-55)
+
+env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py:875: AssertionError
+_ TestNanFunctions_MeanVarStd.test_wider_dtype_used_for_squared_deviations[float32-float64-8.077935669463161e-28-nanstd] _
+
+self = <numpy.lib.tests.test_nanfunctions.TestNanFunctions_MeanVarStd object at 0x7c32aa791e00>
+func = <function nanstd at 0x7c32abc81180>
+input_dtype = <class 'numpy.float32'>, dtype = <class 'numpy.float64'>
+value = 8.077935669463161e-28
+
+    @pytest.mark.parametrize("func", [np.nanvar, np.nanstd])
+    @pytest.mark.parametrize("input_dtype, dtype, value", [
+        (np.float16, np.float64, 300),
+        (np.float32, np.float64, 2.**70),
+        (np.float32, np.float64, 2.**-90),
+        (np.complex64, np.complex128, complex(2.**70, 2.**70)),
+    ])
+    def test_wider_dtype_used_for_squared_deviations(self, func, input_dtype,
+                                                     dtype, value):
+        a = np.array([-value, value, np.nan], dtype=input_dtype)
+        expected = value.real**2 + value.imag**2
+        if func is np.nanstd:
+            expected = np.sqrt(expected)
+        result = func(a, dtype=dtype)
+        assert result.dtype == np.dtype(dtype)
+>       assert_allclose(result, expected, atol=0, rtol=1e-15)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-15, atol=0
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference among violations: 8.07793567e-28
+E       Max relative difference among violations: 1.
+E        ACTUAL: array(0.)
+E        DESIRED: array(8.077936e-28)
+
+env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py:875: AssertionError
+_ TestNanFunctions_MeanVarStd.test_wider_dtype_used_for_squared_deviations[complex64-complex128-(1.1805916207174113e+21+1.1805916207174113e+21j)-nanvar] _
+
+self = <numpy.lib.tests.test_nanfunctions.TestNanFunctions_MeanVarStd object at 0x7c32aa791e50>
+func = <function nanvar at 0x7c32abc81120>
+input_dtype = <class 'numpy.complex64'>, dtype = <class 'numpy.complex128'>
+value = (1.1805916207174113e+21+1.1805916207174113e+21j)
+
+    @pytest.mark.parametrize("func", [np.nanvar, np.nanstd])
+    @pytest.mark.parametrize("input_dtype, dtype, value", [
+        (np.float16, np.float64, 300),
+        (np.float32, np.float64, 2.**70),
+        (np.float32, np.float64, 2.**-90),
+        (np.complex64, np.complex128, complex(2.**70, 2.**70)),
+    ])
+    def test_wider_dtype_used_for_squared_deviations(self, func, input_dtype,
+                                                     dtype, value):
+        a = np.array([-value, value, np.nan], dtype=input_dtype)
+        expected = value.real**2 + value.imag**2
+        if func is np.nanstd:
+            expected = np.sqrt(expected)
+        result = func(a, dtype=dtype)
+        assert result.dtype == np.dtype(dtype)
+>       assert_allclose(result, expected, atol=0, rtol=1e-15)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-15, atol=0
+E       
+E       nan location mismatch:
+E        ACTUAL: array(inf+nanj)
+E        DESIRED: array(2.787593e+42)
+
+env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py:875: AssertionError
+_ TestNanFunctions_MeanVarStd.test_wider_dtype_used_for_squared_deviations[complex64-complex128-(1.1805916207174113e+21+1.1805916207174113e+21j)-nanstd] _
+
+self = <numpy.lib.tests.test_nanfunctions.TestNanFunctions_MeanVarStd object at 0x7c32aa791ea0>
+func = <function nanstd at 0x7c32abc81180>
+input_dtype = <class 'numpy.complex64'>, dtype = <class 'numpy.complex128'>
+value = (1.1805916207174113e+21+1.1805916207174113e+21j)
+
+    @pytest.mark.parametrize("func", [np.nanvar, np.nanstd])
+    @pytest.mark.parametrize("input_dtype, dtype, value", [
+        (np.float16, np.float64, 300),
+        (np.float32, np.float64, 2.**70),
+        (np.float32, np.float64, 2.**-90),
+        (np.complex64, np.complex128, complex(2.**70, 2.**70)),
+    ])
+    def test_wider_dtype_used_for_squared_deviations(self, func, input_dtype,
+                                                     dtype, value):
+        a = np.array([-value, value, np.nan], dtype=input_dtype)
+        expected = value.real**2 + value.imag**2
+        if func is np.nanstd:
+            expected = np.sqrt(expected)
+        result = func(a, dtype=dtype)
+        assert result.dtype == np.dtype(dtype)
+>       assert_allclose(result, expected, atol=0, rtol=1e-15)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-15, atol=0
+E       
+E       nan location mismatch:
+E        ACTUAL: array(inf+nanj)
+E        DESIRED: array(1.669609e+21)
+
+env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py:875: AssertionError
+_ TestNanFunctions_MeanVarStd.test_wider_dtype_with_where_and_supplied_mean[nanvar] _
+
+self = <numpy.lib.tests.test_nanfunctions.TestNanFunctions_MeanVarStd object at 0x7c32aa791ef0>
+func = <function nanvar at 0x7c32abc81120>
+
+    @pytest.mark.parametrize("func", [np.nanvar, np.nanstd])
+    def test_wider_dtype_with_where_and_supplied_mean(self, func):
+        a = np.array([[-300, 300, np.nan, 200],
+                      [-400, 400, np.nan, 200]], dtype=np.float16)
+        where = np.array([True, True, True, False])
+        mean = np.zeros((2, 1), dtype=np.float64)
+        out = np.empty((2, 1), dtype=np.float64)
+        expected = np.array([[180000.], [320000.]])
+        if func is np.nanstd:
+            expected = np.sqrt(expected)
+        result = func(a, axis=1, dtype=np.float64, mean=mean, where=where,
+                      correction=1, keepdims=True, out=out)
+        assert result is out
+>       assert_allclose(result, expected, atol=0, rtol=1e-15)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-15, atol=0
+E       
+E       inf location mismatch:
+E        ACTUAL: array([[inf],
+E              [inf]])
+E        DESIRED: array([[180000.],
+E              [320000.]])
+
+env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py:890: AssertionError
+_ TestNanFunctions_MeanVarStd.test_wider_dtype_with_where_and_supplied_mean[nanstd] _
+
+self = <numpy.lib.tests.test_nanfunctions.TestNanFunctions_MeanVarStd object at 0x7c32aa791f40>
+func = <function nanstd at 0x7c32abc81180>
+
+    @pytest.mark.parametrize("func", [np.nanvar, np.nanstd])
+    def test_wider_dtype_with_where_and_supplied_mean(self, func):
+        a = np.array([[-300, 300, np.nan, 200],
+                      [-400, 400, np.nan, 200]], dtype=np.float16)
+        where = np.array([True, True, True, False])
+        mean = np.zeros((2, 1), dtype=np.float64)
+        out = np.empty((2, 1), dtype=np.float64)
+        expected = np.array([[180000.], [320000.]])
+        if func is np.nanstd:
+            expected = np.sqrt(expected)
+        result = func(a, axis=1, dtype=np.float64, mean=mean, where=where,
+                      correction=1, keepdims=True, out=out)
+        assert result is out
+>       assert_allclose(result, expected, atol=0, rtol=1e-15)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-15, atol=0
+E       
+E       inf location mismatch:
+E        ACTUAL: array([[inf],
+E              [inf]])
+E        DESIRED: array([[424.264069],
+E              [565.685425]])
+
+env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py:890: AssertionError
+=============================== warnings summary ===============================
+env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_MeanVarStd::test_wider_dtype_used_for_squared_deviations[float16-float64-300-nanvar]
+env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_MeanVarStd::test_wider_dtype_used_for_squared_deviations[float16-float64-300-nanstd]
+env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_MeanVarStd::test_wider_dtype_used_for_squared_deviations[float32-float64-1.1805916207174113e+21-nanvar]
+env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_MeanVarStd::test_wider_dtype_used_for_squared_deviations[float32-float64-1.1805916207174113e+21-nanstd]
+env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_MeanVarStd::test_wider_dtype_with_where_and_supplied_mean[nanvar]
+env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_MeanVarStd::test_wider_dtype_with_where_and_supplied_mean[nanstd]
+  <audit-root>/env/numpy-nanvar-latest-head/numpy/lib/_nanfunctions_impl.py:1852: RuntimeWarning: overflow encountered in multiply
+    sqr = np.multiply(arr, arr, out=arr, where=where)
+
+env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_MeanVarStd::test_wider_dtype_used_for_squared_deviations[complex64-complex128-(1.1805916207174113e+21+1.1805916207174113e+21j)-nanvar]
+env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_MeanVarStd::test_wider_dtype_used_for_squared_deviations[complex64-complex128-(1.1805916207174113e+21+1.1805916207174113e+21j)-nanstd]
+  <audit-root>/env/numpy-nanvar-latest-head/numpy/lib/_nanfunctions_impl.py:1850: RuntimeWarning: overflow encountered in multiply
+    sqr = np.multiply(arr, arr.conj(), out=arr, where=where).real
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_MeanVarStd::test_wider_dtype_used_for_squared_deviations[float16-float64-300-nanvar]
+FAILED env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_MeanVarStd::test_wider_dtype_used_for_squared_deviations[float16-float64-300-nanstd]
+FAILED env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_MeanVarStd::test_wider_dtype_used_for_squared_deviations[float32-float64-1.1805916207174113e+21-nanvar]
+FAILED env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_MeanVarStd::test_wider_dtype_used_for_squared_deviations[float32-float64-1.1805916207174113e+21-nanstd]
+FAILED env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_MeanVarStd::test_wider_dtype_used_for_squared_deviations[float32-float64-8.077935669463161e-28-nanvar]
+FAILED env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_MeanVarStd::test_wider_dtype_used_for_squared_deviations[float32-float64-8.077935669463161e-28-nanstd]
+FAILED env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_MeanVarStd::test_wider_dtype_used_for_squared_deviations[complex64-complex128-(1.1805916207174113e+21+1.1805916207174113e+21j)-nanvar]
+FAILED env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_MeanVarStd::test_wider_dtype_used_for_squared_deviations[complex64-complex128-(1.1805916207174113e+21+1.1805916207174113e+21j)-nanstd]
+FAILED env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_MeanVarStd::test_wider_dtype_with_where_and_supplied_mean[nanvar]
+FAILED env/numpy-nanvar-latest-head/numpy/lib/tests/test_nanfunctions.py::TestNanFunctions_MeanVarStd::test_wider_dtype_with_where_and_supplied_mean[nanstd]
+10 failed, 1274 passed, 118 skipped, 8 warnings in 3.26s
+
+Exit status 1
