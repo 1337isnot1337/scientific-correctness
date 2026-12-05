@@ -1,0 +1,8 @@
+     ACTUAL: array(inf)
+     DESIRED: array(25.446407)
+/home/cinna/bugs/.statsmodels-screen/src/statsmodels/stats/tests/test_diagnostic.py:1193: AssertionError:
+=========================== short test summary info ============================
+FAILED src/statsmodels/stats/tests/test_statstools.py::test_adnorm_extreme_observation
+FAILED src/statsmodels/stats/tests/test_diagnostic.py::TestDiagnosticG::test_normality
+FAILED src/statsmodels/stats/tests/test_diagnostic.py::TestDiagnosticGPandas::test_normality
+3 failed, 1 passed, 369 deselected in 1.82s

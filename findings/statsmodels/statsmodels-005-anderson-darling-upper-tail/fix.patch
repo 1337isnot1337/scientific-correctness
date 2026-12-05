@@ -1,0 +1,110 @@
+diff --git a/statsmodels/stats/_adnorm.py b/statsmodels/stats/_adnorm.py
+index 2e98764..f8f4e97 100644
+--- a/statsmodels/stats/_adnorm.py
++++ b/statsmodels/stats/_adnorm.py
+@@ -12,6 +12,20 @@ from scipy import stats
+ from statsmodels.tools.validation import array_like, bool_like, int_like
+ 
+ 
++def _logcdf_logsf(dist, y, params):
++    # log(cdf) and log(1 - cdf). The CDF rounds to one far inside the upper
++    # tail (above about 8.3 standard deviations for the normal), which would
++    # make log(1 - cdf) infinite, so use the log tail functions if available.
++    if hasattr(dist, "logcdf") and hasattr(dist, "logsf"):
++        return dist.logcdf(y, *params), dist.logsf(y, *params)
++    z = dist.cdf(y, *params)
++    with warnings.catch_warnings():
++        warnings.filterwarnings(
++            "ignore", message="divide by zero encountered in log1p"
++        )
++        return np.log(z), np.log1p(-z)
++
++
+ def anderson_statistic(x, dist="norm", fit=True, params=(), axis=0):
+     """
+     Calculate the Anderson-Darling a2 statistic
+@@ -46,14 +60,14 @@ def anderson_statistic(x, dist="norm", fit=True, params=(), axis=0):
+             xbar = np.expand_dims(np.mean(x, axis=axis), axis)
+             s = np.expand_dims(np.std(x, ddof=1, axis=axis), axis)
+             w = (y - xbar) / s
+-            z = stats.norm.cdf(w)
++            logcdf, logsf = _logcdf_logsf(stats.norm, w, ())
+         elif callable(dist):
+             params = dist.fit(x)
+-            z = dist.cdf(y, *params)
++            logcdf, logsf = _logcdf_logsf(dist, y, params)
+         else:
+             raise ValueError("dist must be 'norm' or a Callable")
+     elif callable(dist):
+-        z = dist.cdf(y, *params)
++        logcdf, logsf = _logcdf_logsf(dist, y, params)
+     else:
+         raise ValueError("if fit is false, then dist must be callable")
+ 
+@@ -64,12 +78,8 @@ def anderson_statistic(x, dist="norm", fit=True, params=(), axis=0):
+     sl2 = [slice(None)] * x.ndim
+     sl2[axis] = slice(None, None, -1)
+     sl2 = tuple(sl2)
+-    with warnings.catch_warnings():
+-        warnings.filterwarnings(
+-            "ignore", message="divide by zero encountered in log1p"
+-        )
+-        ad_values = (2 * i[sl1] - 1.0) / nobs * (np.log(z) + np.log1p(-z[sl2]))
+-        s = np.sum(ad_values, axis=axis)
++    ad_values = (2 * i[sl1] - 1.0) / nobs * (logcdf + logsf[sl2])
++    s = np.sum(ad_values, axis=axis)
+     a2 = -nobs - s
+     return a2
+ 
+diff --git a/statsmodels/stats/tests/test_diagnostic.py b/statsmodels/stats/tests/test_diagnostic.py
+index 3bc372e..03dc14b 100644
+--- a/statsmodels/stats/tests/test_diagnostic.py
++++ b/statsmodels/stats/tests/test_diagnostic.py
+@@ -1188,7 +1188,9 @@ class TestDiagnosticG:
+         ad1 = smsdia.normal_ad(res.resid)
+         compare_to_reference(ad1, adr1, decimal=(11, 13))
+         ad2 = smsdia.normal_ad(res.resid**2)
+-        assert_(np.isinf(ad2[0]))
++        # The largest squared residual is 10.2 standard deviations above the
++        # mean. Reference statistic computed with 40-digit arithmetic (mpmath).
++        assert_allclose(ad2[0], 25.446407492616555, rtol=1e-11)
+         ad3 = smsdia.normal_ad(resid)
+         compare_to_reference(ad3, adr3, decimal=(11, 12))
+ 
+diff --git a/statsmodels/stats/tests/test_statstools.py b/statsmodels/stats/tests/test_statstools.py
+index da93a3d..f57e1d3 100644
+--- a/statsmodels/stats/tests/test_statstools.py
++++ b/statsmodels/stats/tests/test_statstools.py
+@@ -4,8 +4,9 @@ import numpy as np
+ from numpy.testing import assert_allclose, assert_almost_equal, assert_equal
+ import pandas as pd
+ import pytest
++from scipy import stats
+ 
+-from statsmodels.stats._adnorm import normal_ad
++from statsmodels.stats._adnorm import anderson_statistic, normal_ad
+ from statsmodels.stats.stattools import (
+     _medcouple_1d,
+     durbin_watson,
+@@ -198,6 +199,21 @@ def test_adnorm():
+     assert_almost_equal(ad, np.column_stack(st_pv), 11)
+ 
+ 
++def test_adnorm_extreme_observation():
++    # One observation 10 standard deviations above the mean made the normal
++    # CDF round to one, so log(1 - cdf) was -inf and the statistic infinite.
++    # Reference statistic computed with 40-digit arithmetic (mpmath).
++    n = 999
++    y = np.append(stats.norm.ppf((np.arange(1, n + 1) - 0.5) / n), 10.0)
++    ad, pval = normal_ad(y)
++    assert_allclose(ad, 0.60094266797888558, rtol=1e-11)
++    assert 0.1 < pval < 0.2
++    # The statistic does not depend on the sign of the data.
++    assert_allclose(normal_ad(-y), (ad, pval), rtol=1e-12)
++    a2 = anderson_statistic(y, dist=stats.norm, fit=False, params=(0, 1))
++    assert_allclose(a2, 0.053071331611984083, rtol=1e-9)
++
++
+ def test_durbin_watson_pandas():
+     rs = np.random.RandomState(3283218)
+     x = rs.randn(50)

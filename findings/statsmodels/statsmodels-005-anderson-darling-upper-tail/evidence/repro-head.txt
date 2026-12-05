@@ -1,0 +1,22 @@
+statsmodels 0.1.dev1+g64d1362e2.d20261205
+scipy.stats.norm.cdf(w) rounds to 1 from w = 8.293 and to 0 from w = -37.678
+
+999 normal quantiles plus one observation at 10
+  largest standardized value 9.53
+  call                                                                       A2  p-value
+  normal_ad(y)                                                              inf        0
+  normal_ad(-y)                                                  0.600942667979   0.1185
+  exact                                                          0.600942667979   0.1185
+  anderson_statistic(y, dist=stats.norm, fit=False, (0, 1))                 inf
+  exact, N(0, 1)                                                 0.053071331612
+  anderson_statistic(y, dist=stats.norm, fit=True)                          inf
+  exact, maximum likelihood fit                                  0.589510538358
+
+Normal samples of 9,999 values plus one value at 9
+  seed  max z  A2 of x  p of x  A2 of -x  p of -x  exact A2  exact p
+     0   8.97      inf       0    0.4432    0.287    0.4432    0.287
+     1   8.99      inf       0    0.3829    0.397    0.3829    0.397
+     2   8.90      inf       0    0.4233    0.319    0.4233    0.319
+
+Control: the same quantiles without the extreme observation
+  normal_ad 0.00154077220907, exact 0.00154077220901

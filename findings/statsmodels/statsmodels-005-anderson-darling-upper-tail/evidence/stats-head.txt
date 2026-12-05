@@ -1,0 +1,6 @@
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED src/statsmodels/stats/tests/test_diagnostic.py::TestDiagnosticG::test_normality
+FAILED src/statsmodels/stats/tests/test_diagnostic.py::TestDiagnosticGPandas::test_normality
+FAILED src/statsmodels/stats/tests/test_statstools.py::test_adnorm_extreme_observation
+3 failed, 5198 passed, 45 skipped, 1 xfailed, 52 warnings in 146.74s (0:02:26)

@@ -1,0 +1,7 @@
+SHA-1 of statsmodels/stats/_adnorm.py functions, docstrings removed, ast.unparse
+anderson_statistic   bf4d0446cd3a34efba132dc73f63e8924dcfeb7a  v0.15.0 tag (GitHub raw)
+anderson_statistic   bf4d0446cd3a34efba132dc73f63e8924dcfeb7a  installed 0.15.0 wheel
+anderson_statistic   bf4d0446cd3a34efba132dc73f63e8924dcfeb7a  main 64d1362e2ddc1519d11aad0eb9f17fb6fd00d677
+normal_ad            86c5446129bd9991cb3e38d2f96bed5973b40a98  v0.15.0 tag (GitHub raw)
+normal_ad            86c5446129bd9991cb3e38d2f96bed5973b40a98  installed 0.15.0 wheel
+normal_ad            86c5446129bd9991cb3e38d2f96bed5973b40a98  main 64d1362e2ddc1519d11aad0eb9f17fb6fd00d677

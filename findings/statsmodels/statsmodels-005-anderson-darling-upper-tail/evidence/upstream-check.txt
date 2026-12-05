@@ -1,0 +1,49 @@
+Upstream check, 2026-12-05 06:37 UTC
+
+statsmodels main tip: 64d1362e2ddc1519d11aad0eb9f17fb6fd00d677 2026-12-03T16:50:28Z
+Last commits touching statsmodels/stats/_adnorm.py:
+  a6f0211bcb 2026-08-16 DOC: Standardized docstrings in stats
+  d20b61cdbb 2026-08-12 ENH: Make ndim more orthogonal to maxdim
+  70a1f9488e 2026-07-20 DOC: Fix many docstring issues in stats
+  2e579ae4be 2025-09-29 CLN: Move forward with ruff
+  6118fc5154 2024-12-16 Lint improvements
+  d5b11ca412 2023-12-30 MAINT: Upgrade for Pyoht 3.9+ features
+
+GitHub issue and pull request searches (statsmodels/statsmodels):
+  "normal_ad inf"              0 results
+  "anderson_statistic inf"     0 results
+  "anderson darling infinite"  0 results
+  "normal_ad"                  6 results: #2505, #11408, #7013, #8315, #7698, #3818
+  "anderson_statistic"         3 results: #11408, #7013, #6207
+  "anderson darling"           12 results: #2505, #1289, #6377, #6135, #5328, #7278, #7154, #4241
+  "anderson logsf"             0 results
+  "anderson logcdf"            0 results
+  "normal_ad outlier"          2 results: #7013, #3818
+  "anderson outlier"           1 results: #7013
+  "adnorm"                     17 results: #7013, #5773, #8315, #5733, #6408, #6796, #6207, #6283
+
+Relevant results:
+  #2505 (open, 2015) asks for the source of the p-value approximation formulas.
+  #9521 (closed, 2025) import-path question for normal_ad.
+  #6207 (closed, 2019) missing parameter check in anderson_statistic.
+  #11408 (merged 2026-11-30) axis handling; does not touch _adnorm.py.
+  None reports an infinite statistic, an outlier or the CDF rounding to one.
+
+Open pull requests touching _adnorm.py:
+  0
+
+Blame of the isinf assertion in statsmodels/stats/tests/test_diagnostic.py (TestDiagnosticG.test_normality):
+  a52e176f68 2012-02-27 REF/BUG: add import of lillifors and normal_ad to diagnostic, ...
+
+Sibling fixes of the same formula:
+  scipy/scipy#6306 (2016-06-24): stats.anderson(y, 'gumbel') returned inf for 10,000 draws.
+  scipy/scipy#6309 (merged 2016-06-27): replaced log(z) + log(1 - z[::-1]) with logcdf + logsf[::-1].
+  R nortest 1.0-3 (2015-02-26, cran/nortest 43c4e226c0): ad.test switched to pnorm(..., log.p=TRUE);
+    ChangeLog: 'bug fixes for extreme values in ad.test (thanks to John P. Nolan)'. nortest 1.0 (2006) used log(p) + log(1 - rev(p)).
+  statsmodels/stats/_adnorm.py credits 'Josef Perktold and Scipy developers' (2011) and keeps the pre-2016 SciPy form.
+
+The warning this defect raises was seen and then silenced:
+  statsmodels#6796 (2020-06-09, "TST: test failure and noise in statsmodels.stats") lists
+    "_adnorm.py:70: RuntimeWarning: divide by zero encountered in log1p" among test-suite warnings.
+  statsmodels PR #8887 (commit 37953b4c35, 2023-12-13, "BUG: Correct diagnostics for changes in pandas",
+    closes #8879) wrapped the sum in warnings.catch_warnings() ignoring that message; the formula was kept.
