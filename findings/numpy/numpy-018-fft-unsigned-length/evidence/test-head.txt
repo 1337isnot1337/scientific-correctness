@@ -1,0 +1,283 @@
+FFFFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+_______________ TestFFTFreq.test_unsigned_length[3-bins0-uint8] ________________
+
+self = <numpy.fft.tests.test_helper.TestFFTFreq object at 0x7efd1b665590>
+dtype = <class 'numpy.uint8'>, n = 3, bins = [0, 1, -1]
+
+    @pytest.mark.parametrize("dtype", [np.uint8, np.uint16, np.uint32, np.uint64])
+    @pytest.mark.parametrize("n,bins", [(3, [0, 1, -1]), (4, [0, 1, -2, -1])])
+    def test_unsigned_length(self, dtype, n, bins):
+>       np.testing.assert_array_equal(fft.fftfreq(dtype(n)), np.array(bins) / n)
+E       AssertionError:
+E       Arrays are not equal
+E
+E       Mismatched elements: 1 / 3 (33.3%)
+E       Mismatch at index:
+E        [2]: 85.0 (ACTUAL), -0.3333333333333333 (DESIRED)
+E       Max absolute difference among violations: 85.33333333
+E       Max relative difference among violations: 256.
+E        ACTUAL: array([ 0.      ,  0.333333, 85.      ])
+E        DESIRED: array([ 0.      ,  0.333333, -0.333333])
+
+red/numpy/fft/tests/test_helper.py:143: AssertionError
+_______________ TestFFTFreq.test_unsigned_length[3-bins0-uint16] _______________
+
+self = <numpy.fft.tests.test_helper.TestFFTFreq object at 0x7efd1b665450>
+dtype = <class 'numpy.uint16'>, n = 3, bins = [0, 1, -1]
+
+    @pytest.mark.parametrize("dtype", [np.uint8, np.uint16, np.uint32, np.uint64])
+    @pytest.mark.parametrize("n,bins", [(3, [0, 1, -1]), (4, [0, 1, -2, -1])])
+    def test_unsigned_length(self, dtype, n, bins):
+>       np.testing.assert_array_equal(fft.fftfreq(dtype(n)), np.array(bins) / n)
+E       AssertionError:
+E       Arrays are not equal
+E
+E       Mismatched elements: 1 / 3 (33.3%)
+E       Mismatch at index:
+E        [2]: 21845.0 (ACTUAL), -0.3333333333333333 (DESIRED)
+E       Max absolute difference among violations: 21845.33333333
+E       Max relative difference among violations: 65536.
+E        ACTUAL: array([0.000000e+00, 3.333333e-01, 2.184500e+04])
+E        DESIRED: array([ 0.      ,  0.333333, -0.333333])
+
+red/numpy/fft/tests/test_helper.py:143: AssertionError
+_______________ TestFFTFreq.test_unsigned_length[3-bins0-uint32] _______________
+
+self = <numpy.fft.tests.test_helper.TestFFTFreq object at 0x7efd1b8ef950>
+dtype = <class 'numpy.uint32'>, n = 3, bins = [0, 1, -1]
+
+    @pytest.mark.parametrize("dtype", [np.uint8, np.uint16, np.uint32, np.uint64])
+    @pytest.mark.parametrize("n,bins", [(3, [0, 1, -1]), (4, [0, 1, -2, -1])])
+    def test_unsigned_length(self, dtype, n, bins):
+>       np.testing.assert_array_equal(fft.fftfreq(dtype(n)), np.array(bins) / n)
+E       AssertionError:
+E       Arrays are not equal
+E
+E       Mismatched elements: 1 / 3 (33.3%)
+E       Mismatch at index:
+E        [2]: 1431655765.0 (ACTUAL), -0.3333333333333333 (DESIRED)
+E       Max absolute difference among violations: 1.43165577e+09
+E       Max relative difference among violations: 4.2949673e+09
+E        ACTUAL: array([0.000000e+00, 3.333333e-01, 1.431656e+09])
+E        DESIRED: array([ 0.      ,  0.333333, -0.333333])
+
+red/numpy/fft/tests/test_helper.py:143: AssertionError
+_______________ TestFFTFreq.test_unsigned_length[3-bins0-uint64] _______________
+
+self = <numpy.fft.tests.test_helper.TestFFTFreq object at 0x7efd1b8efa80>
+dtype = <class 'numpy.uint64'>, n = 3, bins = [0, 1, -1]
+
+    @pytest.mark.parametrize("dtype", [np.uint8, np.uint16, np.uint32, np.uint64])
+    @pytest.mark.parametrize("n,bins", [(3, [0, 1, -1]), (4, [0, 1, -2, -1])])
+    def test_unsigned_length(self, dtype, n, bins):
+>       np.testing.assert_array_equal(fft.fftfreq(dtype(n)), np.array(bins) / n)
+                                      ^^^^^^^^^^^^^^^^^^^^^
+
+red/numpy/fft/tests/test_helper.py:143:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+n = np.uint64(3), d = 1.0, device = None
+
+    @set_module('numpy.fft')
+    def fftfreq(n, d=1.0, device=None):
+        """
+        Return the Discrete Fourier Transform sample frequencies.
+
+        The returned float array ``f`` contains the frequency bin centers in cycles
+        per unit of the sample spacing (with zero at the start).  For instance, if
+        the sample spacing is in seconds, then the frequency unit is cycles/second.
+
+        Given a window length `n` and a sample spacing `d`::
+
+          f = [0, 1, ...,   n/2-1,     -n/2, ..., -1] / (d*n)   if n is even
+          f = [0, 1, ..., (n-1)/2, -(n-1)/2, ..., -1] / (d*n)   if n is odd
+
+        Parameters
+        ----------
+        n : int
+            Window length.
+        d : scalar, optional
+            Sample spacing (inverse of the sampling rate). Defaults to 1.
+        device : str, optional
+            The device on which to place the created array. Default: ``None``.
+            For Array-API interoperability only, so must be ``"cpu"`` if passed.
+
+            .. versionadded:: 2.0.0
+
+        Returns
+        -------
+        f : ndarray
+            Array of length `n` containing the sample frequencies.
+
+        Examples
+        --------
+        >>> import numpy as np
+        >>> signal = np.array([-2, 8, 6, 4, 1, 0, 3, 5], dtype=np.float64)
+        >>> fourier = np.fft.fft(signal)
+        >>> n = signal.size
+        >>> timestep = 0.1
+        >>> freq = np.fft.fftfreq(n, d=timestep)
+        >>> freq
+        array([ 0.  ,  1.25,  2.5 , ..., -3.75, -2.5 , -1.25])
+
+        """
+        if not isinstance(n, integer_types):
+            raise ValueError("n should be an integer")
+        val = 1.0 / (n * d)
+        results = empty(n, int, device=device)
+        N = (n - 1) // 2 + 1
+        p1 = arange(0, N, dtype=int, device=device)
+        results[:N] = p1
+>       p2 = arange(-(n // 2), 0, dtype=int, device=device)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       OverflowError: Python int too large to convert to C long
+
+red/numpy/fft/_helper.py:175: OverflowError
+_______________ TestFFTFreq.test_unsigned_length[4-bins1-uint8] ________________
+
+self = <numpy.fft.tests.test_helper.TestFFTFreq object at 0x7efd1b671910>
+dtype = <class 'numpy.uint8'>, n = 4, bins = [0, 1, -2, -1]
+
+    @pytest.mark.parametrize("dtype", [np.uint8, np.uint16, np.uint32, np.uint64])
+    @pytest.mark.parametrize("n,bins", [(3, [0, 1, -1]), (4, [0, 1, -2, -1])])
+    def test_unsigned_length(self, dtype, n, bins):
+>       np.testing.assert_array_equal(fft.fftfreq(dtype(n)), np.array(bins) / n)
+E       AssertionError:
+E       Arrays are not equal
+E
+E       Mismatched elements: 2 / 4 (50%)
+E       Mismatch at indices:
+E        [2]: 63.5 (ACTUAL), -0.5 (DESIRED)
+E        [3]: 63.75 (ACTUAL), -0.25 (DESIRED)
+E       Max absolute difference among violations: 64.
+E       Max relative difference among violations: 256.
+E        ACTUAL: array([ 0.  ,  0.25, 63.5 , 63.75])
+E        DESIRED: array([ 0.  ,  0.25, -0.5 , -0.25])
+
+red/numpy/fft/tests/test_helper.py:143: AssertionError
+_______________ TestFFTFreq.test_unsigned_length[4-bins1-uint16] _______________
+
+self = <numpy.fft.tests.test_helper.TestFFTFreq object at 0x7efd1b6a08d0>
+dtype = <class 'numpy.uint16'>, n = 4, bins = [0, 1, -2, -1]
+
+    @pytest.mark.parametrize("dtype", [np.uint8, np.uint16, np.uint32, np.uint64])
+    @pytest.mark.parametrize("n,bins", [(3, [0, 1, -1]), (4, [0, 1, -2, -1])])
+    def test_unsigned_length(self, dtype, n, bins):
+>       np.testing.assert_array_equal(fft.fftfreq(dtype(n)), np.array(bins) / n)
+E       AssertionError:
+E       Arrays are not equal
+E
+E       Mismatched elements: 2 / 4 (50%)
+E       Mismatch at indices:
+E        [2]: 16383.5 (ACTUAL), -0.5 (DESIRED)
+E        [3]: 16383.75 (ACTUAL), -0.25 (DESIRED)
+E       Max absolute difference among violations: 16384.
+E       Max relative difference among violations: 65536.
+E        ACTUAL: array([0.000000e+00, 2.500000e-01, 1.638350e+04, 1.638375e+04])
+E        DESIRED: array([ 0.  ,  0.25, -0.5 , -0.25])
+
+red/numpy/fft/tests/test_helper.py:143: AssertionError
+_______________ TestFFTFreq.test_unsigned_length[4-bins1-uint32] _______________
+
+self = <numpy.fft.tests.test_helper.TestFFTFreq object at 0x7efd1b6a09e0>
+dtype = <class 'numpy.uint32'>, n = 4, bins = [0, 1, -2, -1]
+
+    @pytest.mark.parametrize("dtype", [np.uint8, np.uint16, np.uint32, np.uint64])
+    @pytest.mark.parametrize("n,bins", [(3, [0, 1, -1]), (4, [0, 1, -2, -1])])
+    def test_unsigned_length(self, dtype, n, bins):
+>       np.testing.assert_array_equal(fft.fftfreq(dtype(n)), np.array(bins) / n)
+E       AssertionError:
+E       Arrays are not equal
+E
+E       Mismatched elements: 2 / 4 (50%)
+E       Mismatch at indices:
+E        [2]: 1073741823.5 (ACTUAL), -0.5 (DESIRED)
+E        [3]: 1073741823.75 (ACTUAL), -0.25 (DESIRED)
+E       Max absolute difference among violations: 1.07374182e+09
+E       Max relative difference among violations: 4.2949673e+09
+E        ACTUAL: array([0.000000e+00, 2.500000e-01, 1.073742e+09, 1.073742e+09])
+E        DESIRED: array([ 0.  ,  0.25, -0.5 , -0.25])
+
+red/numpy/fft/tests/test_helper.py:143: AssertionError
+_______________ TestFFTFreq.test_unsigned_length[4-bins1-uint64] _______________
+
+self = <numpy.fft.tests.test_helper.TestFFTFreq object at 0x7efd1b63b750>
+dtype = <class 'numpy.uint64'>, n = 4, bins = [0, 1, -2, -1]
+
+    @pytest.mark.parametrize("dtype", [np.uint8, np.uint16, np.uint32, np.uint64])
+    @pytest.mark.parametrize("n,bins", [(3, [0, 1, -1]), (4, [0, 1, -2, -1])])
+    def test_unsigned_length(self, dtype, n, bins):
+>       np.testing.assert_array_equal(fft.fftfreq(dtype(n)), np.array(bins) / n)
+                                      ^^^^^^^^^^^^^^^^^^^^^
+
+red/numpy/fft/tests/test_helper.py:143:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+n = np.uint64(4), d = 1.0, device = None
+
+    @set_module('numpy.fft')
+    def fftfreq(n, d=1.0, device=None):
+        """
+        Return the Discrete Fourier Transform sample frequencies.
+
+        The returned float array ``f`` contains the frequency bin centers in cycles
+        per unit of the sample spacing (with zero at the start).  For instance, if
+        the sample spacing is in seconds, then the frequency unit is cycles/second.
+
+        Given a window length `n` and a sample spacing `d`::
+
+          f = [0, 1, ...,   n/2-1,     -n/2, ..., -1] / (d*n)   if n is even
+          f = [0, 1, ..., (n-1)/2, -(n-1)/2, ..., -1] / (d*n)   if n is odd
+
+        Parameters
+        ----------
+        n : int
+            Window length.
+        d : scalar, optional
+            Sample spacing (inverse of the sampling rate). Defaults to 1.
+        device : str, optional
+            The device on which to place the created array. Default: ``None``.
+            For Array-API interoperability only, so must be ``"cpu"`` if passed.
+
+            .. versionadded:: 2.0.0
+
+        Returns
+        -------
+        f : ndarray
+            Array of length `n` containing the sample frequencies.
+
+        Examples
+        --------
+        >>> import numpy as np
+        >>> signal = np.array([-2, 8, 6, 4, 1, 0, 3, 5], dtype=np.float64)
+        >>> fourier = np.fft.fft(signal)
+        >>> n = signal.size
+        >>> timestep = 0.1
+        >>> freq = np.fft.fftfreq(n, d=timestep)
+        >>> freq
+        array([ 0.  ,  1.25,  2.5 , ..., -3.75, -2.5 , -1.25])
+
+        """
+        if not isinstance(n, integer_types):
+            raise ValueError("n should be an integer")
+        val = 1.0 / (n * d)
+        results = empty(n, int, device=device)
+        N = (n - 1) // 2 + 1
+        p1 = arange(0, N, dtype=int, device=device)
+        results[:N] = p1
+>       p2 = arange(-(n // 2), 0, dtype=int, device=device)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       OverflowError: Python int too large to convert to C long
+
+red/numpy/fft/_helper.py:175: OverflowError
+=========================== short test summary info ============================
+FAILED red/numpy/fft/tests/test_helper.py::TestFFTFreq::test_unsigned_length[3-bins0-uint8]
+FAILED red/numpy/fft/tests/test_helper.py::TestFFTFreq::test_unsigned_length[3-bins0-uint16]
+FAILED red/numpy/fft/tests/test_helper.py::TestFFTFreq::test_unsigned_length[3-bins0-uint32]
+FAILED red/numpy/fft/tests/test_helper.py::TestFFTFreq::test_unsigned_length[3-bins0-uint64]
+FAILED red/numpy/fft/tests/test_helper.py::TestFFTFreq::test_unsigned_length[4-bins1-uint8]
+FAILED red/numpy/fft/tests/test_helper.py::TestFFTFreq::test_unsigned_length[4-bins1-uint16]
+FAILED red/numpy/fft/tests/test_helper.py::TestFFTFreq::test_unsigned_length[4-bins1-uint32]
+FAILED red/numpy/fft/tests/test_helper.py::TestFFTFreq::test_unsigned_length[4-bins1-uint64]
+8 failed, 8 deselected, 20 warnings in 0.06s

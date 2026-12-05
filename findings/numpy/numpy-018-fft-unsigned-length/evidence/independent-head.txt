@@ -1,0 +1,18 @@
+Python 3.14.10 NumPy 2.7.0.dev0+git20261204.c8fa8d8 c8fa8d8b9a58d4286e5d6d8865da6011c46d45cf
+spectral magnitudes [0.0, 0.0, 0.0, 4.0]
+clockwise signal with int length: bin 3, frequency -0.25, reference -0.25
+clockwise signal with uint8 length: bin 3, frequency 63.75, reference -0.25
+int(4), full axis: final -0.25, reference -0.25, matching count 4/4
+  real-transform control True
+int16(5), full axis: final -0.20000000000000001, reference -0.20000000000000001, matching count 5/5
+  real-transform control True
+uint8(4), full axis: final 63.75, reference -0.25, matching count 2/4
+  real-transform control True
+uint16(5), full axis: final 13107, reference -0.20000000000000001, matching count 3/5
+  real-transform control True
+uint32(8), full axis: final 536870911.875, reference -0.125, matching count 4/8
+  real-transform control True
+uint64(4), full axis: OverflowError: Python int too large to convert to C long
+  real-transform control True
+uint8(1), full axis: final 0, reference 0, matching count 1/1
+  real-transform control True

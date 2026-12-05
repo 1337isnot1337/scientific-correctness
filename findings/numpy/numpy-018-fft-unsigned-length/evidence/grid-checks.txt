@@ -1,0 +1,4 @@
+3.14.10 NumPy 2.7.0.dev0+git20261204.c8fa8d8 x86_64
+291 grid comparisons matched, including odd/even Nyquist conventions
+All four unsigned scalar dtypes labeled the known negative-frequency peak
+No warnings

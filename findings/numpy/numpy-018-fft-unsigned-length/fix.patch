@@ -1,0 +1,40 @@
+diff --git a/numpy/fft/_helper.py b/numpy/fft/_helper.py
+index 5f12cebe75dfadacc461a85ba21f6ecc61070bce..f74a7241006e657e17e242602a3dc290dfb5a561 100644
+--- a/numpy/fft/_helper.py
++++ b/numpy/fft/_helper.py
+@@ -172,7 +172,8 @@ def fftfreq(n, d=1.0, device=None):
+     N = (n - 1) // 2 + 1
+     p1 = arange(0, N, dtype=int, device=device)
+     results[:N] = p1
+-    p2 = arange(-(n // 2), 0, dtype=int, device=device)
++    # Negate a signed index even when n is a NumPy unsigned integer.
++    p2 = arange(-int(n // 2), 0, dtype=int, device=device)
+     results[N:] = p2
+     return results * val
+ 
+diff --git a/numpy/fft/tests/test_helper.py b/numpy/fft/tests/test_helper.py
+index c02a73639331eea69c8f2995475f43256b1b2e7b..beb63ec6028f5120f947c90887511d458d7b43e1 100644
+--- a/numpy/fft/tests/test_helper.py
++++ b/numpy/fft/tests/test_helper.py
+@@ -3,6 +3,8 @@
+ Copied from fftpack.helper by Pearu Peterson, October 2005
+ 
+ """
++import pytest
++
+ import numpy as np
+ from numpy import fft, pi
+ from numpy.testing import assert_array_almost_equal
+@@ -135,6 +137,12 @@ def original_ifftshift(x, axes=None):
+ 
+ class TestFFTFreq:
+ 
++    @pytest.mark.parametrize("dtype", [np.uint8, np.uint16, np.uint32, np.uint64])
++    @pytest.mark.parametrize("n,bins", [(3, [0, 1, -1]), (4, [0, 1, -2, -1])])
++    def test_unsigned_length(self, dtype, n, bins):
++        np.testing.assert_array_equal(fft.fftfreq(dtype(n)), np.array(bins) / n)
++
++
+     def test_definition(self):
+         x = [0, 1, 2, 3, 4, -4, -3, -2, -1]
+         assert_array_almost_equal(9 * fft.fftfreq(9), x)

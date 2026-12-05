@@ -1,0 +1,225 @@
+[
+  {
+    "query": "repo:numpy/numpy fftfreq in:title",
+    "count": 13,
+    "items": [
+      [
+        "https://github.com/numpy/numpy/pull/32340",
+        "ENH: dtype argument `fft.fftfreq` & `fft.rfftfreq`"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/9094",
+        "Multidimensional fftfreq/rfftfreq"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/9126",
+        "ENH: Optional dtype for fftfreq/rfftfreq"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/27717",
+        "MAINT: handle edge case in rfftfreq and fftfreq"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/30714",
+        "TYP: ``fft.[r]fftfreq`` shape-typing and precise dtypes"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/29162",
+        "BUG: wrong frequency wrapping in fft.fftfreq for even n"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/16496",
+        "ENH: add optional argument `dtype` to numpy.fft.fftfreq (#9126)"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/26217",
+        "BUG: fft.fftfreq appears to be giving wrong answers"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/23343",
+        "TYP: Mark ``d`` argument to fftfreq and rfftfreq as optional in type stubs."
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/23327",
+        "TYP: Mark ``d`` argument to fftfreq and rfftfreq as optional in type stubs"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/9150",
+        "allow specify dtype for fftfreq/rfftfreq #9126"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/2855",
+        "fftfreq dosent work with 64bit-ints"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/1674",
+        "fftfreq incompatible with fft for even n (Trac #1076)"
+      ]
+    ]
+  },
+  {
+    "query": "repo:numpy/numpy rfftfreq in:title",
+    "count": 8,
+    "items": [
+      [
+        "https://github.com/numpy/numpy/pull/32340",
+        "ENH: dtype argument `fft.fftfreq` & `fft.rfftfreq`"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/9094",
+        "Multidimensional fftfreq/rfftfreq"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/9126",
+        "ENH: Optional dtype for fftfreq/rfftfreq"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/27717",
+        "MAINT: handle edge case in rfftfreq and fftfreq"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/23343",
+        "TYP: Mark ``d`` argument to fftfreq and rfftfreq as optional in type stubs."
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/23327",
+        "TYP: Mark ``d`` argument to fftfreq and rfftfreq as optional in type stubs"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/9150",
+        "allow specify dtype for fftfreq/rfftfreq #9126"
+      ],
+      [
+        "https://github.com/numpy/numpy/pull/484",
+        "ENH: add rfftfreq() and DOC: cleanup fft docstrings"
+      ]
+    ]
+  },
+  {
+    "query": "repo:numpy/numpy \"fftfreq\" \"unsigned\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:numpy/numpy \"fftfreq\" \"uint8\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:numpy/numpy \"fftfreq\" \"uint64\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:numpy/numpy \"fftfreq\" \"negative\" \"length\" in:title,body,comments",
+    "count": 4,
+    "items": [
+      [
+        "https://github.com/numpy/numpy/pull/27717",
+        "MAINT: handle edge case in rfftfreq and fftfreq"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/21561",
+        "BUG 1.22.4: sphinx warnings `reference target not found`"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/20113",
+        "BUG: FFT does not give the result shown in the manual. I am seeing other odd results as well"
+      ],
+      [
+        "https://github.com/numpy/numpy/issues/12794",
+        "erroneous shift of one sample when checking complex conjugation and time reversal with Fourier transform"
+      ]
+    ]
+  },
+  {
+    "query": "repo:scipy/scipy fftfreq in:title",
+    "count": 6,
+    "items": [
+      [
+        "https://github.com/scipy/scipy/pull/25999",
+        "ENH: fft: optional `dtype` argument for `fftfreq` & `rfftfreq`"
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/25997",
+        "ENH: optional `dtype` argument for `fft.fftfreq` and `fft.rfftfreq`"
+      ],
+      [
+        "https://github.com/scipy/scipy/pull/25991",
+        "MAINT: fft: `fftfreq`/`rfftfreq` `device` argument supported by numpy >= 2.0.0"
+      ],
+      [
+        "https://github.com/scipy/scipy/pull/19900",
+        "MAINT/TST: fft: remove xp backend skips, test `fftfreq` `device`"
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/20400",
+        "BUG: fft.fftfreq appears to be giving wrong answers"
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/13887",
+        "fftfreq uses numpy module as example"
+      ]
+    ]
+  },
+  {
+    "query": "repo:scipy/scipy \"fftfreq\" \"unsigned\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "\"numpy.fft.fftfreq\" \"unsigned integer\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "\"numpy.fft.fftfreq\" \"uint8\" in:title,body,comments",
+    "count": 2,
+    "items": [
+      [
+        "https://github.com/1337isnot1337/scientific-correctness/issues/91",
+        "[NUMPY-018] Unsigned FFT lengths corrupt the negative half of the frequency axis"
+      ],
+      [
+        "https://github.com/djl11/ivy/pull/14202",
+        "Numpy Frontend: fft.ifftshift() function"
+      ]
+    ]
+  },
+  {
+    "query": "\"np.fft.fftfreq\" \"uint64\" \"overflow\" in:title,body,comments",
+    "count": 3,
+    "items": [
+      [
+        "https://github.com/sagemathinc/sagebrush/issues/3087",
+        "Audit B86: NumPy random (Generator, legacy RandomState streams with seeds), fft, and polynomial packages vs NumPy 2.5.1"
+      ],
+      [
+        "https://github.com/EPFL-TOP/smart-microscope-control/issues/10",
+        "test: simulated sample \u2014 stage-aware synthetic images for the demo camera"
+      ],
+      [
+        "https://github.com/SciSharp/NumSharp/pull/635",
+        "[0.81.0] NumPy 2.5.4, NumPy's own signatures, scalars and exception classes, 17 new np.* functions, TorchSharp interop, NumPy-parity fixes"
+      ]
+    ]
+  },
+  {
+    "query": "\"fftfreq\" \"unsigned length\" in:title,body,comments",
+    "count": 3,
+    "items": [
+      [
+        "https://github.com/1337isnot1337/scientific-correctness/issues/91",
+        "[NUMPY-018] Unsigned FFT lengths corrupt the negative half of the frequency axis"
+      ],
+      [
+        "https://github.com/sagemathinc/sagebrush/pull/2660",
+        "numpy.fft as NumPy 2's (B86): repeated axes, inf and nan, float32 and complex64 transforms, out=, s parsing"
+      ],
+      [
+        "https://github.com/joseguzman1337/Momentum-Firmware/pull/456",
+        "fix(deps): update dependency numpy to v2.5.4"
+      ]
+    ]
+  }
+]
