@@ -1,0 +1,13 @@
+17578 pair sums
+Changed inf-to-finite at true overflow: 205
+Old single product overflowed: 205
+Largest true excess over maxfloat, in spacings at maxfloat: 1.8124999999999964
+('rounds finite', False, False) 274
+('rounds finite', False, True) 226
+('rounds finite', True, True) 304
+('rounds inf', False, False) 8306
+('rounds inf', False, True) 205
+('rounds inf', True, True) 264
+('within range', False, False) 45
+('within range', False, True) 2835
+('within range', True, True) 5119

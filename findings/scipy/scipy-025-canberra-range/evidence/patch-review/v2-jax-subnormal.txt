@@ -1,0 +1,2 @@
+float32 tiny/3: 0.0 Canberra/tiny: 2.0 exact ratio: 2.3333333333333335
+float64 tiny/3: 0.0 Canberra/tiny: 2.0 exact ratio: 2.3333333333333335

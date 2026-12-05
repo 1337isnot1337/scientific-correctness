@@ -1,0 +1,24 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ TestCanberra.test_canberra_pairwise_range_weighted_sum ____________
+
+self = <scipy.spatial.distance.tests.test_distance.TestCanberra object at 0x7fd3bdfc9e10>
+
+    def test_canberra_pairwise_range_weighted_sum(self):
+        # The exact sum for these binary64 inputs rounds to the largest float.
+        maximum = np.finfo(np.float64).max
+        u = [0.15000000000000002, 0.4999999999999999]
+        v = [0.05, 1 / 6]
+        w = [maximum, maximum]
+>       np.testing.assert_equal(pdist([u, v], "canberra", w=w), [maximum])
+E       AssertionError:
+E       Arrays are not equal
+E
+E       inf location mismatch:
+E        ACTUAL: array([inf])
+E        DESIRED: array([1.797693e+308])
+
+patched/scipy/spatial/distance/tests/test_distance.py:2372: AssertionError
+=========================== short test summary info ============================
+FAILED draft::TestCanberra::test_canberra_pairwise_range_weighted_sum - Asser...
+1 failed, 912 deselected in 0.33s

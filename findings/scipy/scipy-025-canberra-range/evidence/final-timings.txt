@@ -1,0 +1,7 @@
+Median milliseconds per call in seven alternating rounds. Column order: ['clean', 'patched']
+768 32 pdist 5.726 12.314
+768 32 weighted 6.155 17.014
+768 32 batched 0.096 0.116
+128 512 pdist 2.481 4.993
+128 512 weighted 2.684 7.099
+128 512 batched 0.192 0.220

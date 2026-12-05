@@ -1,0 +1,152 @@
+diff --git a/scipy/spatial/distance/_distance.py b/scipy/spatial/distance/_distance.py
+index dffc789..d9b09ad 100644
+--- a/scipy/spatial/distance/_distance.py
++++ b/scipy/spatial/distance/_distance.py
+@@ -1192,9 +1192,18 @@ def canberra(u, v, w=None):
+     u, v, w = _promote(u, v, w, xp=xp)  # TODO: enable float32 for numpy?
+     if w is not None:
+         w = _validate_weights(w, xp=xp)
++    abs_u, abs_v = xp.abs(u), xp.abs(v)
++    if xp.isdtype(u.dtype, 'real floating'):
++        # Halve only pairs near overflow, leaving subnormal pairs intact.
++        limit = xp.finfo(u.dtype).max / 2
++        large = (abs_u > limit) | (abs_v > limit)
++        if not is_numpy(xp) or xp.any(large):
++            half = xp.asarray(0.5, dtype=u.dtype, device=xp_device(u))
++            factor = xp.where(large, half, 1.0)
++            with np.errstate(under='ignore'):
++                u, v = u * factor, v * factor
++            abs_u, abs_v = xp.abs(u), xp.abs(v)
+     abs_uv = xp.abs(u - v)
+-    abs_u = xp.abs(u)
+-    abs_v = xp.abs(v)
+     abs_uv_plus = abs_u + abs_v
+     d = abs_uv / xp.where(abs_uv_plus == 0, 1, abs_uv_plus)  # Avoid division by zero
+     if w is not None:
+diff --git a/scipy/spatial/distance/src/distance_impl.h b/scipy/spatial/distance/src/distance_impl.h
+index 11b6fea..bd1cfc9 100644
+--- a/scipy/spatial/distance/src/distance_impl.h
++++ b/scipy/spatial/distance/src/distance_impl.h
+@@ -32,6 +32,7 @@
+  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  */
+ 
++#include <float.h>
+ #include <math.h>
+ 
+ static inline void
+@@ -119,7 +120,11 @@ canberra_distance_double(const double *u, const double *v, const npy_intp n)
+     npy_intp i;
+ 
+     for (i = 0; i < n; ++i) {
+-        const double x = u[i], y = v[i];
++        double x = u[i], y = v[i];
++        if (fabs(x) > DBL_MAX / 2 || fabs(y) > DBL_MAX / 2) {
++            x *= 0.5;
++            y *= 0.5;
++        }
+         const double snum = fabs(x - y);
+         const double sdenom = fabs(x) + fabs(y);
+         if (sdenom > 0.) {
+diff --git a/scipy/spatial/distance/src/distance_metrics.h b/scipy/spatial/distance/src/distance_metrics.h
+index 3b0f3bc..3a4b611 100644
+--- a/scipy/spatial/distance/src/distance_metrics.h
++++ b/scipy/spatial/distance/src/distance_metrics.h
+@@ -1,6 +1,8 @@
+ #pragma once
+ 
+ #include <cmath>
++#include <limits>
++#include <utility>
+ #include "views.h"
+ 
+ #ifdef __GNUC__
+@@ -323,14 +325,23 @@ struct BraycurtisDistance {
+ };
+ 
+ struct CanberraDistance {
++    template <typename T>
++    static inline std::pair<T, T> fraction(T x, T y) {
++        const T limit = std::numeric_limits<T>::max() / 2;
++        if (std::abs(x) > limit || std::abs(y) > limit) {
++            x *= T(0.5);
++            y *= T(0.5);
++        }
++        const T denom = std::abs(x) + std::abs(y);
++        return {std::abs(x - y), denom + (denom == 0)};
++    }
++
+     template <typename T>
+     void operator()(StridedView2D<T> out, StridedView2D<const T> x, StridedView2D<const T> y) const {
+         // dist = (abs(x - y) / (abs(x) + abs(y))).sum()
+         transform_reduce_2d_<2>(out, x, y, [](T x, T y) INLINE_LAMBDA {
+-            auto num = std::abs(x - y);
+-            auto denom = std::abs(x) + std::abs(y);
+-            // branchless replacement for (denom == 0) ? 0 : num / denom;
+-            return num / (denom + (denom == 0));
++            const auto [num, denom] = fraction(x, y);
++            return num / denom;
+         });
+     }
+ 
+@@ -338,10 +349,14 @@ struct CanberraDistance {
+     void operator()(StridedView2D<T> out, StridedView2D<const T> x, StridedView2D<const T> y, StridedView2D<const T> w) const {
+         // dist = (w * abs(x - y) / (abs(x) + abs(y))).sum()
+         transform_reduce_2d_(out, x, y, w, [](T x, T y, T w) INLINE_LAMBDA {
+-            auto num = w * std::abs(x - y);
+-            auto denom = std::abs(x) + std::abs(y);
+-            // branchless replacement for (denom == 0) ? 0 : num / denom;
+-            return num / (denom + (denom == 0));
++            const auto [num, denom] = fraction(x, y);
++            const T weighted = w * num;
++            // Preserve the usual rounding when the weighted numerator is normal.
++            // Otherwise normalize first to avoid losing a representable term.
++            if (std::isnormal(weighted)) {
++                return weighted / denom;
++            }
++            return w * (num / denom);
+         });
+     }
+ };
+diff --git a/scipy/spatial/distance/tests/test_distance.py b/scipy/spatial/distance/tests/test_distance.py
+index 597ed1f..74e0cd4 100644
+--- a/scipy/spatial/distance/tests/test_distance.py
++++ b/scipy/spatial/distance/tests/test_distance.py
+@@ -2341,6 +2341,37 @@ class TestBrayCurtis:
+ @make_xp_test_case(canberra)
+ class TestCanberra:
+ 
++    def test_canberra_finite_scaling(self, xp):
++        dtype = xpx.default_dtype(xp)
++        exponent = int(np.frexp(float(xp.finfo(dtype).max))[1])
++        scale = 2.0 ** (exponent - 2)
++        u = xp.asarray([[3 * scale], [2 * scale]], dtype=dtype)
++        v = xp.asarray([[2 * scale], [-2 * scale]], dtype=dtype)
++        xp_assert_close(canberra(u, v), xp.asarray([0.2, 1.0], dtype=dtype))
++
++    @pytest.mark.parametrize("x,y,weight,expected", [
++        (3 * 2.0**1022, 2.0**1023, 1., 0.2),
++        (2.0**1023, -2.0**1023, 1., 1.),
++        (3., 1., 2.0**1023, 2.0**1022),
++        (2.0**-600, 0., 2.0**-600, 2.0**-600),
++    ])
++    def test_canberra_pairwise_range(self, x, y, weight, expected):
++        data = np.array([[x], [y]])
++        for kw in ([{}, {"w": [weight]}] if weight == 1 else [{"w": [weight]}]):
++            np.testing.assert_allclose(pdist(data, "canberra", **kw),
++                                       [expected], atol=0)
++            np.testing.assert_allclose(cdist(data[:1], data[1:], "canberra", **kw),
++                                       [[expected]], atol=0)
++
++    def test_canberra_pairwise_range_weighted_sum(self):
++        # The exact sum for these binary64 inputs rounds to the largest float.
++        maximum = np.finfo(np.float64).max
++        u = [0.15000000000000002, 0.4999999999999999]
++        v = [0.05, 1 / 6]
++        w = [maximum, maximum]
++        np.testing.assert_equal(pdist([u, v], "canberra", w=w), [maximum])
++        np.testing.assert_equal(cdist([u], [v], "canberra", w=w), [[maximum]])
++
+     @pytest.mark.parametrize("kind", ["real floating", "integral"])
+     @pytest.mark.parametrize("u, v, expected", [
+         ([1, 2, 3], [2, 4, 6], 1.0),

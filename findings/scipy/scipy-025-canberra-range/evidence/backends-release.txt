@@ -1,0 +1,30 @@
+NumPy 2.5.5 SciPy 1.18.1 e4e854eaa8f18d807cd3496028e257e36caa93cc JAX 0.12.1 cpu x64 True torch 2.15.0+cpu strict 2.6.1
+Order: scalar, cdist string, cdist callable, pdist string, pdist callable
+numpy native subnormal sum 1.4821969375237396e-323, exact 1.4821969375237396e-323
+numpy base: reference 0.20000000000000001, observed 0.20000000000000001 | 0.20000000000000001 | 0.20000000000000001 | 0.20000000000000001 | 0.20000000000000001
+  return type modules: numpy | numpy | numpy | numpy | numpy
+numpy scaled: reference 0.20000000000000001, observed 0 | 0 | 0 | 0 | 0
+numpy opposite: reference 1, observed 0 | nan | 0 | nan | 0
+numpy subnormal: reference 0.33333333333333331, observed 0.33333333333333331 | 0.33333333333333331 | 0.33333333333333331 | 0.33333333333333331 | 0.33333333333333331
+numpy weighted: reference 0.34999999999999998, observed 0 | nan | 0 | nan | 0
+array_api_strict native subnormal sum 1.4821969375237396e-323, exact 1.4821969375237396e-323
+array_api_strict base: reference 0.20000000000000001, observed 0.20000000000000001 | 0.20000000000000001 | 0.20000000000000001 | 0.20000000000000001 | 0.20000000000000001
+  return type modules: numpy | numpy | numpy | array_api_strict._array_object | array_api_strict._array_object
+array_api_strict scaled: reference 0.20000000000000001, observed 0 | 0 | 0 | 0 | 0
+array_api_strict opposite: reference 1, observed 0 | nan | 0 | nan | 0
+array_api_strict subnormal: reference 0.33333333333333331, observed 0.33333333333333331 | 0.33333333333333331 | 0.33333333333333331 | 0.33333333333333331 | 0.33333333333333331
+array_api_strict weighted: reference 0.34999999999999998, observed 0 | nan | 0 | nan | 0
+jax.numpy native subnormal sum 0, exact 1.4821969375237396e-323
+jax.numpy base: reference 0.20000000000000001, observed 0.20000000000000001 | 0.20000000000000001 | 0.20000000000000001 | 0.20000000000000001 | 0.20000000000000001
+  return type modules: numpy | numpy | numpy | jaxlib._jax | jaxlib._jax
+jax.numpy scaled: reference 0.20000000000000001, observed 0 | 0 | 0 | 0 | 0
+jax.numpy opposite: reference 1, observed 0 | nan | 0 | nan | 0
+jax.numpy subnormal: reference 0.33333333333333331, observed 0.33333333333333331 | 0.33333333333333331 | 0.33333333333333331 | 0.33333333333333331 | 0.33333333333333331
+jax.numpy weighted: reference 0.34999999999999998, observed 0 | nan | 0 | nan | 0
+torch native subnormal sum 1.4821969375237396e-323, exact 1.4821969375237396e-323
+torch base: reference 0.20000000000000001, observed 0.20000000000000001 | 0.20000000000000001 | 0.20000000000000001 | 0.20000000000000001 | 0.20000000000000001
+  return type modules: numpy | numpy | numpy | torch | torch
+torch scaled: reference 0.20000000000000001, observed 0 | 0 | 0 | 0 | 0
+torch opposite: reference 1, observed 0 | nan | 0 | nan | 0
+torch subnormal: reference 0.33333333333333331, observed 0.33333333333333331 | 0.33333333333333331 | 0.33333333333333331 | 0.33333333333333331 | 0.33333333333333331
+torch weighted: reference 0.34999999999999998, observed 0 | nan | 0 | nan | 0

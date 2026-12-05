@@ -1,0 +1,7 @@
+Python 3.14.10 NumPy 2.5.5 SciPy 2.0.0.dev0+git20261204.79534f6
+SciPy revision 79534f609a31941fc6076542cf0916400f4ac44d
+Expected distances: ['1/31', '1/5']
+Scale 1.0 distances [0.03225806451612903, 0.2] nearest candidate 15/8 scalar(3, 2) 0.2
+Scale 4.49423283715579e+307 distances [0.03225806451612903, 0.2] nearest candidate 15/8 scalar(3, 2) 0.2
+Weighted pair 4.49423283715579e+307 reference 4.49423283715579e+307
+Weighted pair 2.409919865102884e-181 reference 2.409919865102884e-181

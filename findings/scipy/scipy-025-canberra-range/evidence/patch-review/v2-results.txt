@@ -1,0 +1,9 @@
+batched unit                n=3588  wrong_nonfinite=0    outside_3ULP=0    max_ULP=2
+batched reverse             n=3588  wrong_nonfinite=0    outside_3ULP=0    max_ULP=2
+batched weighted            n=3588  wrong_nonfinite=0    outside_3ULP=0    max_ULP=2
+pdist canberra              n=70    wrong_nonfinite=0    outside_3ULP=0    max_ULP=1
+cdist canberra              n=175   wrong_nonfinite=0    outside_3ULP=0    max_ULP=1
+pdist callable              n=70    wrong_nonfinite=0    outside_3ULP=0    max_ULP=1
+cdist callable              n=175   wrong_nonfinite=0    outside_3ULP=0    max_ULP=1
+pdist test_canberra         n=70    wrong_nonfinite=0    outside_3ULP=0    max_ULP=1
+cdist test_canberra         n=175   wrong_nonfinite=0    outside_3ULP=0    max_ULP=1

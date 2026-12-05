@@ -1,0 +1,3 @@
+SciPy 2.0.0.dev0+git20261204.79534f6 79534f609a31941fc6076542cf0916400f4ac44d
+string: 737/1008 correctly rounded; 171 unexpected nonfinite; largest finite difference 4602678819172646912 ULP
+callable: 948/1008 correctly rounded; 36 unexpected nonfinite; largest finite difference 9209861237972664320 ULP

@@ -1,0 +1,2 @@
+minsub collinear opposite: 1.5 exact: 1
+large orthogonal difference, max weight: 0j correct binary64: 0.5

@@ -1,0 +1,151 @@
+FFFFF.                                                                   [100%]
+=================================== FAILURES ===================================
+_______________ TestCanberra.test_canberra_finite_scaling[numpy] _______________
+
+self = <scipy.spatial.distance.tests.test_distance.TestCanberra object at 0x7f5883a6e0d0>
+xp = <module 'scipy._external.array_api_compat.numpy' from 'red/scipy/_external/array_api_compat/numpy/__init__.py'>
+
+    def test_canberra_finite_scaling(self, xp):
+        dtype = xpx.default_dtype(xp)
+        exponent = int(np.frexp(float(xp.finfo(dtype).max))[1])
+        scale = 2.0 ** (exponent - 2)
+        u = xp.asarray([[3 * scale], [2 * scale]], dtype=dtype)
+        v = xp.asarray([[2 * scale], [-2 * scale]], dtype=dtype)
+>       xp_assert_close(canberra(u, v), xp.asarray([0.2, 1.0], dtype=dtype))
+E       AssertionError:
+E       Not equal to tolerance rtol=5.96046e-08, atol=0
+E
+E       nan location mismatch:
+E        ACTUAL: array([ 0., nan])
+E        DESIRED: array([0.2, 1. ])
+
+red/scipy/spatial/distance/tests/test_distance.py:2350: AssertionError
+_ TestCanberra.test_canberra_pairwise_range[1.348269851146737e+308-8.98846567431158e+307-1.0-0.2] _
+
+self = <scipy.spatial.distance.tests.test_distance.TestCanberra object at 0x7f5883a6e210>
+x = 1.348269851146737e+308, y = 8.98846567431158e+307, weight = 1.0
+expected = 0.2
+
+    @pytest.mark.parametrize("x,y,weight,expected", [
+        (3 * 2.0**1022, 2.0**1023, 1., 0.2),
+        (2.0**1023, -2.0**1023, 1., 1.),
+        (3., 1., 2.0**1023, 2.0**1022),
+        (2.0**-600, 0., 2.0**-600, 2.0**-600),
+    ])
+    def test_canberra_pairwise_range(self, x, y, weight, expected):
+        data = np.array([[x], [y]])
+        for kw in ([{}, {"w": [weight]}] if weight == 1 else [{"w": [weight]}]):
+>           np.testing.assert_allclose(pdist(data, "canberra", **kw),
+                                       [expected], atol=0)
+E           AssertionError:
+E           Not equal to tolerance rtol=1e-07, atol=0
+E
+E           Mismatched elements: 1 / 1 (100%)
+E           Mismatch at index:
+E            [0]: 0.0 (ACTUAL), 0.2 (DESIRED)
+E           Max absolute difference among violations: 0.2
+E           Max relative difference among violations: 1.
+E            ACTUAL: array([0.])
+E            DESIRED: array([0.2])
+
+red/scipy/spatial/distance/tests/test_distance.py:2361: AssertionError
+_ TestCanberra.test_canberra_pairwise_range[8.98846567431158e+307--8.98846567431158e+307-1.0-1.0] _
+
+self = <scipy.spatial.distance.tests.test_distance.TestCanberra object at 0x7f5883b35350>
+x = 8.98846567431158e+307, y = -8.98846567431158e+307, weight = 1.0
+expected = 1.0
+
+    @pytest.mark.parametrize("x,y,weight,expected", [
+        (3 * 2.0**1022, 2.0**1023, 1., 0.2),
+        (2.0**1023, -2.0**1023, 1., 1.),
+        (3., 1., 2.0**1023, 2.0**1022),
+        (2.0**-600, 0., 2.0**-600, 2.0**-600),
+    ])
+    def test_canberra_pairwise_range(self, x, y, weight, expected):
+        data = np.array([[x], [y]])
+        for kw in ([{}, {"w": [weight]}] if weight == 1 else [{"w": [weight]}]):
+>           np.testing.assert_allclose(pdist(data, "canberra", **kw),
+                                       [expected], atol=0)
+E           AssertionError:
+E           Not equal to tolerance rtol=1e-07, atol=0
+E
+E           nan location mismatch:
+E            ACTUAL: array([nan])
+E            DESIRED: array([1.])
+
+red/scipy/spatial/distance/tests/test_distance.py:2361: AssertionError
+_ TestCanberra.test_canberra_pairwise_range[3.0-1.0-8.98846567431158e+307-4.49423283715579e+307] _
+
+self = <scipy.spatial.distance.tests.test_distance.TestCanberra object at 0x7f5883b35220>
+x = 3.0, y = 1.0, weight = 8.98846567431158e+307
+expected = 4.49423283715579e+307
+
+    @pytest.mark.parametrize("x,y,weight,expected", [
+        (3 * 2.0**1022, 2.0**1023, 1., 0.2),
+        (2.0**1023, -2.0**1023, 1., 1.),
+        (3., 1., 2.0**1023, 2.0**1022),
+        (2.0**-600, 0., 2.0**-600, 2.0**-600),
+    ])
+    def test_canberra_pairwise_range(self, x, y, weight, expected):
+        data = np.array([[x], [y]])
+        for kw in ([{}, {"w": [weight]}] if weight == 1 else [{"w": [weight]}]):
+>           np.testing.assert_allclose(pdist(data, "canberra", **kw),
+                                       [expected], atol=0)
+E           AssertionError:
+E           Not equal to tolerance rtol=1e-07, atol=0
+E
+E           inf location mismatch:
+E            ACTUAL: array([inf])
+E            DESIRED: array([4.494233e+307])
+
+red/scipy/spatial/distance/tests/test_distance.py:2361: AssertionError
+_ TestCanberra.test_canberra_pairwise_range[2.409919865102884e-181-0.0-2.409919865102884e-181-2.409919865102884e-181] _
+
+self = <scipy.spatial.distance.tests.test_distance.TestCanberra object at 0x7f58846af9b0>
+x = 2.409919865102884e-181, y = 0.0, weight = 2.409919865102884e-181
+expected = 2.409919865102884e-181
+
+    @pytest.mark.parametrize("x,y,weight,expected", [
+        (3 * 2.0**1022, 2.0**1023, 1., 0.2),
+        (2.0**1023, -2.0**1023, 1., 1.),
+        (3., 1., 2.0**1023, 2.0**1022),
+        (2.0**-600, 0., 2.0**-600, 2.0**-600),
+    ])
+    def test_canberra_pairwise_range(self, x, y, weight, expected):
+        data = np.array([[x], [y]])
+        for kw in ([{}, {"w": [weight]}] if weight == 1 else [{"w": [weight]}]):
+>           np.testing.assert_allclose(pdist(data, "canberra", **kw),
+                                       [expected], atol=0)
+E           AssertionError:
+E           Not equal to tolerance rtol=1e-07, atol=0
+E
+E           Mismatched elements: 1 / 1 (100%)
+E           Mismatch at index:
+E            [0]: 0.0 (ACTUAL), 2.409919865102884e-181 (DESIRED)
+E           Max absolute difference among violations: 2.40991987e-181
+E           Max relative difference among violations: 1.
+E            ACTUAL: array([0.])
+E            DESIRED: array([2.40992e-181])
+
+red/scipy/spatial/distance/tests/test_distance.py:2361: AssertionError
+=============================== warnings summary ===============================
+::TestCanberra::test_canberra_finite_scaling[numpy]
+  red/scipy/spatial/distance/_distance.py:1195: RuntimeWarning: overflow encountered in subtract
+    abs_uv = xp.abs(u - v)
+
+::TestCanberra::test_canberra_finite_scaling[numpy]
+  red/scipy/spatial/distance/_distance.py:1198: RuntimeWarning: overflow encountered in add
+    abs_uv_plus = abs_u + abs_v
+
+::TestCanberra::test_canberra_finite_scaling[numpy]
+  red/scipy/spatial/distance/_distance.py:1199: RuntimeWarning: invalid value encountered in divide
+    d = abs_uv / xp.where(abs_uv_plus == 0, 1, abs_uv_plus)  # Avoid division by zero
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED draft::TestCanberra::test_canberra_finite_scaling[numpy] - AssertionEr...
+FAILED draft::TestCanberra::test_canberra_pairwise_range[1.348269851146737e+308-8.98846567431158e+307-1.0-0.2]
+FAILED draft::TestCanberra::test_canberra_pairwise_range[8.98846567431158e+307--8.98846567431158e+307-1.0-1.0]
+FAILED draft::TestCanberra::test_canberra_pairwise_range[3.0-1.0-8.98846567431158e+307-4.49423283715579e+307]
+FAILED draft::TestCanberra::test_canberra_pairwise_range[2.409919865102884e-181-0.0-2.409919865102884e-181-2.409919865102884e-181]
+5 failed, 1 passed, 907 deselected, 3 warnings in 0.49s

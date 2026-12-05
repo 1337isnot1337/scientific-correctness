@@ -1,0 +1,7 @@
+17578 pair sums
+('rounds finite', False, False) 500
+('rounds finite', True, True) 304
+('rounds inf', False, False) 8511
+('rounds inf', True, True) 264
+('within range', False, False) 2880
+('within range', True, True) 5119

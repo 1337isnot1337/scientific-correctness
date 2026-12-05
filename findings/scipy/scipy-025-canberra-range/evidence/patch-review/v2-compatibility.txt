@@ -1,0 +1,73 @@
+inf 2.0 None {'canberra': 'nan', 'p-canberra': 'nan', 'c-canberra': 'nan', 'p-callable': 'nan', 'c-callable': 'nan', 'p-test_canberra': 'nan', 'c-test_canberra': 'nan'}
+inf 2.0 [0.0] {'canberra': 'nan', 'p-canberra': 'nan', 'c-canberra': 'nan', 'p-callable': 'nan', 'c-callable': 'nan', 'p-test_canberra': 'nan', 'c-test_canberra': 'nan'}
+inf 2.0 [inf] {'canberra': 'nan', 'p-canberra': 'nan', 'c-canberra': 'nan', 'p-callable': 'nan', 'c-callable': 'nan', 'p-test_canberra': 'nan', 'c-test_canberra': 'nan'}
+inf 2.0 [nan] {'canberra': 'nan', 'p-canberra': 'nan', 'c-canberra': 'nan', 'p-callable': 'nan', 'c-callable': 'nan', 'p-test_canberra': 'nan', 'c-test_canberra': 'nan'}
+inf 2.0 [-1.0] {'canberra': 'ValueError', 'p-canberra': 'ValueError', 'c-canberra': 'ValueError', 'p-callable': 'ValueError', 'c-callable': 'ValueError', 'p-test_canberra': 'ValueError', 'c-test_canberra': 'ValueError'}
+-inf inf None {'canberra': 'nan', 'p-canberra': 'nan', 'c-canberra': 'nan', 'p-callable': 'nan', 'c-callable': 'nan', 'p-test_canberra': 'nan', 'c-test_canberra': 'nan'}
+-inf inf [0.0] {'canberra': 'nan', 'p-canberra': 'nan', 'c-canberra': 'nan', 'p-callable': 'nan', 'c-callable': 'nan', 'p-test_canberra': 'nan', 'c-test_canberra': 'nan'}
+-inf inf [inf] {'canberra': 'nan', 'p-canberra': 'nan', 'c-canberra': 'nan', 'p-callable': 'nan', 'c-callable': 'nan', 'p-test_canberra': 'nan', 'c-test_canberra': 'nan'}
+-inf inf [nan] {'canberra': 'nan', 'p-canberra': 'nan', 'c-canberra': 'nan', 'p-callable': 'nan', 'c-callable': 'nan', 'p-test_canberra': 'nan', 'c-test_canberra': 'nan'}
+-inf inf [-1.0] {'canberra': 'ValueError', 'p-canberra': 'ValueError', 'c-canberra': 'ValueError', 'p-callable': 'ValueError', 'c-callable': 'ValueError', 'p-test_canberra': 'ValueError', 'c-test_canberra': 'ValueError'}
+nan 0.0 None {'canberra': 'nan', 'p-canberra': 'nan', 'c-canberra': 'nan', 'p-callable': 'nan', 'c-callable': 'nan', 'p-test_canberra': 'nan', 'c-test_canberra': 'nan'}
+nan 0.0 [0.0] {'canberra': 'nan', 'p-canberra': 'nan', 'c-canberra': 'nan', 'p-callable': 'nan', 'c-callable': 'nan', 'p-test_canberra': 'nan', 'c-test_canberra': 'nan'}
+nan 0.0 [inf] {'canberra': 'nan', 'p-canberra': 'nan', 'c-canberra': 'nan', 'p-callable': 'nan', 'c-callable': 'nan', 'p-test_canberra': 'nan', 'c-test_canberra': 'nan'}
+nan 0.0 [nan] {'canberra': 'nan', 'p-canberra': 'nan', 'c-canberra': 'nan', 'p-callable': 'nan', 'c-callable': 'nan', 'p-test_canberra': 'nan', 'c-test_canberra': 'nan'}
+nan 0.0 [-1.0] {'canberra': 'ValueError', 'p-canberra': 'ValueError', 'c-canberra': 'ValueError', 'p-callable': 'ValueError', 'c-callable': 'ValueError', 'p-test_canberra': 'ValueError', 'c-test_canberra': 'ValueError'}
+-0.0 0.0 None {'canberra': (0.0, 'float64'), 'p-canberra': (0.0, 'float64'), 'c-canberra': (0.0, 'float64'), 'p-callable': (0.0, 'float64'), 'c-callable': (0.0, 'float64'), 'p-test_canberra': (0.0, 'float64'), 'c-test_canberra': (0.0, 'float64')}
+-0.0 0.0 [0.0] {'canberra': (0.0, 'float64'), 'p-canberra': (0.0, 'float64'), 'c-canberra': (0.0, 'float64'), 'p-callable': (0.0, 'float64'), 'c-callable': (0.0, 'float64'), 'p-test_canberra': (0.0, 'float64'), 'c-test_canberra': (0.0, 'float64')}
+-0.0 0.0 [inf] {'canberra': 'nan', 'p-canberra': 'nan', 'c-canberra': 'nan', 'p-callable': 'nan', 'c-callable': 'nan', 'p-test_canberra': 'nan', 'c-test_canberra': 'nan'}
+-0.0 0.0 [nan] {'canberra': 'nan', 'p-canberra': 'nan', 'c-canberra': 'nan', 'p-callable': 'nan', 'c-callable': 'nan', 'p-test_canberra': 'nan', 'c-test_canberra': 'nan'}
+-0.0 0.0 [-1.0] {'canberra': 'ValueError', 'p-canberra': 'ValueError', 'c-canberra': 'ValueError', 'p-callable': 'ValueError', 'c-callable': 'ValueError', 'p-test_canberra': 'ValueError', 'c-test_canberra': 'ValueError'}
+3.0 2.0 None {'canberra': (0.2, 'float64'), 'p-canberra': (0.2, 'float64'), 'c-canberra': (0.2, 'float64'), 'p-callable': (0.2, 'float64'), 'c-callable': (0.2, 'float64'), 'p-test_canberra': (0.2, 'float64'), 'c-test_canberra': (0.2, 'float64')}
+3.0 2.0 [0.0] {'canberra': (0.0, 'float64'), 'p-canberra': (0.0, 'float64'), 'c-canberra': (0.0, 'float64'), 'p-callable': (0.0, 'float64'), 'c-callable': (0.0, 'float64'), 'p-test_canberra': (0.0, 'float64'), 'c-test_canberra': (0.0, 'float64')}
+3.0 2.0 [inf] {'canberra': 'inf', 'p-canberra': 'inf', 'c-canberra': 'inf', 'p-callable': 'inf', 'c-callable': 'inf', 'p-test_canberra': 'inf', 'c-test_canberra': 'inf'}
+3.0 2.0 [nan] {'canberra': 'nan', 'p-canberra': 'nan', 'c-canberra': 'nan', 'p-callable': 'nan', 'c-callable': 'nan', 'p-test_canberra': 'nan', 'c-test_canberra': 'nan'}
+3.0 2.0 [-1.0] {'canberra': 'ValueError', 'p-canberra': 'ValueError', 'c-canberra': 'ValueError', 'p-callable': 'ValueError', 'c-callable': 'ValueError', 'p-test_canberra': 'ValueError', 'c-test_canberra': 'ValueError'}
+complex (2+3j) (2+4j) None canberra ((0.12379781136222714+0j), 'float64')
+complex (2+3j) (2+4j) None p-canberra ValueError
+complex (2+3j) (2+4j) None c-canberra ValueError
+complex (2+3j) (2+4j) None p-callable (0j, 'float64')
+complex (2+3j) (2+4j) None c-callable (0j, 'float64')
+complex (2+3j) (2+4j) None p-test_canberra (0j, 'float64')
+complex (2+3j) (2+4j) None c-test_canberra (0j, 'float64')
+complex (2+3j) (2+4j) [2.0] canberra ((0.2475956227244543+0j), 'complex128')
+complex (2+3j) (2+4j) [2.0] p-canberra ValueError
+complex (2+3j) (2+4j) [2.0] c-canberra ValueError
+complex (2+3j) (2+4j) [2.0] p-callable (0j, 'float64')
+complex (2+3j) (2+4j) [2.0] c-callable (0j, 'float64')
+complex (2+3j) (2+4j) [2.0] p-test_canberra (0j, 'float64')
+complex (2+3j) (2+4j) [2.0] c-test_canberra (0j, 'float64')
+complex 1j (-0-2j) None canberra ((1+0j), 'float64')
+complex 1j (-0-2j) None p-canberra ValueError
+complex 1j (-0-2j) None c-canberra ValueError
+complex 1j (-0-2j) None p-callable (0j, 'float64')
+complex 1j (-0-2j) None c-callable (0j, 'float64')
+complex 1j (-0-2j) None p-test_canberra (0j, 'float64')
+complex 1j (-0-2j) None c-test_canberra (0j, 'float64')
+complex 1j (-0-2j) [2.0] canberra ((2+0j), 'complex128')
+complex 1j (-0-2j) [2.0] p-canberra ValueError
+complex 1j (-0-2j) [2.0] c-canberra ValueError
+complex 1j (-0-2j) [2.0] p-callable (0j, 'float64')
+complex 1j (-0-2j) [2.0] c-callable (0j, 'float64')
+complex 1j (-0-2j) [2.0] p-test_canberra (0j, 'float64')
+complex 1j (-0-2j) [2.0] c-test_canberra (0j, 'float64')
+complex (nan+1j) 1j None canberra ((nan+0j), 'float64')
+complex (nan+1j) 1j None p-canberra ValueError
+complex (nan+1j) 1j None c-canberra ValueError
+complex (nan+1j) 1j None p-callable ((nan+0j), 'float64')
+complex (nan+1j) 1j None c-callable ((nan+0j), 'float64')
+complex (nan+1j) 1j None p-test_canberra ((nan+0j), 'float64')
+complex (nan+1j) 1j None c-test_canberra ((nan+0j), 'float64')
+complex (nan+1j) 1j [2.0] canberra ((nan+nanj), 'complex128')
+complex (nan+1j) 1j [2.0] p-canberra ValueError
+complex (nan+1j) 1j [2.0] c-canberra ValueError
+complex (nan+1j) 1j [2.0] p-callable ((nan+0j), 'float64')
+complex (nan+1j) 1j [2.0] c-callable ((nan+0j), 'float64')
+complex (nan+1j) 1j [2.0] p-test_canberra ((nan+0j), 'float64')
+complex (nan+1j) 1j [2.0] c-test_canberra ((nan+0j), 'float64')
+dtype float16 [('canberra', (0.2, 'float64')), ('p-canberra', (0.2, 'float64')), ('c-canberra', (0.2, 'float64')), ('p-callable', (0.2, 'float64')), ('c-callable', (0.2, 'float64')), ('p-test_canberra', (0.2, 'float64')), ('c-test_canberra', (0.2, 'float64'))]
+dtype float32 [('canberra', (0.2, 'float64')), ('p-canberra', (0.2, 'float64')), ('c-canberra', (0.2, 'float64')), ('p-callable', (0.2, 'float64')), ('c-callable', (0.2, 'float64')), ('p-test_canberra', (0.2, 'float64')), ('c-test_canberra', (0.2, 'float64'))]
+dtype float64 [('canberra', (0.2, 'float64')), ('p-canberra', (0.2, 'float64')), ('c-canberra', (0.2, 'float64')), ('p-callable', (0.2, 'float64')), ('c-callable', (0.2, 'float64')), ('p-test_canberra', (0.2, 'float64')), ('c-test_canberra', (0.2, 'float64'))]
+dtype float128 [('canberra', (0.2, 'float128')), ('p-canberra', (0.2, 'float128')), ('c-canberra', (0.2, 'float128')), ('p-callable', (0.2, 'float64')), ('c-callable', (0.2, 'float64')), ('p-test_canberra', (0.2, 'float64')), ('c-test_canberra', (0.2, 'float64'))]
+dtype int64 [('canberra', (0.2, 'float64')), ('p-canberra', (0.2, 'float64')), ('c-canberra', (0.2, 'float64')), ('p-callable', (0.2, 'float64')), ('c-callable', (0.2, 'float64')), ('p-test_canberra', (0.2, 'float64')), ('c-test_canberra', (0.2, 'float64'))]
+empty [('canberra', (0.0, 'float64')), ('p-canberra', (0.0, 'float64')), ('c-canberra', (0.0, 'float64')), ('p-callable', (0.0, 'float64')), ('c-callable', (0.0, 'float64')), ('p-test_canberra', (0.0, 'float64')), ('c-test_canberra', (0.0, 'float64'))]

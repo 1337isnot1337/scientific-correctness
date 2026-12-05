@@ -1,0 +1,4 @@
+strict float32 unit 5 exact-reference results array_api_strict.float32
+strict float32 weighted 5 exact-reference results array_api_strict.float32
+strict float64 unit 5 exact-reference results array_api_strict.float64
+strict float64 weighted 5 exact-reference results array_api_strict.float64

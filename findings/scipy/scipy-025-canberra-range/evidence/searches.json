@@ -1,0 +1,755 @@
+[
+  {
+    "query": "repo:scipy/scipy canberra in:title",
+    "count": 7,
+    "items": [
+      [
+        "https://github.com/scipy/scipy/pull/26612",
+        "ENH: spatial.distance.canberra: add batching and xp support"
+      ],
+      [
+        "https://github.com/scipy/scipy/pull/26492",
+        "BUG: spatial: fix negative, asymmetric canberra distance for int64 inputs"
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/26486",
+        "BUG: spatial.distance.canberra returns negative distances and violates symmetry for int64 inputs"
+      ],
+      [
+        "https://github.com/scipy/scipy/pull/14085",
+        "ENH: Implement canberra distance in _distance_pybind"
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/1955",
+        "scipy.spatial.distance.canberra not correctly implemented (Trac #1430)"
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/1238",
+        "scipy.cluster.distance.pdist's Canberra distance broken (Trac #711)"
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/1239",
+        "scipy.cluster.distance.pdist's Canberra distance broken (Trac #712)"
+      ]
+    ]
+  },
+  {
+    "query": "repo:scipy/scipy \"canberra\" \"overflow\" in:title,body,comments",
+    "count": 4,
+    "items": [
+      [
+        "https://github.com/scipy/scipy/pull/26492",
+        "BUG: spatial: fix negative, asymmetric canberra distance for int64 inputs"
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/26486",
+        "BUG: spatial.distance.canberra returns negative distances and violates symmetry for int64 inputs"
+      ],
+      [
+        "https://github.com/scipy/scipy/pull/13907",
+        "ENH: Rewrite minkowski metric in C++ with pybind11"
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/7513",
+        "Further test suite speedups"
+      ]
+    ]
+  },
+  {
+    "query": "repo:scipy/scipy \"canberra\" \"underflow\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:scipy/scipy \"Canberra\" \"floating point\" in:title,body,comments",
+    "count": 2,
+    "items": [
+      [
+        "https://github.com/scipy/scipy/issues/26486",
+        "BUG: spatial.distance.canberra returns negative distances and violates symmetry for int64 inputs"
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/4047",
+        "edit-distance"
+      ]
+    ]
+  },
+  {
+    "query": "repo:scipy/scipy \"Canberra\" \"large\" \"zero\" in:title,body,comments",
+    "count": 3,
+    "items": [
+      [
+        "https://github.com/scipy/scipy/issues/26486",
+        "BUG: spatial.distance.canberra returns negative distances and violates symmetry for int64 inputs"
+      ],
+      [
+        "https://github.com/scipy/scipy/pull/14611",
+        "ENH: spatial: Rewriting distance metrics to `_distance_pybind`"
+      ],
+      [
+        "https://github.com/scipy/scipy/pull/13907",
+        "ENH: Rewrite minkowski metric in C++ with pybind11"
+      ]
+    ]
+  },
+  {
+    "query": "repo:scipy/scipy \"Canberra\" \"NaN\" \"infinity\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:scipy/scipy \"canberra\" \"weight\" \"overflow\" in:title,body,comments",
+    "count": 1,
+    "items": [
+      [
+        "https://github.com/scipy/scipy/pull/13907",
+        "ENH: Rewrite minkowski metric in C++ with pybind11"
+      ]
+    ]
+  },
+  {
+    "query": "repo:scipy/scipy \"canberra\" is:pr is:open in:title,body,comments",
+    "count": 1,
+    "items": [
+      [
+        "https://github.com/scipy/scipy/pull/14155",
+        "ENH: spatial: Port cosine to `_distance_pybind`"
+      ]
+    ]
+  },
+  {
+    "query": "repo:scikit-learn/scikit-learn \"canberra\" \"overflow\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:scikit-learn/scikit-learn \"canberra\" \"underflow\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:scikit-learn/scikit-learn \"canberra\" \"precision\" in:title,body,comments",
+    "count": 1,
+    "items": [
+      [
+        "https://github.com/scikit-learn/scikit-learn/issues/34608",
+        "\u26a0\ufe0f CI failed on Unit tests Linux x86-64 pylatest_pip_scipy_dev (last failure: Jul 31, 2026) \u26a0\ufe0f"
+      ]
+    ]
+  },
+  {
+    "query": "repo:wch/r-source \"canberra\" \"overflow\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "\"Canberra distance\" \"overflow\" in:title,body,comments",
+    "count": 14,
+    "items": [
+      [
+        "https://github.com/apache/commons-math/pull/336",
+        "MATH-1678: Avoid Canberra distance overflow"
+      ],
+      [
+        "https://github.com/edujbarrios/edujbarrios-ai/pull/123",
+        "Add Canberra distance (C, Python, Rust, R)"
+      ],
+      [
+        "https://github.com/scipy/scipy/pull/26492",
+        "BUG: spatial: fix negative, asymmetric canberra distance for int64 inputs"
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/26486",
+        "BUG: spatial.distance.canberra returns negative distances and violates symmetry for int64 inputs"
+      ],
+      [
+        "https://github.com/epics-modules/Dante/issues/5",
+        "Problems with using Dante with Ge detector at APS 13-BM-D beamline"
+      ],
+      [
+        "https://github.com/Ameba-AIoT/ameba-rtos/pull/1667",
+        "Update from JenkinsRsWlan5:master_sync_20261106"
+      ],
+      [
+        "https://github.com/Ameba-AIoT/ameba-rtos/pull/1666",
+        "Update from JenkinsRsWlan5:master_sync_20261106"
+      ],
+      [
+        "https://github.com/aitofound/ScienceIDE_Env/pull/740",
+        "tasks(pynndescent): whole-codebase PyNNDescent task, 34 checks, reward 1.0"
+      ],
+      [
+        "https://github.com/yourdisenchantment/intelliant/pull/12",
+        "chore: bump the python-dependencies group across 1 directory with 19 updates"
+      ],
+      [
+        "https://github.com/jerome-benoit/freqai-strategies/pull/29",
+        "refactor!: reorganize label selection with distance, cluster and density methods"
+      ],
+      [
+        "https://github.com/DhruvSrivastavaX/lldb-for-aix/pull/142",
+        "Merge conflict for upstream fetch"
+      ],
+      [
+        "https://github.com/microsoft/TypeScript/pull/60427",
+        "Ignore skipLibCheck (experiment)"
+      ],
+      [
+        "https://github.com/zephyrproject-rtos/zephyr/pull/44094",
+        "Twister reporting overhaul"
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/7513",
+        "Further test suite speedups"
+      ]
+    ]
+  },
+  {
+    "query": "\"Canberra distance\" \"underflow\" in:title,body,comments",
+    "count": 2,
+    "items": [
+      [
+        "https://github.com/jerome-benoit/freqai-strategies/pull/29",
+        "refactor!: reorganize label selection with distance, cluster and density methods"
+      ],
+      [
+        "https://github.com/pytorch/ignite/pull/334",
+        "Added D2 Regression Metrics"
+      ]
+    ]
+  },
+  {
+    "query": "\"Canberra\" \"1e308\" \"distance\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "\"Canberra\" \"DBL_MAX\" \"distance\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "\"Canberra distance\" \"large finite\" in:title,body,comments",
+    "count": 1,
+    "items": [
+      [
+        "https://github.com/apache/commons-math/pull/336",
+        "MATH-1678: Avoid Canberra distance overflow"
+      ]
+    ]
+  },
+  {
+    "query": "\"Canberra\" \"distance\" \"avoid overflow\" in:title,body,comments",
+    "count": 3,
+    "items": [
+      [
+        "https://github.com/apache/commons-math/pull/336",
+        "MATH-1678: Avoid Canberra distance overflow"
+      ],
+      [
+        "https://github.com/jerome-benoit/freqai-strategies/pull/29",
+        "refactor!: reorganize label selection with distance, cluster and density methods"
+      ],
+      [
+        "https://github.com/scipy/scipy/pull/13907",
+        "ENH: Rewrite minkowski metric in C++ with pybind11"
+      ]
+    ]
+  },
+  {
+    "query": "\"scipy.spatial.distance.canberra\" \"overflow\" in:title,body,comments",
+    "count": 2,
+    "items": [
+      [
+        "https://github.com/scipy/scipy/pull/26492",
+        "BUG: spatial: fix negative, asymmetric canberra distance for int64 inputs"
+      ],
+      [
+        "https://github.com/scipy/scipy/issues/26486",
+        "BUG: spatial.distance.canberra returns negative distances and violates symmetry for int64 inputs"
+      ]
+    ]
+  },
+  {
+    "query": "\"weighted Canberra\" \"overflow\" in:title,body,comments",
+    "count": 580,
+    "items": [
+      [
+        "https://github.com/modep-ai/automlbenchmark/pull/17",
+        "Update scipy to 1.7.1"
+      ],
+      [
+        "https://github.com/visual2me/models/pull/197",
+        "Pin scipy to latest version 1.8.1"
+      ],
+      [
+        "https://github.com/visual2me/models/pull/185",
+        "Pin scipy to latest version 1.8.0"
+      ],
+      [
+        "https://github.com/visual2me/models/pull/171",
+        "Pin scipy to latest version 1.7.2"
+      ],
+      [
+        "https://github.com/visual2me/models/pull/173",
+        "Pin scipy to latest version 1.7.3"
+      ],
+      [
+        "https://github.com/visual2me/models/pull/147",
+        "Pin scipy to latest version 1.7.0"
+      ],
+      [
+        "https://github.com/visual2me/models/pull/159",
+        "Pin scipy to latest version 1.7.1"
+      ],
+      [
+        "https://github.com/abrahamnunes/newton-raphson/pull/388",
+        "Pin scipy to latest version 1.8.1"
+      ],
+      [
+        "https://github.com/abrahamnunes/newton-raphson/pull/375",
+        "Pin scipy to latest version 1.8.0"
+      ],
+      [
+        "https://github.com/abrahamnunes/newton-raphson/pull/348",
+        "Pin scipy to latest version 1.7.2"
+      ],
+      [
+        "https://github.com/abrahamnunes/newton-raphson/pull/353",
+        "Pin scipy to latest version 1.7.3"
+      ],
+      [
+        "https://github.com/abrahamnunes/newton-raphson/pull/304",
+        "Pin scipy to latest version 1.7.0"
+      ],
+      [
+        "https://github.com/abrahamnunes/newton-raphson/pull/321",
+        "Pin scipy to latest version 1.7.1"
+      ],
+      [
+        "https://github.com/modep-ai/automlbenchmark/pull/9",
+        "Pin scipy to latest version 1.7.1"
+      ],
+      [
+        "https://github.com/tnir/pandas/pull/1946",
+        "Pin scipy to latest version 1.8.1"
+      ],
+      [
+        "https://github.com/jimgoo/zipline/pull/5",
+        "Update scipy to 1.7.1"
+      ],
+      [
+        "https://github.com/abrahamnunes/fitr/pull/352",
+        "Pin scipy to latest version 1.8.1"
+      ],
+      [
+        "https://github.com/abrahamnunes/fitr/pull/341",
+        "Pin scipy to latest version 1.8.0"
+      ],
+      [
+        "https://github.com/abrahamnunes/fitr/pull/324",
+        "Pin scipy to latest version 1.7.2"
+      ],
+      [
+        "https://github.com/abrahamnunes/fitr/pull/330",
+        "Pin scipy to latest version 1.7.3"
+      ],
+      [
+        "https://github.com/abrahamnunes/fitr/pull/300",
+        "Pin scipy to latest version 1.7.0"
+      ],
+      [
+        "https://github.com/abrahamnunes/fitr/pull/306",
+        "Pin scipy to latest version 1.7.1"
+      ],
+      [
+        "https://github.com/tech-teach/microservice-topology/pull/242",
+        "Update scipy to 1.8.1"
+      ],
+      [
+        "https://github.com/victorhunguyen/covidsimulation/pull/125",
+        "Pin scipy to latest version 1.8.1"
+      ],
+      [
+        "https://github.com/victorhunguyen/covidsimulation/pull/107",
+        "Pin scipy to latest version 1.8.0"
+      ],
+      [
+        "https://github.com/victorhunguyen/covidsimulation/pull/94",
+        "Pin scipy to latest version 1.7.3"
+      ],
+      [
+        "https://github.com/victorhunguyen/covidsimulation/pull/91",
+        "Pin scipy to latest version 1.7.2"
+      ],
+      [
+        "https://github.com/victorhunguyen/covidsimulation/pull/71",
+        "Pin scipy to latest version 1.7.1"
+      ],
+      [
+        "https://github.com/victorhunguyen/covidsimulation/pull/59",
+        "Pin scipy to latest version 1.7.0"
+      ],
+      [
+        "https://github.com/mgarg123/Store_Sales_Prediction/pull/89",
+        "Pin scipy to latest version 1.8.1"
+      ],
+      [
+        "https://github.com/mgarg123/Store_Sales_Prediction/pull/62",
+        "Pin scipy to latest version 1.8.0"
+      ],
+      [
+        "https://github.com/mgarg123/Store_Sales_Prediction/pull/41",
+        "Pin scipy to latest version 1.7.2"
+      ],
+      [
+        "https://github.com/mgarg123/Store_Sales_Prediction/pull/45",
+        "Pin scipy to latest version 1.7.3"
+      ],
+      [
+        "https://github.com/neuralsignal/puffbird/pull/332",
+        "Pin scipy to latest version 1.8.1"
+      ],
+      [
+        "https://github.com/neuralsignal/puffbird/pull/300",
+        "Pin scipy to latest version 1.8.0"
+      ],
+      [
+        "https://github.com/neuralsignal/puffbird/pull/267",
+        "Pin scipy to latest version 1.7.3"
+      ],
+      [
+        "https://github.com/neuralsignal/puffbird/pull/261",
+        "Pin scipy to latest version 1.7.2"
+      ],
+      [
+        "https://github.com/neuralsignal/puffbird/pull/207",
+        "Pin scipy to latest version 1.7.0"
+      ],
+      [
+        "https://github.com/neuralsignal/puffbird/pull/229",
+        "Pin scipy to latest version 1.7.1"
+      ],
+      [
+        "https://github.com/arturomoncadatorres/deepsurvk/pull/185",
+        "Update scipy to 1.8.1"
+      ],
+      [
+        "https://github.com/pyinstaller/pyinstaller/pull/5957",
+        "Tests: Requirements: Scheduled weekly dependency update for week 26"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/273",
+        "Scheduled weekly dependency update for week 30"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/272",
+        "Scheduled weekly dependency update for week 29"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/271",
+        "Scheduled weekly dependency update for week 28"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/269",
+        "Scheduled weekly dependency update for week 25"
+      ],
+      [
+        "https://github.com/andreicuceu/vega/pull/109",
+        "Scheduled monthly dependency update for July"
+      ],
+      [
+        "https://github.com/dev10110/rocketPy/pull/333",
+        "Update scipy to 1.8.1"
+      ],
+      [
+        "https://github.com/gasparka/pyha/pull/781",
+        "Update scipy to 1.8.1"
+      ],
+      [
+        "https://github.com/mpahl/omniconverter/pull/440",
+        "Update scipy to 1.8.0"
+      ],
+      [
+        "https://github.com/NRshka/stvae/pull/146",
+        "Update scipy to 1.8.0"
+      ],
+      [
+        "https://github.com/pattonw/sarbor/pull/286",
+        "Update scipy to 1.8.1"
+      ],
+      [
+        "https://github.com/NRshka/stvae-source/pull/117",
+        "Update scipy to 1.8.0"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/268",
+        "Scheduled weekly dependency update for week 24"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/267",
+        "Scheduled weekly dependency update for week 23"
+      ],
+      [
+        "https://github.com/jeffshek/betterself/pull/1936",
+        "Update scipy to 1.8.1"
+      ],
+      [
+        "https://github.com/bardin-lab/readtagger/pull/504",
+        "Update scipy to 1.8.1"
+      ],
+      [
+        "https://github.com/Shivamagrawal2014/tf_base/pull/2303",
+        "Update scipy to 1.8.1"
+      ],
+      [
+        "https://github.com/HEP-DL/proton_decay_study/pull/672",
+        "Update scipy to 1.8.1"
+      ],
+      [
+        "https://github.com/ggercek/image_compare/pull/245",
+        "Update scipy to 1.8.1"
+      ],
+      [
+        "https://github.com/zheminzhou/SPARSE/pull/419",
+        "Update scipy to 1.8.1"
+      ],
+      [
+        "https://github.com/reese3928/racpy/pull/503",
+        "Update scipy to 1.8.1"
+      ],
+      [
+        "https://github.com/sarahmorin/multivar_hypergeom/pull/286",
+        "Update scipy to 1.8.1"
+      ],
+      [
+        "https://github.com/HEP-DL/dl_data_validation_toolset/pull/269",
+        "Update scipy to 1.8.1"
+      ],
+      [
+        "https://github.com/abhisheksurya/load_testing_app/pull/381",
+        "Update scipy to 1.8.1"
+      ],
+      [
+        "https://github.com/genome-dashboard/genome-dashboard-python/pull/623",
+        "Update scipy to 1.8.1"
+      ],
+      [
+        "https://github.com/aryamccarthy/gapjunctions/pull/585",
+        "Update scipy to 1.8.1"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/266",
+        "Scheduled weekly dependency update for week 22"
+      ],
+      [
+        "https://github.com/condereis/mean-variance-portfolio/pull/340",
+        "Update scipy to 1.8.1"
+      ],
+      [
+        "https://github.com/stanlee321/cars_classifier/pull/55",
+        "Update scipy to 1.8.1"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/265",
+        "Scheduled weekly dependency update for week 21"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/264",
+        "Scheduled weekly dependency update for week 19"
+      ],
+      [
+        "https://github.com/drix00/microanalysis_file_format/pull/214",
+        "Pin scipy to latest version 1.8.1"
+      ],
+      [
+        "https://github.com/andreicuceu/vega/pull/108",
+        "Scheduled monthly dependency update for May"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/263",
+        "Scheduled weekly dependency update for week 18"
+      ],
+      [
+        "https://github.com/drix00/microanalysis_file_format/pull/208",
+        "Pin scipy to latest version 1.8.1"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/262",
+        "Scheduled weekly dependency update for week 17"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/261",
+        "Scheduled weekly dependency update for week 16"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/260",
+        "Scheduled weekly dependency update for week 15"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/259",
+        "Scheduled weekly dependency update for week 14"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/258",
+        "Scheduled weekly dependency update for week 13"
+      ],
+      [
+        "https://github.com/jeffshek/betterself/pull/1850",
+        "Update scipy to 1.8.0"
+      ],
+      [
+        "https://github.com/Shivamagrawal2014/tf_base/pull/2124",
+        "Update scipy to 1.8.0"
+      ],
+      [
+        "https://github.com/bardin-lab/readtagger/pull/493",
+        "Update scipy to 1.8.0"
+      ],
+      [
+        "https://github.com/HEP-DL/proton_decay_study/pull/650",
+        "Update scipy to 1.8.0"
+      ],
+      [
+        "https://github.com/ggercek/image_compare/pull/234",
+        "Update scipy to 1.8.0"
+      ],
+      [
+        "https://github.com/dev10110/rocketPy/pull/302",
+        "Update scipy to 1.8.0"
+      ],
+      [
+        "https://github.com/zheminzhou/SPARSE/pull/399",
+        "Update scipy to 1.8.0"
+      ],
+      [
+        "https://github.com/gasparka/pyha/pull/763",
+        "Update scipy to 1.8.0"
+      ],
+      [
+        "https://github.com/reese3928/racpy/pull/464",
+        "Update scipy to 1.8.0"
+      ],
+      [
+        "https://github.com/sarahmorin/multivar_hypergeom/pull/257",
+        "Update scipy to 1.8.0"
+      ],
+      [
+        "https://github.com/pattonw/sarbor/pull/278",
+        "Update scipy to 1.8.0"
+      ],
+      [
+        "https://github.com/HEP-DL/dl_data_validation_toolset/pull/261",
+        "Update scipy to 1.8.0"
+      ],
+      [
+        "https://github.com/feihoo87/QuLab/pull/257",
+        "Scheduled weekly dependency update for week 12"
+      ],
+      [
+        "https://github.com/tech-teach/microservice-topology/pull/231",
+        "Update scipy to 1.8.0"
+      ],
+      [
+        "https://github.com/abhisheksurya/load_testing_app/pull/347",
+        "Update scipy to 1.8.0"
+      ],
+      [
+        "https://github.com/UGentBiomath/wwdata/pull/1586",
+        "Bug #12345 Scheduled daily dependency update on Tuesday"
+      ],
+      [
+        "https://github.com/genome-dashboard/genome-dashboard-python/pull/584",
+        "Update scipy to 1.8.0"
+      ],
+      [
+        "https://github.com/UGentBiomath/wwdata/pull/1585",
+        "Bug #12345 Scheduled daily dependency update on Monday"
+      ],
+      [
+        "https://github.com/aryamccarthy/gapjunctions/pull/571",
+        "Update scipy to 1.8.0"
+      ],
+      [
+        "https://github.com/condereis/mean-variance-portfolio/pull/330",
+        "Update scipy to 1.8.0"
+      ]
+    ]
+  },
+  {
+    "query": "\"Canberra\" \"numerically stable\" \"distance\" in:title,body,comments",
+    "count": 4,
+    "items": [
+      [
+        "https://github.com/jerome-benoit/freqai-strategies/pull/29",
+        "refactor!: reorganize label selection with distance, cluster and density methods"
+      ],
+      [
+        "https://github.com/visus-io/php-cuid2/pull/277",
+        "chore(deps): update all non-major dependencies"
+      ],
+      [
+        "https://github.com/omnicolor/commlink/pull/2684",
+        "Bump markrogoyski/math-php from 2.12.0 to 2.13.0"
+      ],
+      [
+        "https://github.com/milanowicz/php-testing/pull/294",
+        "Bump markrogoyski/math-php from 2.12.0 to 2.13.0"
+      ]
+    ]
+  },
+  {
+    "query": "repo:scipy/scipy \"Canberra\" \"weighted\" \"underflow\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "repo:scipy/scipy \"Canberra\" \"weighted\" \"overflow\" in:title,body,comments",
+    "count": 1,
+    "items": [
+      [
+        "https://github.com/scipy/scipy/pull/13907",
+        "ENH: Rewrite minkowski metric in C++ with pybind11"
+      ]
+    ]
+  },
+  {
+    "query": "repo:scipy/scipy \"canberra\" \"1e308\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "\"Canberra\" \"weighted numerator\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "\"Canberra\" \"weight\" \"numerator\" \"underflow\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "\"Canberra distance\" \"weights\" \"overflow\" in:title,body,comments",
+    "count": 2,
+    "items": [
+      [
+        "https://github.com/jerome-benoit/freqai-strategies/pull/29",
+        "refactor!: reorganize label selection with distance, cluster and density methods"
+      ],
+      [
+        "https://github.com/aitofound/ScienceIDE_Env/pull/740",
+        "tasks(pynndescent): whole-codebase PyNNDescent task, 34 checks, reward 1.0"
+      ]
+    ]
+  },
+  {
+    "query": "\"Canberra\" \"weighted\" \"denominator overflow\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  },
+  {
+    "query": "\"Canberra\" \"weight\" \"1e308\" in:title,body,comments",
+    "count": 0,
+    "items": []
+  }
+]

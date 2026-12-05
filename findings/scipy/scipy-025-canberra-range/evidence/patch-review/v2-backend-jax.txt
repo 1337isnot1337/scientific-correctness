@@ -1,0 +1,4 @@
+jax float32 unit 5 exact-reference results float32
+jax float32 weighted 5 exact-reference results float32
+jax float64 unit 5 exact-reference results float64
+jax float64 weighted 5 exact-reference results float64

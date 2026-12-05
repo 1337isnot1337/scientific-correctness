@@ -1,0 +1,4 @@
+numpy float32 unit 5 exact-reference results float64
+numpy float32 weighted 5 exact-reference results float64
+numpy float64 unit 5 exact-reference results float64
+numpy float64 weighted 5 exact-reference results float64

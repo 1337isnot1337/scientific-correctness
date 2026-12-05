@@ -1,0 +1,16 @@
+Verified December 5, 2026 UTC, Linux x86-64, CPython 3.14.10, NumPy 2.5.5
+Release metadata: https://pypi.org/pypi/scipy/json
+scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl PyPI SHA256 ac0333bdf38309aa3dcbe7e3fa7ea29e7a2c37c6ea306a757b700ded8e4596ad
+1094 installed release Python and native files match the verified wheel.
+Upstream development HEAD 79534f609a31941fc6076542cf0916400f4ac44d
+Native build revision 6f9fede65849b39db0dc2526a640e44b2fa08e2c
+Only Python files changed between these revisions: scipy/_lib/_array_api.py, scipy/signal/tests/test_windows.py, scipy/signal/windows/_windows.py, scipy/stats/_qmc.py, scipy/stats/tests/test_qmc.py
+103 remaining native extensions matched the original build.
+_distance_wrap.cpython-314-x86_64-linux-gnu.so rebuilt current source SHA256 0d07e19e70dbabc3db7afc5a06fd2fff056fc33cca37a7c868ea2f92f51deffd patched SHA256 cdd7323f2dc32524a24bc7cf4cd0508bd6e6938d37a77c980c8b87c5184746e1
+_distance_pybind.cpython-314-x86_64-linux-gnu.so rebuilt current source SHA256 2a6d32a6d208887dbb0ef595532ef7a7e2c4f9639e565a1d6bef3295a67ba525 patched SHA256 f9179c85386029d3989e26b02a9d61e5eed1d6caeb6bc72699aa3954e2859998
+797 installed upstream-tracked Python files matched the development revision.
+scipy/spatial/distance/_distance.py baseline dc97099aa5ebbe75660c5c09d8f568b1a8f7e3b27fcda42efc48467ac9b2a9e2 patched 2d9a6a05a0694b5ba29578071814349a7b35f3baa7f6c0070734fb44db8dcd17
+scipy/spatial/distance/src/distance_impl.h baseline b30242cb7885ceacd223f9962a5a44f41a9ff7776c5f056083957996242c1b0b patched 4423b6a10cdf3f42074d5652e1465d604544338c25ea86bad317c5af1bd20123
+scipy/spatial/distance/src/distance_metrics.h baseline 67a32858644b20c28a91e9cc281c9bc9e09dc2afc1fb199826825b602acfb89f patched 750f4aca10a637f0c1a6df2b9f3b16e401f5ec77d55203972b987e42c4370c9d
+scipy/spatial/distance/tests/test_distance.py baseline 9191b8f0c9d44f4c12fe48845a071e445f012b4710d42e1533d8daccc25aac8d patched 72aaebbc1f37f7b629fed9f1fc568e157713632b9995d8f4d2d253a7b3b3455c
+Independently applied fix.patch SHA256 b24e023538c4be3600914db9798ea81e5378ef09d16f8ad2cd58906dd198d89e

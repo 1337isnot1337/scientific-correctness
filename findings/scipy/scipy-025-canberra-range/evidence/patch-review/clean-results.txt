@@ -1,0 +1,9 @@
+batched unit                n=3588  wrong_nonfinite=15   outside_3ULP=24   max_ULP=4603579539098121011
+batched reverse             n=3588  wrong_nonfinite=15   outside_3ULP=24   max_ULP=4603579539098121011
+batched weighted            n=3588  wrong_nonfinite=15   outside_3ULP=18   max_ULP=9215265557525508914
+pdist canberra              n=70    wrong_nonfinite=40   outside_3ULP=21   max_ULP=4599676419421066580
+cdist canberra              n=175   wrong_nonfinite=80   outside_3ULP=42   max_ULP=4599676419421066580
+pdist callable              n=70    wrong_nonfinite=28   outside_3ULP=28   max_ULP=9211362437848454483
+cdist callable              n=175   wrong_nonfinite=56   outside_3ULP=56   max_ULP=9211362437848454483
+pdist test_canberra         n=70    wrong_nonfinite=28   outside_3ULP=28   max_ULP=9211362437848454483
+cdist test_canberra         n=175   wrong_nonfinite=56   outside_3ULP=56   max_ULP=9211362437848454483

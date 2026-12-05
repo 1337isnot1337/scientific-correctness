@@ -1,0 +1,3 @@
+336 native x87 scalar and optimized outputs, mantissa bits 63
+25 legacy C-extension entries
+default warnings clean on mixed scales
