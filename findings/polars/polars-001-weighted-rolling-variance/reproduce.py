@@ -52,6 +52,9 @@ show("Float32 temperatures (K), unit weights", kelvin, [1.0, 1.0, 1.0], pl.Float
 offset = [1e9 + 0.3, 1e9 + 0.1, 1e9 + 0.2, 1e9 + 0.25]
 show("Float64 values near 1e9, unit weights", offset, [1.0, 1.0, 1.0, 1.0], pl.Float64)
 
+# Identical observations have zero variance.
+show("Identical integers, weights [1, 2]", [-5.0, -5.0, -5.0], [1.0, 2.0], pl.Float64)
+
 # Control: the same spread without the offset.
 control = [0.3, 0.1, 0.2, 0.25]
 show("Control without offset, unit weights", control, [1.0, 1.0, 1.0, 1.0], pl.Float64)

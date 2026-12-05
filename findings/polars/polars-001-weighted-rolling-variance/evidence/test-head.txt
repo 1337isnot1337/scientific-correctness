@@ -5,9 +5,9 @@ platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
 rootdir: /home/cinna/bugs/.polars-screen/src/py-polars
 configfile: pyproject.toml
 plugins: xdist-3.8.0, hypothesis-6.170.28
-collected 352 items / 350 deselected / 2 selected
+collected 353 items / 350 deselected / 3 selected
 
-tests/unit/operations/rolling/test_rolling.py FF                         [100%]
+tests/unit/operations/rolling/test_rolling.py FFF                        [100%]
 
 =================================== FAILURES ===================================
 ____ test_rolling_var_weights_numerical_stability[Float64-1073741824.0-1.0] ____
@@ -64,7 +64,15 @@ E   	0.03125
 E   	0.03125
 E   	0.03125
 E   ]
+___________________ test_rolling_var_weights_constant_window ___________________
+tests/unit/operations/rolling/test_rolling.py:868: in test_rolling_var_weights_constant_window
+    assert s.rolling_var(2, weights=[1.0, 2.0]).to_list() == [None, 0.0]
+E   assert [None, -3.552713678800501e-15] == [None, 0.0]
+E     
+E     At index 1 diff: -3.552713678800501e-15 != 0.0
+E     Use -v to get more diff
 =========================== short test summary info ============================
 FAILED tests/unit/operations/rolling/test_rolling.py::test_rolling_var_weights_numerical_stability[Float64-1073741824.0-1.0]
 FAILED tests/unit/operations/rolling/test_rolling.py::test_rolling_var_weights_numerical_stability[Float32-4096.0-0.25]
-====================== 2 failed, 350 deselected in 0.28s =======================
+FAILED tests/unit/operations/rolling/test_rolling.py::test_rolling_var_weights_constant_window
+====================== 3 failed, 350 deselected in 0.32s =======================

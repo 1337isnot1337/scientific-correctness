@@ -38,7 +38,7 @@ main-venv/bin/python randomized.py > evidence/randomized-head.txt
 git -C src apply --include='py-polars/tests/*' ../fix.patch
 cd src/py-polars
 ../../main-venv/bin/python -m pytest -p no:cacheprovider -n 0 --tb=short \
-  tests/unit/operations/rolling/test_rolling.py -k test_rolling_var_weights_numerical_stability
+  tests/unit/operations/rolling/test_rolling.py -k test_rolling_var_weights
 ../../main-venv/bin/python -m pytest -p no:cacheprovider -n 6 tests/unit/operations/rolling \
   tests/unit/operations/test_rolling.py tests/unit/streaming/test_streaming_rolling.py
 ```
@@ -52,7 +52,7 @@ main-venv/bin/python reproduce.py > evidence/repro-patched.txt
 main-venv/bin/python randomized.py > evidence/randomized-patched.txt
 cd src/py-polars
 ../../main-venv/bin/python -m pytest -p no:cacheprovider -n 0 --tb=short \
-  tests/unit/operations/rolling/test_rolling.py -k test_rolling_var_weights_numerical_stability
+  tests/unit/operations/rolling/test_rolling.py -k test_rolling_var_weights
 ../../main-venv/bin/python -m pytest -p no:cacheprovider -n 6 tests/unit/operations/rolling \
   tests/unit/operations/test_rolling.py tests/unit/streaming/test_streaming_rolling.py
 ```

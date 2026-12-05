@@ -1,8 +1,8 @@
 diff --git a/crates/polars-compute/src/rolling/no_nulls/mod.rs b/crates/polars-compute/src/rolling/no_nulls/mod.rs
-index c281d98..482cf23 100644
+index c281d98..05d73e7 100644
 --- a/crates/polars-compute/src/rolling/no_nulls/mod.rs
 +++ b/crates/polars-compute/src/rolling/no_nulls/mod.rs
-@@ -140,17 +140,28 @@ fn compute_var_weights<T>(vals: &[T], weights: &[T]) -> T
+@@ -140,17 +140,30 @@ fn compute_var_weights<T>(vals: &[T], weights: &[T]) -> T
  where
      T: Float + std::ops::AddAssign,
  {
@@ -36,15 +36,17 @@ index c281d98..482cf23 100644
 +                let d = v - mean;
 +                (wssd + w * d * d, wsd + w * d)
 +            });
-+    (wssd - wsd * wsd / total_weight) / total_weight
++    let var = (wssd - wsd * wsd / total_weight) / total_weight;
++    // The correction can round below zero for constant windows. Keep NaN.
++    if var < T::zero() { T::zero() } else { var }
  }
  
  pub(crate) fn compute_sum_weights<T>(values: &[T], weights: &[T]) -> T
 diff --git a/py-polars/tests/unit/operations/rolling/test_rolling.py b/py-polars/tests/unit/operations/rolling/test_rolling.py
-index 3a4a09e..8d2c627 100644
+index 3a4a09e..edbe6c0 100644
 --- a/py-polars/tests/unit/operations/rolling/test_rolling.py
 +++ b/py-polars/tests/unit/operations/rolling/test_rolling.py
-@@ -841,6 +841,27 @@ def test_rolling_var_numerical_stability_5197() -> None:
+@@ -841,6 +841,36 @@ def test_rolling_var_numerical_stability_5197() -> None:
      assert res[:4] == [None] * 4
  
  
@@ -67,6 +69,15 @@ index 3a4a09e..8d2c627 100644
 +        s.rolling_std(3, weights=[1.0, 2.0, 1.0]),
 +        pl.Series([None, None, *[var**0.5] * 3], dtype=dtype),
 +    )
++
++
++def test_rolling_var_weights_constant_window() -> None:
++    # Equal observations have zero variance; rounding must not make it negative.
++    s = pl.Series([-5.0, -5.0])
++    assert s.rolling_var(2, weights=[1.0, 2.0]).to_list() == [None, 0.0]
++    assert s.rolling_std(2, weights=[1.0, 2.0]).to_list() == [None, 0.0]
++    s = pl.Series([3.0])
++    assert s.rolling_std(2, weights=[3.0, 2.0], min_samples=1).to_list() == [0.0]
 +
 +
  def test_rolling_iter() -> None:
