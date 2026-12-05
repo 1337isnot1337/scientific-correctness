@@ -1,0 +1,44 @@
+astropy 8.0.3
+
+kuiper_false_positive_probability(D, N); exact value 1 for D <= 1/N
+   N        D                              fpp
+   1   0.0000                  np.float64(0.0)
+   1   0.5000                  np.float64(0.0)
+   1   1.0000                  np.float64(0.0)
+   3   0.0000  np.float64(0.33333333333333337)
+   3   0.1667   np.float64(0.8333333333333334)
+   3   0.3333                  np.float64(1.0)
+   5   0.0000   np.float64(0.8079999999999999)
+   5   0.1000                np.float64(0.988)
+   5   0.2000                  np.float64(1.0)
+  10   0.0000            np.float64(1.0036288)
+  10   0.0500         np.float64(1.0000070875)
+  10   0.1000                  np.float64(1.0)
+  20   0.0000    np.float64(1.000000464039232)
+  20   0.0250    np.float64(1.000000000000885)
+  20   0.0500                  np.float64(1.0)
+
+kuiper_two on identical or interleaved samples; each D is the smallest score the
+two sample sizes allow, so the exact false positive probability is 1
+                 samples        D     Ne                                          fpp
+      identical, 2 and 2   0.0000      1                              np.float64(0.0)
+      identical, 6 and 6   0.0000      3              np.float64(0.33333333333333337)
+    identical, 10 and 10   0.0000      5               np.float64(0.8079999999999999)
+    identical, 20 and 20   0.0000     10                        np.float64(1.0036288)
+   same values, 4 and 12   0.0000      3               np.float64(0.3333333333333336)
+    interleaved, 3 and 3   0.3333    1.5         np.complex128(1-0.7674950309598664j)
+
+One-sample kuiper of a single point; V = 1 for every sample, so P(V >= 1) = 1
+  kuiper([0.3]) = (np.float64(1.0), np.float64(0.0))
+
+Control: Monte Carlo P(V >= D) for uniform samples (400,000 draws each)
+   N    min V      1/N        D  Monte Carlo        fpp
+   3  0.33390  0.33333   0.4167       0.9585     0.9583
+   3  0.33390  0.33333   0.5000       0.8336     0.8333
+   3  0.33390  0.33333   0.8333       0.0829     0.0833
+   5  0.21038  0.20000   0.2500       0.9993     0.9992
+   5  0.21038  0.20000   0.3000       0.9878     0.9880
+   5  0.21038  0.20000   0.5000       0.4749     0.4750
+  10  0.13268  0.10000   0.1250       1.0000     1.0000
+  10  0.13268  0.10000   0.1500       1.0000     1.0000
+  10  0.13268  0.10000   0.2500       0.9439     0.9444

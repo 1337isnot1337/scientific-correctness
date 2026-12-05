@@ -1,0 +1,191 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/cinna/bugs/.astropy-screen/main-venv, got /home/cinna/bugs/.astropy-screen/src/../main-venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/cinna/bugs/.astropy-screen/main-venv, got /home/cinna/bugs/.astropy-screen/src/../main-venv
+Internet access disabled
+Collected 2 items to run in parallel
+..............s......................................................... [ 15%]
+........................................................................ [ 30%]
+........................................................................ [ 46%]
+...........................................s........................FFFF [ 61%]
+FFFFFFF...............ss................................................ [ 76%]
+..........................s...........................ss....s........... [ 92%]
+....................··..............                                     [100%]
+=================================== FAILURES ===================================
+___________ test_kuiper_false_positive_probability_below_minimum[1] ____________
+
+N = 1
+
+    @pytest.mark.skipif(not HAS_SCIPY, reason="requires scipy")
+    @pytest.mark.parametrize("N", [1, 1.5, 3, 5, 10, 20])
+    def test_kuiper_false_positive_probability_below_minimum(N):
+        # The Kuiper statistic of N points is at least 1/N, so a score of at most
+        # 1/N has a false positive probability of exactly one.
+        for D in [0.0, 0.5 / N, 1.0 / N]:
+>           assert funcs.kuiper_false_positive_probability(D, N) == 1.0
+E           assert np.float64(0.0) == 1.0
+E            +  where np.float64(0.0) = <function kuiper_false_positive_probability at 0x7fc56cbf7950>(0.0, 1)
+E            +    where <function kuiper_false_positive_probability at 0x7fc56cbf7950> = funcs.kuiper_false_positive_probability
+
+astropy/stats/tests/test_funcs.py:878: AssertionError
+__________ test_kuiper_false_positive_probability_below_minimum[1.5] ___________
+
+N = 1.5
+
+    @pytest.mark.skipif(not HAS_SCIPY, reason="requires scipy")
+    @pytest.mark.parametrize("N", [1, 1.5, 3, 5, 10, 20])
+    def test_kuiper_false_positive_probability_below_minimum(N):
+        # The Kuiper statistic of N points is at least 1/N, so a score of at most
+        # 1/N has a false positive probability of exactly one.
+        for D in [0.0, 0.5 / N, 1.0 / N]:
+>           assert funcs.kuiper_false_positive_probability(D, N) == 1.0
+E           assert np.complex128(0.9999999999999999-1.0854018818374014j) == 1.0
+E            +  where np.complex128(0.9999999999999999-1.0854018818374014j) = <function kuiper_false_positive_probability at 0x7fc56cbf7950>(0.0, 1.5)
+E            +    where <function kuiper_false_positive_probability at 0x7fc56cbf7950> = funcs.kuiper_false_positive_probability
+
+astropy/stats/tests/test_funcs.py:878: AssertionError
+___________ test_kuiper_false_positive_probability_below_minimum[3] ____________
+
+N = 3
+
+    @pytest.mark.skipif(not HAS_SCIPY, reason="requires scipy")
+    @pytest.mark.parametrize("N", [1, 1.5, 3, 5, 10, 20])
+    def test_kuiper_false_positive_probability_below_minimum(N):
+        # The Kuiper statistic of N points is at least 1/N, so a score of at most
+        # 1/N has a false positive probability of exactly one.
+        for D in [0.0, 0.5 / N, 1.0 / N]:
+>           assert funcs.kuiper_false_positive_probability(D, N) == 1.0
+E           assert np.float64(0.33333333333333337) == 1.0
+E            +  where np.float64(0.33333333333333337) = <function kuiper_false_positive_probability at 0x7fc56cbf7950>(0.0, 3)
+E            +    where <function kuiper_false_positive_probability at 0x7fc56cbf7950> = funcs.kuiper_false_positive_probability
+
+astropy/stats/tests/test_funcs.py:878: AssertionError
+___________ test_kuiper_false_positive_probability_below_minimum[5] ____________
+
+N = 5
+
+    @pytest.mark.skipif(not HAS_SCIPY, reason="requires scipy")
+    @pytest.mark.parametrize("N", [1, 1.5, 3, 5, 10, 20])
+    def test_kuiper_false_positive_probability_below_minimum(N):
+        # The Kuiper statistic of N points is at least 1/N, so a score of at most
+        # 1/N has a false positive probability of exactly one.
+        for D in [0.0, 0.5 / N, 1.0 / N]:
+>           assert funcs.kuiper_false_positive_probability(D, N) == 1.0
+E           assert np.float64(0.8079999999999999) == 1.0
+E            +  where np.float64(0.8079999999999999) = <function kuiper_false_positive_probability at 0x7fc56cbf7950>(0.0, 5)
+E            +    where <function kuiper_false_positive_probability at 0x7fc56cbf7950> = funcs.kuiper_false_positive_probability
+
+astropy/stats/tests/test_funcs.py:878: AssertionError
+___________ test_kuiper_false_positive_probability_below_minimum[10] ___________
+
+N = 10
+
+    @pytest.mark.skipif(not HAS_SCIPY, reason="requires scipy")
+    @pytest.mark.parametrize("N", [1, 1.5, 3, 5, 10, 20])
+    def test_kuiper_false_positive_probability_below_minimum(N):
+        # The Kuiper statistic of N points is at least 1/N, so a score of at most
+        # 1/N has a false positive probability of exactly one.
+        for D in [0.0, 0.5 / N, 1.0 / N]:
+>           assert funcs.kuiper_false_positive_probability(D, N) == 1.0
+E           assert np.float64(1.0036288) == 1.0
+E            +  where np.float64(1.0036288) = <function kuiper_false_positive_probability at 0x7fc56cbf7950>(0.0, 10)
+E            +    where <function kuiper_false_positive_probability at 0x7fc56cbf7950> = funcs.kuiper_false_positive_probability
+
+astropy/stats/tests/test_funcs.py:878: AssertionError
+___________ test_kuiper_false_positive_probability_below_minimum[20] ___________
+
+N = 20
+
+    @pytest.mark.skipif(not HAS_SCIPY, reason="requires scipy")
+    @pytest.mark.parametrize("N", [1, 1.5, 3, 5, 10, 20])
+    def test_kuiper_false_positive_probability_below_minimum(N):
+        # The Kuiper statistic of N points is at least 1/N, so a score of at most
+        # 1/N has a false positive probability of exactly one.
+        for D in [0.0, 0.5 / N, 1.0 / N]:
+>           assert funcs.kuiper_false_positive_probability(D, N) == 1.0
+E           assert np.float64(1.000000464039232) == 1.0
+E            +  where np.float64(1.000000464039232) = <function kuiper_false_positive_probability at 0x7fc56cbf7950>(0.0, 20)
+E            +    where <function kuiper_false_positive_probability at 0x7fc56cbf7950> = funcs.kuiper_false_positive_probability
+
+astropy/stats/tests/test_funcs.py:878: AssertionError
+_____________________ test_kuiper_two_identical_samples[2] _____________________
+
+n = 2
+
+    @pytest.mark.skipif(not HAS_SCIPY, reason="requires scipy")
+    @pytest.mark.parametrize("n", [2, 3, 6, 10, 20])
+    def test_kuiper_two_identical_samples(n):
+        data = np.arange(n, dtype=float)
+        D, fpp = funcs.kuiper_two(data, data)
+        assert D == 0
+>       assert fpp == 1.0
+E       assert np.float64(0.0) == 1.0
+
+astropy/stats/tests/test_funcs.py:887: AssertionError
+_____________________ test_kuiper_two_identical_samples[3] _____________________
+
+n = 3
+
+    @pytest.mark.skipif(not HAS_SCIPY, reason="requires scipy")
+    @pytest.mark.parametrize("n", [2, 3, 6, 10, 20])
+    def test_kuiper_two_identical_samples(n):
+        data = np.arange(n, dtype=float)
+        D, fpp = funcs.kuiper_two(data, data)
+        assert D == 0
+>       assert fpp == 1.0
+E       assert np.complex128(0.9999999999999999-1.0854018818374014j) == 1.0
+
+astropy/stats/tests/test_funcs.py:887: AssertionError
+_____________________ test_kuiper_two_identical_samples[6] _____________________
+
+n = 6
+
+    @pytest.mark.skipif(not HAS_SCIPY, reason="requires scipy")
+    @pytest.mark.parametrize("n", [2, 3, 6, 10, 20])
+    def test_kuiper_two_identical_samples(n):
+        data = np.arange(n, dtype=float)
+        D, fpp = funcs.kuiper_two(data, data)
+        assert D == 0
+>       assert fpp == 1.0
+E       assert np.float64(0.33333333333333337) == 1.0
+
+astropy/stats/tests/test_funcs.py:887: AssertionError
+____________________ test_kuiper_two_identical_samples[10] _____________________
+
+n = 10
+
+    @pytest.mark.skipif(not HAS_SCIPY, reason="requires scipy")
+    @pytest.mark.parametrize("n", [2, 3, 6, 10, 20])
+    def test_kuiper_two_identical_samples(n):
+        data = np.arange(n, dtype=float)
+        D, fpp = funcs.kuiper_two(data, data)
+        assert D == 0
+>       assert fpp == 1.0
+E       assert np.float64(0.8079999999999999) == 1.0
+
+astropy/stats/tests/test_funcs.py:887: AssertionError
+____________________ test_kuiper_two_identical_samples[20] _____________________
+
+n = 20
+
+    @pytest.mark.skipif(not HAS_SCIPY, reason="requires scipy")
+    @pytest.mark.parametrize("n", [2, 3, 6, 10, 20])
+    def test_kuiper_two_identical_samples(n):
+        data = np.arange(n, dtype=float)
+        D, fpp = funcs.kuiper_two(data, data)
+        assert D == 0
+>       assert fpp == 1.0
+E       assert np.float64(1.0036288) == 1.0
+
+astropy/stats/tests/test_funcs.py:887: AssertionError
+=========================== short test summary info ============================
+FAILED astropy/stats/tests/test_funcs.py::test_kuiper_false_positive_probability_below_minimum[1]
+FAILED astropy/stats/tests/test_funcs.py::test_kuiper_false_positive_probability_below_minimum[1.5]
+FAILED astropy/stats/tests/test_funcs.py::test_kuiper_false_positive_probability_below_minimum[3]
+FAILED astropy/stats/tests/test_funcs.py::test_kuiper_false_positive_probability_below_minimum[5]
+FAILED astropy/stats/tests/test_funcs.py::test_kuiper_false_positive_probability_below_minimum[10]
+FAILED astropy/stats/tests/test_funcs.py::test_kuiper_false_positive_probability_below_minimum[20]
+FAILED astropy/stats/tests/test_funcs.py::test_kuiper_two_identical_samples[2]
+FAILED astropy/stats/tests/test_funcs.py::test_kuiper_two_identical_samples[3]
+FAILED astropy/stats/tests/test_funcs.py::test_kuiper_two_identical_samples[6]
+FAILED astropy/stats/tests/test_funcs.py::test_kuiper_two_identical_samples[10]
+FAILED astropy/stats/tests/test_funcs.py::test_kuiper_two_identical_samples[20]
+11 failed, 449 passed, 8 skipped in 6.89s

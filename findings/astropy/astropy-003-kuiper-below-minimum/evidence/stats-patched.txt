@@ -1,0 +1,12 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/cinna/bugs/.astropy-screen/main-venv, got /home/cinna/bugs/.astropy-screen/src/../main-venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/cinna/bugs/.astropy-screen/main-venv, got /home/cinna/bugs/.astropy-screen/src/../main-venv
+Internet access disabled
+Collected 2 items to run in parallel
+..............s......................................................... [ 15%]
+........................................................................ [ 30%]
+........................................................................ [ 46%]
+...........................................s............................ [ 61%]
+......................ss................................................ [ 76%]
+..........................s...........................ss....s........... [ 92%]
+....................··..............                                     [100%]
+460 passed, 8 skipped in 9.31s

@@ -1,0 +1,80 @@
+# Prior-art searches, 2026-12-05 06:18 UTC
+
+GitHub search API, repo:astropy/astropy, issues and pull requests, open and closed.
+
+## `kuiper_false_positive_probability`
+total 5
+- #16353 closed 2024-04-29 PR: ENH: replace `try/except ImportError` blocks with `if HAS_X`
+- #7975 closed 2018-10-26 PR: Fix errors in kuiper_false_positive_probability
+- #8103 closed 2018-11-09 PR: Vectorize calculations in kuiper_false_positive_probability.
+- #7968 closed 2018-10-25 issue: kuiper_false_positive_probability can return negative probabilities
+- #6810 closed 2017-11-04 issue: Multiple scipy import errors in wheel build
+
+## `kuiper false positive probability`
+total 8
+- #12240 open 2021-10-11 issue: Significane level of the kuiper test
+- #16353 closed 2024-04-29 PR: ENH: replace `try/except ImportError` blocks with `if HAS_X`
+- #12833 closed 2022-02-08 issue: kuiper_two returns nan for fpp value
+- #7975 closed 2018-10-26 PR: Fix errors in kuiper_false_positive_probability
+- #8103 closed 2018-11-09 PR: Vectorize calculations in kuiper_false_positive_probability.
+- #7968 closed 2018-10-25 issue: kuiper_false_positive_probability can return negative probabilities
+- #6810 closed 2017-11-04 issue: Multiple scipy import errors in wheel build
+- #3724 closed 2015-04-24 PR: Implemented Kuiper test and some support functions
+
+## `kuiper_two`
+total 4
+- #12833 closed 2022-02-08 issue: kuiper_two returns nan for fpp value
+- #8104 closed 2018-11-09 PR: Cython implementation of kuiper_two.
+- #8098 closed 2018-11-09 issue: Fast implementation of kuiper_two
+- #6810 closed 2017-11-04 issue: Multiple scipy import errors in wheel build
+
+## `kuiper_two identical`
+total 1
+- #8098 closed 2018-11-09 issue: Fast implementation of kuiper_two
+
+## `kuiper_two complex`
+total 0
+
+## `kuiper complex probability`
+total 0
+
+## `kuiper fpp`
+total 8
+- #12244 open 2021-10-12 issue: D number in Astropy Kuiper test
+- #14846 closed 2023-05-18 issue: numpy-dev (1.25) deprecation for find_common_type and some __new__
+- #12833 closed 2022-02-08 issue: kuiper_two returns nan for fpp value
+- #7975 closed 2018-10-26 PR: Fix errors in kuiper_false_positive_probability
+- #8104 closed 2018-11-09 PR: Cython implementation of kuiper_two.
+- #7968 closed 2018-10-25 issue: kuiper_false_positive_probability can return negative probabilities
+- #8103 closed 2018-11-09 PR: Vectorize calculations in kuiper_false_positive_probability.
+- #3724 closed 2015-04-24 PR: Implemented Kuiper test and some support functions
+
+## `kuiper probability greater than 1`
+total 1
+- #1 closed 2011-07-30 PR: Doc layout
+
+## `kuiper small samples`
+total 0
+
+## `kuiper zero`
+total 1
+- #7975 closed 2018-10-26 PR: Fix errors in kuiper_false_positive_probability
+
+## `kuiper test`
+total 17
+- #12244 open 2021-10-12 issue: D number in Astropy Kuiper test
+- #12240 open 2021-10-11 issue: Significane level of the kuiper test
+- #14065 open 2022-11-29 issue: 2 Dimensional Kolmogorov-Smirnov test in astropy.stats (and 1D while we are at it)
+- #17037 closed 2024-09-19 issue: import kuiper raises a ValueError: numpy.dtype size changed, may indicate binary incompatibility
+- #16353 closed 2024-04-29 PR: ENH: replace `try/except ImportError` blocks with `if HAS_X`
+- #14846 closed 2023-05-18 issue: numpy-dev (1.25) deprecation for find_common_type and some __new__
+- #7975 closed 2018-10-26 PR: Fix errors in kuiper_false_positive_probability
+- #12159 closed 2021-09-10 PR: Backport PR #11962: Fix warnings with Python 3.10
+- #12076 closed 2021-08-18 issue: CDF of Von Mises distribution
+- #6979 closed 2017-12-13 issue: tests for Kuiper statistics
+- #8104 closed 2018-11-09 PR: Cython implementation of kuiper_two.
+- #8103 closed 2018-11-09 PR: Vectorize calculations in kuiper_false_positive_probability.
+
+## Commits touching astropy/stats/funcs.py that mention Kuiper
+- 23d74cd8d3 2018-11-12 Cython implementation of kuiper_two.
+- d71c2ce79d 2018-11-10 Vectorize calculations in kuiper_false_positive_probability.

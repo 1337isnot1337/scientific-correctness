@@ -1,0 +1,46 @@
+diff --git a/astropy/stats/funcs.py b/astropy/stats/funcs.py
+index 17b3a84..01ba5ef 100644
+--- a/astropy/stats/funcs.py
++++ b/astropy/stats/funcs.py
+@@ -1369,7 +1369,11 @@ def kuiper_false_positive_probability(D: float, N: float) -> float:
+     if D < 0.0 or D > 2.0:
+         raise ValueError("Must have 0<=D<=2 by definition of the Kuiper test")
+ 
+-    if D < 2.0 / N:
++    if D <= 1.0 / N:
++        # The Kuiper statistic of N points is never below 1/N, so a score of at
++        # most 1/N is always reached. The next formula only holds above 1/N.
++        return 1.0
++    elif D < 2.0 / N:
+         return 1.0 - factorial(N) * (D - 1.0 / N) ** (N - 1)
+     elif D < 3.0 / N:
+         k = -(N * D - 1.0) / 2.0
+diff --git a/astropy/stats/tests/test_funcs.py b/astropy/stats/tests/test_funcs.py
+index 06220de..7829190 100644
+--- a/astropy/stats/tests/test_funcs.py
++++ b/astropy/stats/tests/test_funcs.py
+@@ -869,6 +869,24 @@ def test_kuiper_false_positive_probability():
+     assert fpp == 0
+ 
+ 
++@pytest.mark.skipif(not HAS_SCIPY, reason="requires scipy")
++@pytest.mark.parametrize("N", [1, 1.5, 3, 5, 10, 20])
++def test_kuiper_false_positive_probability_below_minimum(N):
++    # The Kuiper statistic of N points is at least 1/N, so a score of at most
++    # 1/N has a false positive probability of exactly one.
++    for D in [0.0, 0.5 / N, 1.0 / N]:
++        assert funcs.kuiper_false_positive_probability(D, N) == 1.0
++
++
++@pytest.mark.skipif(not HAS_SCIPY, reason="requires scipy")
++@pytest.mark.parametrize("n", [2, 3, 6, 10, 20])
++def test_kuiper_two_identical_samples(n):
++    data = np.arange(n, dtype=float)
++    D, fpp = funcs.kuiper_two(data, data)
++    assert D == 0
++    assert fpp == 1.0
++
++
+ @pytest.mark.skipif(not HAS_SCIPY, reason="requires scipy")
+ def test_histogram():
+     from scipy.stats import chi2

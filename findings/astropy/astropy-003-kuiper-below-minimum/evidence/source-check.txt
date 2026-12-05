@@ -1,0 +1,17 @@
+Source verification, 2026-12-05 06:18 UTC
+
+main:   49b93477f921b42e10541771cf1525d27efc5fcb (2026-12-04)
+v8.0.3: b31ef844b284a16ce40ad44468de233ccf8be052 (2026-11-17)
+
+Function sources (SHA-1 of each function's text, extracted with ast):
+  kuiper_false_positive_probability: v8.0.3 122cbfb1dfa8, main 122cbfb1dfa8, identical (84 lines)
+  kuiper_two: v8.0.3 0048e5346043, main 0048e5346043, identical (38 lines)
+  kuiper: v8.0.3 04dcdd189fce, main 04dcdd189fce, identical (75 lines)
+
+First branch at main (astropy/stats/funcs.py):
+1369:    if D < 0.0 or D > 2.0:
+1370-        raise ValueError("Must have 0<=D<=2 by definition of the Kuiper test")
+1371-
+1372-    if D < 2.0 / N:
+1373-        return 1.0 - factorial(N) * (D - 1.0 / N) ** (N - 1)
+1374-    elif D < 3.0 / N:
