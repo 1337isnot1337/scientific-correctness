@@ -1,8 +1,8 @@
 # Review, December 23, 2026
 
-This review covers the 44 records that had no independent check. It also reruns the 43 records of the [December 4 audit](../audit-2026-12-04/README.md) on current development builds. Two findings have since been fixed upstream and a third in part. Four drafts had to be rebased, and the rebased patches still need a second reviewer.
+This review covers the 44 records that had no independent check. It also reruns the 43 records of the [December 4 audit](../audit-2026-12-04/README.md) on current development builds. Two findings have since been fixed upstream and a third in part, and eight have been reported there. Four drafts had to be rebased, and the rebased patches still need a second reviewer.
 
-An AI agent did this work. It wrote a separate randomized check for each new record and computed the expected values without using the record's own scripts. Prior-art searches were not repeated. The upstream histories of the affected files were read up to December 23.
+An AI agent did this work. It wrote a separate randomized check for each new record and computed the expected values without using the record's own scripts. For prior art it searched only for issues and pull requests opened since December 3. The earlier searches were not repeated.
 
 ## Method
 
@@ -109,6 +109,21 @@ The first draft leaves widely separated predictions wrong. The combined draft in
 ### STATSMODELS-003
 
 Probabilities such as j/N that are rounded in binary can still select the neighbouring observation. This affected 123 of 1,100 tables with zero-frequency rows after the draft, and 19 of 246 tables without such rows before and after. It is the separate rounding problem in [statsmodels #8667](https://github.com/statsmodels/statsmodels/issues/8667).
+
+## Upstream reports since December 3
+
+A search of each project's tracker for issues and pull requests opened since December 3 found these reports of the same errors. All were found on December 23.
+
+| Record | Report | What was checked |
+| --- | --- | --- |
+| [JAX-003](../../findings/jax/jax-003-midpoint-quantile-overflow/README.md) | [PR #43662](https://github.com/jax-ml/jax/pull/43662) by Vineeth-Varanasi, open | At `8d2a1194e`, the reproducer prints the expected values |
+| [NETWORKX-001](../../findings/networkx/networkx-001-average-neighbor-degree-multigraph/README.md) | [Issue #9170](https://github.com/networkx/networkx/issues/9170) by ZackaryLoevseth, closed by rossbar without a change | The reply says the semantics of parallel edges are not always well defined. The weighted example is below every neighbour degree under any reading |
+| [NUMPY-004](../../findings/numpy/numpy-004-weighted-quantile-endpoints/README.md) | [PR #33590](https://github.com/numpy/numpy/pull/33590) by nilparra-dev, open | At `db550a5ab`, the reproducer matches the exact values |
+| [NUMPY-005](../../findings/numpy/numpy-005-signed-bin-width/README.md) | [PR #33592](https://github.com/numpy/numpy/pull/33592) by tomfc23, closed without merging | Not run |
+| [SCIPY-011](../../findings/scipy/scipy-011-ttest-rel-integer-difference/README.md) | [Issue #27073](https://github.com/scipy/scipy/issues/27073) by lesshaste and [PR #27075](https://github.com/scipy/scipy/pull/27075) by ege-arhan, open | At `0cec6de11`, six narrow integer dtypes are right. int64 and uint64 are still wrong in 69 and 64 of 150 cases, and `mstats.ttest_rel` is unchanged |
+| [SKLEARN-002](../../findings/scikit-learn/sklearn-002-max-error-integers/README.md) | [Issue #35640](https://github.com/scikit-learn/scikit-learn/issues/35640) by lance-lii, open | No linked patch |
+| [SKLEARN-009](../../findings/scikit-learn/sklearn-009-integer-ranking/README.md) | [Issue #35738](https://github.com/scikit-learn/scikit-learn/issues/35738) by andreazulian17-bit, open. [PR #35801](https://github.com/scikit-learn/scikit-learn/pull/35801) by Abhhikumbhar, closed without merging | At `2d1331fed`, all seven integer dtypes are right |
+| [STATSMODELS-003](../../findings/statsmodels/statsmodels-003-quantile-zero-frequency/README.md) | [PR #11558](https://github.com/statsmodels/statsmodels/pull/11558) by nikolas-sapa, open | At `d5abe6bb5`, the same results as the draft |
 
 ## Audited records on December 23
 

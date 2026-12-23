@@ -36,4 +36,4 @@ The December 4 search covered issues, pull requests, indexed comments, release n
 
 ## Registry review
 
-Independent review is pending. [Review #78](https://github.com/1337isnot1337/scientific-correctness/issues/78)
+An independent review on December 23, 2026 confirmed the finding. [Review record](../../../archive/review-2026-12-23/README.md) · [Review #78](https://github.com/1337isnot1337/scientific-correctness/issues/78)
