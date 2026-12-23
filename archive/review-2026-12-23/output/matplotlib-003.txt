@@ -1,0 +1,17 @@
+### unpatched
+3.12.0.dev1094+gf0f561f78
+('no weights', 'complementary') plots with a wrong probability 0 of 293
+('no weights', 'ordinary') plots with a wrong probability 0 of 194
+('ordinary', 'complementary') plots with a wrong probability 4 of 306
+('ordinary', 'ordinary') plots with a wrong probability 0 of 215
+('wide', 'complementary') plots with a wrong probability 160 of 291
+('wide', 'ordinary') plots with a wrong probability 0 of 201
+
+### patched
+3.12.0.dev1094+gf0f561f78
+('no weights', 'complementary') plots with a wrong probability 0 of 293
+('no weights', 'ordinary') plots with a wrong probability 0 of 194
+('ordinary', 'complementary') plots with a wrong probability 0 of 306
+('ordinary', 'ordinary') plots with a wrong probability 0 of 215
+('wide', 'complementary') plots with a wrong probability 0 of 291
+('wide', 'ordinary') plots with a wrong probability 0 of 201

@@ -1,0 +1,15 @@
+### unpatched
+1.11.dev0
+f8 excluded up to 1e12 wrong distance 752 missing-overlap not NaN 0 of 14000
+f8 excluded up to 1e160 wrong distance 2470 missing-overlap not NaN 0 of 14000
+f4 excluded up to 1e6 wrong distance 857 missing-overlap not NaN 0 of 14000
+f4 excluded up to 1e25 wrong distance 1975 missing-overlap not NaN 0 of 14000
+imputer used the wrong donor 35 of 230
+
+### patched
+1.11.dev0
+f8 excluded up to 1e12 wrong distance 0 missing-overlap not NaN 0 of 14000
+f8 excluded up to 1e160 wrong distance 0 missing-overlap not NaN 0 of 14000
+f4 excluded up to 1e6 wrong distance 0 missing-overlap not NaN 0 of 14000
+f4 excluded up to 1e25 wrong distance 0 missing-overlap not NaN 0 of 14000
+imputer used the wrong donor 0 of 230

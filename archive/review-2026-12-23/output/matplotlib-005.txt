@@ -1,0 +1,77 @@
+### unpatched
+3.12.0.dev1094+gf0f561f78
+('float16', 'full range', 'Normalize') wrong 419 of 1134
+('float16', 'full range', 'Normalize.inverse') wrong 0 of 972
+('float16', 'full range', 'PowerNorm(2)') wrong 871 of 1134
+('float16', 'full range', 'PowerNorm(2).inverse') wrong 972 of 972
+('float16', 'half range', 'Normalize') wrong 0 of 1141
+('float16', 'half range', 'Normalize.inverse') wrong 0 of 978
+('float16', 'half range', 'PowerNorm(2)') wrong 0 of 1141
+('float16', 'half range', 'PowerNorm(2).inverse') wrong 0 of 978
+('float16', 'ordinary', 'Normalize') wrong 0 of 1190
+('float16', 'ordinary', 'Normalize.inverse') wrong 0 of 1020
+('float16', 'ordinary', 'PowerNorm(2)') wrong 0 of 1190
+('float16', 'ordinary', 'PowerNorm(2).inverse') wrong 0 of 1020
+('float32', 'full range', 'Normalize') wrong 438 of 1218
+('float32', 'full range', 'Normalize.inverse') wrong 0 of 1044
+('float32', 'full range', 'PowerNorm(2)') wrong 1044 of 1218
+('float32', 'full range', 'PowerNorm(2).inverse') wrong 1044 of 1044
+('float32', 'half range', 'Normalize') wrong 0 of 1134
+('float32', 'half range', 'Normalize.inverse') wrong 0 of 972
+('float32', 'half range', 'PowerNorm(2)') wrong 0 of 1134
+('float32', 'half range', 'PowerNorm(2).inverse') wrong 0 of 972
+('float32', 'ordinary', 'Normalize') wrong 0 of 1260
+('float32', 'ordinary', 'Normalize.inverse') wrong 0 of 1080
+('float32', 'ordinary', 'PowerNorm(2)') wrong 0 of 1260
+('float32', 'ordinary', 'PowerNorm(2).inverse') wrong 0 of 1080
+('float64', 'full range', 'Normalize') wrong 954 of 1113
+('float64', 'full range', 'Normalize.inverse') wrong 954 of 954
+('float64', 'full range', 'PowerNorm(2)') wrong 954 of 1113
+('float64', 'full range', 'PowerNorm(2).inverse') wrong 954 of 954
+('float64', 'half range', 'Normalize') wrong 0 of 1022
+('float64', 'half range', 'Normalize.inverse') wrong 0 of 876
+('float64', 'half range', 'PowerNorm(2)') wrong 0 of 1022
+('float64', 'half range', 'PowerNorm(2).inverse') wrong 0 of 876
+('float64', 'ordinary', 'Normalize') wrong 0 of 1127
+('float64', 'ordinary', 'Normalize.inverse') wrong 0 of 966
+('float64', 'ordinary', 'PowerNorm(2)') wrong 0 of 1127
+('float64', 'ordinary', 'PowerNorm(2).inverse') wrong 0 of 966
+
+### patched
+3.12.0.dev1094+gf0f561f78
+('float16', 'full range', 'Normalize') wrong 0 of 1134
+('float16', 'full range', 'Normalize.inverse') wrong 0 of 972
+('float16', 'full range', 'PowerNorm(2)') wrong 0 of 1134
+('float16', 'full range', 'PowerNorm(2).inverse') wrong 0 of 972
+('float16', 'half range', 'Normalize') wrong 0 of 1141
+('float16', 'half range', 'Normalize.inverse') wrong 0 of 978
+('float16', 'half range', 'PowerNorm(2)') wrong 0 of 1141
+('float16', 'half range', 'PowerNorm(2).inverse') wrong 0 of 978
+('float16', 'ordinary', 'Normalize') wrong 0 of 1190
+('float16', 'ordinary', 'Normalize.inverse') wrong 0 of 1020
+('float16', 'ordinary', 'PowerNorm(2)') wrong 0 of 1190
+('float16', 'ordinary', 'PowerNorm(2).inverse') wrong 0 of 1020
+('float32', 'full range', 'Normalize') wrong 0 of 1218
+('float32', 'full range', 'Normalize.inverse') wrong 0 of 1044
+('float32', 'full range', 'PowerNorm(2)') wrong 0 of 1218
+('float32', 'full range', 'PowerNorm(2).inverse') wrong 0 of 1044
+('float32', 'half range', 'Normalize') wrong 0 of 1134
+('float32', 'half range', 'Normalize.inverse') wrong 0 of 972
+('float32', 'half range', 'PowerNorm(2)') wrong 0 of 1134
+('float32', 'half range', 'PowerNorm(2).inverse') wrong 0 of 972
+('float32', 'ordinary', 'Normalize') wrong 0 of 1260
+('float32', 'ordinary', 'Normalize.inverse') wrong 0 of 1080
+('float32', 'ordinary', 'PowerNorm(2)') wrong 0 of 1260
+('float32', 'ordinary', 'PowerNorm(2).inverse') wrong 0 of 1080
+('float64', 'full range', 'Normalize') wrong 0 of 1113
+('float64', 'full range', 'Normalize.inverse') wrong 0 of 954
+('float64', 'full range', 'PowerNorm(2)') wrong 0 of 1113
+('float64', 'full range', 'PowerNorm(2).inverse') wrong 0 of 954
+('float64', 'half range', 'Normalize') wrong 0 of 1022
+('float64', 'half range', 'Normalize.inverse') wrong 0 of 876
+('float64', 'half range', 'PowerNorm(2)') wrong 0 of 1022
+('float64', 'half range', 'PowerNorm(2).inverse') wrong 0 of 876
+('float64', 'ordinary', 'Normalize') wrong 0 of 1127
+('float64', 'ordinary', 'Normalize.inverse') wrong 0 of 966
+('float64', 'ordinary', 'PowerNorm(2)') wrong 0 of 1127
+('float64', 'ordinary', 'PowerNorm(2).inverse') wrong 0 of 966

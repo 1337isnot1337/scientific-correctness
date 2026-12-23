@@ -1,0 +1,15 @@
+### unpatched
+2.1.0.dev0+git20261217.af57b4e unpatched/scipy/spatial/distance/__init__.py
+no weights wrong scalar/pdist/cdist [0, 0, 0] zero for a positive value [0, np.int64(0), np.int64(0)] of 600
+ordinary wrong scalar/pdist/cdist [6, 7, 7] zero for a positive value [0, np.int64(0), np.int64(0)] of 600
+wide wrong scalar/pdist/cdist [88, 88, 88] zero for a positive value [69, np.int64(69), np.int64(69)] of 600
+unit f2 wrong scalar/pdist/cdist [269, 0, 0] zero for a positive value [41, np.int64(0), np.int64(0)] of 600
+wide f4 wrong scalar/pdist/cdist [98, 31, 31] zero for a positive value [81, np.int64(28), np.int64(28)] of 600
+
+### patched
+2.1.0.dev0+git20261217.af57b4e patched/scipy/spatial/distance/__init__.py
+no weights wrong scalar/pdist/cdist [0, 0, 0] zero for a positive value [0, np.int64(0), np.int64(0)] of 600
+ordinary wrong scalar/pdist/cdist [0, 0, 0] zero for a positive value [0, np.int64(0), np.int64(0)] of 600
+wide wrong scalar/pdist/cdist [0, 0, 0] zero for a positive value [0, np.int64(0), np.int64(0)] of 600
+unit f2 wrong scalar/pdist/cdist [0, 0, 0] zero for a positive value [0, np.int64(0), np.int64(0)] of 600
+wide f4 wrong scalar/pdist/cdist [0, 0, 0] zero for a positive value [0, np.int64(0), np.int64(0)] of 600

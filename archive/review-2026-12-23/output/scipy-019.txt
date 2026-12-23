@@ -1,0 +1,17 @@
+### unpatched
+2.1.0.dev0+git20261217.af57b4e
+ordinary nonfinite 0 wrong 0 wrong sign 0 of 1500
+ordinary signed nonfinite 0 wrong 0 wrong sign 0 of 1500
+wide weights nonfinite 306 wrong 0 wrong sign 0 of 1500
+wide weights signed nonfinite 328 wrong 0 wrong sign 0 of 1500
+wide weights near 0 nonfinite 0 wrong 0 wrong sign 0 of 1500
+2.313261687518223 1000.6931471805599 (np.float64(-inf), np.float64(0.0)) inf (2.797710032406437+0.13986870647370514j) 1.6931471805599454 -inf inf
+
+### patched
+2.1.0.dev0+git20261217.af57b4e
+ordinary nonfinite 0 wrong 0 wrong sign 0 of 1500
+ordinary signed nonfinite 0 wrong 0 wrong sign 0 of 1500
+wide weights nonfinite 0 wrong 0 wrong sign 0 of 1500
+wide weights signed nonfinite 0 wrong 0 wrong sign 0 of 1500
+wide weights near 0 nonfinite 0 wrong 0 wrong sign 0 of 1500
+2.313261687518223 1000.6931471805599 (np.float64(-inf), np.float64(0.0)) inf (2.797710032406437+0.13986870647370514j) 1.6931471805599454 -inf inf

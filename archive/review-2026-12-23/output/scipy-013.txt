@@ -1,0 +1,19 @@
+### unpatched
+2.1.0.dev0+git20261217.af57b4e
+near 0 wrong statistic 552 negative or nan 1 wrong 5% decision 104 of 600 worst error 21
+near -1 wrong statistic 355 negative or nan 24 wrong 5% decision 22 of 600 worst error 1.1e+03
+interval edge wrong statistic 0 negative or nan 0 wrong 5% decision 0 of 600 worst error 1.2e-12
+ordinary wrong statistic 0 negative or nan 0 wrong 5% decision 0 of 600 worst error 4.6e-12
+named wrong statistic 0 negative or nan 0 wrong 5% decision 0 of 600 worst error 9.5e-13
+11.59636829845536 11.596369905058843 nan inf
+17.35278587488946 17.326289419594328
+
+### patched
+2.1.0.dev0+git20261217.af57b4e
+near 0 wrong statistic 0 negative or nan 0 wrong 5% decision 0 of 600 worst error 7.2e-15
+near -1 wrong statistic 0 negative or nan 0 wrong 5% decision 0 of 600 worst error 1.8e-14
+interval edge wrong statistic 0 negative or nan 0 wrong 5% decision 0 of 600 worst error 1.2e-12
+ordinary wrong statistic 0 negative or nan 0 wrong 5% decision 0 of 600 worst error 7.7e-13
+named wrong statistic 0 negative or nan 0 wrong 5% decision 0 of 600 worst error 9.5e-13
+11.596369895232574 11.596369905058843 nan inf
+17.326289419594197 17.326289419594328

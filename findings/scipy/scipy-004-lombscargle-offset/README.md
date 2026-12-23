@@ -61,4 +61,8 @@ normalized power due to a large additive offset in the measurements.
 Everything here remains local.
 [PR #21277](https://github.com/scipy/scipy/pull/21277) · [PR #21729 discussion](https://github.com/scipy/scipy/pull/21729#issuecomment-2438428491) · [PR #26725 diff](https://github.com/scipy/scipy/pull/26725/files) · [SciPy 1.15 release notes](https://docs.scipy.org/doc/scipy-1.15.0/release/1.15.0-notes.html) · [Search results](evidence/prior-art.txt)
 
+## Update, December 23, 2026
+
+SciPy has since moved `lombscargle` to the array API, and [the draft](fix.patch) calls NumPy directly. The [rebased patch](rebased-2026-12-23.patch) for main `ec6d71e11` makes the same shift with array API functions. All nine tests fail on main and pass with it, along with the 20 existing Lomb–Scargle tests. In a separate check against an exact weighted least-squares fit, offsets from 1e8 to 1e14 gave a wrong power in 298 of 298 cases before the patch and in none after it. [Review record](../../../archive/review-2026-12-23/README.md#audited-records-on-december-23) · [Output](../../../archive/review-2026-12-23/output/scipy-004.txt)
+
 [Review SCIPY-004](https://github.com/1337isnot1337/scientific-correctness/issues/27) · [Default-branch comparison](../../../prior-art/default-branches.md#scipy-004)

@@ -1,0 +1,11 @@
+### unpatched
+2.1.0.dev0+git20261217.af57b4e
+no offset differs by more than 1e-6 in 0 of 300 outside [0,1] 0 worst 1.9e-15
+offset 1e3 to 1e6 differs by more than 1e-6 in 8 of 299 outside [0,1] 0 worst 3.3e-06
+offset 1e8 to 1e14 differs by more than 1e-6 in 298 of 298 outside [0,1] 164 worst inf
+
+### rebased draft
+2.1.0.dev0+git20261217.af57b4e
+no offset differs by more than 1e-6 in 0 of 300 outside [0,1] 0 worst 2e-15
+offset 1e3 to 1e6 differs by more than 1e-6 in 0 of 299 outside [0,1] 0 worst 1.2e-15
+offset 1e8 to 1e14 differs by more than 1e-6 in 0 of 298 outside [0,1] 0 worst 1.5e-15

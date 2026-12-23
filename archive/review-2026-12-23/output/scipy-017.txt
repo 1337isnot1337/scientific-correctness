@@ -1,0 +1,23 @@
+### unpatched
+2.1.0.dev0+git20261217.af57b4e
+small ints wrong W1/energy/W1-2D [0, 0, 0] of 250
+epoch ns wrong W1/energy/W1-2D [249, 250, 204] of 250
+epoch lists wrong W1/energy/W1-2D [250, 250, 201] of 250
+2^53 wrong W1/energy/W1-2D [163, 176, 145] of 250
+uint64 top wrong W1/energy/W1-2D [250, 250, 206] of 250
+signed ends wrong W1/energy/W1-2D [0, 0, 0] of 60
+uint8 wrong W1/energy/W1-2D [0, 0, 0] of 250
+floats wrong W1/energy/W1-2D [0, 0, 0] of 250
+5.0 0.25 1.0000000000000002 inf 0.5
+
+### patched
+2.1.0.dev0+git20261217.af57b4e
+small ints wrong W1/energy/W1-2D [0, 0, 0] of 250
+epoch ns wrong W1/energy/W1-2D [0, 0, 0] of 250
+epoch lists wrong W1/energy/W1-2D [0, 0, 0] of 250
+2^53 wrong W1/energy/W1-2D [0, 0, 0] of 250
+uint64 top wrong W1/energy/W1-2D [0, 0, 0] of 250
+signed ends wrong W1/energy/W1-2D [0, 0, 0] of 60
+uint8 wrong W1/energy/W1-2D [0, 0, 0] of 250
+floats wrong W1/energy/W1-2D [0, 0, 0] of 250
+5.0 0.25 1.0000000000000002 inf 0.5

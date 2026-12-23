@@ -1,0 +1,11 @@
+### unpatched
+2.1.0.dev0+git20261217.af57b4e
+closed form confirmed by direct summation
+wrong variance 855 wrong kurtosis 155 kurtosis below 3 or nan 155 of 1500
+(array([3., 3.]), array([1.84134719, 0.36203083]), array([0., 0.]), array([3.54308063, 5.76219569])) 2.963534189184372 22.18470399813146
+
+### patched
+2.1.0.dev0+git20261217.af57b4e
+closed form confirmed by direct summation
+wrong variance 0 wrong kurtosis 0 kurtosis below 3 or nan 0 of 1500
+(array([3., 3.]), array([1.84134719, 0.36203083]), array([0., 0.]), array([3.54308063, 5.76219569])) 2.963534189184373 22.184703998131454

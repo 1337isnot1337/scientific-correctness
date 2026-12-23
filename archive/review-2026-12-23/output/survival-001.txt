@@ -1,0 +1,11 @@
+### unpatched main
+survival 3.8.12 with brier from unpatched/brier.R 
+at an observed time : wrong 0 of 6764 horizons, errors 0 
+just after an observed time : wrong 2405 of 5377 horizons, errors 0 
+midway or later : wrong 37 of 5377 horizons, errors 0
+
+### patched
+survival 3.8.12 with brier from patched/brier.R 
+at an observed time : wrong 0 of 6764 horizons, errors 0 
+just after an observed time : wrong 0 of 5377 horizons, errors 0 
+midway or later : wrong 0 of 5377 horizons, errors 0

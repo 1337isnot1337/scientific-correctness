@@ -1,0 +1,13 @@
+### unpatched
+1.11.dev0
+unit wrong median error 0 wrong D2 0 wrong percentile 0 sorted routine 0 of 1200
+scale 2^-54 wrong median error 728 wrong D2 728 wrong percentile 690 sorted routine 692 of 1200
+scale 2^-200..200 wrong median error 319 wrong D2 319 wrong percentile 286 sorted routine 284 of 1200
+1.0 0.5 [[1.0, 3.0], [2.0, 4.0]]
+
+### patched
+1.11.dev0
+unit wrong median error 0 wrong D2 0 wrong percentile 0 sorted routine 0 of 1200
+scale 2^-54 wrong median error 0 wrong D2 0 wrong percentile 0 sorted routine 0 of 1200
+scale 2^-200..200 wrong median error 0 wrong D2 0 wrong percentile 0 sorted routine 0 of 1200
+1.0 0.5 [[1.0, 3.0], [2.0, 4.0]]

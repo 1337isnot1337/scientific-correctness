@@ -1,0 +1,17 @@
+### unpatched
+1.11.dev0
+unit wrong 0 returned zero 0 of 400 worst 6.6e-15
+1e-9 wrong 400 returned zero 400 of 400 worst 1.0e+00
+1e-6..1e-12 wrong 248 returned zero 248 of 400 worst 1.0e+00
+1e+-170 wrong 400 returned zero 208 of 400 worst 1.0e+00
+1e4..1e9 wrong 0 returned zero 0 of 400 worst 4.9e-14
+0.0 0.0 0.4215045210537382
+
+### patched
+1.11.dev0
+unit wrong 0 returned zero 0 of 400 worst 4.4e-16
+1e-9 wrong 0 returned zero 0 of 400 worst 4.4e-16
+1e-6..1e-12 wrong 0 returned zero 0 of 400 worst 1.0e-15
+1e+-170 wrong 0 returned zero 0 of 400 worst 6.7e-16
+1e4..1e9 wrong 0 returned zero 0 of 400 worst 7.8e-16
+0.0 0.0 0.4215045177869903

@@ -1,0 +1,19 @@
+### unpatched main
+3.16.0a3+dev unpatched/one/statistics.py
+reference vs direct integration 1.7983010816878289e-06
+ordinary relative error above 1e-9: 0 of 400 worst 1.3e-15 outside [0,1]: 0 asymmetric: 0
+close widths relative error above 1e-9: 92 of 400 worst 0.009 outside [0,1]: 0 asymmetric: 0
+adjacent widths relative error above 1e-9: 400 of 400 worst 19 outside [0,1]: 0 asymmetric: 0
+offset relative error above 1e-9: 189 of 400 worst 0.12 outside [0,1]: 0 asymmetric: 0
+tiny ratio relative error above 1e-9: 266 of 400 worst 1 outside [0,1]: 0 asymmetric: 0
+[0.46719279265744396, 3.167124183378611e-05] [0.45325470475373647, 1.9731752900754045e-09]
+
+### patched
+3.16.0a3+dev patched/one/statistics.py
+reference vs direct integration 1.7983010816878289e-06
+ordinary relative error above 1e-9: 0 of 400 worst 6.3e-16 outside [0,1]: 0 asymmetric: 0
+close widths relative error above 1e-9: 0 of 400 worst 1.2e-15 outside [0,1]: 0 asymmetric: 0
+adjacent widths relative error above 1e-9: 0 of 400 worst 1.1e-15 outside [0,1]: 0 asymmetric: 0
+offset relative error above 1e-9: 0 of 400 worst 7.6e-16 outside [0,1]: 0 asymmetric: 0
+tiny ratio relative error above 1e-9: 0 of 400 worst 5.2e-16 outside [0,1]: 0 asymmetric: 0
+[0.4532547047537364, 1.9731752900754024e-09] [0.45325470475373647, 1.9731752900754045e-09]

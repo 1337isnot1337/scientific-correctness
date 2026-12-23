@@ -1,0 +1,19 @@
+### unpatched
+9.0.0.dev89+g859c5de84
+D<=1/N not equal to one: 1962 of 3000
+jump just above 1/N for N in 1..39: 1
+    8 1.3 reported 0.9999957952575683 simulated 1.0
+    13 1.7 reported 0.9999963005550522 simulated 1.0
+disagreements with simulation above 1/N: 2 of 20
+interleaved (n, D, reported, exact): [(2, 0.5, np.float64(0.0), 1.0), (3, 0.3333, np.complex128(1-0.7674950309598664j), 1.0), (4, 0.25, np.float64(1.5), 1.0)]
+identical samples: [(1, np.complex128(1+0.6266570686577502j)), (2, np.float64(0.0)), (3, np.complex128(0.9999999999999999-1.0854018818374014j)), (6, np.float64(0.33333333333333337)), (10, np.float64(0.8079999999999999)), (20, np.float64(1.0036288))]
+
+### patched
+9.0.0.dev89+g859c5de84
+D<=1/N not equal to one: 0 of 3000
+jump just above 1/N for N in 1..39: 1
+    8 1.3 reported 0.9999957952575683 simulated 1.0
+    13 1.7 reported 0.9999963005550522 simulated 1.0
+disagreements with simulation above 1/N: 2 of 20
+interleaved (n, D, reported, exact): [(2, 0.5, 1.0, 1.0), (3, 0.3333, 1.0, 1.0), (4, 0.25, 1.0, 1.0)]
+identical samples: [(1, 1.0), (2, 1.0), (3, 1.0), (6, 1.0), (10, 1.0), (20, 1.0)]

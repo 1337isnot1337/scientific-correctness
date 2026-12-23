@@ -1,0 +1,11 @@
+### NumPy 2.6.0rc1, before the upstream fix
+2.6.0rc1
+linear slope wrong by byte order {'=': 0, 'S': 549} of 1500
+
+### NumPy 2.5.5, which still rounds large coordinates in either byte order
+2.5.5
+linear slope wrong by byte order {'=': 299, 'S': 299} of 1500
+
+### December 19 nightly, unpatched
+2.7.0.dev0+git20261219.46adbee
+linear slope wrong by byte order {'=': 0, 'S': 0} of 1500

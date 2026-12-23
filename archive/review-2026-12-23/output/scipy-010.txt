@@ -1,0 +1,9 @@
+### unpatched
+2.1.0.dev0+git20261217.af57b4e
+coincident off-sphere accepted 500 rejected 0 ; coincident unit points altered 0
+(1, 2) [[1.0, 0.0], [0.7071067811865476, 0.7071067811865475]]
+
+### patched
+2.1.0.dev0+git20261217.af57b4e
+coincident off-sphere accepted 0 rejected 500 ; coincident unit points altered 0
+(1, 2) [[1.0, 0.0], [0.7071067811865476, 0.7071067811865475]]

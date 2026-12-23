@@ -1,0 +1,89 @@
+### unpatched
+9.0.0.dev89+g859c5de84
+('f4', 'column', 'mean') wrong 0 of 53 
+('f4', 'column', 'min') wrong 0 of 53 
+('f4', 'column', 'sum') wrong 0 of 39 
+('f4', 'quantity', 'mean') wrong 0 of 57 
+('f4', 'quantity', 'min') wrong 0 of 43 
+('f4', 'quantity', 'sum') wrong 0 of 51 
+('f8', 'column', 'mean') wrong 0 of 53 
+('f8', 'column', 'min') wrong 0 of 58 
+('f8', 'column', 'sum') wrong 0 of 49 
+('f8', 'quantity', 'mean') wrong 0 of 54 
+('f8', 'quantity', 'min') wrong 0 of 54 
+('f8', 'quantity', 'sum') wrong 0 of 19 
+('i1', 'column', 'mean') wrong 9 of 36 ([126, 125, 123, 122, 127], '124')
+('i1', 'column', 'min') wrong 0 of 51 
+('i1', 'column', 'sum') wrong 8 of 36 ([124, 122], '-10')
+('i1', 'quantity', 'mean') wrong 47 of 57 TypeError: cannot convert value type to array type without precision lo
+('i1', 'quantity', 'min') wrong 13 of 39 ([], '0')
+('i1', 'quantity', 'sum') wrong 30 of 51 ([], '0')
+('i2', 'column', 'mean') wrong 17 of 55 ([32763, 32763, 32767], '32764')
+('i2', 'column', 'min') wrong 0 of 47 
+('i2', 'column', 'sum') wrong 4 of 40 ([32766, 32763, 32764, 32766, 32766, 32762, 32765, 32764, 32767], '32739')
+('i2', 'quantity', 'mean') wrong 31 of 35 TypeError: cannot convert value type to array type without precision lo
+('i2', 'quantity', 'min') wrong 8 of 31 ([], '0')
+('i2', 'quantity', 'sum') wrong 32 of 60 TypeError: cannot convert value type to array type without precision lo
+('i4', 'column', 'mean') wrong 17 of 70 ([-313457673, -438971719, -432185264, 363815710, -377332677], '-239626324')
+('i4', 'column', 'min') wrong 0 of 41 
+('i4', 'column', 'sum') wrong 12 of 61 ([2147483646, 2147483643, 2147483646], '2147483639')
+('i4', 'quantity', 'mean') wrong 32 of 35 ([], '-2147483648')
+('i4', 'quantity', 'min') wrong 15 of 64 ([], '-2147483648')
+('i4', 'quantity', 'sum') wrong 40 of 82 TypeError: cannot convert value type to array type without precision lo
+('i8', 'column', 'mean') wrong 18 of 57 ([-111691611710, 848215303759], '368261846024')
+('i8', 'column', 'min') wrong 0 of 75 
+('i8', 'column', 'sum') wrong 0 of 71 
+('i8', 'quantity', 'mean') wrong 42 of 48 TypeError: cannot convert value type to array type without precision lo
+('i8', 'quantity', 'min') wrong 14 of 53 ([], '-9223372036854775808')
+('i8', 'quantity', 'sum') wrong 7 of 40 ([], '-9223372036854775808')
+('u1', 'column', 'mean') wrong 28 of 73 ([254, 250, 251, 251], '251')
+('u1', 'column', 'min') wrong 0 of 36 
+('u1', 'column', 'sum') wrong 2 of 47 ([12, 17, 9, 30, 33, 41, 50, 57, 7, 11], '11')
+('u1', 'quantity', 'mean') wrong 19 of 49 ([], '0')
+('u1', 'quantity', 'min') wrong 22 of 63 ([], '0')
+('u1', 'quantity', 'sum') wrong 9 of 41 ([], '0')
+
+### patched
+9.0.0.dev89+g859c5de84
+('f4', 'column', 'mean') wrong 0 of 53 
+('f4', 'column', 'min') wrong 0 of 53 
+('f4', 'column', 'sum') wrong 0 of 39 
+('f4', 'quantity', 'mean') wrong 0 of 57 
+('f4', 'quantity', 'min') wrong 0 of 43 
+('f4', 'quantity', 'sum') wrong 0 of 51 
+('f8', 'column', 'mean') wrong 0 of 53 
+('f8', 'column', 'min') wrong 0 of 58 
+('f8', 'column', 'sum') wrong 0 of 49 
+('f8', 'quantity', 'mean') wrong 0 of 54 
+('f8', 'quantity', 'min') wrong 0 of 54 
+('f8', 'quantity', 'sum') wrong 0 of 19 
+('i1', 'column', 'mean') wrong 0 of 36 
+('i1', 'column', 'min') wrong 0 of 51 
+('i1', 'column', 'sum') wrong 0 of 36 
+('i1', 'quantity', 'mean') wrong 0 of 57 
+('i1', 'quantity', 'min') wrong 0 of 39 
+('i1', 'quantity', 'sum') wrong 0 of 51 
+('i2', 'column', 'mean') wrong 0 of 55 
+('i2', 'column', 'min') wrong 0 of 47 
+('i2', 'column', 'sum') wrong 0 of 40 
+('i2', 'quantity', 'mean') wrong 0 of 35 
+('i2', 'quantity', 'min') wrong 0 of 31 
+('i2', 'quantity', 'sum') wrong 0 of 60 
+('i4', 'column', 'mean') wrong 0 of 70 
+('i4', 'column', 'min') wrong 0 of 41 
+('i4', 'column', 'sum') wrong 0 of 61 
+('i4', 'quantity', 'mean') wrong 0 of 35 
+('i4', 'quantity', 'min') wrong 0 of 64 
+('i4', 'quantity', 'sum') wrong 0 of 82 
+('i8', 'column', 'mean') wrong 0 of 57 
+('i8', 'column', 'min') wrong 0 of 75 
+('i8', 'column', 'sum') wrong 0 of 71 
+('i8', 'quantity', 'mean') wrong 0 of 48 
+('i8', 'quantity', 'min') wrong 0 of 53 
+('i8', 'quantity', 'sum') wrong 0 of 40 
+('u1', 'column', 'mean') wrong 0 of 73 
+('u1', 'column', 'min') wrong 0 of 36 
+('u1', 'column', 'sum') wrong 0 of 47 
+('u1', 'quantity', 'mean') wrong 0 of 49 
+('u1', 'quantity', 'min') wrong 0 of 63 
+('u1', 'quantity', 'sum') wrong 0 of 41

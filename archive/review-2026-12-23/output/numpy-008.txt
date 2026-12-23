@@ -1,0 +1,23 @@
+### unpatched
+site-packages/numpy/lib/_histograms_impl.py:908: RuntimeWarning: invalid value encountered in divide
+  return n / db / n.sum(), bin_edges
+2.7.0.dev0+git20261219.46adbee
+D 1 exp span 1 weight span 3 wrong(>1e-12): 0 of 400; worst 2.220446049250313e-16
+D 3 exp span 2 weight span 3 wrong(>1e-12): 0 of 400; worst 2.220446049250313e-16
+D 1 exp span 500 weight span 480 wrong(>1e-12): 0 of 400; worst 2.220446049250313e-16
+D 2 exp span 500 weight span 480 wrong(>1e-12): 15 of 400; worst inf
+D 4 exp span 250 weight span 480 wrong(>1e-12): 1 of 400; worst inf
+ordinary hash bf4637986743e19a
+[0.4+0.2j 0.6-0.2j] [nan nan] [0.66666667 0.        ]
+
+### patched
+patched/numpy/lib/_histograms_impl.py:698: RuntimeWarning: invalid value encountered in divide
+  return density / total
+2.7.0.dev0+git20261219.46adbee
+D 1 exp span 1 weight span 3 wrong(>1e-12): 0 of 400; worst 2.220446049250313e-16
+D 3 exp span 2 weight span 3 wrong(>1e-12): 0 of 400; worst 2.220446049250313e-16
+D 1 exp span 500 weight span 480 wrong(>1e-12): 0 of 400; worst 2.220446049250313e-16
+D 2 exp span 500 weight span 480 wrong(>1e-12): 0 of 400; worst 2.220446049250313e-16
+D 4 exp span 250 weight span 480 wrong(>1e-12): 0 of 400; worst 2.220446049250313e-16
+ordinary hash bf4637986743e19a
+[0.4+0.2j 0.6-0.2j] [nan nan] [0.66666667 0.        ]
