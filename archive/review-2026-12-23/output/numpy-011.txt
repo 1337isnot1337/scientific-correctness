@@ -1,0 +1,11 @@
+### unpatched
+2.7.0.dev0+git20261219.46adbee
+complex64 wrong 43 (accepted distant 43 , ordinary scale 0 ) of 6000
+complex128 wrong 42 (accepted distant 42 , ordinary scale 0 ) of 6000
+True [ True  True  True  True] [ True False] <class 'numpy.bool'>
+
+### patched
+2.7.0.dev0+git20261219.46adbee
+complex64 wrong 0 (accepted distant 0 , ordinary scale 0 ) of 6000
+complex128 wrong 0 (accepted distant 0 , ordinary scale 0 ) of 6000
+True [ True  True  True  True] [ True False] <class 'numpy.bool'>

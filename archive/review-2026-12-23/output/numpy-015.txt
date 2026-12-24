@@ -1,0 +1,7 @@
+### unpatched
+2.7.0.dev0+git20261219.46adbee
+returned grid is not a minimiser in 111 of 149 [('0', '1', 10, 'returned', 2, 'best', 1), ('0', '2', 23, 'returned', 17, 'best', 8), ('1/4', '3/4', 13, 'returned', 4, 'best', 2)]
+
+### patched
+2.7.0.dev0+git20261219.46adbee
+returned grid is not a minimiser in 0 of 149 []

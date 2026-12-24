@@ -1,0 +1,17 @@
+### unpatched
+3.2.0.dev0+984.gda086f8
+('float32', 'near one') wrong 1997 of 2056 worst scaled error 9e-08
+('float32', 'ordinary') wrong 1303 of 2008 worst scaled error 7.1e-08
+('float32', 'wide') wrong 1279 of 2036 worst scaled error 9
+('float64', 'near one') wrong 0 of 2060 worst scaled error 3.2e-16
+('float64', 'ordinary') wrong 0 of 1888 worst scaled error 2.3e-16
+('float64', 'wide') wrong 165 of 1952 worst scaled error 9
+
+### patched
+3.2.0.dev0+984.gda086f8
+('float32', 'near one') wrong 0 of 2056 worst scaled error 2.3e-16
+('float32', 'ordinary') wrong 0 of 2008 worst scaled error 2e-16
+('float32', 'wide') wrong 0 of 2036 worst scaled error 2e-16
+('float64', 'near one') wrong 0 of 2060 worst scaled error 3.2e-16
+('float64', 'ordinary') wrong 0 of 1888 worst scaled error 2.3e-16
+('float64', 'wide') wrong 165 of 1952 worst scaled error 9

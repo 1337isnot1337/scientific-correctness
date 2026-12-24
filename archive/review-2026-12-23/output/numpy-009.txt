@@ -1,0 +1,31 @@
+### unpatched
+2.7.0.dev0+git20261219.46adbee unpatched/numpy/__init__.py
+complex64 ordinary wrong 0 of 1500 worst abs error 8.2e-08
+complex64 top of range wrong 40 of 1500 worst abs error 1
+complex64 subnormal wrong 970 of 1500 worst abs error 0.29
+complex64 any wrong 89 of 1500 worst abs error 0.55
+complex128 ordinary wrong 0 of 1500 worst abs error 1.6e-16
+complex128 top of range wrong 32 of 1500 worst abs error 1
+complex128 subnormal wrong 1290 of 1500 worst abs error 0.29
+complex128 any wrong 31 of 1500 worst abs error 0.051
+clongdouble ordinary wrong 0 of 1500 worst abs error 7.2e-20
+clongdouble top of range wrong 38 of 1500 worst abs error 0.99
+clongdouble subnormal wrong 1308 of 1500 worst abs error 0.29
+clongdouble any wrong 1 of 1500 worst abs error 1.4e-15
+[0j, (0.6-0.8j), (1+0j), (nan+nanj), (nan+nanj), 0j, (1+0j)]
+
+### patched
+2.7.0.dev0+git20261219.46adbee patched/numpy/__init__.py
+complex64 ordinary wrong 0 of 1500 worst abs error 8.2e-08
+complex64 top of range wrong 0 of 1500 worst abs error 8.4e-08
+complex64 subnormal wrong 0 of 1500 worst abs error 8.7e-08
+complex64 any wrong 0 of 1500 worst abs error 8e-08
+complex128 ordinary wrong 0 of 1500 worst abs error 1.6e-16
+complex128 top of range wrong 0 of 1500 worst abs error 1.6e-16
+complex128 subnormal wrong 0 of 1500 worst abs error 1.6e-16
+complex128 any wrong 0 of 1500 worst abs error 1.6e-16
+clongdouble ordinary wrong 0 of 1500 worst abs error 7.2e-20
+clongdouble top of range wrong 0 of 1500 worst abs error 8e-20
+clongdouble subnormal wrong 0 of 1500 worst abs error 8e-20
+clongdouble any wrong 0 of 1500 worst abs error 7.2e-20
+[0j, (0.6-0.8j), (1+0j), (nan+nanj), (nan+nanj), 0j, (1+0j)]

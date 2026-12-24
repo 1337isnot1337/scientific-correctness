@@ -1,0 +1,27 @@
+### unpatched
+2.1.0.dev0+git20261217.af57b4e
+small ints wrong theil/siegel/mstats theil/mstats siegel [0, 0, 0, 0] of 300
+epoch x, float y wrong theil/siegel/mstats theil/mstats siegel [300, 300, 300, 300] of 300
+epoch x, int y wrong theil/siegel/mstats theil/mstats siegel [300, 300, 300, 300] of 300
+epoch y wrong theil/siegel/mstats theil/mstats siegel [296, 295, 296, 295] of 300
+uint64 top x wrong theil/siegel/mstats theil/mstats siegel [298, 298, 298, 296] of 300
+int64 extremes wrong theil/siegel/mstats theil/mstats siegel [0, 0, 0, 0] of 300
+uint8 y wrong theil/siegel/mstats theil/mstats siegel [0, 0, 0, 0] of 300
+floats wrong theil/siegel/mstats theil/mstats siegel [0, 0, 0, 0] of 300
+float32 wrong theil/siegel/mstats theil/mstats siegel [282, 275, 0, 0] of 300
+nan nan nan
+TheilslopesResult(slope=np.float64(1.1666666666666665), intercept=np.float64(0.7500000000000002), low_slope=np.float64(-1.0), high_slope=np.float64(3.0)) SiegelslopesResult(slope=np.float64(1.1666666666666665), intercept=np.float64(1.2500000000000002)) [ 3. 11. 19.]
+
+### patched
+2.1.0.dev0+git20261217.af57b4e
+small ints wrong theil/siegel/mstats theil/mstats siegel [0, 0, 0, 0] of 300
+epoch x, float y wrong theil/siegel/mstats theil/mstats siegel [0, 0, 0, 0] of 300
+epoch x, int y wrong theil/siegel/mstats theil/mstats siegel [0, 0, 0, 0] of 300
+epoch y wrong theil/siegel/mstats theil/mstats siegel [0, 0, 0, 0] of 300
+uint64 top x wrong theil/siegel/mstats theil/mstats siegel [0, 0, 0, 0] of 300
+int64 extremes wrong theil/siegel/mstats theil/mstats siegel [0, 0, 0, 0] of 300
+uint8 y wrong theil/siegel/mstats theil/mstats siegel [0, 0, 0, 0] of 300
+floats wrong theil/siegel/mstats theil/mstats siegel [0, 0, 0, 0] of 300
+float32 wrong theil/siegel/mstats theil/mstats siegel [282, 275, 0, 0] of 300
+1.0 1.0 nan
+TheilslopesResult(slope=np.float64(1.1666666666666665), intercept=np.float64(0.7500000000000002), low_slope=np.float64(-1.0), high_slope=np.float64(3.0)) SiegelslopesResult(slope=np.float64(1.1666666666666665), intercept=np.float64(1.2500000000000002)) [ 3. 11. 19.]

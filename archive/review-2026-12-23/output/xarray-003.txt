@@ -1,0 +1,62 @@
+### unpatched main
+2026.12.1.dev78+g9e82a1087
+('y bool', 'x float', 'full') wrong 0 of 35 
+('y bool', 'x float', 'small') wrong 0 of 36 
+('y bool', 'x signed', 'full') wrong 1 of 73 
+('y bool', 'x signed', 'small') wrong 0 of 101 
+('y bool', 'x unsigned', 'full') wrong 32 of 73 
+('y bool', 'x unsigned', 'small') wrong 37 of 83 ('?', 'u8', [True, True, False, False, False, False], [9, 5, 4, 3, 2, 0], 2.7670116110564327e+19, -4.5)
+('y float', 'x float', 'full') wrong 0 of 50 
+('y float', 'x float', 'small') wrong 0 of 68 
+('y float', 'x signed', 'full') wrong 5 of 167 
+('y float', 'x signed', 'small') wrong 0 of 178 
+('y float', 'x unsigned', 'full') wrong 78 of 161 
+('y float', 'x unsigned', 'small') wrong 84 of 165 ('f8', 'u8', [58.0, 29.0, -31.0, 10.0, 62.0, 84.0], [9, 7, 5, 4, 2, 1], 2.600990914393047e+21, -219.5)
+('y int', 'x float', 'full') wrong 0 of 201 
+('y int', 'x float', 'small') wrong 0 of 209 
+('y int', 'x signed', 'full') wrong 14 of 613 
+('y int', 'x signed', 'small') wrong 0 of 600 
+('y int', 'x unsigned', 'full') wrong 289 of 591 
+('y int', 'x unsigned', 'small') wrong 298 of 596 ('u1', 'u1', [2, 9, 8, 5], [8, 6, 3, 0], 5192.0, -56.0)
+
+### original draft
+2026.12.1.dev78+g9e82a1087
+('y bool', 'x float', 'full') wrong 0 of 35 
+('y bool', 'x float', 'small') wrong 0 of 36 
+('y bool', 'x signed', 'full') wrong 0 of 73 
+('y bool', 'x signed', 'small') wrong 0 of 101 
+('y bool', 'x unsigned', 'full') wrong 0 of 73 
+('y bool', 'x unsigned', 'small') wrong 0 of 83 
+('y float', 'x float', 'full') wrong 0 of 50 
+('y float', 'x float', 'small') wrong 0 of 68 
+('y float', 'x signed', 'full') wrong 0 of 167 
+('y float', 'x signed', 'small') wrong 0 of 178 
+('y float', 'x unsigned', 'full') wrong 0 of 161 
+('y float', 'x unsigned', 'small') wrong 0 of 165 
+('y int', 'x float', 'full') wrong 0 of 201 
+('y int', 'x float', 'small') wrong 0 of 209 
+('y int', 'x signed', 'full') wrong 0 of 613 
+('y int', 'x signed', 'small') wrong 0 of 600 
+('y int', 'x unsigned', 'full') wrong 0 of 591 
+('y int', 'x unsigned', 'small') wrong 0 of 596
+
+### rebased draft
+2026.12.1.dev78+g9e82a1087
+('y bool', 'x float', 'full') wrong 0 of 35 
+('y bool', 'x float', 'small') wrong 0 of 36 
+('y bool', 'x signed', 'full') wrong 0 of 73 
+('y bool', 'x signed', 'small') wrong 0 of 101 
+('y bool', 'x unsigned', 'full') wrong 0 of 73 
+('y bool', 'x unsigned', 'small') wrong 0 of 83 
+('y float', 'x float', 'full') wrong 0 of 50 
+('y float', 'x float', 'small') wrong 0 of 68 
+('y float', 'x signed', 'full') wrong 0 of 167 
+('y float', 'x signed', 'small') wrong 0 of 178 
+('y float', 'x unsigned', 'full') wrong 0 of 161 
+('y float', 'x unsigned', 'small') wrong 0 of 165 
+('y int', 'x float', 'full') wrong 0 of 201 
+('y int', 'x float', 'small') wrong 0 of 209 
+('y int', 'x signed', 'full') wrong 0 of 613 
+('y int', 'x signed', 'small') wrong 0 of 600 
+('y int', 'x unsigned', 'full') wrong 0 of 591 
+('y int', 'x unsigned', 'small') wrong 0 of 596

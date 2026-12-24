@@ -1,0 +1,23 @@
+### unpatched
+1.11.dev0
+u1 wrong DCG/NDCG/LRAP [np.int64(169), np.int64(169), 135] of 250
+i1 wrong DCG/NDCG/LRAP [np.int64(113), np.int64(113), 106] of 250
+u2 wrong DCG/NDCG/LRAP [np.int64(176), np.int64(176), 145] of 250
+i4 wrong DCG/NDCG/LRAP [np.int64(125), np.int64(125), 113] of 250
+u4 wrong DCG/NDCG/LRAP [np.int64(173), np.int64(173), 152] of 250
+i8 wrong DCG/NDCG/LRAP [np.int64(116), np.int64(116), 100] of 250
+u8 wrong DCG/NDCG/LRAP [np.int64(159), np.int64(159), 135] of 250
+f4 wrong DCG/NDCG/LRAP [np.int64(0), np.int64(0), 0] of 250
+f8 wrong DCG/NDCG/LRAP [np.int64(0), np.int64(0), 0] of 250
+
+### patched
+1.11.dev0
+u1 wrong DCG/NDCG/LRAP [np.int64(0), np.int64(0), 0] of 250
+i1 wrong DCG/NDCG/LRAP [np.int64(0), np.int64(0), 0] of 250
+u2 wrong DCG/NDCG/LRAP [np.int64(0), np.int64(0), 0] of 250
+i4 wrong DCG/NDCG/LRAP [np.int64(0), np.int64(0), 0] of 250
+u4 wrong DCG/NDCG/LRAP [np.int64(0), np.int64(0), 0] of 250
+i8 wrong DCG/NDCG/LRAP [np.int64(0), np.int64(0), 0] of 250
+u8 wrong DCG/NDCG/LRAP [np.int64(0), np.int64(0), 0] of 250
+f4 wrong DCG/NDCG/LRAP [np.int64(0), np.int64(0), 0] of 250
+f8 wrong DCG/NDCG/LRAP [np.int64(0), np.int64(0), 0] of 250

@@ -1,0 +1,21 @@
+### unpatched
+2.7.0.dev0+git20261219.46adbee
+float16 -> float32 wrong 366 of 400 dtype float32
+float16 -> float64 wrong 398 of 400 dtype float64
+float32 -> float64 wrong 400 of 400 dtype float64
+complex64 -> complex128 wrong 400 of 400 dtype complex128
+float64 -> None wrong 0 of 400 dtype float64
+float32 -> None wrong 0 of 400 dtype float32
+float64 -> float32 wrong 0 of 400 dtype float32
+float16 -> float16 wrong 0 of 399 dtype float16
+
+### patched
+2.7.0.dev0+git20261219.46adbee
+float16 -> float32 wrong 0 of 400 dtype float32
+float16 -> float64 wrong 0 of 400 dtype float64
+float32 -> float64 wrong 0 of 400 dtype float64
+complex64 -> complex128 wrong 0 of 400 dtype complex128
+float64 -> None wrong 0 of 400 dtype float64
+float32 -> None wrong 0 of 400 dtype float32
+float64 -> float32 wrong 0 of 400 dtype float32
+float16 -> float16 wrong 0 of 399 dtype float16

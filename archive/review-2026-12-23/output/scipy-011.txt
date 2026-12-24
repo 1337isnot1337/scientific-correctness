@@ -1,0 +1,25 @@
+### unpatched
+2.1.0.dev0+git20261217.af57b4e
+int8 ttest_rel wrong 67 mstats wrong 67 of 150
+uint8 ttest_rel wrong 147 mstats wrong 147 of 150
+int16 ttest_rel wrong 71 mstats wrong 71 of 150
+uint16 ttest_rel wrong 140 mstats wrong 140 of 150
+int32 ttest_rel wrong 76 mstats wrong 76 of 150
+uint32 ttest_rel wrong 146 mstats wrong 146 of 150
+int64 ttest_rel wrong 65 mstats wrong 65 of 150
+uint64 ttest_rel wrong 143 mstats wrong 143 of 150
+TtestResult(statistic=np.float64(0.4588314677411235), pvalue=np.float64(0.6913933000758161), df=np.int64(2)) float32 
+TtestResult(statistic=np.float64(0.22941573387056174), pvalue=np.float64(0.8398718461949128), df=np.int64(2)) ConfidenceInterval(low=np.float64(-5.584942812709108), high=np.float64(6.918276146042442))
+
+### patched
+2.1.0.dev0+git20261217.af57b4e
+int8 ttest_rel wrong 0 mstats wrong 0 of 150
+uint8 ttest_rel wrong 0 mstats wrong 0 of 150
+int16 ttest_rel wrong 0 mstats wrong 0 of 150
+uint16 ttest_rel wrong 0 mstats wrong 0 of 150
+int32 ttest_rel wrong 0 mstats wrong 0 of 150
+uint32 ttest_rel wrong 0 mstats wrong 0 of 150
+int64 ttest_rel wrong 0 mstats wrong 0 of 150
+uint64 ttest_rel wrong 0 mstats wrong 0 of 150
+TtestResult(statistic=np.float64(0.4588314677411235), pvalue=np.float64(0.6913933000758161), df=np.int64(2)) float32 
+TtestResult(statistic=np.float64(0.22941573387056174), pvalue=np.float64(0.8398718461949128), df=np.int64(2)) ConfidenceInterval(low=np.float64(-5.584942812709108), high=np.float64(6.918276146042442))

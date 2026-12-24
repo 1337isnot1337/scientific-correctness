@@ -32,4 +32,8 @@ The implementer documented the call-order workaround in April 2020. They advised
 
 The December 3, 2026 search included issue and PR bodies and comments, relevant inline reviews, path-specific commit history, release notes, and upcoming fragments. An exact `conf_int_samples` search returned PR #6632 and issue #6873. Exact `cache_ci` and `ci_sample_distr` searches returned zero records. The broader meta-analysis and summary searches surfaced development discussions and forest plot options. [Tracker results](../../../prior-art/tracker-queries.json)
 
+## Update, December 23, 2026
+
+statsmodels fixed this on December 11. In PR #11460, nilparra-dev recomputes the study intervals when `nobs` or `ci_func` is supplied. On main `20eb31a52` the reproducer prints the expected intervals, and the two tests in this record pass without the draft. The latest release, 0.15.0, is still affected. [Merged fix](https://github.com/statsmodels/statsmodels/pull/11460) · [Review record](../../../archive/review-2026-12-23/README.md#audited-records-on-december-23)
+
 [Review STATSMODELS-002](https://github.com/1337isnot1337/scientific-correctness/issues/35) · [Default-branch comparison](../../../prior-art/default-branches.md#statsmodels-002)

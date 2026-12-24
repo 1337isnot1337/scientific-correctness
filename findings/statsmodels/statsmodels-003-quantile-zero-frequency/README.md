@@ -30,4 +30,4 @@ Recorded evidence is in [repro-head.txt](evidence/repro-head.txt), [repro-patche
 
 ## Registry review
 
-Independent review is pending. [Review #55](https://github.com/1337isnot1337/scientific-correctness/issues/55)
+An independent review on December 23, 2026 confirmed the finding. nikolas-sapa opened statsmodels PR #11558 on December 8, which drops rows with zero weight. It is still open, and gave the same results as [this draft](fix.patch) in the independent check. [Upstream PR](https://github.com/statsmodels/statsmodels/pull/11558) · [Review record](../../../archive/review-2026-12-23/README.md#upstream-reports-since-december-3) · [Review #55](https://github.com/1337isnot1337/scientific-correctness/issues/55)

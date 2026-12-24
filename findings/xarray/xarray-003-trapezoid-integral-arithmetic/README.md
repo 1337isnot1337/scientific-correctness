@@ -32,4 +32,6 @@ Test output is in [the main baseline](evidence/test-head.txt), [the patched regr
 
 ## Registry review
 
-Independent review is pending. [Review #58](https://github.com/1337isnot1337/scientific-correctness/issues/58)
+An independent check on December 23, 2026 confirmed the finding and found that xarray had fixed half of it. PR #12036 by 1915rising, merged on December 16, converts boolean and integer **samples** to floating point. Issue #12031 by lance-lii reported that half. Unsigned descending **coordinates** and wide int64 coordinates still give wrong integrals on main `a6d0975d7`.
+
+Two tests in [the draft](fix.patch) now fail with it applied, because the merged cast returns 0 for opposite-sign int64 samples where they expect −0.5. The [rebased patch](rebased-2026-12-23.patch) keeps only the coordinate change. Its six tests fail on main and pass with it. [Upstream issue](https://github.com/pydata/xarray/issues/12031) · [Merged fix](https://github.com/pydata/xarray/pull/12036) · [Review record](../../../archive/review-2026-12-23/README.md#xarray-003) · [Review #58](https://github.com/1337isnot1337/scientific-correctness/issues/58)

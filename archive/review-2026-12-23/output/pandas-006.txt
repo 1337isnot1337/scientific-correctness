@@ -1,0 +1,55 @@
+### unpatched
+3.2.0.dev0+984.gda086f8
+('Int64', 'full range') wrong 0 of 620 
+('Int64', 'offset') wrong 880 of 880 ('var', False, 0.0, 1862.3)
+('Int64', 'small') wrong 0 of 710 
+('UInt64', 'full range') wrong 0 of 770 
+('UInt64', 'offset') wrong 800 of 800 ('var', False, 0.0, 975.8611111111111)
+('UInt64', 'small') wrong 0 of 680 
+('int32', 'full range') wrong 0 of 740 
+('int32', 'offset') wrong 0 of 510 
+('int32', 'small') wrong 0 of 620 
+('int64', 'full range') wrong 0 of 760 
+('int64', 'offset') wrong 820 of 820 ('var', False, 0.0, 696.2222222222222)
+('int64', 'small') wrong 0 of 610 
+('int8', 'full range') wrong 0 of 710 
+('int8', 'offset') wrong 0 of 810 
+('int8', 'small') wrong 0 of 780 
+('uint64', 'full range') wrong 0 of 800 
+('uint64', 'offset') wrong 640 of 640 ('var', False, 0.0, 384.69)
+('uint64', 'small') wrong 0 of 690 
+('uint8', 'full range') wrong 0 of 600 
+('uint8', 'offset') wrong 0 of 720 
+('uint8', 'small') wrong 0 of 730 
+s datetime std 0 days 00:00:04 tz 0 days 00:00:04 ticks expected 4 seconds
+ms datetime std 0 days 00:00:00.004000 tz 0 days 00:00:00.004000 ticks expected 4 milliseconds
+us datetime std 0 days 00:00:00.000004 tz 0 days 00:00:00.000004 ticks expected 4 microseconds
+ns datetime std 0 days 00:00:00 tz 0 days 00:00:00 ticks expected 4 nanoseconds
+
+### patched
+3.2.0.dev0+984.gda086f8
+('Int64', 'full range') wrong 0 of 620 
+('Int64', 'offset') wrong 0 of 880 
+('Int64', 'small') wrong 0 of 710 
+('UInt64', 'full range') wrong 0 of 770 
+('UInt64', 'offset') wrong 0 of 800 
+('UInt64', 'small') wrong 0 of 680 
+('int32', 'full range') wrong 0 of 740 
+('int32', 'offset') wrong 0 of 510 
+('int32', 'small') wrong 0 of 620 
+('int64', 'full range') wrong 0 of 760 
+('int64', 'offset') wrong 0 of 820 
+('int64', 'small') wrong 0 of 610 
+('int8', 'full range') wrong 0 of 710 
+('int8', 'offset') wrong 0 of 810 
+('int8', 'small') wrong 0 of 780 
+('uint64', 'full range') wrong 0 of 800 
+('uint64', 'offset') wrong 0 of 640 
+('uint64', 'small') wrong 0 of 690 
+('uint8', 'full range') wrong 0 of 600 
+('uint8', 'offset') wrong 0 of 720 
+('uint8', 'small') wrong 0 of 730 
+s datetime std 0 days 00:00:04 tz 0 days 00:00:04 ticks expected 4 seconds
+ms datetime std 0 days 00:00:00.004000 tz 0 days 00:00:00.004000 ticks expected 4 milliseconds
+us datetime std 0 days 00:00:00.000004 tz 0 days 00:00:00.000004 ticks expected 4 microseconds
+ns datetime std 0 days 00:00:00.000000004 tz 0 days 00:00:00.000000004 ticks expected 4 nanoseconds

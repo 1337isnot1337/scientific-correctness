@@ -1,0 +1,31 @@
+### unpatched
+2.1.0.dev0+git20261217.af57b4e
+ordinary float32 wrong 0 (returned an extreme 0 ) nonfinite 0 of 300
+offset 2^25 float32 wrong 0 (returned an extreme 0 ) nonfinite 0 of 300
+offset 2^15 float32 wrong 0 (returned an extreme 0 ) nonfinite 0 of 300
+tiny float32 wrong 162 (returned an extreme 0 ) nonfinite 0 of 300
+huge float32 wrong 7 (returned an extreme 0 ) nonfinite 2 of 300
+scale 1e-12 float32 wrong 0 (returned an extreme 0 ) nonfinite 0 of 300
+ordinary float64 wrong 0 (returned an extreme 0 ) nonfinite 0 of 300
+offset 2^54 float64 wrong 0 (returned an extreme 0 ) nonfinite 0 of 300
+offset 2^44 float64 wrong 0 (returned an extreme 0 ) nonfinite 0 of 300
+tiny float64 wrong 160 (returned an extreme 0 ) nonfinite 0 of 300
+huge float64 wrong 6 (returned an extreme 0 ) nonfinite 135 of 300
+scale 1e-12 float64 wrong 0 (returned an extreme 0 ) nonfinite 0 of 300
+nan 3.0 nan [1.92307692 4.05882353] 2.2857142857142856
+
+### patched
+2.1.0.dev0+git20261217.af57b4e
+ordinary float32 wrong 0 (returned an extreme 0 ) nonfinite 0 of 300
+offset 2^25 float32 wrong 0 (returned an extreme 0 ) nonfinite 0 of 300
+offset 2^15 float32 wrong 0 (returned an extreme 0 ) nonfinite 0 of 300
+tiny float32 wrong 0 (returned an extreme 0 ) nonfinite 0 of 300
+huge float32 wrong 0 (returned an extreme 0 ) nonfinite 0 of 300
+scale 1e-12 float32 wrong 0 (returned an extreme 0 ) nonfinite 0 of 300
+ordinary float64 wrong 0 (returned an extreme 0 ) nonfinite 0 of 300
+offset 2^54 float64 wrong 0 (returned an extreme 0 ) nonfinite 0 of 300
+offset 2^44 float64 wrong 0 (returned an extreme 0 ) nonfinite 0 of 300
+tiny float64 wrong 0 (returned an extreme 0 ) nonfinite 0 of 300
+huge float64 wrong 0 (returned an extreme 0 ) nonfinite 0 of 300
+scale 1e-12 float64 wrong 0 (returned an extreme 0 ) nonfinite 0 of 300
+nan 3.0 nan [1.92307692 4.05882353] 2.2857142857142856

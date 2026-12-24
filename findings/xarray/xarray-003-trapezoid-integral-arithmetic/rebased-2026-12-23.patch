@@ -1,0 +1,91 @@
+diff --git a/xarray/core/duck_array_ops.py b/xarray/core/duck_array_ops.py
+index 105b3cb..adccaa4 100644
+--- a/xarray/core/duck_array_ops.py
++++ b/xarray/core/duck_array_ops.py
+@@ -217,6 +217,29 @@ def notnull(data):
+     return ~isnull(data)
+ 
+ 
++def _signed_steps(after, before):
++    """Return ``after - before`` without wrapping for integer coordinates."""
++    steps = after - before
++    xp = get_array_namespace(after)
++    if dtypes.isdtype(after.dtype, "unsigned integer", xp=xp):
++        # Subtract in the direction that has a nonnegative exact difference.
++        return where(
++            after < before,
++            -astype(before - after, xp.float64),
++            astype(steps, xp.float64),
++        )
++    if dtypes.isdtype(after.dtype, "signed integer", xp=xp):
++        # Keep exact small steps even when the absolute coordinates round to
++        # the same float, and recover large steps when subtraction wraps.
++        wrapped = (steps < 0) != (after < before)
++        return where(
++            wrapped,
++            astype(after, xp.float64) - astype(before, xp.float64),
++            astype(steps, xp.float64),
++        )
++    return steps
++
++
+ def trapz(y, x, axis):
+     if axis < 0:
+         axis = y.ndim + axis
+@@ -224,7 +247,7 @@ def trapz(y, x, axis):
+     x_sl2 = (slice(None, -1),) + (None,) * (y.ndim - axis - 1)
+     slice1 = (slice(None),) * axis + (slice(1, None),)
+     slice2 = (slice(None),) * axis + (slice(None, -1),)
+-    dx = x[x_sl1] - x[x_sl2]
++    dx = _signed_steps(x[x_sl1], x[x_sl2])
+     integrand = dx * 0.5 * (y[tuple(slice1)] + y[tuple(slice2)])
+     return sum(integrand, axis=axis, skipna=False)
+ 
+@@ -236,7 +259,7 @@ def cumulative_trapezoid(y, x, axis):
+     x_sl2 = (slice(None, -1),) + (None,) * (y.ndim - axis - 1)
+     slice1 = (slice(None),) * axis + (slice(1, None),)
+     slice2 = (slice(None),) * axis + (slice(None, -1),)
+-    dx = x[x_sl1] - x[x_sl2]
++    dx = _signed_steps(x[x_sl1], x[x_sl2])
+     integrand = dx * 0.5 * (y[tuple(slice1)] + y[tuple(slice2)])
+ 
+     # Pad so that 'axis' has same length in result as it did in y
+diff --git a/xarray/tests/test_dataset.py b/xarray/tests/test_dataset.py
+index c1a5a81..eea5533 100644
+--- a/xarray/tests/test_dataset.py
++++ b/xarray/tests/test_dataset.py
+@@ -9089,6 +9089,34 @@ def test_integrate_small_int_and_bool() -> None:
+     )
+ 
+ 
++@pytest.mark.parametrize(
++    "coord, expected",
++    [
++        pytest.param(np.array([8, 7], dtype=np.uint8), -1.0, id="descending-uint8"),
++        pytest.param(
++            np.array([2**63 + 7, 2**63 + 6], dtype=np.uint64),
++            -1.0,
++            id="adjacent-uint64",
++        ),
++        pytest.param(
++            np.array([-(2**63), 2**63 - 1], dtype=np.int64),
++            float(2**64 - 1),
++            id="wide-int64",
++        ),
++    ],
++)
++def test_trapezoid_integer_coordinates(use_dask, coord, expected) -> None:
++    da = xr.DataArray([1.0, 1.0], dims="x", coords={"x": coord})
++    if use_dask:
++        da = da.chunk({"x": 1})
++
++    assert_equal(da.integrate("x").compute(), xr.DataArray(expected))
++    assert_equal(
++        da.cumulative_integrate("x").compute(),
++        xr.DataArray([0.0, expected], dims="x", coords={"x": coord}),
++    )
++
++
+ def test_trapezoid_datetime(use_dask, use_cftime) -> None:
+     rs = np.random.default_rng(42)
+     coord: ArrayLike

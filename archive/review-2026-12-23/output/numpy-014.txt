@@ -1,0 +1,26 @@
+### unpatched
+2.7.0.dev0+git20261219.46adbee
+epoch knots wrong 1170 of 2260 (1000000000000000005, [1000000000000000006, 1000000000000000000, 1000000000000000001, 1000000000000000004], [5.0, -2.0, -7.0, -5.0], 7.0, -5.0, 0.0)
+epoch query wrong 1688 of 3124 (1770066296853771953, [62122176891802.875, 57095526186276.0, 2926710496953.5, 51784726382999.625], [8.0, 6.0, -1.0, -6.0], 86400000000000.0, 3.4429620547293442, 3.442962054755479)
+large period wrong 1405 of 2932 (520823537529035586, [520823537529035577, 520823537529035576], [-4.0, 5.0], 2000000000000000000, 5.0, -4.0)
+ordinary float wrong 0 of 3024 
+small ints wrong 0 of 2160 
+last knot: [9.] expected 9
+
+### first draft, fix.patch
+2.7.0.dev0+git20261219.46adbee
+epoch knots wrong 0 of 2260 
+epoch query wrong 0 of 3124 
+large period wrong 1405 of 2932 (520823537529035586, [520823537529035577, 520823537529035576], [-4.0, 5.0], 2000000000000000000, 5.0, -4.0)
+ordinary float wrong 0 of 3024 
+small ints wrong 0 of 2160 
+last knot: [1.] expected 9
+
+### combined draft, wide-period/fix.patch
+2.7.0.dev0+git20261219.46adbee
+epoch knots wrong 0 of 2260 
+epoch query wrong 0 of 3124 
+large period wrong 0 of 2932 
+ordinary float wrong 0 of 3024 
+small ints wrong 0 of 2160 
+last knot: [9.] expected 9

@@ -1,0 +1,27 @@
+### unpatched
+9.0.0.dev89+g859c5de84
+ties on edges raises ValueError ([0, 2, 3, 3], [484.0, 668.0, 389.0, 808.0], 5, 'shape mismatch: value array of shape (4,) could not be broadcast to indexing result of sha')
+ties inside raises IndexError ([0.5, 0.5, 2.5, 2.5, 2.5, 2.5], [251.0, 226.0, 21.0, 828.0, 250.0, 412.0], 2, 'index 2 is out of bounds for axis 0 with size 2')
+distinct on edges raises IndexError ([1, 5, 9, 13, 17, 22, 29], [883.0, 684.0, 254.0, 259.0, 797.0, 66.0, 699.0], 15, 'index 4 is out of bounds for axis 0 with size 4')
+distinct on edges wrong 0 of 852
+distinct on edges (final bin) wrong 0 of 87
+distinct on edges raises IndexError wrong 51 of 51
+random wrong 0 of 275
+random (final bin) wrong 0 of 113
+ties inside wrong 0 of 291
+ties inside (final bin) wrong 0 of 110
+ties inside raises IndexError wrong 12 of 12
+ties on edges wrong 16 of 101
+ties on edges (final bin) wrong 0 of 52
+ties on edges raises ValueError wrong 75 of 75
+
+### patched
+9.0.0.dev89+g859c5de84
+distinct on edges wrong 0 of 1410
+distinct on edges (final bin) wrong 0 of 138
+random wrong 0 of 275
+random (final bin) wrong 0 of 113
+ties inside wrong 0 of 328
+ties inside (final bin) wrong 0 of 122
+ties on edges wrong 0 of 329
+ties on edges (final bin) wrong 0 of 127

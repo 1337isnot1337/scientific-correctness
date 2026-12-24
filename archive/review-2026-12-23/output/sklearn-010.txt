@@ -1,0 +1,9 @@
+### unpatched
+1.11.dev0
+predictive variance differs from class variance + last batch epsilon 310 (single batch 0 ) of 400
+[[0.2500000065], [0.2500000065]] 6.5e-09
+
+### patched
+1.11.dev0
+predictive variance differs from class variance + last batch epsilon 0 (single batch 0 ) of 400
+[[0.2500000065], [0.2500000065]] 6.5e-09

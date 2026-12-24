@@ -1,0 +1,23 @@
+### unpatched main
+0.1.dev7251+g20eb31a52
+STATSMODELS-003 tables with a wrong quantile {'zero rows, j/N in floating point': 976, 'zero rows, quartiles': 797, 'no zero rows, j/N in floating point': 19, 'no zero rows, quartiles': 0} of {'zero rows, j/N in floating point': 1100, 'zero rows, quartiles': 1166, 'no zero rows, j/N in floating point': 246, 'no zero rows, quartiles': 253}
+STATSMODELS-004 wrong decisions {'with NaN': 896, 'finite': 0} of {'with NaN': 2436, 'finite': 1564} families rejecting a missing p-value 896 wrong adjusted p 0
+STATSMODELS-005 infinite 7 relative error above 1e-9 13 of 80 worst finite 8e-05
+
+### with the STATSMODELS-003 draft
+0.1.dev7251+g20eb31a52
+STATSMODELS-003 tables with a wrong quantile {'zero rows, j/N in floating point': 123, 'zero rows, quartiles': 0, 'no zero rows, j/N in floating point': 19, 'no zero rows, quartiles': 0} of {'zero rows, j/N in floating point': 1100, 'zero rows, quartiles': 1166, 'no zero rows, j/N in floating point': 246, 'no zero rows, quartiles': 253}
+STATSMODELS-004 wrong decisions {'with NaN': 896, 'finite': 0} of {'with NaN': 2436, 'finite': 1564} families rejecting a missing p-value 896 wrong adjusted p 0
+STATSMODELS-005 infinite 7 relative error above 1e-9 13 of 80 worst finite 8e-05
+
+### with the STATSMODELS-004 draft
+0.1.dev7251+g20eb31a52
+STATSMODELS-003 tables with a wrong quantile {'zero rows, j/N in floating point': 976, 'zero rows, quartiles': 797, 'no zero rows, j/N in floating point': 19, 'no zero rows, quartiles': 0} of {'zero rows, j/N in floating point': 1100, 'zero rows, quartiles': 1166, 'no zero rows, j/N in floating point': 246, 'no zero rows, quartiles': 253}
+STATSMODELS-004 wrong decisions {'with NaN': 0, 'finite': 0} of {'with NaN': 2436, 'finite': 1564} families rejecting a missing p-value 0 wrong adjusted p 0
+STATSMODELS-005 infinite 7 relative error above 1e-9 13 of 80 worst finite 8e-05
+
+### with the STATSMODELS-005 draft
+0.1.dev7251+g20eb31a52
+STATSMODELS-003 tables with a wrong quantile {'zero rows, j/N in floating point': 976, 'zero rows, quartiles': 797, 'no zero rows, j/N in floating point': 19, 'no zero rows, quartiles': 0} of {'zero rows, j/N in floating point': 1100, 'zero rows, quartiles': 1166, 'no zero rows, j/N in floating point': 246, 'no zero rows, quartiles': 253}
+STATSMODELS-004 wrong decisions {'with NaN': 896, 'finite': 0} of {'with NaN': 2436, 'finite': 1564} families rejecting a missing p-value 896 wrong adjusted p 0
+STATSMODELS-005 infinite 0 relative error above 1e-9 0 of 80 worst finite 8.9e-13

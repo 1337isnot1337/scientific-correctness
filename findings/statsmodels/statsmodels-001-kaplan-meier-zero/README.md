@@ -25,4 +25,8 @@ Reproduced on a native editable build of current `main` under Python 3.14.10. Th
 
 The development changelog has recent fixes for `SurvfuncRight` event times, quantile ties, and Hall–Wellner confidence bands. PRs #10649 and #10804 discuss delayed entry in the calculation of those bands. Searches of public issue and pull request titles, bodies, and comments for delayed entry, zero survival, and a nonmonotone Kaplan–Meier estimate found no public report or patch for the substituted mass carrying forward. [Hall–Wellner PR #10649](https://github.com/statsmodels/statsmodels/pull/10649) · [Follow-up PR #10804](https://github.com/statsmodels/statsmodels/pull/10804) · [Pinned development changelog](https://github.com/statsmodels/statsmodels/blob/64d1362e2ddc1519d11aad0eb9f17fb6fd00d677/docs/source/release/version0.16.0.rst)
 
+## Update, December 23, 2026
+
+The error remains on main `20eb31a52`. Survival rose after reaching zero in 387 of 3,918 random delayed-entry samples. Main now finds the zero factors with `isclose`, so [the draft](fix.patch) no longer applies. The [rebased patch](rebased-2026-12-23.patch) sets those factors to zero before taking logarithms. With it no sample rises, and every estimate matches the exact product limit. Both tests pass. [Review record](../../../archive/review-2026-12-23/README.md#audited-records-on-december-23) · [Output](../../../archive/review-2026-12-23/output/statsmodels-001.txt)
+
 [Review STATSMODELS-001](https://github.com/1337isnot1337/scientific-correctness/issues/34) · [Default-branch comparison](../../../prior-art/default-branches.md#statsmodels-001)

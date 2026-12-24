@@ -1,0 +1,17 @@
+### unpatched main
+3.16.0a3+dev
+fine spacing wrong 261 of 1208 ('uniform', [1.0, 1.0000000000000009], 1.6653345369377348e-16, 1.000000000000001, 1501199875790165.2, 0.0, 1.0833333333333333, 1.0)
+mixed ns wrong 687 of 1197 ('triweight', [1.7700000000000005e+18, 1770000000000000413, 1770000000000000417, 1770000000000000418, 1770000000000000415], 5, 1770000000000000420, 0.04375, 0.0373996, 0.9, 0.768124)
+nanoseconds wrong 1082 of 1202 ('triweight', [1770000000000000559, 1770000000000000555, 1770000000000000551], 2.5, 1770000000000000551, 0.0, 0.14583333333333334, 0.0, 0.16666666666666666)
+ordinary wrong 0 of 1193 
+ties at bounds wrong 0 of 1200 
+probabilities outside [0,1] or negative densities: 130
+
+### patched
+3.16.0a3+dev
+fine spacing wrong 0 of 1208 
+mixed ns wrong 0 of 1197 
+nanoseconds wrong 0 of 1202 
+ordinary wrong 0 of 1193 
+ties at bounds wrong 0 of 1200 
+probabilities outside [0,1] or negative densities: 0

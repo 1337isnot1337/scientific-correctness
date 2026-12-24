@@ -76,6 +76,10 @@ commit and passes the project's pinned Ruff checks.
 The local draft includes AI-assisted code and has received no
 human review.
 
+## Update, December 23, 2026
+
+lance-lii reported the same wraparound in `max_error` and `median_absolute_error` in scikit-learn issue #35640 on December 7. It is still open. [Upstream issue](https://github.com/scikit-learn/scikit-learn/issues/35640) · [Review record](../../../archive/review-2026-12-23/README.md#upstream-reports-since-december-3)
+
 [Review SKLEARN-002](https://github.com/1337isnot1337/scientific-correctness/issues/32) · [Default-branch comparison](../../../prior-art/default-branches.md#sklearn-002)
 
 ## Supplemental investigation

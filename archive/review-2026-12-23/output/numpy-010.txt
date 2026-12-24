@@ -1,0 +1,13 @@
+### unpatched
+2.7.0.dev0+git20261219.46adbee
+cov wrong 483 of 483
+corrcoef wrong 470 of 470
+float64 float64 float64 float64 [[0.33333333333333337, 0.0], [0.0, 0.0]] float64
+True True --
+
+### patched
+2.7.0.dev0+git20261219.46adbee
+cov wrong 0 of 483
+corrcoef wrong 0 of 470
+float64 float64 float64 float128 [[0.33333333333333337, 0.0], [0.0, 0.0]] float64
+True True --

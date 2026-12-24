@@ -1,0 +1,14 @@
+### unpatched
+2.7.0.dev0+git20261219.46adbee
+Traceback (most recent call last):
+  File "checks/numpy-007.py", line 15, in <module>
+    r=float(np.cov(xx,fweights=ff,aweights=aa))
+            ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "site-packages/numpy/lib/_function_base_impl.py", line 2882, in cov
+    raise TypeError(
+        "fweights must be integer")
+TypeError: fweights must be integer
+
+### patched
+2.7.0.dev0+git20261219.46adbee
+mutated 0 wrong values 0 of 1200

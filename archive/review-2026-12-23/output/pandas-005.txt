@@ -1,0 +1,21 @@
+### unpatched
+3.2.0.dev0+984.gda086f8
+('both', 'center') wrong 468 of 679
+('both', 'trailing') wrong 807 of 1193
+('left', 'center') wrong 511 of 694
+('left', 'trailing') wrong 753 of 1074
+('neither', 'center') wrong 448 of 615
+('neither', 'trailing') wrong 608 of 912
+('right', 'center') wrong 0 of 1610
+('right', 'trailing') wrong 0 of 2256
+
+### patched
+3.2.0.dev0+984.gda086f8
+('both', 'center') wrong 0 of 679
+('both', 'trailing') wrong 0 of 1193
+('left', 'center') wrong 0 of 694
+('left', 'trailing') wrong 0 of 1074
+('neither', 'center') wrong 0 of 615
+('neither', 'trailing') wrong 0 of 912
+('right', 'center') wrong 0 of 1610
+('right', 'trailing') wrong 0 of 2256

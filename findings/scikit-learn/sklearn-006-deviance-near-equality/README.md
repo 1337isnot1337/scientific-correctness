@@ -37,4 +37,4 @@ The same metrics also lose finite logarithms when a target-to-prediction ratio o
 
 ## Registry review
 
-Independent review is pending. [Review #54](https://github.com/1337isnot1337/scientific-correctness/issues/54)
+An independent review on December 23, 2026 confirmed the finding. [Review record](../../../archive/review-2026-12-23/README.md) · [Review #54](https://github.com/1337isnot1337/scientific-correctness/issues/54)

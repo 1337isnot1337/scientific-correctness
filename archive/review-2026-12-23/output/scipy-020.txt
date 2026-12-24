@@ -1,0 +1,19 @@
+### unpatched
+2.1.0.dev0+git20261217.af57b4e
+ordinary wrong 0 nonfinite 0 ; cdist wrong 0 of 1500
+variance 1e-323..1e-300 wrong 1296 nonfinite 1296 ; cdist wrong 295 of 1500
+variance 1e290..1e308 wrong 0 nonfinite 0 ; cdist wrong 44 of 1500
+[0.0, 1] inf nan
+[-1.0, 1] ValueError Input weights should be all non-negative
+[nan, 1] nan nan
+1.4142135623730951 float64 [1.41421356 3.60555128]
+
+### patched
+2.1.0.dev0+git20261217.af57b4e
+ordinary wrong 0 nonfinite 0 ; cdist wrong 0 of 1500
+variance 1e-323..1e-300 wrong 0 nonfinite 0 ; cdist wrong 295 of 1500
+variance 1e290..1e308 wrong 0 nonfinite 0 ; cdist wrong 44 of 1500
+[0.0, 1] inf nan
+[-1.0, 1] ValueError Input weights should be all non-negative
+[nan, 1] nan nan
+1.4142135623730951 float64 [1.41421356 3.60555128]

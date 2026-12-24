@@ -1,0 +1,15 @@
+### unpatched
+1.11.dev0
+unit weights wrong 0 nonfinite 0 of 600 worst abs error 1.1e-16
+ordinary wrong 0 nonfinite 0 of 600 worst abs error 7.8e-16
+rare class wrong 168 nonfinite 0 of 600 worst abs error 1
+wide scale wrong 378 nonfinite 0 of 600 worst abs error 1
+integer counts wrong 0 nonfinite 0 of 600 worst abs error 7.8e-16
+
+### patched
+1.11.dev0
+unit weights wrong 0 nonfinite 0 of 600 worst abs error 3.3e-16
+ordinary wrong 0 nonfinite 0 of 600 worst abs error 4.4e-16
+rare class wrong 0 nonfinite 0 of 600 worst abs error 2.2e-16
+wide scale wrong 0 nonfinite 0 of 600 worst abs error 2.2e-16
+integer counts wrong 0 nonfinite 0 of 600 worst abs error 2.2e-16

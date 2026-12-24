@@ -1,0 +1,11 @@
+### unpatched main
+0.1.dev7251+g20eb31a52
+no entry survival rises 0 nonfinite 0 differs from the exact product limit 0 of 3925
+entry survival rises 387 nonfinite 0 differs from the exact product limit 387 of 3918
+entry, weights survival rises 387 nonfinite 0 differs from the exact product limit 387 of 3940
+
+### rebased draft
+0.1.dev7251+g20eb31a52
+no entry survival rises 0 nonfinite 0 differs from the exact product limit 0 of 3925
+entry survival rises 0 nonfinite 0 differs from the exact product limit 0 of 3918
+entry, weights survival rises 0 nonfinite 0 differs from the exact product limit 0 of 3940

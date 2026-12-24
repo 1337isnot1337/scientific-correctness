@@ -1,0 +1,27 @@
+### unpatched
+2.1.0.dev0+git20261217.af57b4e
+period 8.0 offset 2^30 wrong mean/var/std [np.int64(4), 338, 96] of 400
+period 8.0 offset 2^50 wrong mean/var/std [np.int64(3), 385, 385] of 400
+period 24.0 offset 2^30 wrong mean/var/std [np.int64(2), 302, 95] of 400
+period 24.0 offset 2^50 wrong mean/var/std [np.int64(4), 383, 383] of 400
+period 360.0 offset 2^30 wrong mean/var/std [np.int64(0), 199, 92] of 400
+period 360.0 offset 2^50 wrong mean/var/std [np.int64(4), 388, 388] of 400
+samples far from [0,360) wrong mean/var/std [np.int64(400), 400, 400] of 400
+degrees ordinary wrong mean/var/std [np.int64(0), 0, 0] of 400
+radians ordinary wrong mean/var/std [np.int64(0), 0, 0] of 400
+radians huge wrong var 0 of 300
+360.0 0.008407346410206852 [1.5 3. ] float32
+
+### patched
+2.1.0.dev0+git20261217.af57b4e
+period 8.0 offset 2^30 wrong mean/var/std [np.int64(0), 0, 0] of 400
+period 8.0 offset 2^50 wrong mean/var/std [np.int64(0), 0, 0] of 400
+period 24.0 offset 2^30 wrong mean/var/std [np.int64(0), 0, 0] of 400
+period 24.0 offset 2^50 wrong mean/var/std [np.int64(0), 0, 0] of 400
+period 360.0 offset 2^30 wrong mean/var/std [np.int64(0), 0, 0] of 400
+period 360.0 offset 2^50 wrong mean/var/std [np.int64(0), 0, 0] of 400
+samples far from [0,360) wrong mean/var/std [np.int64(0), 0, 0] of 400
+degrees ordinary wrong mean/var/std [np.int64(0), 0, 0] of 400
+radians ordinary wrong mean/var/std [np.int64(0), 0, 0] of 400
+radians huge wrong var 0 of 300
+360.0 0.008407346410206852 [1.5 3. ] float32

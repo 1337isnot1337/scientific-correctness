@@ -1,0 +1,39 @@
+### unpatched
+2.17.0.dev20261223+cpu 101b53ec4aa3146d91cd53e67222bd6419f20aba site-packages/torch/distributions/pareto.py
+float16 ordinary wrong mean/variance 0 0 of 1500 worst rel {'mean': 0.00081, 'variance': 0.0018}
+float16 large scale wrong mean/variance 428 656 of 1500 worst rel {'mean': inf, 'variance': inf}
+float16 large shape wrong mean/variance 108 298 of 1500 worst rel {'mean': inf, 'variance': 1.0}
+float16 both large wrong mean/variance 1413 1500 of 1500 worst rel {'mean': inf, 'variance': inf}
+bfloat16 ordinary wrong mean/variance 0 0 of 1500 worst rel {'mean': 0.0069, 'variance': 0.013}
+bfloat16 large scale wrong mean/variance 9 94 of 1500 worst rel {'mean': inf, 'variance': inf}
+bfloat16 large shape wrong mean/variance 2 235 of 1500 worst rel {'mean': inf, 'variance': 1.0}
+bfloat16 both large wrong mean/variance 1428 1500 of 1500 worst rel {'mean': inf, 'variance': inf}
+float32 ordinary wrong mean/variance 0 0 of 1500 worst rel {'mean': 9.6e-08, 'variance': 1.9e-07}
+float32 large scale wrong mean/variance 19 73 of 1500 worst rel {'mean': inf, 'variance': inf}
+float32 large shape wrong mean/variance 0 199 of 1500 worst rel {'mean': 1e-07, 'variance': 1.0}
+float32 both large wrong mean/variance 1413 1500 of 1500 worst rel {'mean': inf, 'variance': inf}
+float64 ordinary wrong mean/variance 0 0 of 1500 worst rel {'mean': 1.9e-16, 'variance': 3.3e-16}
+float64 large scale wrong mean/variance 0 17 of 1500 worst rel {'mean': 1.9e-16, 'variance': inf}
+float64 large shape wrong mean/variance 0 235 of 1500 worst rel {'mean': 2e-16, 'variance': 1.0}
+float64 both large wrong mean/variance 1423 1500 of 1500 worst rel {'mean': inf, 'variance': inf}
+gradcheck True
+
+### patched
+2.17.0.dev20261223+cpu 101b53ec4aa3146d91cd53e67222bd6419f20aba patched/torch/distributions/pareto.py
+float16 ordinary wrong mean/variance 0 0 of 1500 worst rel {'mean': 0.00073, 'variance': 0.0018}
+float16 large scale wrong mean/variance 0 0 of 1500 worst rel {'mean': 0.00076, 'variance': 0.0018}
+float16 large shape wrong mean/variance 0 0 of 1500 worst rel {'mean': 0.00085, 'variance': 0.0019}
+float16 both large wrong mean/variance 0 0 of 1500 worst rel {'mean': 0.00086, 'variance': 0.0022}
+bfloat16 ordinary wrong mean/variance 0 0 of 1500 worst rel {'mean': 0.0063, 'variance': 0.013}
+bfloat16 large scale wrong mean/variance 0 0 of 1500 worst rel {'mean': 0.0061, 'variance': 0.013}
+bfloat16 large shape wrong mean/variance 0 0 of 1500 worst rel {'mean': 3.9e-16, 'variance': 0.0087}
+bfloat16 both large wrong mean/variance 0 0 of 1500 worst rel {'mean': 3.8e-16, 'variance': 0.011}
+float32 ordinary wrong mean/variance 0 0 of 1500 worst rel {'mean': 9.2e-08, 'variance': 1.9e-07}
+float32 large scale wrong mean/variance 0 0 of 1500 worst rel {'mean': 9.8e-08, 'variance': 1.8e-07}
+float32 large shape wrong mean/variance 0 0 of 1500 worst rel {'mean': 3.8e-16, 'variance': 1.5e-07}
+float32 both large wrong mean/variance 0 0 of 1500 worst rel {'mean': 3.6e-16, 'variance': 1.7e-07}
+float64 ordinary wrong mean/variance 0 0 of 1500 worst rel {'mean': 1.7e-16, 'variance': 3.7e-16}
+float64 large scale wrong mean/variance 0 0 of 1500 worst rel {'mean': 1.9e-16, 'variance': 3.4e-16}
+float64 large shape wrong mean/variance 0 0 of 1500 worst rel {'mean': 4.1e-124, 'variance': 3.1e-16}
+float64 both large wrong mean/variance 0 0 of 1500 worst rel {'mean': 4.1e-124, 'variance': 3e-16}
+gradcheck True
