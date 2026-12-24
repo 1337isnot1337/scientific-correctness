@@ -1,0 +1,27 @@
+### unpatched main
+regression f8 [1.0, 2.0, 1.0] ['null', 'null', '0e0', '0e0', '0e0']
+regression f4 [1.0, 2.0, 1.0] ['null', 'null', '0e0', '0e0', '0e0']
+regression f8 [1.0, 2.0] ['null', '-3.552713678800501e-15']
+regression f8 [3.0, 2.0] ['-3.552713678800501e-15']
+('f4', 'common offset') wrong 2983 negative 493 of 3894 worst error relative to the squared spread 1.4e+07 ; windows of equal values not zero 21 largest in units of (value*eps)**2 1.5e+07
+('f4', 'constant') wrong 0 negative 817 of 3766 worst error relative to the squared spread 0 ; windows of equal values not zero 1523 largest in units of (value*eps)**2 2.6e+07
+('f4', 'negative offset') wrong 2828 negative 449 of 3796 worst error relative to the squared spread 2.6e+06 ; windows of equal values not zero 30 largest in units of (value*eps)**2 1.4e+07
+('f4', 'ordinary') wrong 4 negative 17 of 3866 worst error relative to the squared spread 0.00089 ; windows of equal values not zero 25 largest in units of (value*eps)**2 1.4e+07
+('f8', 'common offset') wrong 2716 negative 177 of 3769 worst error relative to the squared spread 1.9e+05 ; windows of equal values not zero 19 largest in units of (value*eps)**2 8.7e+15
+('f8', 'constant') wrong 0 negative 860 of 3922 worst error relative to the squared spread 0 ; windows of equal values not zero 1471 largest in units of (value*eps)**2 1.4e+16
+('f8', 'negative offset') wrong 2805 negative 178 of 3830 worst error relative to the squared spread 2.4e+04 ; windows of equal values not zero 20 largest in units of (value*eps)**2 7.3e+15
+('f8', 'ordinary') wrong 2 negative 9 of 3831 worst error relative to the squared spread 9e-12 ; windows of equal values not zero 17 largest in units of (value*eps)**2 7.7e+15
+
+### patched
+regression f8 [1.0, 2.0, 1.0] ['null', 'null', '5e-1', '5e-1', '5e-1']
+regression f4 [1.0, 2.0, 1.0] ['null', 'null', '3.125e-2', '3.125e-2', '3.125e-2']
+regression f8 [1.0, 2.0] ['null', '0e0']
+regression f8 [3.0, 2.0] ['0e0']
+('f4', 'common offset') wrong 0 negative 0 of 3894 worst error relative to the squared spread 1.3e-07 ; windows of equal values not zero 1 largest in units of (value*eps)**2 3.6e-08
+('f4', 'constant') wrong 0 negative 0 of 3766 worst error relative to the squared spread 0 ; windows of equal values not zero 27 largest in units of (value*eps)**2 9.2e-08
+('f4', 'negative offset') wrong 0 negative 0 of 3796 worst error relative to the squared spread 1.8e-07 ; windows of equal values not zero 1 largest in units of (value*eps)**2 3.1e-08
+('f4', 'ordinary') wrong 0 negative 0 of 3866 worst error relative to the squared spread 1.9e-07 ; windows of equal values not zero 0 largest in units of (value*eps)**2 0
+('f8', 'common offset') wrong 0 negative 0 of 3769 worst error relative to the squared spread 2.9e-16 ; windows of equal values not zero 0 largest in units of (value*eps)**2 0
+('f8', 'constant') wrong 0 negative 0 of 3922 worst error relative to the squared spread 0 ; windows of equal values not zero 17 largest in units of (value*eps)**2 2.4e-16
+('f8', 'negative offset') wrong 0 negative 0 of 3830 worst error relative to the squared spread 3.6e-16 ; windows of equal values not zero 0 largest in units of (value*eps)**2 0
+('f8', 'ordinary') wrong 0 negative 0 of 3831 worst error relative to the squared spread 4.1e-16 ; windows of equal values not zero 0 largest in units of (value*eps)**2 0

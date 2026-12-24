@@ -1,3 +1,4 @@
+# usage: python polars-001.py WVAR, where WVAR is the built example polars-001-wvar.rs
 import random, subprocess, sys, math
 from fractions import Fraction as F
 import numpy as np
@@ -13,7 +14,7 @@ for t in range(6000):
 R0=len(L)
 add("regression","f8",3,3,0,[1.,2.,1.],[2.0**30+i for i in range(5)]); add("regression","f4",3,3,0,[1.,2.,1.],[2.0**12+.25*i for i in range(5)]); add("regression","f8",2,2,0,[1.,2.],[-5.,-5.]); add("regression","f8",2,1,0,[3.,2.],[3.])
 out=subprocess.run([sys.argv[1]],input="\n".join(L)+"\n",capture_output=True,text=True,check=True).stdout.split("\n")
-B={}; T={}; NEG={}; W={}
+B={}; T={}; NEG={}; W={}; C={}; CM={}
 for (tag,dt,n,m,c,w,v),o in zip(M,out):
     o=o.split(",")
     if tag=="regression": print("regression",dt,w,o); continue
@@ -26,5 +27,7 @@ for (tag,dt,n,m,c,w,v),o in zip(M,out):
         if tw==0: continue
         mu=sum(a*b for a,b in zip(q,x))/tw; ex=sum(a*(b-mu)**2 for a,b in zip(q,x))/tw; k=(dt,tag); T[k]=T.get(k,0)+1; g=float(g); NEG[k]=NEG.get(k,0)+(g<0)
         tol=(3e-5 if dt=="f4" else 1e-12)
-        sp=float(max(abs(a-mu) for a in x))**2; er=abs(g-float(ex))/sp if sp else (0 if g==0 else math.inf); W[k]=max(W.get(k,0),er); B[k]=B.get(k,0)+(not er<=tol)
-for k in sorted(T): print(k,"wrong",B[k],"negative",NEG[k],"of",T[k],"worst error relative to the squared spread %.2g"%W[k])
+        sp=float(max(abs(a-mu) for a in x))**2
+        if not sp: C[k]=C.get(k,0)+(g!=0); CM[k]=max(CM.get(k,0),abs(g)/(float(max(map(abs,x)))*(2**-23 if dt=='f4' else 2**-52))**2 if g else 0); continue
+        er=abs(g-float(ex))/sp if sp else 0; W[k]=max(W.get(k,0),er); B[k]=B.get(k,0)+(not er<=tol)
+for k in sorted(T): print(k,"wrong",B.get(k,0),"negative",NEG[k],"of",T[k],"worst error relative to the squared spread %.2g"%W.get(k,0),"; windows of equal values not zero",C.get(k,0),"largest in units of (value*eps)**2 %.2g"%CM.get(k,0))
